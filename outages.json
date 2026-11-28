@@ -1,48 +1,54 @@
 {
- "updated_at": "2026-11-28T22:30:18.687668+00:00",
+ "updated_at": "2026-11-28T23:17:24.335248+00:00",
  "source": "PowerOutage (poweroutage.com), fetched server-side",
  "state": {
   "tracked": 8377975,
-  "out": 6939,
+  "out": 6340,
   "pct": 0.08,
-  "source_updated": "2026-11-28T22:25:25+00:00",
+  "source_updated": "2026-11-28T23:05:43+00:00",
   "name": "New York",
   "utilities": [
    {
     "name": "New York State Electric & Gas",
     "tracked": 919410,
-    "out": 5289,
-    "pct": 0.58
+    "out": 4666,
+    "pct": 0.51
    },
    {
     "name": "National Grid",
     "tracked": 1700744,
-    "out": 1137,
+    "out": 1149,
     "pct": 0.07
    },
    {
     "name": "PSEG Long Island",
     "tracked": 1159648,
-    "out": 278,
+    "out": 255,
     "pct": 0.02
    },
    {
     "name": "Central Hudson Gas & Electric Corp",
     "tracked": 315545,
-    "out": 174,
-    "pct": 0.06
+    "out": 173,
+    "pct": 0.05
+   },
+   {
+    "name": "Steuben Rural Electric Coop",
+    "tracked": 6709,
+    "out": 43,
+    "pct": 0.64
    },
    {
     "name": "Con Edison",
     "tracked": 3626606,
-    "out": 30,
+    "out": 26,
     "pct": 0.0
    },
    {
     "name": "Rochester Gas & Electric Corp",
     "tracked": 392269,
-    "out": 20,
-    "pct": 0.01
+    "out": 17,
+    "pct": 0.0
    },
    {
     "name": "Orange & Rockland Utilities Inc",
@@ -69,12 +75,6 @@
     "pct": 0.0
    },
    {
-    "name": "Steuben Rural Electric Coop",
-    "tracked": 6709,
-    "out": 0,
-    "pct": 0.0
-   },
-   {
     "name": "Sussex REC",
     "tracked": 202,
     "out": 0,
@@ -90,22 +90,22 @@
  },
  "county": {
   "tracked": 213051,
-  "out": 138,
-  "source_updated": "2026-11-28T22:25:24+00:00",
+  "out": 131,
+  "source_updated": "2026-11-28T23:05:42+00:00",
   "pct": 0.06,
   "name": "Onondaga County",
   "utilities": [
    {
     "name": "National Grid",
     "tracked": 204897,
-    "out": 132,
+    "out": 131,
     "pct": 0.06
    },
    {
     "name": "New York State Electric & Gas",
     "tracked": 8153,
-    "out": 6,
-    "pct": 0.07
+    "out": 0,
+    "pct": 0.0
    },
    {
     "name": "Rochester Gas & Electric Corp",
