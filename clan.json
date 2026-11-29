@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-11-29T05:43:19Z",
-  "fetched_at": "2026-11-29T05:43:19.461Z",
+  "updated_at": "2026-11-29T06:39:13Z",
+  "fetched_at": "2026-11-29T06:39:13.690Z",
   "source": "clashboard.gg/clan/2JQVGQRC9",
   "clan": {
     "name": "WAR II",
@@ -48,7 +48,7 @@
         "role": "coLeader",
         "th": 19,
         "expLevel": 247,
-        "trophies": 303,
+        "trophies": 359,
         "league": "Legend League",
         "leagueTier": "Electro League 33",
         "donations": 122,
@@ -636,34 +636,32 @@
   },
   "capital": {
     "participationAvailable": true,
-    "startTime": "20261120T070000.000Z",
-    "endTime": "20261123T070000.000Z",
-    "state": "ended",
-    "capitalTotalLoot": 10606,
-    "raidsCompleted": 1,
-    "totalAttacks": 10,
-    "enemyDistrictsDestroyed": 4,
-    "offensiveReward": 86,
+    "startTime": "20261127T070000.000Z",
+    "endTime": "20261130T070000.000Z",
+    "state": "ongoing",
+    "capitalTotalLoot": 4439,
+    "raidsCompleted": 0,
+    "totalAttacks": 5,
+    "enemyDistrictsDestroyed": 1,
+    "offensiveReward": 0,
     "defensiveReward": 0,
     "members": [
       {
         "tag": "#GUVC2U9Q",
         "name": "Nastypu",
-        "attacks": 6,
+        "attacks": 5,
         "attackLimit": 5,
         "bonusAttackLimit": 1,
-        "capitalResourcesLooted": 6790
-      },
-      {
-        "tag": "#Q828YPY8J",
-        "name": "Albert",
-        "attacks": 4,
-        "attackLimit": 5,
-        "bonusAttackLimit": 1,
-        "capitalResourcesLooted": 3816
+        "capitalResourcesLooted": 4439
       }
     ],
     "skipped": [
+      {
+        "tag": "#Q828YPY8J",
+        "name": "Albert",
+        "role": "coLeader",
+        "townHallLevel": 14
+      },
       {
         "tag": "#QUYPQCCJC",
         "name": "Andrew the best",
@@ -763,15 +761,15 @@
     ],
     "partial": [
       {
-        "tag": "#Q828YPY8J",
-        "name": "Albert",
-        "attacks": 4,
+        "tag": "#GUVC2U9Q",
+        "name": "Nastypu",
+        "attacks": 5,
         "attackLimit": 6,
-        "capitalResourcesLooted": 3816
+        "capitalResourcesLooted": 4439
       }
     ],
     "rosterSize": 18,
-    "rosterAttacked": 2,
+    "rosterAttacked": 1,
     "rosterCaveat": true
   }
 }
