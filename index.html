@@ -3499,13 +3499,15 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
       if(cw)cw.textContent=txt;
       if(ws)ws.textContent=txt;
       /* live war widgets — Home widget + featured CoC card. Shown
-         only while a war is in preparation or in progress. */
+         while a war is in preparation or in progress, and after it
+         ends (Derek, Nov 28, 2026): between wars the widget keeps
+         showing the latest war's final result instead of hiding. */
       var hw=document.getElementById('homeWarWidget'),fw=document.getElementById('cocFeaturedWar');
-      var active=war&&war.clan&&war.opponent&&(war.state==='preparation'||war.state==='inWar');
+      var active=war&&war.clan&&war.opponent&&(war.state==='preparation'||war.state==='inWar'||war.state==='warEnded');
       if(hw)hw.hidden=!active;
       if(fw)fw.hidden=!active;
       if(active){
-        var inWar=war.state==='inWar';
+        var inWar=war.state==='inWar',ended=war.state==='warEnded';
         var endMs=parseWarTime(war.endTime||war.battleEndTime),startMs=parseWarTime(war.startTime||war.battleStartTime);
         var set=function(id,t){var el=document.getElementById(id);if(el)el.textContent=t;};
         /* Live war scoreboard — game-style (badges, star bars, attacks
@@ -3518,6 +3520,9 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
         var usStars=war.clan.stars||0,thStars=war.opponent.stars||0;
         var usPct=war.clan.destructionPercentage!=null?war.clan.destructionPercentage:0;
         var thPct=war.opponent.destructionPercentage!=null?war.opponent.destructionPercentage:0;
+        var endRes=ended?(usStars>thStars?'WON':(usStars<thStars?'LOST':'TIED'))+' '+usStars+'-'+thStars:'';
+        var endDay='War ended';
+        if(ended){try{endDay='Ended '+new Date(parseWarTime(war.endTime||war.battleEndTime)).toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'America/New_York'});}catch(e){}}
         var obUrl=war.opponent.badgeUrls?(war.opponent.badgeUrls.medium||war.opponent.badgeUrls.small||war.opponent.badgeUrls.large):null;
         var wp=null,wpct=null;
         if(inWar){
@@ -3534,23 +3539,23 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
           set(p+'ThemAtt',(war.opponent.attacks||0)+'/'+perSide);
           var uf=document.getElementById(p+'UsFill');if(uf)uf.style.width=(maxStars?Math.min(100,usStars/maxStars*100):0)+'%';
           var tf=document.getElementById(p+'ThemFill');if(tf)tf.style.width=(maxStars?Math.min(100,thStars/maxStars*100):0)+'%';
-          set(p+'TimeLabel',inWar?'Battle ends in':'Battle starts in');
-          set(p+'Time',inWar?fmtLeft(endMs-Date.now()):fmtLeft(startMs-Date.now()));
-          set(p+'Day',inWar?'Battle Day':'Preparation Day');
+          set(p+'TimeLabel',ended?'Final':(inWar?'Battle ends in':'Battle starts in'));
+          set(p+'Time',ended?endRes:(inWar?fmtLeft(endMs-Date.now()):fmtLeft(startMs-Date.now())));
+          set(p+'Day',ended?endDay:(inWar?'Battle Day':'Preparation Day'));
           set(p+'Remain',String(Math.max(0,perSide-(war.clan.attacks||0))));
-          var lv=document.getElementById(p+'Live');if(lv)lv.textContent=inWar?'LIVE':'SOON';
+          var rm=document.getElementById(p+'Remain');if(rm&&rm.parentNode)rm.parentNode.style.display=ended?'none':'';
+          var lv=document.getElementById(p+'Live');if(lv)lv.textContent=ended?'FINAL':(inWar?'LIVE':'SOON');
           var ob=document.getElementById(p+'ThemBadge');
           if(ob)ob.innerHTML=obUrl?('<img class="cw-badge" src="'+esc(obUrl)+'" alt="'+esc(war.opponent.name)+' badge">'):'🛡️';
           var ev=document.getElementById(p+'Events');
-          if(ev)ev.hidden=!inWar;
+          if(ev)ev.hidden=!(inWar||ended);
           var od=document.getElementById(p+'Odds');
           if(od)od.hidden=!inWar;
-          if(inWar){
+          if(inWar||ended){
             set(p+'RibbonScore',war.clan.name+' '+usStars+'-'+thStars+' '+war.opponent.name);
             set(p+'RibbonDest',usPct.toFixed(2)+'% Total Destruction '+thPct.toFixed(2)+'%');
             renderWarEvents(war,p+'EventList');
-            set(p+'OddsName',war.clan.name);
-            set(p+'OddsPct',wpct+'%');
+            if(inWar){set(p+'OddsName',war.clan.name);set(p+'OddsPct',wpct+'%');}
           }
         });
       }
