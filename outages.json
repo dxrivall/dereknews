@@ -1,41 +1,35 @@
 {
- "updated_at": "2026-11-29T19:05:57.063776+00:00",
+ "updated_at": "2026-11-29T19:55:43.094647+00:00",
  "source": "PowerOutage (poweroutage.com), fetched server-side",
  "state": {
   "tracked": 8377954,
-  "out": 1989,
-  "pct": 0.02,
-  "source_updated": "2026-11-29T18:55:37+00:00",
+  "out": 959,
+  "pct": 0.01,
+  "source_updated": "2026-11-29T19:45:53+00:00",
   "name": "New York",
   "utilities": [
    {
-    "name": "PSEG Long Island",
-    "tracked": 1159648,
-    "out": 633,
-    "pct": 0.05
-   },
-   {
     "name": "New York State Electric & Gas",
     "tracked": 919397,
-    "out": 586,
-    "pct": 0.06
+    "out": 383,
+    "pct": 0.04
    },
    {
     "name": "Central Hudson Gas & Electric Corp",
     "tracked": 315545,
-    "out": 250,
+    "out": 247,
     "pct": 0.08
-   },
-   {
-    "name": "Con Edison",
-    "tracked": 3626606,
-    "out": 221,
-    "pct": 0.01
    },
    {
     "name": "National Grid",
     "tracked": 1700744,
-    "out": 208,
+    "out": 140,
+    "pct": 0.01
+   },
+   {
+    "name": "PSEG Long Island",
+    "tracked": 1159648,
+    "out": 73,
     "pct": 0.01
    },
    {
@@ -47,8 +41,14 @@
    {
     "name": "Orange & Rockland Utilities Inc",
     "tracked": 242447,
-    "out": 37,
+    "out": 38,
     "pct": 0.02
+   },
+   {
+    "name": "Con Edison",
+    "tracked": 3626606,
+    "out": 24,
+    "pct": 0.0
    },
    {
     "name": "Delaware County Electric Coop",
@@ -90,16 +90,16 @@
  },
  "county": {
   "tracked": 213051,
-  "out": 33,
-  "source_updated": "2026-11-29T18:55:36+00:00",
-  "pct": 0.02,
+  "out": 30,
+  "source_updated": "2026-11-29T19:45:51+00:00",
+  "pct": 0.01,
   "name": "Onondaga County",
   "utilities": [
    {
     "name": "National Grid",
     "tracked": 204897,
-    "out": 33,
-    "pct": 0.02
+    "out": 30,
+    "pct": 0.01
    },
    {
     "name": "New York State Electric & Gas",
