@@ -865,10 +865,13 @@ img.nfeed-thumb[src=""],img.nfeed-thumb:not([src]){display:none}
     </div>
     <div class="cw-remain">⚔️ Attacks remaining: <b id="homeFeatRemain">10</b></div>
     <div class="cw-odds" id="homeFeatOdds" hidden><span id="homeFeatOddsName">WAR II</span> — <b id="homeFeatOddsPct">–</b> to win <span class="cw-odds-note">· model estimate</span></div>
-    <div class="cw-events" id="homeFeatEvents" hidden>
-      <div class="cw-ribbon"><div class="cw-ribbon-score" id="homeFeatRibbonScore">WAR II 0-0 MEMY</div><div class="cw-ribbon-dest" id="homeFeatRibbonDest">0.00% Total Destruction 0.00%</div></div>
-      <div id="homeFeatEventList"></div>
-      <div class="cw-started">War started</div>
+    <div class="cw-drop" id="homeFeatDrop" hidden>
+      <button type="button" class="cw-dropbtn" id="homeFeatDropBtn" aria-expanded="false" aria-controls="homeFeatEvents"><span>Attacks (<span id="homeFeatDropCount">0</span>)</span><span class="cw-dropchev" id="homeFeatDropChev">▾</span></button>
+      <div class="cw-events" id="homeFeatEvents" hidden>
+        <div class="cw-ribbon"><div class="cw-ribbon-score" id="homeFeatRibbonScore">WAR II 0-0 MEMY</div><div class="cw-ribbon-dest" id="homeFeatRibbonDest">0.00% Total Destruction 0.00%</div></div>
+        <div id="homeFeatEventList"></div>
+        <div class="cw-started">War started</div>
+      </div>
     </div>
   </section>
   <section class="hwidget" id="homeSportsWidget" aria-label="Sports widget">
@@ -3114,6 +3117,10 @@ body.on-coc .tab[aria-selected="true"]{background:transparent!important;color:#e
 .cw-odds b{color:#ffd94a;font-size:16px}
 .cw-odds-note{font-size:11.5px;color:#9fb2bd}
 .cw-events{margin-top:12px;background:#efece2;border-radius:10px;overflow:hidden;border:1px solid rgba(0,0,0,.35)}
+.cw-drop{margin-top:12px}
+.cw-dropbtn{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:10px;color:#fff;font-weight:800;font-size:14.5px;padding:11px 12px;cursor:pointer}
+.cw-dropbtn .cw-dropchev{color:#ffd94a;font-size:16px}
+.cw-drop .cw-events{margin-top:8px}
 .cw-ribbon{background:linear-gradient(180deg,#d43d2a,#a82318);color:#fff;text-align:center;padding:10px 8px;box-shadow:0 2px 0 rgba(0,0,0,.25)}
 .cw-ribbon-score{font-weight:900;font-size:19px;letter-spacing:.03em;text-shadow:0 2px 2px rgba(0,0,0,.45)}
 .cw-ribbon-dest{font-size:12.5px;font-weight:700;color:#ffd9d4;margin-top:2px}
@@ -3235,10 +3242,13 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
     </div>
     <div class="cw-remain">⚔️ Attacks remaining: <b id="cocFeatRemain">10</b></div>
     <div class="cw-odds" id="cocFeatOdds" hidden><span id="cocFeatOddsName">WAR II</span> — <b id="cocFeatOddsPct">–</b> to win <span class="cw-odds-note">· model estimate</span></div>
-    <div class="cw-events" id="cocFeatEvents" hidden>
-      <div class="cw-ribbon"><div class="cw-ribbon-score" id="cocFeatRibbonScore">WAR II 0-0 MEMY</div><div class="cw-ribbon-dest" id="cocFeatRibbonDest">0.00% Total Destruction 0.00%</div></div>
-      <div id="cocFeatEventList"></div>
-      <div class="cw-started">War started</div>
+    <div class="cw-drop" id="cocFeatDrop" hidden>
+      <button type="button" class="cw-dropbtn" id="cocFeatDropBtn" aria-expanded="false" aria-controls="cocFeatEvents"><span>Attacks (<span id="cocFeatDropCount">0</span>)</span><span class="cw-dropchev" id="cocFeatDropChev">▾</span></button>
+      <div class="cw-events" id="cocFeatEvents" hidden>
+        <div class="cw-ribbon"><div class="cw-ribbon-score" id="cocFeatRibbonScore">WAR II 0-0 MEMY</div><div class="cw-ribbon-dest" id="cocFeatRibbonDest">0.00% Total Destruction 0.00%</div></div>
+        <div id="cocFeatEventList"></div>
+        <div class="cw-started">War started</div>
+      </div>
     </div>
   </section>
   <section class="cs-clan" aria-label="WAR II clan info">
@@ -3394,22 +3404,46 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
   renderMembers(FALLBACK);
   /* War Events rows for the featured card. clan.json warAttacks carry
      only {stars, pct} per attack (no defender tag, no timestamps), so
-     rows show attacker + stars + destruction only, latest first per
-     attacker, attackers in map order. Never invent times/defenders. */
+     rows show attacker + stars + destruction only. Order (Derek,
+     Nov 29, 2026): most recent first — every attacker's latest attack
+     on top, first attacks at the bottom. The only time signal in the
+     feed is attack index within each attacker (2nd attack after 1st),
+     so that is what "most recent" means here. Never invent
+     times/defenders. */
   function starStr(n){var s='';for(var i=0;i<3;i++)s+=i<n?'<span class="cw-st-gold">★</span>':'<span class="cw-st-dim">☆</span>';return s;}
   function renderWarEvents(war,listId){
     var list=document.getElementById(listId||'cocFeatEventList');if(!list)return;
     var members=((war.clan&&war.clan.members)||[]).slice().sort(function(a,b){return (a.mapPosition||99)-(b.mapPosition||99);});
-    var rows=[];
+    var latest=[],earlier=[];
     members.forEach(function(m){
       var atts=(m.warAttacks||[]).slice().reverse();
-      atts.forEach(function(a){
+      atts.forEach(function(a,i){
         var st=a.stars||0,pc=(a.pct!=null?a.pct:(a.destructionPercentage!=null?a.destructionPercentage:0));
-        rows.push('<div class="cw-ev"><span class="cw-ev-att">'+esc((m.mapPosition||'')+'. '+m.name)+'</span><span class="cw-ev-stars">'+starStr(st)+' <b>'+pc+'%</b></span></div>');
+        var row='<div class="cw-ev"><span class="cw-ev-att">'+esc((m.mapPosition||'')+'. '+m.name)+'</span><span class="cw-ev-stars">'+starStr(st)+' <b>'+pc+'%</b></span></div>';
+        if(i===0)latest.push(row);else earlier.push(row);
       });
     });
+    var rows=latest.concat(earlier);
     list.innerHTML=rows.length?rows.join(''):'<div class="cw-ev-none">No attacks yet.</div>';
+    var pfx=(listId||'cocFeatEventList').replace('EventList','');
+    var cnt=document.getElementById(pfx+'DropCount');if(cnt)cnt.textContent=String(rows.length);
   }
+  /* Clan War attack dropdown (Derek, Nov 29, 2026): score + win odds
+     stay visible above the fold; every attack lives in a collapsible
+     dropdown so the widget stays short. Collapsed by default; tap the
+     "Attacks (N)" button to expand. State is kept per card so a
+     10-minute refresh does not collapse an open dropdown. */
+  var dropOpen={homeFeat:false,cocFeat:false};
+  function setDrop(p,open){
+    dropOpen[p]=open;
+    var ev=document.getElementById(p+'Events');if(ev)ev.hidden=!open;
+    var b=document.getElementById(p+'DropBtn');if(b)b.setAttribute('aria-expanded',open?'true':'false');
+    var ch=document.getElementById(p+'DropChev');if(ch)ch.textContent=open?'\u25B4':'\u25BE';
+  }
+  ['homeFeat','cocFeat'].forEach(function(p){
+    var b=document.getElementById(p+'DropBtn');
+    if(b)b.addEventListener('click',function(){setDrop(p,!dropOpen[p]);});
+  });
   /* Live war win odds (Nov 22, 2026) — model estimate, computed from
      clan.json on every load. FORMULA: each attack's stars are modeled
      as Binomial(3, lam/3) — 3 stars up for grabs per attack, each earned
@@ -3547,8 +3581,9 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
           var lv=document.getElementById(p+'Live');if(lv)lv.textContent=ended?'FINAL':(inWar?'LIVE':'SOON');
           var ob=document.getElementById(p+'ThemBadge');
           if(ob)ob.innerHTML=obUrl?('<img class="cw-badge" src="'+esc(obUrl)+'" alt="'+esc(war.opponent.name)+' badge">'):'🛡️';
-          var ev=document.getElementById(p+'Events');
-          if(ev)ev.hidden=!(inWar||ended);
+          var dr=document.getElementById(p+'Drop');
+          if(dr)dr.hidden=!(inWar||ended);
+          if(inWar||ended)setDrop(p,dropOpen[p]);
           var od=document.getElementById(p+'Odds');
           if(od)od.hidden=!inWar;
           if(inWar||ended){
