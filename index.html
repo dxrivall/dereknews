@@ -3094,7 +3094,7 @@ body.on-coc .tab[aria-selected="true"]{background:transparent!important;color:#e
 .cs-war-live{flex:none;background:#e74c3c;color:#fff;font-weight:800;font-size:13px;border-radius:999px;padding:6px 12px;letter-spacing:.06em}
 .coc-featured{margin-top:18px;border-color:rgba(46,204,113,.55);box-shadow:0 0 0 1px rgba(46,204,113,.25)}
 /* Game-style live war scoreboard + war events (#cocFeaturedWar, Nov 22 2026) */
-.cw-score{display:flex;align-items:stretch;gap:8px;background:linear-gradient(180deg,#3d3d3d,#262626);border:1px solid rgba(0,0,0,.6);border-radius:10px;padding:12px 10px;box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.cw-score{display:flex;align-items:stretch;gap:8px;background:rgba(255,255,255,.08);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);border:1px solid rgba(255,255,255,.18);border-radius:20px;padding:12px 10px;box-shadow:0 10px 30px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.18)}
 .cw-side{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:6px}
 .cw-badge{width:40px;height:40px;object-fit:contain;filter:drop-shadow(0 2px 2px rgba(0,0,0,.5))}
 .cw-badge-fb{font-size:34px;line-height:40px}
@@ -3116,23 +3116,23 @@ body.on-coc .tab[aria-selected="true"]{background:transparent!important;color:#e
 .cw-odds{text-align:center;margin-top:6px;font-size:14px;color:#e8eef0}
 .cw-odds b{color:#ffd94a;font-size:16px}
 .cw-odds-note{font-size:11.5px;color:#9fb2bd}
-.cw-events{margin-top:12px;background:#efece2;border-radius:10px;overflow:hidden;border:1px solid rgba(0,0,0,.35)}
+.cw-events{margin-top:12px;background:rgba(255,255,255,.10);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.18);box-shadow:0 10px 30px rgba(0,0,0,.28)}
 .cw-drop{margin-top:12px}
-.cw-dropbtn{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:10px;color:#fff;font-weight:800;font-size:14.5px;padding:11px 12px;cursor:pointer}
+.cw-dropbtn{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;background:rgba(255,255,255,.08);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);border:1px solid rgba(255,255,255,.16);border-radius:16px;color:#fff;font-weight:800;font-size:14.5px;padding:11px 12px;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.18)}
 .cw-dropbtn .cw-dropchev{color:#ffd94a;font-size:16px}
 .cw-drop .cw-events{margin-top:8px}
-.cw-ribbon{background:linear-gradient(180deg,#d43d2a,#a82318);color:#fff;text-align:center;padding:10px 8px;box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.cw-ribbon{background:linear-gradient(180deg,#d43d2a,#a82318);color:#fff;text-align:center;padding:10px 8px;box-shadow:0 2px 0 rgba(0,0,0,.25);border-radius:18px 18px 0 0}
 .cw-ribbon-score{font-weight:900;font-size:19px;letter-spacing:.03em;text-shadow:0 2px 2px rgba(0,0,0,.45)}
 .cw-ribbon-dest{font-size:12.5px;font-weight:700;color:#ffd9d4;margin-top:2px}
-.cw-ev{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 12px;border-bottom:1px solid rgba(0,0,0,.12);color:#222;font-size:14.5px}
+.cw-ev{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 12px;border-bottom:1px solid rgba(255,255,255,.12);color:#fff;font-size:14.5px}
 .cw-ev:last-child{border-bottom:0}
 .cw-ev-att{font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cw-ev-stars{white-space:nowrap;font-size:15px}
-.cw-ev-stars b{color:#222}
+.cw-ev-stars b{color:#fff}
 .cw-st-gold{color:#e8a100}
-.cw-st-dim{color:#9a9a9a}
-.cw-ev-none{padding:14px;text-align:center;color:#666;font-size:14px}
-.cw-started{text-align:center;font-weight:900;font-size:15px;color:#333;padding:12px;border-top:2px solid rgba(0,0,0,.15);letter-spacing:.02em}
+.cw-st-dim{color:#8fa3ab}
+.cw-ev-none{padding:14px;text-align:center;color:#c3d4da;font-size:14px}
+.cw-started{text-align:center;font-weight:900;font-size:15px;color:#fff;padding:12px;border-top:2px solid rgba(255,255,255,.15);letter-spacing:.02em}
 .cs-member{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid rgba(255,255,255,.1);padding:10px 2px;font-size:15px}
 .cs-member:last-child{border-bottom:0}
 .cs-m-name{font-weight:700;color:#fff}
