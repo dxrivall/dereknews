@@ -1,17 +1,17 @@
 {
- "updated_at": "2026-11-29T22:58:34.666250+00:00",
+ "updated_at": "2026-11-29T23:36:47.591132+00:00",
  "source": "PowerOutage (poweroutage.com), fetched server-side",
  "state": {
   "tracked": 8377954,
-  "out": 585,
+  "out": 581,
   "pct": 0.01,
-  "source_updated": "2026-11-29T22:55:41+00:00",
+  "source_updated": "2026-11-29T23:25:42+00:00",
   "name": "New York",
   "utilities": [
    {
     "name": "National Grid",
     "tracked": 1700744,
-    "out": 461,
+    "out": 460,
     "pct": 0.03
    },
    {
@@ -23,19 +23,19 @@
    {
     "name": "Orange & Rockland Utilities Inc",
     "tracked": 242447,
-    "out": 36,
+    "out": 35,
     "pct": 0.01
    },
    {
     "name": "Con Edison",
     "tracked": 3626606,
-    "out": 22,
+    "out": 21,
     "pct": 0.0
    },
    {
     "name": "PSEG Long Island",
     "tracked": 1159648,
-    "out": 15,
+    "out": 14,
     "pct": 0.0
    },
    {
@@ -91,7 +91,7 @@
  "county": {
   "tracked": 213051,
   "out": 30,
-  "source_updated": "2026-11-29T22:55:40+00:00",
+  "source_updated": "2026-11-29T23:25:40+00:00",
   "pct": 0.01,
   "name": "Onondaga County",
   "utilities": [
