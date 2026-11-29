@@ -873,6 +873,12 @@ img.nfeed-thumb[src=""],img.nfeed-thumb:not([src]){display:none}
         <div class="cw-started">War started</div>
       </div>
     </div>
+    <div class="cw-drop" id="homeFeatEnemyDrop" hidden>
+      <button type="button" class="cw-dropbtn" id="homeFeatEnemyDropBtn" aria-expanded="false" aria-controls="homeFeatEnemyEvents"><span>Enemy Team (<span id="homeFeatEnemyDropCount">0</span>)</span><span class="cw-dropchev" id="homeFeatEnemyDropChev">▾</span></button>
+      <div class="cw-events" id="homeFeatEnemyEvents" hidden>
+        <div id="homeFeatEnemyEventList"></div>
+      </div>
+    </div>
   </section>
   <section class="hwidget" id="homeSportsWidget" aria-label="Sports widget">
     <div class="hwidget-head"><h2>🏟️ Sports — Live &amp; Next</h2><button class="hw-go" data-go="sports">See Sports →</button></div>
@@ -3124,13 +3130,22 @@ body.on-coc .tab[aria-selected="true"]{background:transparent!important;color:#e
 .cw-ribbon{background:linear-gradient(180deg,#d43d2a,#a82318);color:#fff;text-align:center;padding:10px 8px;box-shadow:0 2px 0 rgba(0,0,0,.25);border-radius:18px 18px 0 0}
 .cw-ribbon-score{font-weight:900;font-size:19px;letter-spacing:.03em;text-shadow:0 2px 2px rgba(0,0,0,.45)}
 .cw-ribbon-dest{font-size:12.5px;font-weight:700;color:#ffd9d4;margin-top:2px}
-.cw-ev{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 12px;border-bottom:1px solid rgba(255,255,255,.12);color:#fff;font-size:14.5px}
+.cw-ev{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px;padding:11px 12px;border-bottom:1px solid rgba(255,255,255,.12);color:#fff;font-size:14.5px}
 .cw-ev:last-child{border-bottom:0}
-.cw-ev-att{font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.cw-ev-stars{white-space:nowrap;font-size:15px}
-.cw-ev-stars b{color:#fff}
-.cw-st-gold{color:#e8a100}
+.cw-ev-att{display:flex;align-items:center;justify-content:flex-end;gap:6px;font-weight:700;min-width:0;text-align:right}
+.cw-ev-att-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cw-ev-th{flex:0 0 auto;width:18px;height:18px;background:#2f9be8;border-radius:50% 50% 50% 0;transform:rotate(135deg);display:inline-flex;align-items:center;justify-content:center}
+.cw-ev-th i{font-style:normal;font-size:10.5px;font-weight:800;color:#fff;transform:rotate(-135deg)}
+.cw-ev-stars{display:flex;flex-direction:column;align-items:center;gap:1px;white-space:nowrap}
+.cw-ev-star-row{font-size:17px;line-height:1.1}
+.cw-ev-pct{font-size:13.5px;font-weight:800;color:#fff}
+.cw-ev-vs{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left;font-weight:700;color:#d7e6ea;font-size:13.5px}
+.cw-st-gold{color:#ffd94a}
 .cw-st-dim{color:#8fa3ab}
+.cw-enemy{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 12px;border-bottom:1px solid rgba(255,255,255,.12);color:#fff;font-size:14.5px}
+.cw-enemy:last-child{border-bottom:0}
+.cw-enemy-name{font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cw-enemy-th{white-space:nowrap;color:#d7e6ea;font-size:13.5px;font-weight:700}
 .cw-ev-none{padding:14px;text-align:center;color:#c3d4da;font-size:14px}
 .cw-started{text-align:center;font-weight:900;font-size:15px;color:#fff;padding:12px;border-top:2px solid rgba(255,255,255,.15);letter-spacing:.02em}
 .cs-member{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid rgba(255,255,255,.1);padding:10px 2px;font-size:15px}
@@ -3248,6 +3263,12 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
         <div class="cw-ribbon"><div class="cw-ribbon-score" id="cocFeatRibbonScore">WAR II 0-0 MEMY</div><div class="cw-ribbon-dest" id="cocFeatRibbonDest">0.00% Total Destruction 0.00%</div></div>
         <div id="cocFeatEventList"></div>
         <div class="cw-started">War started</div>
+      </div>
+    </div>
+    <div class="cw-drop" id="cocFeatEnemyDrop" hidden>
+      <button type="button" class="cw-dropbtn" id="cocFeatEnemyDropBtn" aria-expanded="false" aria-controls="cocFeatEnemyEvents"><span>Enemy Team (<span id="cocFeatEnemyDropCount">0</span>)</span><span class="cw-dropchev" id="cocFeatEnemyDropChev">▾</span></button>
+      <div class="cw-events" id="cocFeatEnemyEvents" hidden>
+        <div id="cocFeatEnemyEventList"></div>
       </div>
     </div>
   </section>
@@ -3402,14 +3423,16 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
     var mc=document.getElementById('cocMemberCount');if(mc)mc.textContent=list.length+' / 50';
   }
   renderMembers(FALLBACK);
-  /* War Events rows for the featured card. clan.json warAttacks carry
-     only {stars, pct} per attack (no defender tag, no timestamps), so
-     rows show attacker + stars + destruction only. Order (Derek,
-     Nov 29, 2026): most recent first — every attacker's latest attack
-     on top, first attacks at the bottom. The only time signal in the
-     feed is attack index within each attacker (2nd attack after 1st),
-     so that is what "most recent" means here. Never invent
-     times/defenders. */
+  /* War Events rows, game-style (Derek, Nov 29, 2026): like the
+     in-game War Events panel — attacker (with TH drop) on the left,
+     big stars + % in the center, attack number on the right. The feed
+     still carries no defender name, no replay, no time per attack
+     (clan.json warAttacks are only {stars, pct}; re-verified live
+     Nov 29 — zero "defender" in the Clashboard payload), so the right
+     column shows which attack of the player's two it was, and the
+     enemy roster lives in its own "Enemy Team" dropdown below.
+     Order: most recent first — every attacker's latest attack on
+     top, first attacks at the bottom. Never invent times/defenders. */
   function starStr(n){var s='';for(var i=0;i<3;i++)s+=i<n?'<span class="cw-st-gold">★</span>':'<span class="cw-st-dim">☆</span>';return s;}
   function renderWarEvents(war,listId){
     var list=document.getElementById(listId||'cocFeatEventList');if(!list)return;
@@ -3419,7 +3442,8 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
       var atts=(m.warAttacks||[]).slice().reverse();
       atts.forEach(function(a,i){
         var st=a.stars||0,pc=(a.pct!=null?a.pct:(a.destructionPercentage!=null?a.destructionPercentage:0));
-        var row='<div class="cw-ev"><span class="cw-ev-att">'+esc((m.mapPosition||'')+'. '+m.name)+'</span><span class="cw-ev-stars">'+starStr(st)+' <b>'+pc+'%</b></span></div>';
+        var th=(m.th!=null?'<span class="cw-ev-th"><i>'+esc(String(m.th))+'</i></span>':'');
+        var row='<div class="cw-ev"><span class="cw-ev-att"><span class="cw-ev-att-name">'+esc((m.mapPosition||'')+'. '+m.name)+'</span>'+th+'</span><span class="cw-ev-stars"><span class="cw-ev-star-row">'+starStr(st)+'</span><span class="cw-ev-pct">'+pc+'%</span></span><span class="cw-ev-vs">Attack '+(atts.length-i)+'</span></div>';
         if(i===0)latest.push(row);else earlier.push(row);
       });
     });
@@ -3427,6 +3451,19 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
     list.innerHTML=rows.length?rows.join(''):'<div class="cw-ev-none">No attacks yet.</div>';
     var pfx=(listId||'cocFeatEventList').replace('EventList','');
     var cnt=document.getElementById(pfx+'DropCount');if(cnt)cnt.textContent=String(rows.length);
+  }
+  /* Enemy Team roster (Derek, Nov 29, 2026): the other team's
+     members from clan.json (map position, name, TH) — the feed has
+     their names, just not which base each of our attacks hit. */
+  function renderEnemyTeam(war,listId){
+    var list=document.getElementById(listId||'cocFeatEnemyEventList');if(!list)return;
+    var members=((war.opponent&&war.opponent.members)||[]).slice().sort(function(a,b){return (a.mapPosition||99)-(b.mapPosition||99);});
+    var rows=members.map(function(m){
+      return '<div class="cw-enemy"><span class="cw-enemy-name">'+esc((m.mapPosition||'')+'. '+m.name)+'</span><span class="cw-enemy-th">'+(m.th!=null?'TH '+m.th:'')+'</span></div>';
+    });
+    list.innerHTML=rows.length?rows.join(''):'<div class="cw-ev-none">No enemy team yet.</div>';
+    var pfx=(listId||'cocFeatEnemyEventList').replace('EnemyEventList','');
+    var cnt=document.getElementById(pfx+'EnemyDropCount');if(cnt)cnt.textContent=String(rows.length);
   }
   /* Clan War attack dropdown (Derek, Nov 29, 2026): score + win odds
      stay visible above the fold; every attack lives in a collapsible
@@ -3443,6 +3480,20 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
   ['homeFeat','cocFeat'].forEach(function(p){
     var b=document.getElementById(p+'DropBtn');
     if(b)b.addEventListener('click',function(){setDrop(p,!dropOpen[p]);});
+  });
+  /* Enemy Team dropdown (Derek, Nov 29, 2026): same pattern as the
+     Attacks dropdown — collapsed by default, state kept per card so
+     the 10-minute refresh does not collapse it. */
+  var enemyOpen={homeFeat:false,cocFeat:false};
+  function setEnemyDrop(p,open){
+    enemyOpen[p]=open;
+    var ev=document.getElementById(p+'EnemyEvents');if(ev)ev.hidden=!open;
+    var b=document.getElementById(p+'EnemyDropBtn');if(b)b.setAttribute('aria-expanded',open?'true':'false');
+    var ch=document.getElementById(p+'EnemyDropChev');if(ch)ch.textContent=open?'\u25B4':'\u25BE';
+  }
+  ['homeFeat','cocFeat'].forEach(function(p){
+    var b=document.getElementById(p+'EnemyDropBtn');
+    if(b)b.addEventListener('click',function(){setEnemyDrop(p,!enemyOpen[p]);});
   });
   /* Live war win odds (Nov 22, 2026) — model estimate, computed from
      clan.json on every load. FORMULA: each attack's stars are modeled
@@ -3584,12 +3635,16 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
           var dr=document.getElementById(p+'Drop');
           if(dr)dr.hidden=!(inWar||ended);
           if(inWar||ended)setDrop(p,dropOpen[p]);
+          var er=document.getElementById(p+'EnemyDrop');
+          if(er)er.hidden=!(inWar||ended);
+          if(inWar||ended)setEnemyDrop(p,enemyOpen[p]);
           var od=document.getElementById(p+'Odds');
           if(od)od.hidden=!inWar;
           if(inWar||ended){
             set(p+'RibbonScore',war.clan.name+' '+usStars+'-'+thStars+' '+war.opponent.name);
             set(p+'RibbonDest',usPct.toFixed(2)+'% Total Destruction '+thPct.toFixed(2)+'%');
             renderWarEvents(war,p+'EventList');
+            renderEnemyTeam(war,p+'EnemyEventList');
             if(inWar){set(p+'OddsName',war.clan.name);set(p+'OddsPct',wpct+'%');}
           }
         });
