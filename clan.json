@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-11-29T06:39:13Z",
-  "fetched_at": "2026-11-29T06:39:13.690Z",
+  "updated_at": "2026-11-29T07:56:48Z",
+  "fetched_at": "2026-11-29T07:56:48.000Z",
   "source": "clashboard.gg/clan/2JQVGQRC9",
   "clan": {
     "name": "WAR II",
@@ -639,20 +639,20 @@
     "startTime": "20261127T070000.000Z",
     "endTime": "20261130T070000.000Z",
     "state": "ongoing",
-    "capitalTotalLoot": 4439,
+    "capitalTotalLoot": 5760,
     "raidsCompleted": 0,
-    "totalAttacks": 5,
-    "enemyDistrictsDestroyed": 1,
+    "totalAttacks": 6,
+    "enemyDistrictsDestroyed": 2,
     "offensiveReward": 0,
     "defensiveReward": 0,
     "members": [
       {
         "tag": "#GUVC2U9Q",
         "name": "Nastypu",
-        "attacks": 5,
+        "attacks": 6,
         "attackLimit": 5,
         "bonusAttackLimit": 1,
-        "capitalResourcesLooted": 4439
+        "capitalResourcesLooted": 5760
       }
     ],
     "skipped": [
@@ -759,15 +759,7 @@
         "townHallLevel": 16
       }
     ],
-    "partial": [
-      {
-        "tag": "#GUVC2U9Q",
-        "name": "Nastypu",
-        "attacks": 5,
-        "attackLimit": 6,
-        "capitalResourcesLooted": 4439
-      }
-    ],
+    "partial": [],
     "rosterSize": 18,
     "rosterAttacked": 1,
     "rosterCaveat": true
