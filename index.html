@@ -876,6 +876,14 @@ img.nfeed-thumb[src=""],img.nfeed-thumb:not([src]){display:none}
     <div class="cw-remain">⚔️ Attacks remaining: <b id="homeFeatRemain">10</b></div>
     <div class="cw-odds" id="homeFeatOdds" hidden><span id="homeFeatOddsName">WAR II</span> — <b id="homeFeatOddsPct">–</b> to win <span class="cw-odds-note">· model estimate</span></div>
   </section>
+  <!-- CoC coming up (Derek, Nov 30, 2026): Town Hall upgrade countdown +
+       predicted next war. Always visible — the war scoreboard above hides
+       between wars, but these two lines are about what's next. -->
+  <section class="hwidget coc-upcoming" id="homeCocUpcoming" aria-label="Clash of Clans — coming up">
+    <div class="hwidget-head"><h2>🏰 Coming Up</h2></div>
+    <div class="cw-next" id="homeTHLine">New Town Hall in <b id="homeTHCount">—</b></div>
+    <div class="cw-next" id="homeNextWar">Next war: ~Dec 2 (War League) · predicted</div>
+  </section>
   <section class="hwidget" id="homeSportsWidget" aria-label="Sports widget">
     <div class="hwidget-head"><h2>🏟️ Sports — Live &amp; Next</h2><button class="hw-go" data-go="sports">See Sports →</button></div>
     <p class="hw-status" id="homeSportsEmpty" hidden>No games coming up for your teams.</p>
@@ -3118,6 +3126,8 @@ body.on-coc .tab[aria-selected="true"]{background:transparent!important;color:#e
 .cw-odds{text-align:center;margin-top:6px;font-size:14px;color:#e8eef0}
 .cw-odds b{color:#ffd94a;font-size:16px}
 .cw-odds-note{font-size:11.5px;color:#9fb2bd}
+.cw-next{text-align:center;margin-top:6px;font-size:14px;color:#e8eef0}
+.cw-next b{color:#fff}
 .cs-member{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid rgba(255,255,255,.1);padding:10px 2px;font-size:15px}
 .cs-member:last-child{border-bottom:0}
 .cs-m-name{font-weight:700;color:#fff}
@@ -3576,9 +3586,56 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
         if(roster.length)renderMembers(roster);
       }
       var up=document.getElementById('cocClanUpdated');
+      /* Predicted next war (Derek, Nov 30, 2026): from the war log's
+         regular-war cadence and the monthly Clan War League (sign-ups
+         open the 1st, first battle ~the 2nd). Always an estimate —
+         never a guaranteed date. Hidden while a war is live. */
+      (function(){
+        var nw=document.getElementById('homeNextWar');if(!nw)return;
+        var w2=d.currentWar;
+        if(w2&&w2.clan&&w2.opponent&&(w2.state==='preparation'||w2.state==='inWar')){nw.hidden=true;return;}
+        nw.hidden=false;
+        var now=Date.now();
+        function fmtDay(ms){try{return new Date(ms).toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'America/New_York'});}catch(e){return'';}}
+        /* next CWL first battle: sign-ups open the 1st, first battle ~the 2nd.
+           Use this month's if it hasn't passed, else next month's. */
+        var nm=new Date(now);
+        var cwlBattle=Date.UTC(nm.getUTCFullYear(),nm.getUTCMonth(),2,13,0,0);
+        if(cwlBattle<now-86400*1000)cwlBattle=Date.UTC(nm.getUTCFullYear(),nm.getUTCMonth()+1,2,13,0,0);
+        if(cwlBattle-now<=7*86400*1000&&cwlBattle>=now-86400*1000){
+          nw.textContent='Next war: ~'+fmtDay(cwlBattle)+' (War League) \u00b7 predicted';return;
+        }
+        var items=((d.warLog&&d.warLog.items)||[]).filter(function(it){return it&&!it.isCwl&&it.endTime;});
+        var ends=items.map(function(it){return parseWarTime(it.endTime);}).filter(function(t){return !isNaN(t);}).sort(function(a,b){return b-a;});
+        if(!ends.length)return; /* keep the static fallback text */
+        var gaps=[];
+        for(var i=0;i<ends.length-1;i++){var g=ends[i]-ends[i+1];if(g>0&&g<=5*86400*1000)gaps.push(g);}
+        var cad=gaps.length?gaps.reduce(function(a,b){return a+b;},0)/gaps.length:2.5*86400*1000;
+        var next=ends[0]+cad;
+        while(next<=now)next+=cad;
+        nw.textContent='Next war: ~'+fmtDay(next)+' \u00b7 predicted';
+      })();
       if(up)up.textContent='Clan data live from Clashboard \u00b7 Updated '+etTime(d.updated_at)+' ET';
     }).catch(function(){/* keep the snapshot */});
   }
+  /* Town Hall upgrade countdown (Derek, Nov 30, 2026): the new Town
+     Hall drops Dec 24, 2026 at 4:00 PM ET. Live-ticking; once it
+     passes the line reads "New Town Hall is live!" Runs on its own
+     timer — it does not depend on clan.json. */
+  (function(){
+    var thEl=document.getElementById('homeTHCount'),thLine=document.getElementById('homeTHLine');
+    if(!thEl)return;
+    var thTarget=new Date('2026-12-24T16:00:00-05:00').getTime();
+    function tickTH(){
+      var ms=thTarget-Date.now();
+      if(ms<=0){if(thLine)thLine.innerHTML='New Town Hall is <b>live!</b> 🎉';return;}
+      var s=Math.floor(ms/1000),d=Math.floor(s/86400);s-=d*86400;
+      var h=Math.floor(s/3600);s-=h*3600;
+      var m=Math.floor(s/60);
+      thEl.textContent=d+'d '+h+'h '+m+'m '+(s-m*60)+'s';
+    }
+    tickTH();setInterval(tickTH,1000);
+  })();
   load();setInterval(load,10*60*1000);
 })();
 </script>
