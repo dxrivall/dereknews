@@ -3517,6 +3517,25 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
          showing the latest war's final result instead of hiding. */
       var hw=document.getElementById('homeWarWidget'),fw=document.getElementById('cocFeaturedWar');
       var active=war&&war.clan&&war.opponent&&(war.state==='preparation'||war.state==='inWar'||war.state==='warEnded');
+      /* Between wars currentWar goes null once the war ages out of
+         Clashboard — fall back to the latest war-log entry so the
+         final result stays visible (Derek, Nov 30, 2026: don't
+         dismiss the old war score). The log entry is reshaped into
+         the same war object the render below expects, state
+         warEnded, so Home + CoC tab show it exactly like a warEnded
+         display. CWL entries (result null, no opponent name) are
+         skipped. */
+      if(!active){
+        var logItems=((d.warLog&&d.warLog.items)||[]).filter(function(it){return it&&!it.isCwl&&it.result&&it.opp&&it.opp.name&&it.endTime&&it.us;});
+        var lastLog=logItems[0];
+        if(lastLog){
+          var perSideLog=(lastLog.teamSize||5)*(lastLog.attacksPerMember||2);
+          war={state:'warEnded',teamSize:lastLog.teamSize||5,attacksPerMember:lastLog.attacksPerMember||2,endTime:lastLog.endTime,
+            clan:{name:(d.clan&&d.clan.name)||'WAR II',stars:lastLog.us.stars||0,destructionPercentage:lastLog.us.pct,attacks:perSideLog},
+            opponent:{name:lastLog.opp.name,stars:lastLog.opp.stars||0,destructionPercentage:lastLog.opp.pct,attacks:perSideLog,badgeUrls:lastLog.opp.badge?{medium:lastLog.opp.badge}:null}};
+          active=true;
+        }
+      }
       if(hw)hw.hidden=!active;
       if(fw)fw.hidden=!active;
       if(active){
