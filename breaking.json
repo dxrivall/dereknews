@@ -1,9 +1,12 @@
 {
- "active": true,
+ "active": false,
+ "expired": true,
  "severity": "massive",
- "updated_at": "2026-11-30T04:57:56.033274+00:00",
+ "updated_at": "2026-11-30T06:12:33.428501+00:00",
  "first_seen": "2026-11-30T04:57:56.033274+00:00",
  "expires_at": "2026-11-30T07:57:56.033274+00:00",
+ "expired_at": "2026-11-30T06:12:33.428501+00:00",
+ "grace_until": "2026-11-30T12:12:33.428501+00:00",
  "item": {
   "id": "major-earthquake-2026-11-30",
   "severity": "massive",
@@ -14,5 +17,7 @@
   "source": "AP, Reuters (all reporting this now)",
   "source_url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNM0xUSUVxZC1FLUlYYTJJS3A1OExXS0dJMGF0aDFzTDY4eVRIUTg5OUltZVJoUm1KM0hXRW9vV3p6ZkFYSU4zTVl1UE5uUUhDQS1CR3NYU3F5cWpQZHB5M0NDQldqRzg3c0hPS1RqdjN6NktncWlzaU0wN0M4endEcFdjeExIVmhwWGU4anpBWU1fenE3ZDAySQ?oc=5"
  },
- "cooldowns": {}
+ "cooldowns": {
+  "major-earthquake": "2026-11-30T04:57:56.033274+00:00"
+ }
 }
