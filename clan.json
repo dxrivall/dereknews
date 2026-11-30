@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-11-30T07:35:25Z",
-  "fetched_at": "2026-11-30T07:35:25.367Z",
+  "updated_at": "2026-11-30T09:10:54Z",
+  "fetched_at": "2026-11-30T09:10:54.722Z",
   "source": "clashboard.gg/clan/2JQVGQRC9",
   "clan": {
     "name": "WAR II",
@@ -14,10 +14,10 @@
     "warFrequency": "moreThanOncePerWeek",
     "isWarLogPublic": true,
     "league": "Silver League I",
-    "capitalLeague": "Bronze League II",
+    "capitalLeague": "Bronze League III",
     "clanPoints": 16450,
     "clanBuilderPoints": 12895,
-    "clanCapitalPoints": 403,
+    "clanCapitalPoints": 386,
     "requiredTownhallLevel": 1,
     "requiredTrophies": 5500,
     "type": "closed",
@@ -638,12 +638,12 @@
     "participationAvailable": true,
     "startTime": "20261127T070000.000Z",
     "endTime": "20261130T070000.000Z",
-    "state": "ongoing",
+    "state": "ended",
     "capitalTotalLoot": 5760,
     "raidsCompleted": 0,
     "totalAttacks": 6,
     "enemyDistrictsDestroyed": 2,
-    "offensiveReward": 0,
+    "offensiveReward": 60,
     "defensiveReward": 0,
     "members": [
       {
