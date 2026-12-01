@@ -1,53 +1,47 @@
 {
- "updated_at": "2026-12-01T02:07:52.637972+00:00",
+ "updated_at": "2026-12-01T04:02:31.478745+00:00",
  "source": "PowerOutage (poweroutage.com), fetched server-side",
  "state": {
   "tracked": 8378195,
-  "out": 1369,
-  "pct": 0.02,
-  "source_updated": "2026-12-01T02:04:32+00:00",
+  "out": 616,
+  "pct": 0.01,
+  "source_updated": "2026-12-01T03:54:17+00:00",
   "name": "New York",
   "utilities": [
    {
-    "name": "PSEG Long Island",
-    "tracked": 1159648,
-    "out": 417,
-    "pct": 0.04
-   },
-   {
     "name": "National Grid",
     "tracked": 1700744,
-    "out": 318,
+    "out": 293,
     "pct": 0.02
-   },
-   {
-    "name": "New York State Electric & Gas",
-    "tracked": 919506,
-    "out": 260,
-    "pct": 0.03
    },
    {
     "name": "Con Edison",
     "tracked": 3626606,
-    "out": 195,
+    "out": 150,
+    "pct": 0.0
+   },
+   {
+    "name": "New York State Electric & Gas",
+    "tracked": 919506,
+    "out": 98,
     "pct": 0.01
    },
    {
-    "name": "Orange & Rockland Utilities Inc",
-    "tracked": 242447,
-    "out": 170,
-    "pct": 0.07
+    "name": "PSEG Long Island",
+    "tracked": 1159648,
+    "out": 51,
+    "pct": 0.0
    },
    {
     "name": "Central Hudson Gas & Electric Corp",
     "tracked": 315613,
-    "out": 4,
+    "out": 13,
     "pct": 0.0
    },
    {
-    "name": "Rochester Gas & Electric Corp",
-    "tracked": 392325,
-    "out": 3,
+    "name": "Orange & Rockland Utilities Inc",
+    "tracked": 242447,
+    "out": 8,
     "pct": 0.0
    },
    {
@@ -55,6 +49,12 @@
     "tracked": 202,
     "out": 2,
     "pct": 0.99
+   },
+   {
+    "name": "Rochester Gas & Electric Corp",
+    "tracked": 392325,
+    "out": 1,
+    "pct": 0.0
    },
    {
     "name": "Delaware County Electric Coop",
@@ -90,15 +90,15 @@
  },
  "county": {
   "tracked": 213051,
-  "out": 9,
-  "source_updated": "2026-12-01T02:04:30+00:00",
+  "out": 8,
+  "source_updated": "2026-12-01T03:54:16+00:00",
   "pct": 0.0,
   "name": "Onondaga County",
   "utilities": [
    {
     "name": "National Grid",
     "tracked": 204897,
-    "out": 9,
+    "out": 8,
     "pct": 0.0
    },
    {
