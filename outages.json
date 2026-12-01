@@ -1,54 +1,54 @@
 {
- "updated_at": "2026-12-01T17:13:36.631832+00:00",
+ "updated_at": "2026-12-01T19:00:41.544244+00:00",
  "source": "PowerOutage (poweroutage.com), fetched server-side",
  "state": {
-  "tracked": 8378194,
-  "out": 1084,
+  "tracked": 8378524,
+  "out": 924,
   "pct": 0.01,
-  "source_updated": "2026-12-01T17:04:41+00:00",
+  "source_updated": "2026-12-01T18:54:25+00:00",
   "name": "New York",
   "utilities": [
    {
-    "name": "Orange & Rockland Utilities Inc",
-    "tracked": 242447,
-    "out": 285,
-    "pct": 0.12
-   },
-   {
     "name": "PSEG Long Island",
     "tracked": 1159648,
-    "out": 282,
+    "out": 247,
     "pct": 0.02
+   },
+   {
+    "name": "Orange & Rockland Utilities Inc",
+    "tracked": 242447,
+    "out": 198,
+    "pct": 0.08
    },
    {
     "name": "Central Hudson Gas & Electric Corp",
     "tracked": 315613,
-    "out": 201,
-    "pct": 0.06
-   },
-   {
-    "name": "National Grid",
-    "tracked": 1700744,
-    "out": 192,
-    "pct": 0.01
+    "out": 160,
+    "pct": 0.05
    },
    {
     "name": "Con Edison",
     "tracked": 3626606,
-    "out": 64,
+    "out": 144,
     "pct": 0.0
    },
    {
-    "name": "Rochester Gas & Electric Corp",
-    "tracked": 392325,
-    "out": 35,
+    "name": "National Grid",
+    "tracked": 1701074,
+    "out": 104,
     "pct": 0.01
    },
    {
     "name": "New York State Electric & Gas",
     "tracked": 919506,
-    "out": 25,
+    "out": 38,
     "pct": 0.0
+   },
+   {
+    "name": "Rochester Gas & Electric Corp",
+    "tracked": 392325,
+    "out": 33,
+    "pct": 0.01
    },
    {
     "name": "Delaware County Electric Coop",
@@ -89,16 +89,16 @@
   ]
  },
  "county": {
-  "tracked": 213051,
-  "out": 6,
-  "source_updated": "2026-12-01T17:04:40+00:00",
+  "tracked": 213111,
+  "out": 0,
+  "source_updated": "2026-12-01T18:54:24+00:00",
   "pct": 0.0,
   "name": "Onondaga County",
   "utilities": [
    {
     "name": "National Grid",
-    "tracked": 204897,
-    "out": 6,
+    "tracked": 204957,
+    "out": 0,
     "pct": 0.0
    },
    {
