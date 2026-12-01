@@ -64,8 +64,13 @@ window.OneSignalDeferred=window.OneSignalDeferred||[];
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://api.open-meteo.com" crossorigin>
+<link rel="preconnect" href="https://api.weather.gov" crossorigin>
+<link rel="preconnect" href="https://site.api.espn.com" crossorigin>
+<link rel="preconnect" href="https://gamma-api.polymarket.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Italianno&family=Pinyon+Script&family=Roboto:ital,wght@0,400;0,500;0,700;1,400;1,700&display=swap" rel="stylesheet">
 <style>
+body:not(.dn-ready) .nav-flake,body:not(.dn-ready) .wx-flake{opacity:0!important;animation:none!important}
 :root{--sky1:#8fb0bc;--sky2:#b9d2da;--sky3:#d7e7ec;--ink:#1d2a30;--soft:#3d4f57;--link:#0b46d6;--panel:rgba(255,255,255,.58);--border:rgba(31,54,64,.18);--green:#3f7d12;--orange:#f59a00;--hi:#e63329;--lo:#00a651;--nav:rgba(255,255,255,.78);--shadow:0 1px 4px rgba(20,40,50,.18);--red:#b42318}
 @media(prefers-color-scheme:dark){:root{--sky1:#22343d;--sky2:#2e4753;--sky3:#385664;--ink:#eef5f7;--soft:#c3d4da;--link:#8db4ff;--panel:rgba(10,22,28,.58);--border:rgba(255,255,255,.16);--green:#9ccc4f;--nav:rgba(16,30,37,.86)}}
 *{box-sizing:border-box}html,body{margin:0;padding:0}
@@ -1172,7 +1177,7 @@ body.on-weather #view-weather .wx-herolabel,body.on-weather #view-weather .wxsec
 .wx-xmas-snow{position:absolute;top:0;left:0;right:0;height:360px;overflow:hidden;pointer-events:none;z-index:1}
 .wx-flake{position:absolute;top:-26px;display:block;line-height:0;opacity:0}
 .wx-flake svg{display:block;width:100%;height:auto}
-.wx-flake.f1{left:4%;width:15px;animation:wxflake-fall 11s linear infinite}
+.wx-flake.f1{left:4%;width:15px;animation:wxflake-fall 11s linear infinite;animation-delay:.5s}
 .wx-flake.f2{left:16%;width:20px;animation:wxflake-fall 13s linear infinite;animation-delay:2s}
 .wx-flake.f3{left:30%;width:13px;animation:wxflake-fall 10s linear infinite;animation-delay:4s}
 .wx-flake.f4{left:44%;width:18px;animation:wxflake-fall 12s linear infinite;animation-delay:1s}
@@ -1697,8 +1702,21 @@ body.on-weather #view-weather .wx-herolabel,body.on-weather #view-weather .wxsec
     var hlv=document.getElementById('homeWarRiskLevel');if(hlv){hlv.textContent='—';hlv.className='hw-risk-level';}
     var hm=document.getElementById('homeWarRiskMarket');if(hm)hm.textContent='Polymarket: —';
   }
+  /* Shared going-on.json fetch (Dec 1, 2026): the war-risk widget
+     and the News tension feed both read this 442KB file. One shared
+     promise (reused for 60s, cleared on failure) so launch
+     downloads it once instead of twice; the 5-minute refreshes
+     still re-fetch fresh data. */
+  window.__dnGoingOn=window.__dnGoingOn||function(){
+    var now=Date.now();
+    if(window.__dnGoingOnP&&now-(window.__dnGoingOnAt||0)<60000)return window.__dnGoingOnP;
+    var p=fetch('going-on.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('bad going-on');return r.json();});
+    window.__dnGoingOnP=p;window.__dnGoingOnAt=now;
+    p.catch(function(){if(window.__dnGoingOnP===p)window.__dnGoingOnP=null;});
+    return p;
+  };
   function fetchMarket(){
-    var attacksP=fetch('going-on.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('bad going-on');return r.json();}).then(function(d){
+    var attacksP=window.__dnGoingOn().then(function(d){
       var upd=Date.parse(d.updated_at||'');
       if(isNaN(upd)||Date.now()-upd>24*60*60*1000)return null;
       var n=(d.tension&&typeof d.tension.attacks_7d==='number')?d.tension.attacks_7d:null;
@@ -1746,7 +1764,10 @@ body.on-weather #view-weather .wx-herolabel,body.on-weather #view-weather .wxsec
     var v=document.getElementById('view-home');
     return !!(v&&v.classList.contains('pg-on'));
   }
-  fetchMarket();
+  /* Launch speed (Dec 1, 2026): the first war-risk load waits
+     for idle so it doesn't compete with first paint; the widget
+     renders normally when the data arrives. */
+  if(window.requestIdleCallback)requestIdleCallback(fetchMarket,{timeout:1200});else setTimeout(fetchMarket,1200);
   setInterval(function(){if(homeOpen()||newsOpen())fetchMarket();},5*60*1000);
 })();
 </script>
@@ -1921,8 +1942,21 @@ body.on-weather #view-weather .wx-herolabel,body.on-weather #view-weather .wxsec
        stays "—" until a feed loads again. */
     return;
   }
+  /* Shared going-on.json fetch (Dec 1, 2026): the war-risk widget
+     and the News tension feed both read this 442KB file. One shared
+     promise (reused for 60s, cleared on failure) so launch
+     downloads it once instead of twice; the 5-minute refreshes
+     still re-fetch fresh data. */
+  window.__dnGoingOn=window.__dnGoingOn||function(){
+    var now=Date.now();
+    if(window.__dnGoingOnP&&now-(window.__dnGoingOnAt||0)<60000)return window.__dnGoingOnP;
+    var p=fetch('going-on.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('bad going-on');return r.json();});
+    window.__dnGoingOnP=p;window.__dnGoingOnAt=now;
+    p.catch(function(){if(window.__dnGoingOnP===p)window.__dnGoingOnP=null;});
+    return p;
+  };
   function fetchGoingOnFile(){
-    return fetch('going-on.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('bad');return r.json();}).then(function(d){
+    return window.__dnGoingOn().then(function(d){
       if(!d||!Array.isArray(d.items))throw new Error('bad going-on.json');
       var upd=Date.parse(d.updated_at||'');
       if(isNaN(upd))throw new Error('stale going-on.json');
@@ -1998,7 +2032,14 @@ body.on-weather #view-weather .wx-herolabel,body.on-weather #view-weather .wxsec
     if(!document.querySelector('.pager-track>.view.pg-on')&&!tab)return true;
     return false;
   }
-  loadWhatsGoingOn(false);
+  /* Launch speed (Dec 1, 2026): tab-only loads wait for idle
+     or the tab opening, so they don't compete with first
+     paint. Opening the tab starts them immediately. */
+  var __wgStarted=false,__wgWatch=null;
+  function __startwg(){if(__wgStarted)return;__wgStarted=true;if(__wgWatch){clearInterval(__wgWatch);__wgWatch=null;}loadWhatsGoingOn(false);}
+  function __chkwg(){var v=document.getElementById('view-news');if(v&&v.classList.contains('pg-on'))__startwg();}
+  __wgWatch=setInterval(__chkwg,200);__chkwg();
+  if(window.requestIdleCallback)requestIdleCallback(__startwg,{timeout:1500});else setTimeout(__startwg,1500);
   setInterval(function(){if(newsTabOpen())loadWhatsGoingOn(true);},5*60*1000);
 })();
 </script>
@@ -2993,8 +3034,8 @@ body.on-christmas{color-scheme:light}
       <div class="xp-main"><h2>Our Family Tree 🎄</h2>
       <p class="famtree-cap">Our family tree — drag to light it, or tap the button and watch it glow.</p>
       <div class="famtree-wrap">
-        <img class="famtree-img" src="images/family-tree.jpg" alt="Our family Christmas tree lit up with colourful lights" loading="lazy">
-        <img class="famtree-img famtree-dark" id="famTreeDark" src="images/family-tree.jpg" alt="" aria-hidden="true">
+        <img class="famtree-img" src="images/family-tree.jpg" alt="Our family Christmas tree lit up with colourful lights" loading="lazy" decoding="async">
+        <img class="famtree-img famtree-dark" id="famTreeDark" src="images/family-tree.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
       </div>
       <input type="range" class="famtree-slider" id="famTreeSlider" min="0" max="100" value="0" step="1" aria-label="Light the tree — drag to reveal the lights">
       <button class="xp-btn famtree-btn" id="famTreeBtn" type="button">✨ Light the tree</button>
@@ -3195,7 +3236,7 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
 .nav-snow{position:absolute;left:0;right:0;top:-26px;height:90px;overflow:visible;pointer-events:none;z-index:0}
 .nav-flake{position:absolute;top:0;display:block;line-height:0;opacity:0}
 .nav-flake svg{display:block;width:100%;height:auto}
-.nav-flake.nf1{left:10%;width:11px;animation:navflake-fall 6s linear infinite}
+.nav-flake.nf1{left:10%;width:11px;animation:navflake-fall 6s linear infinite;animation-delay:.7s}
 .nav-flake.nf2{left:34%;width:14px;animation:navflake-fall 7s linear infinite;animation-delay:1.5s}
 .nav-flake.nf3{left:60%;width:10px;animation:navflake-fall 5.5s linear infinite;animation-delay:3s}
 .nav-flake.nf4{left:84%;width:13px;animation:navflake-fall 6.5s linear infinite;animation-delay:2s}
@@ -3705,6 +3746,7 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
     try{history.replaceState(null,'',location.pathname+location.search+'#'+currentTab);}catch(e){}
   }
   function finalize(idx){
+    document.body.classList.add('dn-ready');
     settling=false;
     pagerTrack.classList.remove('pg-settling');
     pagerViewport.classList.remove('pg-settling');
@@ -5016,10 +5058,14 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
       ['westStatus','eastStatus'].forEach(function(id){var el=document.getElementById(id);if(el)el.textContent='Couldn\u2019t load standings right now — reload to try again.';});
     });
   }
-  loadGames();
-  loadStandings();
-  loadBpi();
-  loadNbaDivisions();
+  /* Launch speed (Dec 1, 2026): tab-only loads wait for idle
+     or the tab opening, so they don't compete with first
+     paint. Opening the tab starts them immediately. */
+  var __nbaStarted=false,__nbaWatch=null;
+  function __startnba(){if(__nbaStarted)return;__nbaStarted=true;if(__nbaWatch){clearInterval(__nbaWatch);__nbaWatch=null;}loadGames();loadStandings();loadBpi();loadNbaDivisions();}
+  function __chknba(){var v=document.getElementById('view-sports');if(v&&v.classList.contains('pg-on'))__startnba();}
+  __nbaWatch=setInterval(__chknba,200);__chknba();
+  if(window.requestIdleCallback)requestIdleCallback(__startnba,{timeout:1500});else setTimeout(__startnba,1500);
   setInterval(loadGames,60000);
 })();
 
@@ -5436,12 +5482,14 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
     }).catch(nhlStandingsFallback);
   }
 
-  loadNflGames();
-  loadNflStandings();
-  loadNflDivisions();
-  loadFpi();
-  loadNhlGames();
-  loadNhlStandings();
+  /* Launch speed (Dec 1, 2026): tab-only loads wait for idle
+     or the tab opening, so they don't compete with first
+     paint. Opening the tab starts them immediately. */
+  var __nflStarted=false,__nflWatch=null;
+  function __startnfl(){if(__nflStarted)return;__nflStarted=true;if(__nflWatch){clearInterval(__nflWatch);__nflWatch=null;}loadNflGames();loadNflStandings();loadNflDivisions();loadFpi();loadNhlGames();loadNhlStandings();}
+  function __chknfl(){var v=document.getElementById('view-sports');if(v&&v.classList.contains('pg-on'))__startnfl();}
+  __nflWatch=setInterval(__chknfl,200);__chknfl();
+  if(window.requestIdleCallback)requestIdleCallback(__startnfl,{timeout:1500});else setTimeout(__startnfl,1500);
   setInterval(loadNflGames,60000);
   setInterval(loadNhlGames,60000);
 })();
@@ -7824,7 +7872,14 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
   window.__dnUpdatePickerCounts=updatePickerCounts;
   /* Header emoji flashes through the sports instead of one static icon. */
   (function(){var em=['\u26BE','\uD83C\uDFC0','\uD83C\uDFC8','\uD83C\uDFD2','\uD83D\uDC4A','\uD83E\uDD4A'],i=0,el=document.getElementById('todaySportEmoji');if(!el)return;setInterval(function(){i=(i+1)%em.length;el.textContent=em[i];},2000);})();
-  loadToday();
+  /* Launch speed (Dec 1, 2026): tab-only loads wait for idle
+     or the tab opening, so they don't compete with first
+     paint. Opening the tab starts them immediately. */
+  var __todayStarted=false,__todayWatch=null;
+  function __starttoday(){if(__todayStarted)return;__todayStarted=true;if(__todayWatch){clearInterval(__todayWatch);__todayWatch=null;}loadToday();}
+  function __chktoday(){var v=document.getElementById('view-sports');if(v&&v.classList.contains('pg-on'))__starttoday();}
+  __todayWatch=setInterval(__chktoday,200);__chktoday();
+  if(window.requestIdleCallback)requestIdleCallback(__starttoday,{timeout:1500});else setTimeout(__starttoday,1500);
   setInterval(loadToday,60000);
 })();
 </script>
@@ -8325,7 +8380,14 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
     });
     return out.length?out.join('|'):'';
   };
-  selectSection('top');
+  /* Launch speed (Dec 1, 2026): tab-only loads wait for idle
+     or the tab opening, so they don't compete with first
+     paint. Opening the tab starts them immediately. */
+  var __newsStarted=false,__newsWatch=null;
+  function __startnews(){if(__newsStarted)return;__newsStarted=true;if(__newsWatch){clearInterval(__newsWatch);__newsWatch=null;}selectSection('top');}
+  function __chknews(){var v=document.getElementById('view-news');if(v&&v.classList.contains('pg-on'))__startnews();}
+  __newsWatch=setInterval(__chknews,200);__chknews();
+  if(window.requestIdleCallback)requestIdleCallback(__startnews,{timeout:1500});else setTimeout(__startnews,1500);
   /* Auto-refresh: every 4 minutes, the ACTIVE section — plus one
      background section in rotation, so a section you haven't tapped
      (like Local) still stays fresh instead of freezing at page load. */
@@ -8945,7 +9007,14 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
       if(stamp)stamp.textContent='Live data: ESPN · All MLB teams · Your favorites first · Times in Eastern · Updated '+new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
     }).catch(function(){loading=false;var e=document.getElementById('mlbLiveErr');if(e)e.hidden=false;});
   }
-  loadGames();
+  /* Launch speed (Dec 1, 2026): tab-only loads wait for idle
+     or the tab opening, so they don't compete with first
+     paint. Opening the tab starts them immediately. */
+  var __mlbStarted=false,__mlbWatch=null;
+  function __startmlb(){if(__mlbStarted)return;__mlbStarted=true;if(__mlbWatch){clearInterval(__mlbWatch);__mlbWatch=null;}loadGames();}
+  function __chkmlb(){var v=document.getElementById('view-sports');if(v&&v.classList.contains('pg-on'))__startmlb();}
+  __mlbWatch=setInterval(__chkmlb,200);__chkmlb();
+  if(window.requestIdleCallback)requestIdleCallback(__startmlb,{timeout:1500});else setTimeout(__startmlb,1500);
   setInterval(loadGames,60000);
 })();
 </script>
