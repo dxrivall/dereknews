@@ -1,59 +1,47 @@
 {
- "updated_at": "2026-12-01T04:02:31.478745+00:00",
+ "updated_at": "2026-12-01T06:16:40.414343+00:00",
  "source": "PowerOutage (poweroutage.com), fetched server-side",
  "state": {
-  "tracked": 8378195,
-  "out": 616,
+  "tracked": 8378196,
+  "out": 1128,
   "pct": 0.01,
-  "source_updated": "2026-12-01T03:54:17+00:00",
+  "source_updated": "2026-12-01T06:14:20+00:00",
   "name": "New York",
   "utilities": [
    {
+    "name": "Central Hudson Gas & Electric Corp",
+    "tracked": 315613,
+    "out": 625,
+    "pct": 0.2
+   },
+   {
     "name": "National Grid",
     "tracked": 1700744,
-    "out": 293,
+    "out": 319,
     "pct": 0.02
+   },
+   {
+    "name": "Orange & Rockland Utilities Inc",
+    "tracked": 242447,
+    "out": 62,
+    "pct": 0.03
    },
    {
     "name": "Con Edison",
     "tracked": 3626606,
-    "out": 150,
+    "out": 48,
     "pct": 0.0
    },
    {
     "name": "New York State Electric & Gas",
     "tracked": 919506,
-    "out": 98,
+    "out": 46,
     "pct": 0.01
    },
    {
     "name": "PSEG Long Island",
     "tracked": 1159648,
-    "out": 51,
-    "pct": 0.0
-   },
-   {
-    "name": "Central Hudson Gas & Electric Corp",
-    "tracked": 315613,
-    "out": 13,
-    "pct": 0.0
-   },
-   {
-    "name": "Orange & Rockland Utilities Inc",
-    "tracked": 242447,
-    "out": 8,
-    "pct": 0.0
-   },
-   {
-    "name": "Sussex REC",
-    "tracked": 202,
-    "out": 2,
-    "pct": 0.99
-   },
-   {
-    "name": "Rochester Gas & Electric Corp",
-    "tracked": 392325,
-    "out": 1,
+    "out": 28,
     "pct": 0.0
    },
    {
@@ -70,13 +58,25 @@
    },
    {
     "name": "Otsego Electric Coop",
-    "tracked": 5164,
+    "tracked": 5165,
+    "out": 0,
+    "pct": 0.0
+   },
+   {
+    "name": "Rochester Gas & Electric Corp",
+    "tracked": 392325,
     "out": 0,
     "pct": 0.0
    },
    {
     "name": "Steuben Rural Electric Coop",
     "tracked": 6709,
+    "out": 0,
+    "pct": 0.0
+   },
+   {
+    "name": "Sussex REC",
+    "tracked": 202,
     "out": 0,
     "pct": 0.0
    },
@@ -90,15 +90,15 @@
  },
  "county": {
   "tracked": 213051,
-  "out": 8,
-  "source_updated": "2026-12-01T03:54:16+00:00",
+  "out": 6,
+  "source_updated": "2026-12-01T06:14:19+00:00",
   "pct": 0.0,
   "name": "Onondaga County",
   "utilities": [
    {
     "name": "National Grid",
     "tracked": 204897,
-    "out": 8,
+    "out": 6,
     "pct": 0.0
    },
    {
