@@ -811,16 +811,6 @@ img.nfeed-thumb[src=""],img.nfeed-thumb:not([src]){display:none}
   <div class="dateline" id="todayLine">Loading date…</div></div>
   <div class="widget-stack">
 
-  <!-- Morning Briefing widget (Nov 30, 2026) — first on Home: greeting,
-       today's date, live weather, top headline, verse snippet. Tap the
-       card for the full briefing. -->
-  <section class="hwidget" id="homeBriefingWidget" aria-label="Morning briefing — tap for the full briefing" role="button" tabindex="0">
-    <div class="hwidget-head"><h2><span id="mbGreetIcon">☀️</span> <span id="mbGreet">Good morning</span></h2><button type="button" class="hw-go">Full briefing →</button></div>
-    <div class="mb-date" id="mbDate"></div>
-    <div class="mb-wx" id="mbWx"><span class="mb-ic">🌡️</span><span>Loading weather…</span></div>
-    <div class="mb-head" id="mbHeadline">Loading headlines…</div>
-    <div class="mb-verse" id="mbVerse"></div>
-  </section>
   <!-- Christmas widget: first on Home (Nov 27, 2026) — countdown + play button only -->
   <section class="hwidget" id="homeChristmasWidget" aria-label="Christmas widget">
     <div class="hwidget-head"><h2>Christmas</h2></div>
@@ -3151,40 +3141,6 @@ body.on-coc .tab[aria-selected="true"]{background:transparent!important;color:#e
 .dn-arch-notes{color:#c3d4da;font-size:14px;line-height:1.6;margin-top:8px}
 .dn-arch-view{display:inline-block;margin-top:12px;background:#1f6fb2;color:#fff;font-weight:700;font-size:14px;padding:9px 14px;border-radius:8px;text-decoration:none}
 .dn-arch-status{color:#9fb2bd;font-size:14px;text-align:center;margin-top:24px}
-/* Morning Briefing widget + overlay (Nov 30, 2026) — Home widget reuses
-   .hwidget; the overlay mirrors #dnArchives in the Christmas skin
-   (deep green, red highlights, no gold). */
-#homeBriefingWidget{cursor:pointer}
-.mb-date{font-size:14px;color:var(--soft);margin:0 0 10px}
-.mb-wx{display:flex;align-items:center;gap:8px;font-size:18px;font-weight:700;color:var(--ink)}
-.mb-wx .mb-ic{font-size:26px}
-.mb-wx .mb-cond{font-weight:500;font-size:15px}
-.mb-wx .mb-hl{font-weight:400;font-size:14px;color:var(--soft)}
-.mb-head{margin-top:12px;font-size:15px;line-height:1.45;color:var(--ink)}
-.mb-head .mb-k{display:block;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);margin-bottom:2px}
-.mb-verse{margin-top:10px;font-size:14px;line-height:1.5;font-style:italic;color:var(--soft)}
-#dnBriefing{position:fixed;inset:0;z-index:10000;background:linear-gradient(180deg,#0b2e1a 0%,#14532d 30%,#0d3b22 62%,#071f12 100%);color:#eafff0;overflow-y:auto;padding:22px 18px 48px;-webkit-overflow-scrolling:touch}
-#dnBriefing[hidden]{display:none}
-.dn-brief-head{display:flex;justify-content:space-between;align-items:center;gap:12px;max-width:640px;margin:0 auto}
-.dn-brief-head h2{color:#fff;font-size:22px;margin:0}
-#mbOvClose{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:999px;width:38px;height:38px;font-size:16px;cursor:pointer;flex:none}
-.dn-brief-date{max-width:640px;margin:8px auto 0;color:#c8e6d4;font-size:14px}
-.dn-brief-sec{max-width:640px;margin:18px auto 0;background:rgba(11,46,26,.62);border:1px solid rgba(74,222,128,.45);border-radius:14px;padding:16px 18px}
-.dn-brief-sec h3{color:#fff;font-size:16px;margin:0 0 10px}
-.dn-brief-wxbig{font-size:30px;font-weight:800;color:#fff}
-.dn-brief-wxsub{color:#c8e6d4;font-size:14px;margin-top:4px;line-height:1.5}
-.dn-brief-wear{color:#fff;font-size:14.5px;margin-top:10px;line-height:1.5}
-.dn-brief-item{display:block;padding:10px 0;border-bottom:1px solid rgba(74,222,128,.25);color:#eafff0;text-decoration:none;font-size:15px;line-height:1.45}
-.dn-brief-item:last-child{border-bottom:0}
-.dn-brief-item .dn-brief-src{color:#4ade80;font-size:12.5px;font-weight:700}
-.dn-brief-verse{font-size:16px;line-height:1.6;color:#fff;font-style:italic;margin:0}
-.dn-brief-ref{color:#4ade80;font-size:13.5px;font-weight:700;margin:8px 0 0}
-.dn-brief-game{display:block;padding:9px 0;border-bottom:1px solid rgba(74,222,128,.25);color:#eafff0;text-decoration:none;font-size:15px;line-height:1.45}
-.dn-brief-game:last-child{border-bottom:0}
-.dn-brief-league{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#4ade80;margin:12px 0 2px}
-.dn-brief-league:first-child{margin-top:0}
-.dn-brief-status{color:#c8e6d4;font-size:14px;margin:6px 0;text-align:left}
-.dn-brief-more{display:block;margin-top:12px;background:none;border:0;padding:0;color:#4ade80;font:inherit;font-size:14px;font-weight:700;cursor:pointer;text-align:left;min-height:32px}
 </style>
 <style>
 /* ---- Christmas skins: News, Sports, Faith tabs + bottom nav (Nov 28, 2026).
@@ -4660,13 +4616,10 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
     function stat(l,v,u){return '<div class="wxtrend-stat"><div class="l">'+l+'</div><div class="v">'+v+'</div>'+(u?'<div class="u">'+u+'</div>':'')+'</div>';}
     if(stEl)stEl.innerHTML=stat('Warmest day',hi[peak]+'\u00B0',full[peak])+stat('Coldest night',lo[trough]+'\u00B0',full[trough])+stat('Average high',avgHi+'\u00B0','Average low '+avgLo+'\u00B0')+stat('Wettest day',pp[wet]==null?'\u2014':pp[wet]+'% chance',full[wet]);
   }
+  var __wxTry=0;
   function loadWxTab(){fetch(url).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(d){
-    snowWx=d; wxData=d; updateSnowDay(); 
+    snowWx=d; wxData=d; __wxTry=0; document.getElementById('wxError').style.display='none'; updateSnowDay(); 
     var cur=d.current, dayNow=wxIsDayNow(cur,d.daily), ci=infoAt(cur.weather_code,dayNow);
-    /* Morning Briefing snapshot (Nov 30, 2026): today's weather in one
-       small object so the briefing widget/overlay can reuse this exact
-       load — no second forecast fetch. */
-    try{window.__dnWxNow={temp:Math.round(cur.temperature_2m),feels:Math.round(cur.apparent_temperature),cond:ci[1],icon:ci[0],hi:(d.daily&&d.daily.temperature_2m_max&&d.daily.temperature_2m_max[0]!=null)?Math.round(d.daily.temperature_2m_max[0]):null,lo:(d.daily&&d.daily.temperature_2m_min&&d.daily.temperature_2m_min[0]!=null)?Math.round(d.daily.temperature_2m_min[0]):null,precip:(d.daily&&d.daily.precipitation_probability_max&&d.daily.precipitation_probability_max[0]!=null)?Math.round(d.daily.precipitation_probability_max[0]):null,isDay:dayNow,code:cur.weather_code,loc:__wxLoc.label||'Cicero, NY'};document.dispatchEvent(new CustomEvent('dn-wx-now'));}catch(e){}
     document.getElementById('wxIcon').innerHTML=ci[0];
     document.getElementById('wxTemp').textContent=Math.round(cur.temperature_2m)+'°';
     document.getElementById('wxDesc').textContent=ci[1];
@@ -4737,10 +4690,10 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
     if(hmd){var mh='';var mCount=Math.min(3,d.daily.time.length);for(var mi=0;mi<mCount;mi++){var mdt=new Date(d.daily.time[mi]+'T12:00:00'),mdi=info(d.daily.weather_code[mi]);var mpp=(d.daily.precipitation_probability_max&&d.daily.precipitation_probability_max[mi]!=null)?Math.round(d.daily.precipitation_probability_max[mi]):null;var mdLo=Math.round(d.daily.temperature_2m_min[mi]),mdHi=Math.round(d.daily.temperature_2m_max[mi]);var mbL=Math.max(0,Math.min(100,(mdLo-gLo)/gRg*100)),mbW=Math.max(6,Math.min(100-mbL,(mdHi-mdLo)/gRg*100));var mName=(mi===0?'Today':mdt.toLocaleDateString('en-US',{weekday:'short'}));mh+='<div class="wxd-day"><span class="wxd-dname">'+mName+'</span><span class="wxd-dic">'+mdi[0]+'<span class="wxd-pp">💧 '+(mpp==null?'—':mpp+'%')+'</span></span><span class="wxd-dlo">'+mdLo+'°</span><span class="wxd-bar"><span class="wxd-barfill" style="left:'+mbL.toFixed(1)+'%;width:'+mbW.toFixed(1)+'%;background:linear-gradient(90deg,'+wxTempColor(mdLo)+','+wxTempColor(mdHi)+')"></span></span><span class="wxd-dhi">'+mdHi+'°</span></div>';}hmd.innerHTML=mh;}
     var hwm=document.getElementById('homeWxMeta');if(hwm)hwm.textContent='Feels like '+Math.round(cur.apparent_temperature)+'° · Wind '+Math.round(cur.wind_speed_10m)+' mph '+compass(cur.wind_direction_10m);
     document.getElementById('wxStamp').textContent='Live data: Open-Meteo · Alerts: NWS · '+__wxLoc.label+' · Loaded '+new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
-  }).catch(function(){snowWxFailed=true;updateSnowDay();renderWxTrend(null);document.getElementById('wxError').style.display='block';document.getElementById('wxDesc').textContent='Live weather unavailable';document.getElementById('stripCond').textContent='Live weather unavailable';var hx=document.getElementById('wxHeroHourly');if(hx)hx.innerHTML='<p style="margin:6px 2px;font-size:14px;opacity:.9">Hourly forecast unavailable right now — reload to try again.</p>';var md=document.getElementById('wxDetails');if(md&&!md.innerHTML)md.innerHTML=wxMoonTileHtml();});}
+  }).catch(function(){__wxTry++;if(__wxTry<=3){setTimeout(loadWxTab,[4000,10000,20000][__wxTry-1]);return;}snowWxFailed=true;updateSnowDay();renderWxTrend(null);document.getElementById('wxError').style.display='block';document.getElementById('wxDesc').textContent='Live weather unavailable';document.getElementById('stripCond').textContent='Live weather unavailable';var hx=document.getElementById('wxHeroHourly');if(hx)hx.innerHTML='<p style="margin:6px 2px;font-size:14px;opacity:.9">Hourly forecast unavailable right now — reload to try again.</p>';var md=document.getElementById('wxDetails');if(md&&!md.innerHTML)md.innerHTML=wxMoonTileHtml();});}
   loadWxTab();
   /* Refresh the Weather tab every 10 minutes so it never goes days-old on a page left open. */
-  setInterval(loadWxTab,10*60*1000);
+  setInterval(function(){__wxTry=0;loadWxTab();},10*60*1000);
   // Live weather alerts — National Weather Service (api.weather.gov), Cicero point. Shown only when active.
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
   function fmtT(iso){if(!iso)return'';var d=new Date(iso);if(isNaN(d))return'';return d.toLocaleString('en-US',{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZone:'America/New_York'});}
@@ -7683,9 +7636,6 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
   }
   function finish(key,picks,league,failed){
     pending--;
-    /* Morning Briefing (Nov 30, 2026): stash this section's picks so the
-       briefing can show today's games with no extra ESPN fetches. */
-    try{window.__dnHomeSports=window.__dnHomeSports||{};window.__dnHomeSports[key]=(picks&&!failed)?picks.slice():[];document.dispatchEvent(new CustomEvent('dn-home-sports'));}catch(e){}
     var sec=document.getElementById(SECTIONS[key]);
     if(failed){anyError=true;if(sec)sec.hidden=true;}
     else if(picks&&picks.length){
@@ -9502,36 +9452,6 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
     <div id="dnArchList"><p class="dn-arch-status">Loading archives…</p></div>
     <p class="dn-arch-note">To bring one back, tell Muse its name and I'll put that design back on the home page.</p>
   </div>
-  <!-- Morning Briefing overlay (Nov 30, 2026) — full briefing: weather,
-       top 5 headlines, verse of the day, today's games for your teams.
-       Same overlay pattern as #dnArchives. -->
-  <div id="dnBriefing" hidden role="dialog" aria-modal="true" aria-label="Morning briefing">
-    <div class="dn-brief-head">
-      <h2>☀️ Morning Briefing</h2>
-      <button type="button" id="mbOvClose" aria-label="Close briefing">✕</button>
-    </div>
-    <p class="dn-brief-date" id="mbOvDate"></p>
-    <section class="dn-brief-sec" aria-label="Weather today">
-      <h3>🌦️ Weather</h3>
-      <div id="mbOvWx"><p class="dn-brief-status">Loading live weather…</p></div>
-      <button type="button" class="dn-brief-more" data-mb-go="weather">Full forecast →</button>
-    </section>
-    <section class="dn-brief-sec" aria-label="Top stories">
-      <h3>📰 Top Stories</h3>
-      <div id="mbOvNews"><p class="dn-brief-status">Loading headlines…</p></div>
-      <button type="button" class="dn-brief-more" data-mb-go="news">More news →</button>
-    </section>
-    <section class="dn-brief-sec" aria-label="Verse of the day">
-      <h3>🙏 Verse of the Day</h3>
-      <div id="mbOvVerse"><p class="dn-brief-status">Loading today’s verse…</p></div>
-      <button type="button" class="dn-brief-more" data-mb-go="faith">More on the Faith tab →</button>
-    </section>
-    <section class="dn-brief-sec" aria-label="Today's games">
-      <h3>🏟️ Today’s Games</h3>
-      <div id="mbOvGames"><p class="dn-brief-status">Checking today’s games…</p></div>
-      <button type="button" class="dn-brief-more" data-mb-go="sports">All scores →</button>
-    </section>
-  </div>
 <script>
 /* Design archives — hidden page at #dnarchives (not linked anywhere).
    Lists archives.json; each entry opens a full snapshot of the site
@@ -9574,220 +9494,6 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
   });
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!ov.hidden){history.replaceState(null,'',location.pathname+location.search);sync();}});
   sync();
-})();
-</script>
-<script>
-/* Morning Briefing (Nov 30, 2026) — daily-use widget on Home + full
-   briefing overlay. For every visitor: greeting by time of day, today's
-   date, live weather (the page's own Open-Meteo load, via the snapshot
-   stashed in loadWxTab), top headline (news.json, same file the News
-   tab reads), verse of the day (the Faith tab's own verse), and today's
-   games for the visitor's picked teams (the Home sports widget's own
-   picks — no extra ESPN fetches). Nothing new is fetched except
-   news.json, which the page already loads. */
-(function(){
-  var W=document.getElementById('homeBriefingWidget');
-  var OV=document.getElementById('dnBriefing');
-  if(!W||!OV)return;
-  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
-  var etDate=new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'});
-  var etTime=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour:'numeric',minute:'2-digit'});
-  function todayKey(){return etDate.format(new Date());}
-  function timeStr(iso){var d=new Date(iso);return isNaN(d)?'':etTime.format(d);}
-  function greet(){
-    var h=new Date().getHours();
-    if(h>=5&&h<12)return['Good morning','\u2600\uFE0F'];
-    if(h>=12&&h<17)return['Good afternoon','\uD83C\uDF24\uFE0F'];
-    if(h>=17&&h<21)return['Good evening','\uD83C\uDF06'];
-    return['Good night','\uD83C\uDF19'];
-  }
-  function dateLine(){return new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});}
-  /* ---- Weather: snapshot stashed by loadWxTab; DOM fallback ---- */
-  function wxNow(){
-    var w=window.__dnWxNow;
-    if(w&&w.temp!=null)return w;
-    var t=document.getElementById('stripTemp'),c=document.getElementById('stripCond'),hl=document.getElementById('homeWxHL'),ic=document.getElementById('stripIcon');
-    if(!t)return null;
-    var temp=parseInt((t.textContent||'').replace(/[^0-9-]/g,''),10);
-    if(isNaN(temp))return null;
-    var hi=null,lo=null,m=(hl?hl.textContent:'').match(/H:\s*(-?\d+).*L:\s*(-?\d+)/);
-    if(m){hi=+m[1];lo=+m[2];}
-    return{temp:temp,cond:(c?c.textContent:'')||'',hi:hi,lo:lo,icon:(ic?ic.textContent:'\uD83C\uDF21\uFE0F'),feels:null,precip:null,code:null,loc:((document.getElementById('homeLocLabel')||{}).textContent||'Cicero, NY')};
-  }
-  function wearLine(w){
-    if(!w||w.temp==null)return '';
-    var s;
-    if(w.temp>=75)s='Shorts and a tee weather';
-    else if(w.temp>=60)s='Light jacket weather';
-    else if(w.temp>=45)s='Jacket weather';
-    else if(w.temp>=32)s='Warm coat weather';
-    else s='Bundle up \u2014 freezing';
-    var snow=w.code!=null&&((w.code>=71&&w.code<=77)||w.code===85||w.code===86);
-    var rain=w.code!=null&&((w.code>=51&&w.code<=67)||(w.code>=80&&w.code<=82)||(w.code>=95&&w.code<=99));
-    if(snow)s+=' \u2014 snow likely, wear boots';
-    else if(rain)s+=' \u2014 rain likely, grab an umbrella';
-    else if(w.precip!=null&&w.precip>=50)s+=' \u2014 '+w.precip+'% chance of precip';
-    return s+'.';
-  }
-  /* ---- News: news.json, same file the News tab reads ---- */
-  var newsCache={items:[],at:0};
-  function loadNews(){
-    var now=Date.now();
-    if(newsCache.items.length&&now-newsCache.at<5*60*1000)return Promise.resolve(newsCache.items);
-    return fetch('news.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(d){
-      var list=(d&&d.sections&&d.sections.top)||[];
-      var items=list.filter(function(it){return it&&it.title&&it.link;}).slice(0,5).map(function(it){return{title:String(it.title),link:String(it.link),source:String(it.source||'')};});
-      if(items.length)newsCache={items:items,at:now};
-      return items;
-    }).catch(function(){return newsCache.items;});
-  }
-  /* ---- Verse: read from the Faith tab's own verse ---- */
-  function verseNow(){
-    var t=document.getElementById('votdText'),r=document.getElementById('votdRef');
-    var text=t?(t.textContent||'').trim():'',ref=r?(r.textContent||'').trim():'';
-    return text?{text:text,ref:ref}:null;
-  }
-  /* ---- Sports: the Home sports widget's own picks ---- */
-  var FAVS=(window.__dnTeams?{mlb:window.__dnTeams.favs('mlb'),nba:window.__dnTeams.favs('nba'),nfl:window.__dnTeams.favs('nfl')}:{mlb:{'10':1},nba:{'13':1,'21':1},nfl:{'30':1,'17':1,'18':1,'21':1}});
-  var LG={mlb:['\u26BE','Baseball'],nba:['\uD83C\uDFC0','Basketball'],nfl:['\uD83C\uDFC8','Football']};
-  var LGORDER={mlb:0,nba:1,nfl:2};
-  function todayGames(){
-    var all=window.__dnHomeSports||{},tk=todayKey(),out=[];
-    ['mlb','nba','nfl'].forEach(function(lg){
-      (all[lg]||[]).forEach(function(g){
-        if(!g||!g.id||!g.date)return;
-        var gd=new Date(g.date);if(isNaN(gd))return;
-        var isLive=g.state==='in';
-        var isToday=etDate.format(gd)===tk;
-        var recent=false;
-        if(g.state==='post'){var age=Date.now()-(gd.getTime()+3*3600000);recent=age>=-3600000&&age<24*3600000;}
-        if(isLive||isToday||recent)out.push({g:g,lg:lg});
-      });
-    });
-    out.sort(function(a,b){var d=LGORDER[a.lg]-LGORDER[b.lg];if(d)return d;var la=a.g.state==='in'?0:1,lb=b.g.state==='in'?0:1;return (la-lb)||(new Date(a.g.date)-new Date(b.g.date));});
-    return out.slice(0,8);
-  }
-  function gameRow(p){
-    var g=p.g,lg=p.lg;
-    var away=g.teams.filter(function(t){return t.homeAway==='away';})[0]||g.teams[0]||{};
-    var home=g.teams.filter(function(t){return t.homeAway==='home';})[0]||g.teams[1]||{};
-    var fav=FAVS[lg]||{};
-    function ab(t){var s=esc(t.abbr||t.name||'');return fav[t.id]?'<b>'+s+'</b>':s;}
-    var as=(away.score!=null&&away.score!=='')?esc(away.score):'\u2013';
-    var hs=(home.score!=null&&home.score!=='')?esc(home.score):'\u2013';
-    var line='';
-    if(g.state==='in'){
-      line='<span class="live-pill">LIVE</span> '+ab(away)+' '+as+' \u2013 '+hs+' '+ab(home)+' \u00B7 '+esc(g.detail||'Live')+(g.displayClock?' \u00B7 '+esc(g.displayClock):'');
-    }else if(g.state==='post'){
-      line=ab(away)+' '+as+' \u2013 '+hs+' '+ab(home)+' \u00B7 Final';
-    }else{
-      line=ab(away)+' vs '+ab(home)+' \u00B7 '+(timeStr(g.date)||'Today');
-    }
-    if(g.link)return '<a class="dn-brief-game" href="'+esc(g.link)+'" target="_blank" rel="noopener">'+line+'</a>';
-    return '<div class="dn-brief-game">'+line+'</div>';
-  }
-  /* ---- Widget ---- */
-  function renderWidget(){
-    var gr=greet();
-    var gi=document.getElementById('mbGreetIcon');if(gi)gi.textContent=gr[1];
-    var gh=document.getElementById('mbGreet');if(gh)gh.textContent=gr[0];
-    var dl=document.getElementById('mbDate');if(dl)dl.textContent=dateLine();
-    var w=wxNow();
-    var wx=document.getElementById('mbWx');
-    if(wx){
-      if(w){
-        var hl=(w.hi!=null&&w.lo!=null)?' \u00B7 H:'+w.hi+'\u00B0 L:'+w.lo+'\u00B0':'';
-        wx.innerHTML='<span class="mb-ic">'+w.icon+'</span><span>'+w.temp+'\u00B0</span><span class="mb-cond">'+esc(w.cond||'')+'</span><span class="mb-hl">'+hl+'</span>';
-      }else{
-        wx.innerHTML='<span class="mb-ic">\uD83C\uDF21\uFE0F</span><span>Loading weather\u2026</span>';
-      }
-    }
-    var hd=document.getElementById('mbHeadline');
-    if(hd){
-      loadNews().then(function(items){
-        if(items.length)hd.innerHTML='<span class="mb-k">Top story</span> '+esc(items[0].title);
-        else hd.textContent='Today\u2019s headlines are on the News tab.';
-      });
-    }
-    var vs=document.getElementById('mbVerse');
-    if(vs){
-      var v=verseNow();
-      if(v){
-        var snip=v.text.length>110?v.text.slice(0,110).replace(/\s+\S*$/,'')+'\u2026':v.text;
-        vs.textContent='\u201C'+snip+'\u201D'+(v.ref?' \u2014 '+v.ref:'');
-      }else{
-        vs.textContent='Today\u2019s verse is on the Faith tab.';
-      }
-    }
-  }
-  /* ---- Overlay ---- */
-  function renderOverlay(){
-    var dl=document.getElementById('mbOvDate');if(dl)dl.textContent=dateLine();
-    var w=wxNow();
-    var wx=document.getElementById('mbOvWx');
-    if(wx){
-      if(w){
-        var hl=(w.hi!=null&&w.lo!=null)?'H:'+w.hi+'\u00B0 L:'+w.lo+'\u00B0':'';
-        var fl=(w.feels!=null)?'Feels like '+w.feels+'\u00B0':'';
-        var pp=(w.precip!=null)?w.precip+'% chance of precip':'';
-        var sub=[w.cond,hl,fl,pp].filter(function(x){return x;}).join(' \u00B7 ');
-        wx.innerHTML='<div class="dn-brief-wxbig">'+w.icon+' '+w.temp+'\u00B0</div><div class="dn-brief-wxsub">'+esc(sub)+'</div><div class="dn-brief-wear">'+esc(wearLine(w))+'</div>';
-      }else{
-        wx.innerHTML='<p class="dn-brief-status">Loading live weather\u2026</p>';
-      }
-    }
-    var nl=document.getElementById('mbOvNews');
-    if(nl){
-      loadNews().then(function(items){
-        if(items.length){
-          nl.innerHTML=items.map(function(it){return '<a class="dn-brief-item" href="'+esc(it.link)+'" target="_blank" rel="noopener">'+esc(it.title)+(it.source?' <span class="dn-brief-src">'+esc(it.source)+'</span>':'')+'</a>';}).join('');
-        }else{
-          nl.innerHTML='<p class="dn-brief-status">Couldn\u2019t load headlines \u2014 see the News tab.</p>';
-        }
-      });
-    }
-    var vs=document.getElementById('mbOvVerse');
-    if(vs){
-      var v=verseNow();
-      if(v)vs.innerHTML='<p class="dn-brief-verse">\u201C'+esc(v.text)+'\u201D</p>'+(v.ref?'<p class="dn-brief-ref">'+esc(v.ref)+'</p>':'');
-      else vs.innerHTML='<p class="dn-brief-status">Today\u2019s verse is on the Faith tab.</p>';
-    }
-    var gs=document.getElementById('mbOvGames');
-    if(gs){
-      var games=todayGames();
-      if(games.length){
-        var html='',curLg='';
-        games.forEach(function(p){
-          if(p.lg!==curLg){curLg=p.lg;html+='<div class="dn-brief-league">'+LG[p.lg][0]+' '+LG[p.lg][1]+'</div>';}
-          html+=gameRow(p);
-        });
-        gs.innerHTML=html;
-      }else{
-        gs.innerHTML='<p class="dn-brief-status">No games for your teams today.</p>';
-      }
-    }
-  }
-  function open(){renderOverlay();OV.hidden=false;document.body.style.overflow='hidden';}
-  function close(){OV.hidden=true;document.body.style.overflow='';}
-  W.addEventListener('click',function(){open();});
-  W.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}});
-  var cb=document.getElementById('mbOvClose');if(cb)cb.addEventListener('click',close);
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!OV.hidden)close();});
-  /* Links inside the overlay that go to a tab: close first, then tap
-     the bottom-nav tab (data-go handlers are bound once at load, so the
-     overlay's own buttons navigate this way instead). */
-  OV.addEventListener('click',function(e){
-    var t=e.target.closest?e.target.closest('[data-mb-go]'):null;
-    if(!t)return;
-    var view=t.getAttribute('data-mb-go');
-    close();
-    var tab=document.querySelector('.bottomnav .tab[data-go="'+view+'"]');
-    if(tab)tab.click();
-  });
-  document.addEventListener('dn-wx-now',function(){renderWidget();if(!OV.hidden)renderOverlay();});
-  document.addEventListener('dn-home-sports',function(){if(!OV.hidden)renderOverlay();});
-  renderWidget();
-  setInterval(function(){renderWidget();if(!OV.hidden)renderOverlay();},60000);
 })();
 </script>
   <div id="gtaPalms" aria-hidden="true"><span class="pl">🌴</span><span class="pr">🌴</span></div>
