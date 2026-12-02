@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-02T09:21:41Z",
-  "fetched_at": "2026-12-02T09:21:41.177Z",
+  "updated_at": "2026-12-02T11:42:29Z",
+  "fetched_at": "2026-12-02T11:42:29.359Z",
   "source": "clashboard.gg/clan/2JQVGQRC9",
   "clan": {
     "name": "WAR II",
@@ -48,7 +48,7 @@
         "role": "coLeader",
         "th": 19,
         "expLevel": 247,
-        "trophies": 599,
+        "trophies": 627,
         "league": "Legend League",
         "leagueTier": "Electro League 32",
         "donations": 0,
@@ -484,19 +484,19 @@
   "cwl": {
     "unavailableRounds": [],
     "season": "2026-12-01",
-    "state": "preparation",
+    "state": "inWar",
     "record": {
       "wins": 0,
       "losses": 0,
       "ties": 0,
-      "ongoing": 0,
+      "ongoing": 1,
       "prep": 1
     },
     "wars": [
       {
         "round": 1,
         "warTag": "#8JYLLY9J9",
-        "state": "preparation",
+        "state": "inWar",
         "teamSize": 15,
         "attacksPerMember": 1,
         "preparationStartTime": "20261201T112112.000Z",
@@ -521,9 +521,9 @@
               "attacksComplete": false
             },
             {
-              "tag": "#QLUC892LV",
-              "name": "aviksaha",
-              "mapPosition": 13,
+              "tag": "#LQC8UJCVP",
+              "name": "lakersfan06",
+              "mapPosition": 11,
               "th": 13,
               "attackLimit": 1,
               "warAttacks": [],
@@ -762,9 +762,565 @@
             }
           ]
         }
+      },
+      {
+        "round": 2,
+        "warTag": "#8JYQV8892",
+        "state": "preparation",
+        "teamSize": 15,
+        "attacksPerMember": 1,
+        "preparationStartTime": "20261202T113354.000Z",
+        "startTime": "20261203T113353.000Z",
+        "endTime": "20261204T113353.000Z",
+        "decl": {
+          "name": "WAR II",
+          "tag": "#2JQVGQRC9",
+          "badge": "https://api-assets.clashofclans.com/badges/200/JQwgSULiPlCrIIhzSOzd8yd227E-KtZWh4Pmm2Antn8.png",
+          "stars": 0,
+          "destructionPercentage": 0,
+          "attacks": 0,
+          "members": [
+            {
+              "tag": "#P22YG2PJU",
+              "name": "boxing noah",
+              "mapPosition": 2,
+              "th": 18,
+              "attackLimit": 1,
+              "warAttacks": [],
+              "attackCount": 0,
+              "attacksComplete": false
+            },
+            {
+              "tag": "#LQC8UJCVP",
+              "name": "lakersfan06",
+              "mapPosition": 11,
+              "th": 13,
+              "attackLimit": 1,
+              "warAttacks": [],
+              "attackCount": 0,
+              "attacksComplete": false
+            },
+            {
+              "tag": "#QUYPQCCJC",
+              "name": "Andrew the best",
+              "mapPosition": 17,
+              "th": 9,
+              "attackLimit": 1,
+              "warAttacks": [],
+              "attackCount": 0,
+              "attacksComplete": false
+            },
+            {
+              "tag": "#R80PGRL0C",
+              "name": "NightHawk",
+              "mapPosition": 14,
+              "th": 11,
+              "attackLimit": 1,
+              "warAttacks": [],
+              "attackCount": 0,
+              "attacksComplete": false
+            },
+            {
+              "tag": "#GL80JCCU2",
+              "name": "not real 315",
+              "mapPosition": 8,
+              "th": 14,
+              "attackLimit": 1,
+              "warAttacks": [],
+              "attackCount": 0,
+              "attacksComplete": false
+            },
+            {
+              "tag": "#YU2JUR8LU",
+              "name": "WRAndrew",
+              "mapPosition": 5,
+              "th": 16,
+              "attackLimit": 1,
+              "warAttacks": [],
+              "attackCount": 0,
+              "attacksComplete": false
+            },
+            {
+              "tag": "#QRQ2QLJJU",
+              "name": "gowe",
+              "mapPosition": 12,
+              "th": 13,
+              "attackLimit": 1,
+              "warAttacks": [],
+              "attackCount": 0,
+              "attacksComplete": false
+            },
+            {
+              "tag": "#QP9QPJQGL",
+              "name": "Niihuu",
+              "mapPosition": 6,
+              "th": 17,
+              "attackLimit": 1,
+              "warAttacks": [],
+              "attackCount": 0,
+              "attacksComplete": false
+            },
+            {
+              "tag": "#GUVC2U9Q",
+              "name": "Nastypu",
+              "mapPosition": 1,
+              "th": 19,
+              "attackLimit": 1,
+              "warAttacks": [],
+              "attackCount": 0,
+              "attacksComplete": false
+            },
+            {
+              "tag": "#Q828YPY8J",
+              "name": "Albert",
+              "mapPosition": 10,
+              "th": 14,
+              "attackLimit": 1,
+              "warAttacks": [],
+              "attackCount": 0,
+              "attacksComplete": false
+            },
+            {
+              "tag": "#GQ2YJQQ0J",
+              "name": "unstoppablepeka",
+              "mapPosition": 16,
+              "th": 9,
+              "attackLimit": 1,
+              "warAttacks": [],
+              "attackCount": 0,
+              "attacksComplete": false
+            },
+            {
+              "tag": "#80GVR9CG",
+              "name": "tony",
+              "mapPosition": 7,
+              "th": 15,
+              "attackLimit": 1,
+              "warAttacks": [],
+              "attackCount": 0,
+              "attacksComplete": false
+            },
+            {
+              "tag": "#Q9GCRU2PL",
+              "name": "hulk_smash",
+              "mapPosition": 3,
+              "th": 17,
+              "attackLimit": 1,
+              "warAttacks": [],
+              "attackCount": 0,
+              "attacksComplete": false
+            },
+            {
+              "tag": "#Q8YV0JYUG",
+              "name": "Icy",
+              "mapPosition": 9,
+              "th": 14,
+              "attackLimit": 1,
+              "warAttacks": [],
+              "attackCount": 0,
+              "attacksComplete": false
+            },
+            {
+              "tag": "#P8VGJCLY",
+              "name": "dxrival",
+              "mapPosition": 4,
+              "th": 17,
+              "attackLimit": 1,
+              "warAttacks": [],
+              "attackCount": 0,
+              "attacksComplete": false
+            }
+          ]
+        },
+        "opp": {
+          "name": "GHOSTWARZ",
+          "tag": "#2PGYCYVCU",
+          "badge": "https://api-assets.clashofclans.com/badges/200/sbWAhuBWEf0zWV4seNlqMGOjzRWNMQuWQAULYcyL_Ak.png",
+          "stars": 0,
+          "destructionPercentage": 0,
+          "attacks": 0,
+          "members": [
+            {
+              "tag": "#2P902YL0",
+              "name": "FaisalSalafi",
+              "mapPosition": 16,
+              "th": 5
+            },
+            {
+              "tag": "#P8QLQQ0C2",
+              "name": "KimJongUn",
+              "mapPosition": 3,
+              "th": 19
+            },
+            {
+              "tag": "#G9JGCU00",
+              "name": "GLO GANG",
+              "mapPosition": 4,
+              "th": 15
+            },
+            {
+              "tag": "#P92P9JUY8",
+              "name": "WAVYBOII",
+              "mapPosition": 5,
+              "th": 16
+            },
+            {
+              "tag": "#UVJ09R2G",
+              "name": "ERMAC",
+              "mapPosition": 11,
+              "th": 12
+            },
+            {
+              "tag": "#LURULRQ9G",
+              "name": "GHOST",
+              "mapPosition": 12,
+              "th": 12
+            },
+            {
+              "tag": "#LL2L8VU0Y",
+              "name": "royal king",
+              "mapPosition": 17,
+              "th": 6
+            },
+            {
+              "tag": "#CPVG80LU",
+              "name": "♦️BigTasty♦️",
+              "mapPosition": 2,
+              "th": 16
+            },
+            {
+              "tag": "#Q0Y8URLQL",
+              "name": "ghost",
+              "mapPosition": 13,
+              "th": 10
+            },
+            {
+              "tag": "#8JQGPGGLG",
+              "name": "king Tharaca",
+              "mapPosition": 6,
+              "th": 15
+            },
+            {
+              "tag": "#LQ9002LUP",
+              "name": "ghost",
+              "mapPosition": 8,
+              "th": 14
+            },
+            {
+              "tag": "#PYCL2RYQ8",
+              "name": "GHOST",
+              "mapPosition": 1,
+              "th": 18
+            },
+            {
+              "tag": "#Q298VGCYG",
+              "name": "GHOST",
+              "mapPosition": 9,
+              "th": 13
+            },
+            {
+              "tag": "#LCGVQ922Q",
+              "name": "MUSTAFA A",
+              "mapPosition": 14,
+              "th": 10
+            },
+            {
+              "tag": "#202L880PV",
+              "name": "Gerome13",
+              "mapPosition": 7,
+              "th": 16
+            }
+          ]
+        }
       }
     ],
-    "roster": []
+    "roster": [
+      {
+        "tag": "#P22YG2PJU",
+        "name": "boxing noah",
+        "th": 18,
+        "stars": 0,
+        "pctSum": 0,
+        "atksDone": 0,
+        "atksAvail": 1,
+        "wars": 1,
+        "pending": [
+          {
+            "round": 1,
+            "opp": "{KALWE}KING",
+            "kind": "live"
+          }
+        ],
+        "attacks": [],
+        "avgPct": 0
+      },
+      {
+        "tag": "#LQC8UJCVP",
+        "name": "lakersfan06",
+        "th": 13,
+        "stars": 0,
+        "pctSum": 0,
+        "atksDone": 0,
+        "atksAvail": 1,
+        "wars": 1,
+        "pending": [
+          {
+            "round": 1,
+            "opp": "{KALWE}KING",
+            "kind": "live"
+          }
+        ],
+        "attacks": [],
+        "avgPct": 0
+      },
+      {
+        "tag": "#QUYPQCCJC",
+        "name": "Andrew the best",
+        "th": 9,
+        "stars": 0,
+        "pctSum": 0,
+        "atksDone": 0,
+        "atksAvail": 1,
+        "wars": 1,
+        "pending": [
+          {
+            "round": 1,
+            "opp": "{KALWE}KING",
+            "kind": "live"
+          }
+        ],
+        "attacks": [],
+        "avgPct": 0
+      },
+      {
+        "tag": "#R80PGRL0C",
+        "name": "NightHawk",
+        "th": 11,
+        "stars": 0,
+        "pctSum": 0,
+        "atksDone": 0,
+        "atksAvail": 1,
+        "wars": 1,
+        "pending": [
+          {
+            "round": 1,
+            "opp": "{KALWE}KING",
+            "kind": "live"
+          }
+        ],
+        "attacks": [],
+        "avgPct": 0
+      },
+      {
+        "tag": "#GL80JCCU2",
+        "name": "not real 315",
+        "th": 14,
+        "stars": 0,
+        "pctSum": 0,
+        "atksDone": 0,
+        "atksAvail": 1,
+        "wars": 1,
+        "pending": [
+          {
+            "round": 1,
+            "opp": "{KALWE}KING",
+            "kind": "live"
+          }
+        ],
+        "attacks": [],
+        "avgPct": 0
+      },
+      {
+        "tag": "#YU2JUR8LU",
+        "name": "WRAndrew",
+        "th": 16,
+        "stars": 0,
+        "pctSum": 0,
+        "atksDone": 0,
+        "atksAvail": 1,
+        "wars": 1,
+        "pending": [
+          {
+            "round": 1,
+            "opp": "{KALWE}KING",
+            "kind": "live"
+          }
+        ],
+        "attacks": [],
+        "avgPct": 0
+      },
+      {
+        "tag": "#QRQ2QLJJU",
+        "name": "gowe",
+        "th": 13,
+        "stars": 0,
+        "pctSum": 0,
+        "atksDone": 0,
+        "atksAvail": 1,
+        "wars": 1,
+        "pending": [
+          {
+            "round": 1,
+            "opp": "{KALWE}KING",
+            "kind": "live"
+          }
+        ],
+        "attacks": [],
+        "avgPct": 0
+      },
+      {
+        "tag": "#QP9QPJQGL",
+        "name": "Niihuu",
+        "th": 17,
+        "stars": 0,
+        "pctSum": 0,
+        "atksDone": 0,
+        "atksAvail": 1,
+        "wars": 1,
+        "pending": [
+          {
+            "round": 1,
+            "opp": "{KALWE}KING",
+            "kind": "live"
+          }
+        ],
+        "attacks": [],
+        "avgPct": 0
+      },
+      {
+        "tag": "#GUVC2U9Q",
+        "name": "Nastypu",
+        "th": 19,
+        "stars": 0,
+        "pctSum": 0,
+        "atksDone": 0,
+        "atksAvail": 1,
+        "wars": 1,
+        "pending": [
+          {
+            "round": 1,
+            "opp": "{KALWE}KING",
+            "kind": "live"
+          }
+        ],
+        "attacks": [],
+        "avgPct": 0
+      },
+      {
+        "tag": "#Q828YPY8J",
+        "name": "Albert",
+        "th": 14,
+        "stars": 0,
+        "pctSum": 0,
+        "atksDone": 0,
+        "atksAvail": 1,
+        "wars": 1,
+        "pending": [
+          {
+            "round": 1,
+            "opp": "{KALWE}KING",
+            "kind": "live"
+          }
+        ],
+        "attacks": [],
+        "avgPct": 0
+      },
+      {
+        "tag": "#GQ2YJQQ0J",
+        "name": "unstoppablepeka",
+        "th": 9,
+        "stars": 0,
+        "pctSum": 0,
+        "atksDone": 0,
+        "atksAvail": 1,
+        "wars": 1,
+        "pending": [
+          {
+            "round": 1,
+            "opp": "{KALWE}KING",
+            "kind": "live"
+          }
+        ],
+        "attacks": [],
+        "avgPct": 0
+      },
+      {
+        "tag": "#80GVR9CG",
+        "name": "tony",
+        "th": 15,
+        "stars": 0,
+        "pctSum": 0,
+        "atksDone": 0,
+        "atksAvail": 1,
+        "wars": 1,
+        "pending": [
+          {
+            "round": 1,
+            "opp": "{KALWE}KING",
+            "kind": "live"
+          }
+        ],
+        "attacks": [],
+        "avgPct": 0
+      },
+      {
+        "tag": "#Q9GCRU2PL",
+        "name": "hulk_smash",
+        "th": 17,
+        "stars": 0,
+        "pctSum": 0,
+        "atksDone": 0,
+        "atksAvail": 1,
+        "wars": 1,
+        "pending": [
+          {
+            "round": 1,
+            "opp": "{KALWE}KING",
+            "kind": "live"
+          }
+        ],
+        "attacks": [],
+        "avgPct": 0
+      },
+      {
+        "tag": "#Q8YV0JYUG",
+        "name": "Icy",
+        "th": 14,
+        "stars": 0,
+        "pctSum": 0,
+        "atksDone": 0,
+        "atksAvail": 1,
+        "wars": 1,
+        "pending": [
+          {
+            "round": 1,
+            "opp": "{KALWE}KING",
+            "kind": "live"
+          }
+        ],
+        "attacks": [],
+        "avgPct": 0
+      },
+      {
+        "tag": "#P8VGJCLY",
+        "name": "dxrival",
+        "th": 17,
+        "stars": 0,
+        "pctSum": 0,
+        "atksDone": 0,
+        "atksAvail": 1,
+        "wars": 1,
+        "pending": [
+          {
+            "round": 1,
+            "opp": "{KALWE}KING",
+            "kind": "live"
+          }
+        ],
+        "attacks": [],
+        "avgPct": 0
+      }
+    ]
   },
   "capital": {
     "participationAvailable": true,
