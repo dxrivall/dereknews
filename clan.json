@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-02T21:44:22Z",
-  "fetched_at": "2026-12-02T21:44:22.482Z",
+  "updated_at": "2026-12-02T23:39:26Z",
+  "fetched_at": "2026-12-02T23:39:26.384Z",
   "source": "clashboard.gg/clan/2JQVGQRC9",
   "clan": {
     "name": "WAR II",
@@ -506,9 +506,9 @@
           "name": "WAR II",
           "tag": "#2JQVGQRC9",
           "badge": "https://api-assets.clashofclans.com/badges/200/JQwgSULiPlCrIIhzSOzd8yd227E-KtZWh4Pmm2Antn8.png",
-          "stars": 0,
-          "destructionPercentage": 0,
-          "attacks": 0,
+          "stars": 2,
+          "destructionPercentage": 8,
+          "attacks": 2,
           "members": [
             {
               "tag": "#P22YG2PJU",
@@ -516,9 +516,14 @@
               "mapPosition": 2,
               "th": 18,
               "attackLimit": 1,
-              "warAttacks": [],
-              "attackCount": 0,
-              "attacksComplete": false
+              "warAttacks": [
+                {
+                  "stars": 1,
+                  "pct": 78
+                }
+              ],
+              "attackCount": 1,
+              "attacksComplete": true
             },
             {
               "tag": "#LQC8UJCVP",
@@ -566,9 +571,14 @@
               "mapPosition": 5,
               "th": 16,
               "attackLimit": 1,
-              "warAttacks": [],
-              "attackCount": 0,
-              "attacksComplete": false
+              "warAttacks": [
+                {
+                  "stars": 1,
+                  "pct": 42
+                }
+              ],
+              "attackCount": 1,
+              "attacksComplete": true
             },
             {
               "tag": "#QRQ2QLJJU",
@@ -1039,20 +1049,41 @@
         "tag": "#P22YG2PJU",
         "name": "boxing noah",
         "th": 18,
-        "stars": 0,
-        "pctSum": 0,
-        "atksDone": 0,
+        "stars": 1,
+        "pctSum": 78,
+        "atksDone": 1,
         "atksAvail": 1,
         "wars": 1,
-        "pending": [
+        "pending": [],
+        "attacks": [
           {
             "round": 1,
             "opp": "{KALWE}KING",
-            "kind": "live"
+            "stars": 1,
+            "pct": 78
           }
         ],
-        "attacks": [],
-        "avgPct": 0
+        "avgPct": 78
+      },
+      {
+        "tag": "#YU2JUR8LU",
+        "name": "WRAndrew",
+        "th": 16,
+        "stars": 1,
+        "pctSum": 42,
+        "atksDone": 1,
+        "atksAvail": 1,
+        "wars": 1,
+        "pending": [],
+        "attacks": [
+          {
+            "round": 1,
+            "opp": "{KALWE}KING",
+            "stars": 1,
+            "pct": 42
+          }
+        ],
+        "avgPct": 42
       },
       {
         "tag": "#LQC8UJCVP",
@@ -1115,25 +1146,6 @@
         "tag": "#GL80JCCU2",
         "name": "not real 315",
         "th": 14,
-        "stars": 0,
-        "pctSum": 0,
-        "atksDone": 0,
-        "atksAvail": 1,
-        "wars": 1,
-        "pending": [
-          {
-            "round": 1,
-            "opp": "{KALWE}KING",
-            "kind": "live"
-          }
-        ],
-        "attacks": [],
-        "avgPct": 0
-      },
-      {
-        "tag": "#YU2JUR8LU",
-        "name": "WRAndrew",
-        "th": 16,
         "stars": 0,
         "pctSum": 0,
         "atksDone": 0,
