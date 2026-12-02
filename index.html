@@ -748,6 +748,17 @@ img.nfeed-thumb[src=""],img.nfeed-thumb:not([src]){display:none}
 .hwg .ctr .as{font-size:11px;color:var(--soft);margin-top:3px;line-height:1.3}
 .live-pill{display:inline-block;background:#b42318;color:#fff;font-size:10px;font-weight:700;border-radius:999px;padding:2px 8px}
 .hw-status{font-size:14px;color:var(--soft);line-height:1.55;margin:6px 0}
+.dinner-widget{background:linear-gradient(160deg,#fff7e8,#ffffff);border:1px solid #d9c7a3;color:#1d2a30}
+.dinner-widget .hwidget-head{margin-bottom:8px}
+.dinner-date{margin-left:auto;background:#14532d;color:#fff;font-size:12px;font-weight:800;border-radius:999px;padding:6px 10px;white-space:nowrap}
+.dinner-title{font-size:26px;font-weight:900;line-height:1.1;color:#7a1710;margin:2px 0 12px}
+.dinner-img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:16px;border:1px solid #d9c7a3;box-shadow:0 8px 22px rgba(60,35,10,.16)}
+.dinner-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:16px;margin-top:14px}
+.dinner-grid h3{font-size:13px;text-transform:uppercase;letter-spacing:.05em;margin:0 0 8px;color:#14532d}
+.dinner-list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.dinner-list li{background:#fff;border:1px solid #e3d3ae;border-radius:999px;padding:7px 10px;font-size:14px;font-weight:700;line-height:1.2}
+.dinner-drinks li{background:#eef7f0;border-color:#b9d8c2;color:#14532d}
+@media(max-width:520px){.dinner-grid{grid-template-columns:1fr}.dinner-title{font-size:23px}}
 .coc-war-widget{background:linear-gradient(160deg,#123a2a,#0d141b);border:1px solid rgba(46,204,113,.45);color:#eef5f7}
 .coc-war-widget .hwidget-head h2{color:#fff}
 .coc-war-widget .hw-go{background:#2ecc71;color:#0d141b}
@@ -842,6 +853,34 @@ img.nfeed-thumb[src=""],img.nfeed-thumb:not([src]){display:none}
     <button type="button" class="wxd-fullbtn" data-go="weather">Full forecast →</button>
   </section>
   <script>(function(){var p=document.getElementById('homeLocBar'),pop=document.getElementById('homeLocPop');if(!p||!pop)return;function close(){pop.hidden=true;p.setAttribute('aria-expanded','false');}p.addEventListener('click',function(e){e.stopPropagation();if(pop.hidden){pop.hidden=false;p.setAttribute('aria-expanded','true');}else{close();}});p.addEventListener('keydown',function(e){e.stopPropagation();});pop.addEventListener('click',function(e){e.stopPropagation();});pop.addEventListener('keydown',function(e){e.stopPropagation();});document.addEventListener('click',function(){if(!pop.hidden)close();});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!pop.hidden)close();});})();</script>
+  <!-- Dinner widget (Derek, Dec 2, 2026): updated daily from what Derek
+       says is for dinner — image first, then the food list and drinks. -->
+  <section class="hwidget dinner-widget" id="homeDinnerWidget" aria-label="Tonight's dinner">
+    <div class="hwidget-head"><h2>🍽️ Tonight’s Dinner</h2><span class="dinner-date">Wed, Dec 2</span></div>
+    <div class="dinner-title">Appetizer Night</div>
+    <img class="dinner-img" src="images/dinner-appetizers-2026-12-02.jpg" alt="Appetizer dinner spread with jalapeño poppers, pizza rolls, chicken wing dip, chips, and pizza crunchers" loading="lazy" decoding="async">
+    <div class="dinner-grid">
+      <div>
+        <h3>On the table</h3>
+        <ul class="dinner-list">
+          <li>Jalapeño poppers</li>
+          <li>Pizza rolls</li>
+          <li>Chicken wing dip</li>
+          <li>Chips</li>
+          <li>Pizza crunchers</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Drinks</h3>
+        <ul class="dinner-list dinner-drinks">
+          <li>Cola</li>
+          <li>Lemonade</li>
+          <li>Iced tea</li>
+          <li>Water</li>
+        </ul>
+      </div>
+    </div>
+  </section>
   <!-- Clan War widget: the CoC tab's live war scoreboard, on Home
        (Derek, Nov 24, 2026) — matches #cocFeaturedWar; the CoC tab
        is deactivated, so this is where the live war lives now. -->
