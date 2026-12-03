@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-03T09:29:20Z",
-  "fetched_at": "2026-12-03T09:29:20.906Z",
+  "updated_at": "2026-12-03T11:57:40Z",
+  "fetched_at": "2026-12-03T11:57:40.433Z",
   "source": "clashboard.gg/clan/2JQVGQRC9",
   "clan": {
     "name": "WAR II",
@@ -486,17 +486,17 @@
     "season": "2026-12-01",
     "state": "inWar",
     "record": {
-      "wins": 0,
+      "wins": 1,
       "losses": 0,
       "ties": 0,
       "ongoing": 1,
-      "prep": 1
+      "prep": 0
     },
     "wars": [
       {
         "round": 1,
         "warTag": "#8JYLLY9J9",
-        "state": "inWar",
+        "state": "warEnded",
         "teamSize": 15,
         "attacksPerMember": 1,
         "preparationStartTime": "20261201T112112.000Z",
@@ -506,9 +506,9 @@
           "name": "WAR II",
           "tag": "#2JQVGQRC9",
           "badge": "https://api-assets.clashofclans.com/badges/200/JQwgSULiPlCrIIhzSOzd8yd227E-KtZWh4Pmm2Antn8.png",
-          "stars": 8,
-          "destructionPercentage": 21.333333333333332,
-          "attacks": 4,
+          "stars": 11,
+          "destructionPercentage": 28,
+          "attacks": 5,
           "members": [
             {
               "tag": "#P22YG2PJU",
@@ -676,9 +676,14 @@
               "mapPosition": 4,
               "th": 17,
               "attackLimit": 1,
-              "warAttacks": [],
-              "attackCount": 0,
-              "attacksComplete": false
+              "warAttacks": [
+                {
+                  "stars": 3,
+                  "pct": 100
+                }
+              ],
+              "attackCount": 1,
+              "attacksComplete": true
             }
           ]
         },
@@ -686,9 +691,9 @@
           "name": "{KALWE}KING",
           "tag": "#2PYL9828J",
           "badge": "https://api-assets.clashofclans.com/badges/200/y9kHCI2N74IQJ_fsFIDRxxzvPC06ug7SrPA_J9xVIsQ.png",
-          "stars": 0,
-          "destructionPercentage": 0,
-          "attacks": 0,
+          "stars": 9,
+          "destructionPercentage": 20,
+          "attacks": 3,
           "members": [
             {
               "tag": "#LV02VUYQ9",
@@ -786,7 +791,7 @@
       {
         "round": 2,
         "warTag": "#8JYQV8892",
-        "state": "preparation",
+        "state": "inWar",
         "teamSize": 15,
         "attacksPerMember": 1,
         "preparationStartTime": "20261202T113354.000Z",
@@ -796,9 +801,9 @@
           "name": "WAR II",
           "tag": "#2JQVGQRC9",
           "badge": "https://api-assets.clashofclans.com/badges/200/JQwgSULiPlCrIIhzSOzd8yd227E-KtZWh4Pmm2Antn8.png",
-          "stars": 0,
-          "destructionPercentage": 0,
-          "attacks": 0,
+          "stars": 3,
+          "destructionPercentage": 6.666666666666667,
+          "attacks": 1,
           "members": [
             {
               "tag": "#P22YG2PJU",
@@ -886,9 +891,14 @@
               "mapPosition": 1,
               "th": 19,
               "attackLimit": 1,
-              "warAttacks": [],
-              "attackCount": 0,
-              "attacksComplete": false
+              "warAttacks": [
+                {
+                  "stars": 3,
+                  "pct": 100
+                }
+              ],
+              "attackCount": 1,
+              "attacksComplete": true
             },
             {
               "tag": "#Q828YPY8J",
@@ -1056,15 +1066,47 @@
     ],
     "roster": [
       {
+        "tag": "#GUVC2U9Q",
+        "name": "Nastypu",
+        "th": 19,
+        "stars": 6,
+        "pctSum": 200,
+        "atksDone": 2,
+        "atksAvail": 2,
+        "wars": 2,
+        "pending": [],
+        "attacks": [
+          {
+            "round": 1,
+            "opp": "{KALWE}KING",
+            "stars": 3,
+            "pct": 100
+          },
+          {
+            "round": 2,
+            "opp": "GHOSTWARZ",
+            "stars": 3,
+            "pct": 100
+          }
+        ],
+        "avgPct": 100
+      },
+      {
         "tag": "#GL80JCCU2",
         "name": "not real 315",
         "th": 14,
         "stars": 3,
         "pctSum": 100,
         "atksDone": 1,
-        "atksAvail": 1,
-        "wars": 1,
-        "pending": [],
+        "atksAvail": 2,
+        "wars": 2,
+        "pending": [
+          {
+            "round": 2,
+            "opp": "GHOSTWARZ",
+            "kind": "live"
+          }
+        ],
         "attacks": [
           {
             "round": 1,
@@ -1076,15 +1118,21 @@
         "avgPct": 100
       },
       {
-        "tag": "#GUVC2U9Q",
-        "name": "Nastypu",
-        "th": 19,
+        "tag": "#P8VGJCLY",
+        "name": "dxrival",
+        "th": 17,
         "stars": 3,
         "pctSum": 100,
         "atksDone": 1,
-        "atksAvail": 1,
-        "wars": 1,
-        "pending": [],
+        "atksAvail": 2,
+        "wars": 2,
+        "pending": [
+          {
+            "round": 2,
+            "opp": "GHOSTWARZ",
+            "kind": "live"
+          }
+        ],
         "attacks": [
           {
             "round": 1,
@@ -1102,9 +1150,15 @@
         "stars": 1,
         "pctSum": 78,
         "atksDone": 1,
-        "atksAvail": 1,
-        "wars": 1,
-        "pending": [],
+        "atksAvail": 2,
+        "wars": 2,
+        "pending": [
+          {
+            "round": 2,
+            "opp": "GHOSTWARZ",
+            "kind": "live"
+          }
+        ],
         "attacks": [
           {
             "round": 1,
@@ -1122,9 +1176,15 @@
         "stars": 1,
         "pctSum": 42,
         "atksDone": 1,
-        "atksAvail": 1,
-        "wars": 1,
-        "pending": [],
+        "atksAvail": 2,
+        "wars": 2,
+        "pending": [
+          {
+            "round": 2,
+            "opp": "GHOSTWARZ",
+            "kind": "live"
+          }
+        ],
         "attacks": [
           {
             "round": 1,
@@ -1142,12 +1202,17 @@
         "stars": 0,
         "pctSum": 0,
         "atksDone": 0,
-        "atksAvail": 1,
-        "wars": 1,
+        "atksAvail": 2,
+        "wars": 2,
         "pending": [
           {
             "round": 1,
             "opp": "{KALWE}KING",
+            "kind": "missed"
+          },
+          {
+            "round": 2,
+            "opp": "GHOSTWARZ",
             "kind": "live"
           }
         ],
@@ -1161,12 +1226,17 @@
         "stars": 0,
         "pctSum": 0,
         "atksDone": 0,
-        "atksAvail": 1,
-        "wars": 1,
+        "atksAvail": 2,
+        "wars": 2,
         "pending": [
           {
             "round": 1,
             "opp": "{KALWE}KING",
+            "kind": "missed"
+          },
+          {
+            "round": 2,
+            "opp": "GHOSTWARZ",
             "kind": "live"
           }
         ],
@@ -1180,12 +1250,17 @@
         "stars": 0,
         "pctSum": 0,
         "atksDone": 0,
-        "atksAvail": 1,
-        "wars": 1,
+        "atksAvail": 2,
+        "wars": 2,
         "pending": [
           {
             "round": 1,
             "opp": "{KALWE}KING",
+            "kind": "missed"
+          },
+          {
+            "round": 2,
+            "opp": "GHOSTWARZ",
             "kind": "live"
           }
         ],
@@ -1199,12 +1274,17 @@
         "stars": 0,
         "pctSum": 0,
         "atksDone": 0,
-        "atksAvail": 1,
-        "wars": 1,
+        "atksAvail": 2,
+        "wars": 2,
         "pending": [
           {
             "round": 1,
             "opp": "{KALWE}KING",
+            "kind": "missed"
+          },
+          {
+            "round": 2,
+            "opp": "GHOSTWARZ",
             "kind": "live"
           }
         ],
@@ -1218,12 +1298,17 @@
         "stars": 0,
         "pctSum": 0,
         "atksDone": 0,
-        "atksAvail": 1,
-        "wars": 1,
+        "atksAvail": 2,
+        "wars": 2,
         "pending": [
           {
             "round": 1,
             "opp": "{KALWE}KING",
+            "kind": "missed"
+          },
+          {
+            "round": 2,
+            "opp": "GHOSTWARZ",
             "kind": "live"
           }
         ],
@@ -1237,12 +1322,17 @@
         "stars": 0,
         "pctSum": 0,
         "atksDone": 0,
-        "atksAvail": 1,
-        "wars": 1,
+        "atksAvail": 2,
+        "wars": 2,
         "pending": [
           {
             "round": 1,
             "opp": "{KALWE}KING",
+            "kind": "missed"
+          },
+          {
+            "round": 2,
+            "opp": "GHOSTWARZ",
             "kind": "live"
           }
         ],
@@ -1256,12 +1346,17 @@
         "stars": 0,
         "pctSum": 0,
         "atksDone": 0,
-        "atksAvail": 1,
-        "wars": 1,
+        "atksAvail": 2,
+        "wars": 2,
         "pending": [
           {
             "round": 1,
             "opp": "{KALWE}KING",
+            "kind": "missed"
+          },
+          {
+            "round": 2,
+            "opp": "GHOSTWARZ",
             "kind": "live"
           }
         ],
@@ -1275,12 +1370,17 @@
         "stars": 0,
         "pctSum": 0,
         "atksDone": 0,
-        "atksAvail": 1,
-        "wars": 1,
+        "atksAvail": 2,
+        "wars": 2,
         "pending": [
           {
             "round": 1,
             "opp": "{KALWE}KING",
+            "kind": "missed"
+          },
+          {
+            "round": 2,
+            "opp": "GHOSTWARZ",
             "kind": "live"
           }
         ],
@@ -1294,12 +1394,17 @@
         "stars": 0,
         "pctSum": 0,
         "atksDone": 0,
-        "atksAvail": 1,
-        "wars": 1,
+        "atksAvail": 2,
+        "wars": 2,
         "pending": [
           {
             "round": 1,
             "opp": "{KALWE}KING",
+            "kind": "missed"
+          },
+          {
+            "round": 2,
+            "opp": "GHOSTWARZ",
             "kind": "live"
           }
         ],
@@ -1313,31 +1418,17 @@
         "stars": 0,
         "pctSum": 0,
         "atksDone": 0,
-        "atksAvail": 1,
-        "wars": 1,
+        "atksAvail": 2,
+        "wars": 2,
         "pending": [
           {
             "round": 1,
             "opp": "{KALWE}KING",
-            "kind": "live"
-          }
-        ],
-        "attacks": [],
-        "avgPct": 0
-      },
-      {
-        "tag": "#P8VGJCLY",
-        "name": "dxrival",
-        "th": 17,
-        "stars": 0,
-        "pctSum": 0,
-        "atksDone": 0,
-        "atksAvail": 1,
-        "wars": 1,
-        "pending": [
+            "kind": "missed"
+          },
           {
-            "round": 1,
-            "opp": "{KALWE}KING",
+            "round": 2,
+            "opp": "GHOSTWARZ",
             "kind": "live"
           }
         ],
