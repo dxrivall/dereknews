@@ -3501,10 +3501,23 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
       if(st&&r){var sk=r.streak||{};st.textContent='Record '+r.wins+'W-'+r.losses+'L · '+(sk.kind==='win'?'Win streak: '+sk.count:(sk.kind==='lose'?'Losing streak: '+sk.count:'No current streak'));}
       var cw=document.getElementById('cocCurrentWar'),ws=document.getElementById('cocWarStatsCurrent');
       var war=d.currentWar,txt='No war in progress right now.';
+      /* War League wars do not populate currentWar — Clashboard puts
+         them under cwl.wars with decl/opp sides. Normalize the live
+         CWL war (inWar first, then preparation) into the same shape
+         as a regular war so Home + CoC widgets update during CWL. */
+      if(!(war&&war.clan&&war.opponent&&(war.state==='preparation'||war.state==='inWar'))&&d.cwl&&d.cwl.wars){
+        var cwlWars=d.cwl.wars.filter(function(x){return x&&x.decl&&x.opp&&(x.state==='inWar'||x.state==='preparation');});
+        var cwlWar=cwlWars.filter(function(x){return x.state==='inWar';})[0]||cwlWars[0];
+        if(cwlWar){
+          war={state:cwlWar.state,teamSize:cwlWar.teamSize||15,attacksPerMember:cwlWar.attacksPerMember||1,
+            preparationStartTime:cwlWar.preparationStartTime,startTime:cwlWar.startTime,endTime:cwlWar.endTime,
+            clan:cwlWar.decl,opponent:cwlWar.opp,isCwl:true,warTag:cwlWar.warTag,round:cwlWar.round};
+        }
+      }
       if(war&&war.clan&&war.opponent){
         var end=war.battleEndTime||war.endTime||'';
         var tl=end?left(parseWarTime(end)-Date.now()):'';
-        txt='WAR IN PROGRESS vs '+war.opponent.name+' — '+war.clan.stars+'\u2605 vs '+war.opponent.stars+'\u2605'+(war.clan.destructionPercentage!=null?' ('+war.clan.destructionPercentage+'% vs '+war.opponent.destructionPercentage+'%)':'')+(tl?' \u00b7 '+tl:'');
+        txt=(war.isCwl?'WAR LEAGUE IN PROGRESS vs ':'WAR IN PROGRESS vs ')+war.opponent.name+' — '+war.clan.stars+'\u2605 vs '+war.opponent.stars+'\u2605'+(war.clan.destructionPercentage!=null?' ('+war.clan.destructionPercentage+'% vs '+war.opponent.destructionPercentage+'%)':'')+(tl?' \u00b7 '+tl:'');
       }else if(war&&war.state){txt='War '+war.state+'.';}
       if(cw)cw.textContent=txt;
       if(ws)ws.textContent=txt;
@@ -3608,7 +3621,7 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
          never a guaranteed date. Hidden while a war is live. */
       (function(){
         var nw=document.getElementById('homeNextWar');if(!nw)return;
-        var w2=d.currentWar;
+        var w2=war; /* normalized above: includes live CWL wars */
         if(w2&&w2.clan&&w2.opponent&&(w2.state==='preparation'||w2.state==='inWar')){nw.hidden=true;return;}
         nw.hidden=false;
         var now=Date.now();
