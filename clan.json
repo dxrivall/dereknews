@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-03T04:17:50Z",
-  "fetched_at": "2026-12-03T04:17:50.548Z",
+  "updated_at": "2026-12-03T06:50:23Z",
+  "fetched_at": "2026-12-03T06:50:22.997Z",
   "source": "clashboard.gg/clan/2JQVGQRC9",
   "clan": {
     "name": "WAR II",
@@ -506,9 +506,9 @@
           "name": "WAR II",
           "tag": "#2JQVGQRC9",
           "badge": "https://api-assets.clashofclans.com/badges/200/JQwgSULiPlCrIIhzSOzd8yd227E-KtZWh4Pmm2Antn8.png",
-          "stars": 5,
-          "destructionPercentage": 14.666666666666666,
-          "attacks": 3,
+          "stars": 8,
+          "destructionPercentage": 21.333333333333332,
+          "attacks": 4,
           "members": [
             {
               "tag": "#P22YG2PJU",
@@ -611,9 +611,14 @@
               "mapPosition": 1,
               "th": 19,
               "attackLimit": 1,
-              "warAttacks": [],
-              "attackCount": 0,
-              "attacksComplete": false
+              "warAttacks": [
+                {
+                  "stars": 3,
+                  "pct": 100
+                }
+              ],
+              "attackCount": 1,
+              "attacksComplete": true
             },
             {
               "tag": "#Q828YPY8J",
@@ -1071,6 +1076,26 @@
         "avgPct": 100
       },
       {
+        "tag": "#GUVC2U9Q",
+        "name": "Nastypu",
+        "th": 19,
+        "stars": 3,
+        "pctSum": 100,
+        "atksDone": 1,
+        "atksAvail": 1,
+        "wars": 1,
+        "pending": [],
+        "attacks": [
+          {
+            "round": 1,
+            "opp": "{KALWE}KING",
+            "stars": 3,
+            "pct": 100
+          }
+        ],
+        "avgPct": 100
+      },
+      {
         "tag": "#P22YG2PJU",
         "name": "boxing noah",
         "th": 18,
@@ -1190,25 +1215,6 @@
         "tag": "#QP9QPJQGL",
         "name": "Niihuu",
         "th": 17,
-        "stars": 0,
-        "pctSum": 0,
-        "atksDone": 0,
-        "atksAvail": 1,
-        "wars": 1,
-        "pending": [
-          {
-            "round": 1,
-            "opp": "{KALWE}KING",
-            "kind": "live"
-          }
-        ],
-        "attacks": [],
-        "avgPct": 0
-      },
-      {
-        "tag": "#GUVC2U9Q",
-        "name": "Nastypu",
-        "th": 19,
         "stars": 0,
         "pctSum": 0,
         "atksDone": 0,
