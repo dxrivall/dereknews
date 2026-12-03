@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-02T23:39:26Z",
-  "fetched_at": "2026-12-02T23:39:26.384Z",
+  "updated_at": "2026-12-03T01:38:49Z",
+  "fetched_at": "2026-12-03T01:38:48.979Z",
   "source": "clashboard.gg/clan/2JQVGQRC9",
   "clan": {
     "name": "WAR II",
@@ -104,7 +104,7 @@
         "role": "coLeader",
         "th": 14,
         "expLevel": 135,
-        "trophies": 0,
+        "trophies": 28,
         "league": "Unranked",
         "leagueTier": "Valkyrie League 15",
         "donations": 0,
@@ -506,9 +506,9 @@
           "name": "WAR II",
           "tag": "#2JQVGQRC9",
           "badge": "https://api-assets.clashofclans.com/badges/200/JQwgSULiPlCrIIhzSOzd8yd227E-KtZWh4Pmm2Antn8.png",
-          "stars": 2,
-          "destructionPercentage": 8,
-          "attacks": 2,
+          "stars": 5,
+          "destructionPercentage": 14.666666666666666,
+          "attacks": 3,
           "members": [
             {
               "tag": "#P22YG2PJU",
@@ -561,9 +561,14 @@
               "mapPosition": 8,
               "th": 14,
               "attackLimit": 1,
-              "warAttacks": [],
-              "attackCount": 0,
-              "attacksComplete": false
+              "warAttacks": [
+                {
+                  "stars": 3,
+                  "pct": 100
+                }
+              ],
+              "attackCount": 1,
+              "attacksComplete": true
             },
             {
               "tag": "#YU2JUR8LU",
@@ -1046,6 +1051,26 @@
     ],
     "roster": [
       {
+        "tag": "#GL80JCCU2",
+        "name": "not real 315",
+        "th": 14,
+        "stars": 3,
+        "pctSum": 100,
+        "atksDone": 1,
+        "atksAvail": 1,
+        "wars": 1,
+        "pending": [],
+        "attacks": [
+          {
+            "round": 1,
+            "opp": "{KALWE}KING",
+            "stars": 3,
+            "pct": 100
+          }
+        ],
+        "avgPct": 100
+      },
+      {
         "tag": "#P22YG2PJU",
         "name": "boxing noah",
         "th": 18,
@@ -1127,25 +1152,6 @@
         "tag": "#R80PGRL0C",
         "name": "NightHawk",
         "th": 11,
-        "stars": 0,
-        "pctSum": 0,
-        "atksDone": 0,
-        "atksAvail": 1,
-        "wars": 1,
-        "pending": [
-          {
-            "round": 1,
-            "opp": "{KALWE}KING",
-            "kind": "live"
-          }
-        ],
-        "attacks": [],
-        "avgPct": 0
-      },
-      {
-        "tag": "#GL80JCCU2",
-        "name": "not real 315",
-        "th": 14,
         "stars": 0,
         "pctSum": 0,
         "atksDone": 0,
