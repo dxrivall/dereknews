@@ -1,48 +1,60 @@
 {
- "updated_at": "2026-12-04T17:41:38.983484+00:00",
+ "updated_at": "2026-12-04T18:39:54.789013+00:00",
  "source": "PowerOutage (poweroutage.com), fetched server-side",
  "state": {
-  "tracked": 8378568,
-  "out": 538,
-  "pct": 0.01,
-  "source_updated": "2026-12-04T17:34:47+00:00",
+  "tracked": 8378569,
+  "out": 2409,
+  "pct": 0.03,
+  "source_updated": "2026-12-04T18:35:09+00:00",
   "name": "New York",
   "utilities": [
    {
     "name": "National Grid",
     "tracked": 1701074,
-    "out": 175,
-    "pct": 0.01
-   },
-   {
-    "name": "New York State Electric & Gas",
-    "tracked": 919460,
-    "out": 161,
-    "pct": 0.02
-   },
-   {
-    "name": "Central Hudson Gas & Electric Corp",
-    "tracked": 315613,
-    "out": 79,
-    "pct": 0.03
-   },
-   {
-    "name": "PSEG Long Island",
-    "tracked": 1159719,
-    "out": 71,
-    "pct": 0.01
+    "out": 1577,
+    "pct": 0.09
    },
    {
     "name": "Con Edison",
     "tracked": 3626606,
-    "out": 50,
+    "out": 587,
+    "pct": 0.02
+   },
+   {
+    "name": "New York State Electric & Gas",
+    "tracked": 919460,
+    "out": 145,
+    "pct": 0.02
+   },
+   {
+    "name": "PSEG Long Island",
+    "tracked": 1159719,
+    "out": 52,
+    "pct": 0.0
+   },
+   {
+    "name": "Central Hudson Gas & Electric Corp",
+    "tracked": 315613,
+    "out": 43,
+    "pct": 0.01
+   },
+   {
+    "name": "Rochester Gas & Electric Corp",
+    "tracked": 392346,
+    "out": 3,
     "pct": 0.0
    },
    {
     "name": "Orange & Rockland Utilities Inc",
     "tracked": 242447,
-    "out": 2,
+    "out": 1,
     "pct": 0.0
+   },
+   {
+    "name": "Steuben Rural Electric Coop",
+    "tracked": 6705,
+    "out": 1,
+    "pct": 0.01
    },
    {
     "name": "Delaware County Electric Coop",
@@ -63,18 +75,6 @@
     "pct": 0.0
    },
    {
-    "name": "Rochester Gas & Electric Corp",
-    "tracked": 392346,
-    "out": 0,
-    "pct": 0.0
-   },
-   {
-    "name": "Steuben Rural Electric Coop",
-    "tracked": 6704,
-    "out": 0,
-    "pct": 0.0
-   },
-   {
     "name": "Sussex REC",
     "tracked": 202,
     "out": 0,
@@ -90,15 +90,15 @@
  },
  "county": {
   "tracked": 213112,
-  "out": 9,
-  "source_updated": "2026-12-04T17:34:45+00:00",
+  "out": 1,
+  "source_updated": "2026-12-04T18:35:07+00:00",
   "pct": 0.0,
   "name": "Onondaga County",
   "utilities": [
    {
     "name": "National Grid",
     "tracked": 204957,
-    "out": 9,
+    "out": 1,
     "pct": 0.0
    },
    {
