@@ -1,48 +1,54 @@
 {
- "updated_at": "2026-12-04T13:58:22.194718+00:00",
+ "updated_at": "2026-12-04T14:56:17.264613+00:00",
  "source": "PowerOutage (poweroutage.com), fetched server-side",
  "state": {
   "tracked": 8378568,
-  "out": 480,
+  "out": 474,
   "pct": 0.01,
-  "source_updated": "2026-12-04T13:54:32+00:00",
+  "source_updated": "2026-12-04T14:44:28+00:00",
   "name": "New York",
   "utilities": [
    {
-    "name": "Con Edison",
-    "tracked": 3626606,
-    "out": 193,
-    "pct": 0.01
-   },
-   {
     "name": "Central Hudson Gas & Electric Corp",
     "tracked": 315613,
-    "out": 190,
-    "pct": 0.06
+    "out": 158,
+    "pct": 0.05
    },
    {
     "name": "National Grid",
     "tracked": 1701074,
-    "out": 51,
-    "pct": 0.0
-   },
-   {
-    "name": "New York State Electric & Gas",
-    "tracked": 919460,
-    "out": 22,
-    "pct": 0.0
+    "out": 144,
+    "pct": 0.01
    },
    {
     "name": "PSEG Long Island",
     "tracked": 1159719,
-    "out": 14,
+    "out": 66,
+    "pct": 0.01
+   },
+   {
+    "name": "New York State Electric & Gas",
+    "tracked": 919460,
+    "out": 40,
+    "pct": 0.0
+   },
+   {
+    "name": "Con Edison",
+    "tracked": 3626606,
+    "out": 38,
     "pct": 0.0
    },
    {
     "name": "Rochester Gas & Electric Corp",
     "tracked": 392346,
-    "out": 8,
+    "out": 17,
     "pct": 0.0
+   },
+   {
+    "name": "Steuben Rural Electric Coop",
+    "tracked": 6704,
+    "out": 9,
+    "pct": 0.13
    },
    {
     "name": "Orange & Rockland Utilities Inc",
@@ -69,12 +75,6 @@
     "pct": 0.0
    },
    {
-    "name": "Steuben Rural Electric Coop",
-    "tracked": 6704,
-    "out": 0,
-    "pct": 0.0
-   },
-   {
     "name": "Sussex REC",
     "tracked": 202,
     "out": 0,
@@ -90,16 +90,16 @@
  },
  "county": {
   "tracked": 213112,
-  "out": 0,
-  "source_updated": "2026-12-04T13:54:31+00:00",
-  "pct": 0.0,
+  "out": 25,
+  "source_updated": "2026-12-04T14:44:27+00:00",
+  "pct": 0.01,
   "name": "Onondaga County",
   "utilities": [
    {
     "name": "National Grid",
     "tracked": 204957,
-    "out": 0,
-    "pct": 0.0
+    "out": 25,
+    "pct": 0.01
    },
    {
     "name": "New York State Electric & Gas",
