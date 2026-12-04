@@ -1733,7 +1733,7 @@ body.on-weather #view-weather .wx-outlook,body.on-weather #view-weather .wx-cond
 #view-news .cy-map:active{opacity:.7}
 </style>
   <div class="nhero"><div class="garland" aria-hidden="true"><svg viewBox="0 0 600 78" role="presentation" focusable="false"><path d="M12 12 Q300 74 588 12" fill="none" stroke="#123b24" stroke-width="11" stroke-linecap="round"/><path d="M12 9 Q300 71 588 9" fill="none" stroke="#1c5a35" stroke-width="6" stroke-linecap="round" opacity=".9"/><use href="#ptn" transform="translate(12 10)"/><use href="#ptn" transform="translate(70 21)"/><use href="#ptn" transform="translate(128 29)"/><use href="#ptn" transform="translate(186 35)"/><use href="#ptn" transform="translate(244 39)"/><use href="#ptn" transform="translate(300 40)"/><use href="#ptn" transform="translate(356 39)"/><use href="#ptn" transform="translate(414 35)"/><use href="#ptn" transform="translate(472 29)"/><use href="#ptn" transform="translate(530 21)"/><use href="#ptn" transform="translate(588 10)"/><use href="#ornn" transform="translate(180 33)"/><use href="#ornn" transform="translate(420 33)"/><use href="#brn" transform="translate(100 25)"/><use href="#brn" transform="translate(300 40)"/><use href="#brn" transform="translate(500 22)"/><use href="#ltn" class="tw" transform="translate(50 15)"/><use href="#ltn" class="tw d1" transform="translate(240 38)"/><use href="#ltn" class="tw d2" transform="translate(460 28)"/></svg></div><h1>📰 <span class="nred">News</span></h1><div class="nrule" aria-hidden="true"></div></div>
-  <section class="ncard" id="breakingSection" aria-label="Breaking news">
+  <section class="ncard" id="breakingSection" aria-label="Breaking news" hidden>
     <span class="nkick">News · Breaking</span><h2>🚨 Breaking News</h2>
     <div id="breakingSectionBody"><p class="lstatus">Checking for breaking news…</p></div>
   </section>
@@ -1789,16 +1789,15 @@ body.on-weather #view-weather .wx-outlook,body.on-weather #view-weather .wx-cond
   })();
   </script>
   <section class="ncard" id="newsFeedCard" aria-label="News feed">
-    <span class="nkick">News · Feed</span><h2 id="newsFeedTitle">Top Stories</h2>
+    <span class="nkick">News · Feed</span><h2 id="newsFeedTitle">Top News</h2>
     <div class="nfeed-chips" role="tablist" aria-label="News sections">
-      <button type="button" class="nchip is-active" data-nfeed="top" role="tab" aria-selected="true">Top Stories</button>
-      <button type="button" class="nchip" data-nfeed="local" role="tab" aria-selected="false">Local</button>
-      <button type="button" class="nchip" data-nfeed="nationwide" role="tab" aria-selected="false">Nationwide</button>
-      <button type="button" class="nchip" data-nfeed="global" role="tab" aria-selected="false">Global</button>
+      <button type="button" class="nchip is-active" data-nfeed="topnews" role="tab" aria-selected="true">Top News</button>
+      <button type="button" class="nchip" data-nfeed="espn" role="tab" aria-selected="false">ESPN</button>
+      <button type="button" class="nchip" data-nfeed="cny" role="tab" aria-selected="false">CNY Central</button>
     </div>
     <div class="nfeed-refresh-row"><button type="button" class="nfeed-refresh" id="newsFeedRefresh" aria-label="Refresh feed">↻</button></div>
-    <p class="nnote nfeed-note" id="newsFeedNote">Straight news only — AP, Reuters &amp; wires. No opinion and no partisan quote pieces.</p>
-    <p class="lstatus" id="newsFeedStatus">Loading top stories…</p>
+    <p class="nnote nfeed-note" id="newsFeedNote">Top News from Google News. Articles from ESPN and CNY Central only — breaking news from any source when it happens.</p>
+    <p class="lstatus" id="newsFeedStatus">Loading top news…</p>
     <div class="nfeed" id="newsFeedList"></div>
     <button type="button" class="nfeed-more" id="newsFeedMore" hidden>Show more</button>
     <p class="nfeed-updated" id="newsFeedUpdated"></p>
@@ -8314,11 +8313,58 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
     var age=Date.now()-ts;
     return age>=-60*60*1000&&age<=NEWS_MAX_AGE_MS;
   }
-  function rssItems(query){
-    var feed='https://news.google.com/rss/search?q='+encodeURIComponent(query)+'&hl=en-US&gl=US&ceid=US:en';
+  function rssFeed(feed){
     return fetchJSON('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(feed)).then(function(d){
       if(!d||d.status!=='ok')throw new Error('rss');
       return d.items||[];
+    });
+  }
+  function rssItems(query){
+    return rssFeed('https://news.google.com/rss/search?q='+encodeURIComponent(query)+'&hl=en-US&gl=US&ceid=US:en');
+  }
+  /* News sources (Derek, Dec 4, 2026): regular articles come ONLY
+     from ESPN and CNY Central. Top News is Google News' top
+     stories. Breaking news (breaking.json, above) may come from
+     any verified source and only appears when something is
+     actually breaking. CNY Central publishes no public RSS feed
+     (checked Dec 4: no feed link on cnycentral.com), so its
+     articles are pulled through Google News search restricted to
+     cnycentral.com and filtered to CNY Central/WSTM/WTVH items
+     only — links still open the real CNY Central articles. */
+  var CNY_OK=/cny\s?central|\bwstm\b|\bwtvh\b/i;
+  function cnyKeep(sp,it){
+    var src=String(sp.source||''),link=String((it&&it.link)||'');
+    if(/cnycentral\.com/i.test(link))return true;
+    return CNY_OK.test(src);
+  }
+  function collectItems(items,keep,cap,srcLabel){
+    var all=(items||[]).slice().sort(function(a,b){return (new Date(b.pubDate).getTime()||0)-(new Date(a.pubDate).getTime()||0);});
+    var seen={},out=[];
+    all.forEach(function(it){
+      if(out.length>=cap)return;
+      var sp=splitTitle(it.title);
+      if(!sp.title||seen[sp.title])return;
+      if(!isFresh(it.pubDate))return;
+      if(!okStory(sp.title,it.description))return;
+      if(keep&&!keep(sp,it))return;
+      if(!it.link)return;
+      seen[sp.title]=1;
+      out.push({title:sp.title,source:srcLabel||sp.source,when:ago(it.pubDate),ts:new Date(it.pubDate).getTime()||0,link:it.link,thumb:thumbOf(it)});
+    });
+    return out;
+  }
+  function fetchTopNews(){
+    return rssFeed('https://news.google.com/rss?hl=en-US&gl=US&ceid=US:en').then(function(items){
+      return collectItems(items,null,15,null);
+    });
+  }
+  function fetchCny(){
+    var queries=['site:cnycentral.com','Syracuse site:cnycentral.com'];
+    return Promise.all(queries.map(function(q){return rssItems(q).catch(function(){return null;});})).then(function(lists){
+      if(lists.every(function(x){return !x;}))throw new Error('rss');
+      var all=[];
+      lists.forEach(function(items){(items||[]).forEach(function(it){all.push(it);});});
+      return collectItems(all,cnyKeep,12,'CNY Central');
     });
   }
   function splitTitle(t){
@@ -8452,13 +8498,12 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
     return fetchNewsFile().then(function(s){return newsItems(s[key]);}).catch(function(){return fallback();});
   }
   var SECTIONS={
-    top:{label:'Top Stories',note:true,empty:'No straight-news stories right now.',err:'Couldn\u2019t load top stories right now.',load:'Loading top stories\u2026',fetch:function(){return newsSection('top',function(){return rssCollect(NAT_Q.concat(GLOB_Q),polKeep,15);});}},
-    local:{label:'Local',note:false,empty:'No local stories right now.',err:'Couldn\u2019t load local news right now.',load:'Loading local news\u2026',fetch:function(){return newsSection('local',function(){return rssCollect(LOCAL_Q,localKeep,10);});}},
-    nationwide:{label:'Nationwide',note:true,empty:'No straight-news nationwide stories right now.',err:'Couldn\u2019t load nationwide headlines right now.',load:'Loading nationwide headlines\u2026',fetch:function(){return newsSection('nationwide',function(){return rssCollect(NAT_Q,polKeep,10);});}},
-    global:{label:'Global',note:true,empty:'No straight-news global stories right now.',err:'Couldn\u2019t load global headlines right now.',load:'Loading global headlines\u2026',fetch:function(){return newsSection('global',function(){return rssCollect(GLOB_Q,polKeep,10);});}},
+    topnews:{label:'Top News',note:true,empty:'No top news right now.',err:'Couldn\u2019t load top news right now.',load:'Loading top news\u2026',fetch:function(){return fetchTopNews();}},
+    espn:{label:'ESPN',note:true,empty:'No ESPN stories right now.',err:'Couldn\u2019t load ESPN right now.',load:'Loading ESPN\u2026',fetch:function(){return fetchSports();}},
+    cny:{label:'CNY Central',note:true,empty:'No CNY Central stories right now.',err:'Couldn\u2019t load CNY Central right now.',load:'Loading CNY Central\u2026',fetch:function(){return fetchCny();}},
   };
   var REFRESH_MS=240000;
-  var cache={},inFlight={},active='top',expanded=false,prefetched=false;
+  var cache={},inFlight={},active='topnews',expanded=false,prefetched=false;
   var listEl=document.getElementById('newsFeedList');
   var statusEl=document.getElementById('newsFeedStatus');
   var titleEl=document.getElementById('newsFeedTitle');
@@ -8561,7 +8606,7 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
        (window.__dnNewsSig) has every section's headlines, mirroring
        what the old grid loaded on page load. Staggered a few
        seconds apart; per-tick refreshes never do this. */
-    ['local','nationwide','global'].forEach(function(k,i){
+    ['espn','cny'].forEach(function(k,i){
       setTimeout(function(){if(!cache[k])fetchSection(k);},3000*(i+1));
     });
   }
@@ -8571,13 +8616,13 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
       cache[key]={items:items,fetchedAt:Date.now(),error:false};
       delete inFlight[key];
       if(active===key)renderFeed();
-      if(key==='top')schedulePrefetch();
+      if(key==='topnews')schedulePrefetch();
     }).catch(function(){
       var prev=cache[key];
       cache[key]={items:prev?prev.items:null,fetchedAt:prev?prev.fetchedAt:Date.now(),error:true};
       delete inFlight[key];
       if(active===key)renderFeed();
-      if(key==='top')schedulePrefetch();
+      if(key==='topnews')schedulePrefetch();
     });
     inFlight[key]=p;
     return p;
@@ -8618,7 +8663,7 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
   /* News red dot: signature from the CACHED sections — first 3
      titles each of local, nationwide, global. */
   window.__dnNewsSig=function(){
-    var order=['local','nationwide','global'],out=[];
+    var order=['topnews','espn','cny'],out=[];
     order.forEach(function(k){
       var c=cache[k];
       if(c&&c.items)c.items.slice(0,3).forEach(function(a){if(a&&a.title)out.push(a.title);});
@@ -8629,14 +8674,14 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
      or the tab opening, so they don't compete with first
      paint. Opening the tab starts them immediately. */
   var __newsStarted=false,__newsWatch=null;
-  function __startnews(){if(__newsStarted)return;__newsStarted=true;if(__newsWatch){clearInterval(__newsWatch);__newsWatch=null;}selectSection('top');}
+  function __startnews(){if(__newsStarted)return;__newsStarted=true;if(__newsWatch){clearInterval(__newsWatch);__newsWatch=null;}selectSection('topnews');}
   function __chknews(){var v=document.getElementById('view-news');if(v&&v.classList.contains('pg-on'))__startnews();}
   __newsWatch=setInterval(__chknews,200);__chknews();
   if(window.requestIdleCallback)requestIdleCallback(__startnews,{timeout:1500});else setTimeout(__startnews,1500);
   /* Auto-refresh: every 4 minutes, the ACTIVE section — plus one
      background section in rotation, so a section you haven't tapped
      (like Local) still stays fresh instead of freezing at page load. */
-  var bgOrder=['local','nationwide','global','top'],bgIdx=0;
+  var bgOrder=['espn','cny','topnews'],bgIdx=0;
   setInterval(function(){
     fetchSection(active);
     var k=bgOrder[bgIdx%bgOrder.length];bgIdx++;
@@ -9424,6 +9469,8 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
     if(expIt&&!(window.__dnManualBreaking&&window.__dnManualBreaking.id===expIt.id))parts.push(autoItemHTML(d,true));
     var secEl=document.getElementById('breakingSection');if(secEl)secEl.classList.toggle('is-expired',!!expIt&&!it);
     var man=manualItemHTML();if(man)parts.push(man);
+    var secEl2=document.getElementById('breakingSection');
+    if(secEl2)secEl2.hidden=!parts.length;
     if(parts.length){secBody.innerHTML=parts.join('<hr style="border:0;border-top:1px solid var(--border);margin:14px 0">');
       secBody.querySelectorAll('.brk-toggle').forEach(function(btn){
         var more=btn.previousElementSibling;
@@ -9436,7 +9483,7 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
         });
       });
       return;}
-    secBody.innerHTML='<p class="brk-calm">✅ Nothing breaking right now — and that&rsquo;s good news. When something big happens, the verified facts will show up here right away.</p>';
+    secBody.innerHTML='';
   }
 
   /* ---------- Automatic takeover from breaking.json ---------- */
