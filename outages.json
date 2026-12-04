@@ -1,53 +1,53 @@
 {
- "updated_at": "2026-12-04T19:45:57.330769+00:00",
+ "updated_at": "2026-12-04T20:31:28.274499+00:00",
  "source": "PowerOutage (poweroutage.com), fetched server-side",
  "state": {
   "tracked": 8378569,
-  "out": 1429,
-  "pct": 0.02,
-  "source_updated": "2026-12-04T19:34:31+00:00",
+  "out": 701,
+  "pct": 0.01,
+  "source_updated": "2026-12-04T20:24:23+00:00",
   "name": "New York",
   "utilities": [
    {
-    "name": "National Grid",
-    "tracked": 1701074,
-    "out": 772,
-    "pct": 0.05
-   },
-   {
     "name": "Con Edison",
     "tracked": 3626606,
-    "out": 522,
+    "out": 491,
     "pct": 0.01
    },
    {
     "name": "PSEG Long Island",
     "tracked": 1159719,
-    "out": 69,
+    "out": 142,
     "pct": 0.01
    },
    {
     "name": "Central Hudson Gas & Electric Corp",
     "tracked": 315613,
-    "out": 41,
+    "out": 36,
     "pct": 0.01
    },
    {
-    "name": "New York State Electric & Gas",
-    "tracked": 919460,
-    "out": 14,
+    "name": "National Grid",
+    "tracked": 1701074,
+    "out": 19,
     "pct": 0.0
    },
    {
     "name": "Steuben Rural Electric Coop",
     "tracked": 6705,
-    "out": 9,
-    "pct": 0.13
+    "out": 10,
+    "pct": 0.15
    },
    {
     "name": "Orange & Rockland Utilities Inc",
     "tracked": 242447,
     "out": 2,
+    "pct": 0.0
+   },
+   {
+    "name": "New York State Electric & Gas",
+    "tracked": 919460,
+    "out": 1,
     "pct": 0.0
    },
    {
@@ -90,16 +90,16 @@
  },
  "county": {
   "tracked": 213112,
-  "out": 0,
-  "source_updated": "2026-12-04T19:34:30+00:00",
-  "pct": 0.0,
+  "out": 13,
+  "source_updated": "2026-12-04T20:24:22+00:00",
+  "pct": 0.01,
   "name": "Onondaga County",
   "utilities": [
    {
     "name": "National Grid",
     "tracked": 204957,
-    "out": 0,
-    "pct": 0.0
+    "out": 13,
+    "pct": 0.01
    },
    {
     "name": "New York State Electric & Gas",
