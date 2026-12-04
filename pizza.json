@@ -1,24 +1,26 @@
 {
- "updated_at": "2026-12-04T00:11:04.912102+00:00",
+ "updated_at": "2026-12-04T03:53:10.056303+00:00",
  "level": 5,
  "label": "Normal Activity",
- "as_of": "Dec 4, 2026, 12:06 AM UTC",
+ "as_of": "Dec 4, 2026, 3:51 AM UTC",
  "venues": [
   {
    "name": "Extreme Pizza",
-   "vs_usual": -30
+   "vs_usual": null,
+   "note": "No data"
   },
   {
    "name": "District Pizza Palace",
-   "vs_usual": -25
+   "vs_usual": -40
   },
   {
    "name": "Nighthawk Brewery & Pizza",
-   "vs_usual": -23
+   "vs_usual": null,
+   "note": "No data"
   },
   {
    "name": "Pizzato Pizza",
-   "vs_usual": -17
+   "vs_usual": -26
   },
   {
    "name": "Domino's Pizza",
@@ -27,7 +29,7 @@
   },
   {
    "name": "Papa Johns Pizza",
-   "vs_usual": -24
+   "vs_usual": -31
   }
  ],
  "source": "World Monitor Pentagon Pizza Index"
