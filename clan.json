@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-04T11:20:37Z",
-  "fetched_at": "2026-12-04T11:20:37.065Z",
+  "updated_at": "2026-12-04T12:28:30Z",
+  "fetched_at": "2026-12-04T12:28:30.354Z",
   "source": "clashboard.gg/clan/2JQVGQRC9",
   "clan": {
     "name": "WAR II",
@@ -487,9 +487,9 @@
     "state": "inWar",
     "record": {
       "wins": 1,
-      "losses": 0,
+      "losses": 1,
       "ties": 0,
-      "ongoing": 1,
+      "ongoing": 0,
       "prep": 1
     },
     "wars": [
@@ -791,7 +791,7 @@
       {
         "round": 2,
         "warTag": "#8JYQV8892",
-        "state": "inWar",
+        "state": "warEnded",
         "teamSize": 15,
         "attacksPerMember": 1,
         "preparationStartTime": "20261202T113354.000Z",
@@ -1441,7 +1441,7 @@
           {
             "round": 2,
             "opp": "GHOSTWARZ",
-            "kind": "live"
+            "kind": "missed"
           }
         ],
         "attacks": [
@@ -1498,7 +1498,7 @@
           {
             "round": 2,
             "opp": "GHOSTWARZ",
-            "kind": "live"
+            "kind": "missed"
           }
         ],
         "attacks": [],
@@ -1522,7 +1522,7 @@
           {
             "round": 2,
             "opp": "GHOSTWARZ",
-            "kind": "live"
+            "kind": "missed"
           }
         ],
         "attacks": [],
@@ -1546,7 +1546,7 @@
           {
             "round": 2,
             "opp": "GHOSTWARZ",
-            "kind": "live"
+            "kind": "missed"
           }
         ],
         "attacks": [],
@@ -1570,7 +1570,7 @@
           {
             "round": 2,
             "opp": "GHOSTWARZ",
-            "kind": "live"
+            "kind": "missed"
           }
         ],
         "attacks": [],
@@ -1594,7 +1594,7 @@
           {
             "round": 2,
             "opp": "GHOSTWARZ",
-            "kind": "live"
+            "kind": "missed"
           }
         ],
         "attacks": [],
@@ -1618,7 +1618,7 @@
           {
             "round": 2,
             "opp": "GHOSTWARZ",
-            "kind": "live"
+            "kind": "missed"
           }
         ],
         "attacks": [],
@@ -1642,7 +1642,7 @@
           {
             "round": 2,
             "opp": "GHOSTWARZ",
-            "kind": "live"
+            "kind": "missed"
           }
         ],
         "attacks": [],
@@ -1666,7 +1666,7 @@
           {
             "round": 2,
             "opp": "GHOSTWARZ",
-            "kind": "live"
+            "kind": "missed"
           }
         ],
         "attacks": [],
@@ -1690,7 +1690,7 @@
           {
             "round": 2,
             "opp": "GHOSTWARZ",
-            "kind": "live"
+            "kind": "missed"
           }
         ],
         "attacks": [],
@@ -1714,7 +1714,7 @@
           {
             "round": 2,
             "opp": "GHOSTWARZ",
-            "kind": "live"
+            "kind": "missed"
           }
         ],
         "attacks": [],
