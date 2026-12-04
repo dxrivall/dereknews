@@ -1296,75 +1296,6 @@ body.on-weather #view-weather .wx-outlook,body.on-weather #view-weather .wx-cond
 .xp-half .xp-ic{margin-bottom:2px}
 .xp-wc{font-size:clamp(44px,11vw,58px);overflow-wrap:break-word}
 .xp-wc.xp-wc-msg{font-size:clamp(20px,5vw,26px);font-weight:600;line-height:1.25}
-/* ===== Weather tab: Apple Weather simple layout, Derek News green theme (Dec 4, 2026) ===== */
-/* Hero: small location label, one place name, giant thin temp, calm sky space */
-#view-weather .wxhero{padding:34px 20px 30px}
-#view-weather .wx-locbar-wrap{margin:26px auto 0}
-#view-weather .wx-locbar{background:transparent;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding:8px 12px;min-height:44px;gap:6px;font-size:12px;font-weight:700;letter-spacing:.16em}
-#view-weather .wx-locbar .wxloc{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
-#view-weather .wx-locbar .dn-loc-ic{width:13px;height:13px}
-#view-weather .wx-locbar-chev{font-size:11px;opacity:.85}
-#view-weather .wxhero-placewrap{margin:2px 0 0}
-#view-weather .wxhero-place{font-size:clamp(32px,8.5vw,42px);font-weight:500;margin:0}
-#view-weather .wxhero-main{margin:0}
-#view-weather .wxhero-main .temp{font-size:clamp(118px,34vw,176px);font-weight:200;line-height:1.02}
-#view-weather .wxhero-cond{gap:8px;padding-top:4px}
-#view-weather .wxhero-icon{font-size:22px}
-#view-weather .wxhero-condword{font-size:17px;font-weight:500}
-#view-weather .wxhero-feels{margin-top:14px;font-size:17px;font-weight:400}
-#view-weather .wxhero-hl{font-size:16px;margin-top:2px}
-#view-weather .wxhero-next{display:none}
-/* Shared simple card (deep green, calm) */
-body.on-weather #view-weather .wx-cond-card,body.on-weather #view-weather .wx-outlook,body.on-weather #view-weather .days,body.on-weather #view-weather .wxday-detail,body.on-weather #view-weather .wxtrend,body.on-weather #view-weather .snowday,body.on-weather #view-weather .outage,body.on-weather #view-weather .leo-card{background:linear-gradient(180deg,rgba(14,48,29,.74),rgba(8,32,19,.68));border:1px solid rgba(255,255,255,.13);border-radius:20px;box-shadow:0 8px 26px rgba(0,0,0,.22);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
-/* Conditions card (Apple hourly) */
-#view-weather .wx-cond-card{margin-top:26px;padding:16px 16px 12px}
-#view-weather .wx-cond-title{font-size:19px;font-weight:700}
-#view-weather .wx-cond-unit{font-size:13px;color:rgba(234,255,240,.75);opacity:1}
-#view-weather .wx-cond-seg{background:rgba(0,0,0,.30);border:1px solid rgba(255,255,255,.12);padding:3px}
-#view-weather .wx-cond-btn{width:42px;height:30px;color:rgba(234,255,240,.85)}
-#view-weather .wx-cond-btn.active{background:rgba(255,255,255,.26);color:#fff}
-#view-weather .wx-hero-hourly{gap:2px;padding:10px 0 6px;scroll-snap-type:none}
-#view-weather .wx-hero-hourly .hour{flex:0 0 64px;width:64px;min-width:64px;max-width:64px;margin-top:0;padding:8px 2px;background:transparent;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;scroll-snap-align:none}
-#view-weather .wx-hero-hourly .hour .hh{font-size:14px;font-weight:600}
-#view-weather .wx-hero-hourly .hour.now .hh{font-weight:800}
-#view-weather .wx-hero-hourly .hour .ic{font-size:26px;margin:8px 0 4px;min-height:32px}
-#view-weather .wx-hero-hourly .hour .ht{font-size:19px;font-weight:600}
-#view-weather .wx-hero-hourly .hour .hp{font-size:13px;font-weight:600;color:#7dd3fc;margin-top:2px;min-height:16px}
-#view-weather .wx-hero-hourly .hour.sun .ht{font-size:11px}
-/* Daily forecast: vertical list (Apple 10-day style) */
-#view-weather .days{display:block;overflow:visible;padding:4px 16px;margin:0 0 4px;scroll-snap-type:none}
-#view-weather .days::after{content:none}
-#view-weather .days .day{display:grid;grid-template-columns:60px 56px 38px 1fr 38px;align-items:center;gap:8px;width:100%;max-width:none;flex:none;padding:12px 2px;background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,.12);border-radius:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;text-align:left;overflow:visible}
-#view-weather .days .day:last-child{border-bottom:0}
-#view-weather .days .day.today{outline:0}
-#view-weather .days .day.selected{outline:0;background:rgba(255,255,255,.10);border-radius:12px}
-#view-weather .day .d{font-size:17px;font-weight:500;white-space:nowrap}
-#view-weather .day.today .d{font-weight:700}
-#view-weather .day .icwrap{display:flex;flex-direction:column;align-items:center;gap:1px}
-#view-weather .day .ic{font-size:24px;line-height:1.15;margin:0}
-#view-weather .day .pp{font-size:13px;font-weight:600;color:#7dd3fc;margin:0}
-#view-weather .day .lo{font-size:17px;font-weight:500;color:rgba(255,255,255,.55);text-align:right;opacity:1}
-#view-weather .day .hi{font-size:17px;font-weight:600;color:#fff;text-align:right}
-#view-weather .day .rangebar{position:relative;height:5px;border-radius:3px;background:rgba(255,255,255,.16)}
-#view-weather .day .rangefill{position:absolute;top:0;height:5px;border-radius:3px}
-#view-weather .day .rangedot{width:9px;height:9px}
-/* Day detail + sections below */
-#view-weather .wxday-detail{max-width:none;margin:12px 0 4px;padding:16px;border-radius:20px}
-#view-weather .wdd-tile{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:14px}
-#view-weather .wdd-hour{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12)}
-#view-weather .wx-herolabel,#view-weather .wxsec{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(234,255,240,.82);margin:28px 2px 10px}
-#view-weather .wx-outlook{margin-top:22px;padding:16px}
-#view-weather .wx-outlook-title{font-size:19px;font-weight:700}
-#view-weather .wx-outlook-line{font-size:16px}
-#view-weather .wx-outlook-sub{font-size:14px}
-#view-weather .wx-outlook .radar iframe{height:280px;border-radius:14px}
-#view-weather .wxtrend{padding:16px;border-radius:20px}
-#view-weather .wdet{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:16px;box-shadow:none;padding:16px 12px}
-#view-weather .snowday{border-radius:20px}
-#view-weather .outage{border-radius:20px}
-#view-weather .storm-card{border-radius:18px}
-#view-weather .leo-card{padding:16px}
-#view-weather .wxdetails-toggle{margin:28px 0 10px}
 </style>
   <div class="wxhero" id="wxHero">
   <div class="garland" aria-hidden="true"><svg viewBox="0 0 600 78" role="presentation" focusable="false"><defs><g id="ptw"><path d="M0 0 L-10 11 M0 0 L-3 14 M0 0 L4 14 M0 0 L11 10" stroke="#1e6b3d" stroke-width="3" stroke-linecap="round" fill="none"/><circle r="6.5" fill="#175233"/><circle cx="-4" cy="-3" r="4.5" fill="#1d6540"/><circle cx="5" cy="-2" r="4" fill="#123f27"/></g><g id="brw"><circle r="3.4" fill="#c1271d"/><circle cx="7.5" cy="2" r="3" fill="#d92f24"/><circle cx="3" cy="6.5" r="2.8" fill="#a91e15"/><circle cx="-1" cy="-1" r="1" fill="#fff" opacity=".55"/></g><g id="ltw"><circle r="7.5" fill="#ffd98a" opacity=".38"/><circle r="3.2" fill="#fff3b0" stroke="#ffb454" stroke-width=".8"/><circle cx="-1" cy="-1" r="1" fill="#fff"/></g><g id="ornw"><path d="M0 0 V7" stroke="#3a3a3a" stroke-width="1.4"/><circle cy="14" r="6.8" fill="#b91f16" stroke="#7f130e"/><circle cx="-2.2" cy="11" r="2" fill="#fff" opacity=".65"/></g><g id="wxflake"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none"/><circle cx="12" cy="12" r="2.4" fill="#fff"/></g></defs><path d="M12 12 Q300 74 588 12" fill="none" stroke="#123b24" stroke-width="11" stroke-linecap="round"/><path d="M12 9 Q300 71 588 9" fill="none" stroke="#1c5a35" stroke-width="6" stroke-linecap="round" opacity=".9"/><use href="#ptw" transform="translate(12 10)"/><use href="#ptw" transform="translate(41 16)"/><use href="#ptw" transform="translate(70 21)"/><use href="#ptw" transform="translate(99 25)"/><use href="#ptw" transform="translate(128 29)"/><use href="#ptw" transform="translate(157 33)"/><use href="#ptw" transform="translate(186 35)"/><use href="#ptw" transform="translate(215 37)"/><use href="#ptw" transform="translate(244 39)"/><use href="#ptw" transform="translate(272 40)"/><use href="#ptw" transform="translate(300 40)"/><use href="#ptw" transform="translate(328 40)"/><use href="#ptw" transform="translate(356 39)"/><use href="#ptw" transform="translate(385 37)"/><use href="#ptw" transform="translate(414 35)"/><use href="#ptw" transform="translate(443 33)"/><use href="#ptw" transform="translate(472 29)"/><use href="#ptw" transform="translate(501 25)"/><use href="#ptw" transform="translate(530 21)"/><use href="#ptw" transform="translate(559 16)"/><use href="#ptw" transform="translate(588 10)"/><use href="#ptw" transform="translate(12 16) rotate(24)"/><use href="#ptw" transform="translate(588 16) rotate(-24)"/><use href="#ornw" transform="translate(150 32)"/><use href="#ornw" transform="translate(300 40)"/><use href="#ornw" transform="translate(450 32)"/><use href="#brw" transform="translate(72 19)"/><use href="#brw" transform="translate(182 31)"/><use href="#brw" transform="translate(262 36)"/><use href="#brw" transform="translate(378 34)"/><use href="#brw" transform="translate(498 21)"/><use href="#ltw" class="tw" transform="translate(40 13)"/><use href="#ltw" class="tw d1" transform="translate(120 26)"/><use href="#ltw" class="tw d2" transform="translate(210 34)"/><use href="#ltw" class="tw" transform="translate(285 37)"/><use href="#ltw" class="tw d1" transform="translate(362 36)"/><use href="#ltw" class="tw d2" transform="translate(468 26)"/><use href="#ltw" class="tw" transform="translate(545 13)"/></svg><div class="garland-snow" aria-hidden="true"><svg viewBox="0 0 48 48" role="presentation" focusable="false"><path d="M24 9 V1.5" stroke="#dceefb" stroke-width="1.6" stroke-linecap="round" fill="none"/><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M24 9 V39 M11 16.5 L37 31.5 M37 16.5 L11 31.5 M24 16.5 L20.5 13 M24 16.5 L27.5 13 M24 31.5 L20.5 35 M24 31.5 L27.5 35 M17.5 20.2 L16.2 15.5 M17.5 20.2 L12.7 21.5 M30.5 27.8 L32.3 32.5 M30.5 27.8 L35.3 26.5 M30.5 20.2 L35.3 21.5 M30.5 20.2 L31.8 15.5 M17.5 27.8 L12.7 26.5 M17.5 27.8 L16.2 32.5" stroke="#8db8d6" stroke-width="5.4"/><path d="M24 9 V39 M11 16.5 L37 31.5 M37 16.5 L11 31.5 M24 16.5 L20.5 13 M24 16.5 L27.5 13 M24 31.5 L20.5 35 M24 31.5 L27.5 35 M17.5 20.2 L16.2 15.5 M17.5 20.2 L12.7 21.5 M30.5 27.8 L32.3 32.5 M30.5 27.8 L35.3 26.5 M30.5 20.2 L35.3 21.5 M30.5 20.2 L31.8 15.5 M17.5 27.8 L12.7 26.5 M17.5 27.8 L16.2 32.5" stroke="#ffffff" stroke-width="2.7"/></g><circle cx="24" cy="24" r="2.5" fill="#ffffff" stroke="#8db8d6" stroke-width="1"/></svg></div></div>
@@ -1392,33 +1323,6 @@ body.on-weather #view-weather .wx-cond-card,body.on-weather #view-weather .wx-ou
   </div>
   <div class="wxerr" id="wxError">Live weather could not load. Check your connection and reload — no old forecast is shown in its place.</div>
   
-  <section class="wx-cond-card" aria-label="Hourly conditions">
-    <div class="wx-cond-head"><div class="wx-cond-titles"><h3 class="wx-cond-title">Conditions</h3><p class="wx-cond-unit" id="wxCondUnit">Temperature (&deg;F)</p></div>
-    <div class="wx-cond-seg" role="group" aria-label="Hourly data">
-      <button type="button" class="wx-cond-btn active" id="wxCondTemp" aria-pressed="true" aria-label="Temperature"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M7 18h9a4 4 0 0 0 .6-7.96A5.5 5.5 0 0 0 6.2 12 3.4 3.4 0 0 0 7 18z"/><path d="M17.5 4.5l.9-1.6M20 6.8l1.7-.6M19.8 10h1.9"/></svg></button>
-      <button type="button" class="wx-cond-btn" id="wxCondPrecip" aria-pressed="false" aria-label="Precipitation"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 3c3.2 4.1 6 7.6 6 11a6 6 0 1 1-12 0c0-3.4 2.8-6.9 6-11z"/></svg></button>
-      <button type="button" class="wx-cond-btn" id="wxCondWind" aria-pressed="false" aria-label="Wind"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 8h9a3 3 0 1 0-3-3"/><path d="M2 12h14a3 3 0 1 1-3 3"/><path d="M3 16h6"/></svg></button>
-    </div></div>
-    <div class="wx-hero-hourly" id="wxHeroHourly" aria-label="Hourly forecast for the next 24 hours"><p style="margin:2px;font-size:14px;opacity:.9">Loading hourly…</p></div>
-  </section>
-  <script>
-  /* Conditions segmented toggle (Dec 4, 2026): Temperature /
-     Precipitation / Wind switch what the hourly strip emphasizes.
-     Rendering lives in loadWxTab's script (window.__wxSetCondMode). */
-  (function(){
-    var bt=document.getElementById('wxCondTemp'),bp=document.getElementById('wxCondPrecip'),bw=document.getElementById('wxCondWind'),unit=document.getElementById('wxCondUnit');
-    if(!bt||!bp||!bw)return;
-    function set(mode){
-      bt.classList.toggle('active',mode==='temp');bp.classList.toggle('active',mode==='precip');bw.classList.toggle('active',mode==='wind');
-      bt.setAttribute('aria-pressed',mode==='temp'?'true':'false');bp.setAttribute('aria-pressed',mode==='precip'?'true':'false');bw.setAttribute('aria-pressed',mode==='wind'?'true':'false');
-      if(unit)unit.textContent=mode==='precip'?'Precipitation':mode==='wind'?'Wind (mph)':'Temperature (\u00B0F)';
-      if(window.__wxSetCondMode)window.__wxSetCondMode(mode);
-    }
-    bt.addEventListener('click',function(){set('temp');});
-    bp.addEventListener('click',function(){set('precip');});
-    bw.addEventListener('click',function(){set('wind');});
-  })();
-  </script>
   <section class="wx-outlook" id="wxOutlook" aria-label="Outlook">
     <h3 class="wx-outlook-title">Outlook</h3>
     <p class="wx-outlook-line" id="wxOutlookLine">Loading outlook&hellip;</p>
@@ -1458,8 +1362,35 @@ body.on-weather #view-weather .wx-cond-card,body.on-weather #view-weather .wx-ou
     br.addEventListener('click',function(){setMode(false);});
   })();
   </script>
+  <section class="wx-cond-card" aria-label="Hourly conditions">
+    <div class="wx-cond-head"><div class="wx-cond-titles"><h3 class="wx-cond-title">Conditions</h3><p class="wx-cond-unit" id="wxCondUnit">Temperature (&deg;F)</p></div>
+    <div class="wx-cond-seg" role="group" aria-label="Hourly data">
+      <button type="button" class="wx-cond-btn active" id="wxCondTemp" aria-pressed="true" aria-label="Temperature"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M7 18h9a4 4 0 0 0 .6-7.96A5.5 5.5 0 0 0 6.2 12 3.4 3.4 0 0 0 7 18z"/><path d="M17.5 4.5l.9-1.6M20 6.8l1.7-.6M19.8 10h1.9"/></svg></button>
+      <button type="button" class="wx-cond-btn" id="wxCondPrecip" aria-pressed="false" aria-label="Precipitation"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 3c3.2 4.1 6 7.6 6 11a6 6 0 1 1-12 0c0-3.4 2.8-6.9 6-11z"/></svg></button>
+      <button type="button" class="wx-cond-btn" id="wxCondWind" aria-pressed="false" aria-label="Wind"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 8h9a3 3 0 1 0-3-3"/><path d="M2 12h14a3 3 0 1 1-3 3"/><path d="M3 16h6"/></svg></button>
+    </div></div>
+    <div class="wx-hero-hourly" id="wxHeroHourly" aria-label="Hourly forecast for the next 24 hours"><p style="margin:2px;font-size:14px;opacity:.9">Loading hourly…</p></div>
+  </section>
+  <script>
+  /* Conditions segmented toggle (Dec 4, 2026): Temperature /
+     Precipitation / Wind switch what the hourly strip emphasizes.
+     Rendering lives in loadWxTab's script (window.__wxSetCondMode). */
+  (function(){
+    var bt=document.getElementById('wxCondTemp'),bp=document.getElementById('wxCondPrecip'),bw=document.getElementById('wxCondWind'),unit=document.getElementById('wxCondUnit');
+    if(!bt||!bp||!bw)return;
+    function set(mode){
+      bt.classList.toggle('active',mode==='temp');bp.classList.toggle('active',mode==='precip');bw.classList.toggle('active',mode==='wind');
+      bt.setAttribute('aria-pressed',mode==='temp'?'true':'false');bp.setAttribute('aria-pressed',mode==='precip'?'true':'false');bw.setAttribute('aria-pressed',mode==='wind'?'true':'false');
+      if(unit)unit.textContent=mode==='precip'?'Precipitation':mode==='wind'?'Wind (mph)':'Temperature (\u00B0F)';
+      if(window.__wxSetCondMode)window.__wxSetCondMode(mode);
+    }
+    bt.addEventListener('click',function(){set('temp');});
+    bp.addEventListener('click',function(){set('precip');});
+    bw.addEventListener('click',function(){set('wind');});
+  })();
+  </script>
   <div class="wxmore-open">
-<h3 class="wx-herolabel">7-Day Forecast</h3>
+<h3 class="wx-herolabel">7-day outlook</h3>
   <div class="days" id="wxDays" aria-label="7-day forecast"></div>
   <div class="wxday-detail" id="wxDayDetail" hidden role="region" aria-label="Day detail" aria-live="polite"></div>
   <section class="leo-card" id="leoForecast" aria-label="Leonida forecast — GTA VI">
@@ -1485,7 +1416,7 @@ body.on-weather #view-weather .wx-cond-card,body.on-weather #view-weather .wx-ou
     <div class="wxtrend-legend" aria-hidden="true"><span><span class="wxtrend-dot" style="background:#ff7a70"></span>High</span><span><span class="wxtrend-dot" style="background:#3ce882"></span>Low</span><span><span class="wxtrend-barswatch"></span>Precip chance</span></div>
     <div class="wxtrend-stats" id="wxTrendStats"></div>
   </section>
-  <button type="button" class="wxdetails-toggle" id="wxDetailsToggle" aria-expanded="true" aria-controls="wxDetailsPanel"><span class="wxsec">Today&rsquo;s Details</span><span class="wxdetails-chev" aria-hidden="true">▾</span></button>
+  <button type="button" class="wxdetails-toggle" id="wxDetailsToggle" aria-expanded="true" aria-controls="wxDetailsPanel"><span class="wxsec">📋 Today&rsquo;s Details</span><span class="wxdetails-chev" aria-hidden="true">▾</span></button>
   <div class="wxdetails-panel" id="wxDetailsPanel">
   <div class="wdetails" id="wxDetails" aria-label="Today's weather details"></div>
   </div>
@@ -1513,7 +1444,7 @@ body.on-weather #view-weather .wx-cond-card,body.on-weather #view-weather .wx-ou
        outages.json, refreshed by a GitHub Action), so the heading and
        widget are hidden completely — no placeholder — whenever the
        visitor's weather location is not Cicero. -->
-  <h3 class="wxsec" id="outageHeading">Power Outages — Cicero &amp; New York</h3>
+  <h3 class="wxsec" id="outageHeading">⚡ Power Outages — Cicero &amp; New York</h3>
   <section class="outage" id="outageWidget" aria-label="Power outages for Onondaga County and New York">
     <p class="outage-status" id="outageStatus">Loading live outage data…</p>
     <div id="outageBody"></div>
@@ -1582,7 +1513,7 @@ body.on-weather #view-weather .wx-cond-card,body.on-weather #view-weather .wx-ou
     }).catch(fail);
   })();
   </script>
-  <h3 class="wxsec">Storm Stories — Cicero &amp; Upstate NY</h3>
+  <h3 class="wxsec">📰 Storm Stories — Cicero &amp; Upstate NY</h3>
   <div class="storm-list" id="wxStormStories" aria-label="Storm stories from the National Weather Service"><p style="margin:6px 2px;font-size:14px;opacity:.9">Checking the National Weather Service for storm stories…</p></div>
   <p class="nws-line"><a href="https://www.weather.gov/" target="_blank" rel="noopener">National Weather Service →</a></p>
   <script>
@@ -4898,7 +4829,7 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
       sub='<span class="wx-wind-arrow" style="transform:rotate('+rot+'deg)"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M12 2l4 10-4-2.4L8 12l4-10z"/></svg></span>'+(c.gust!=null?'G'+Math.round(c.gust):'');
     }else{
       main=c.temp+'\u00B0';
-      sub=(c.pp!=null&&c.pp>0?Math.round(c.pp)+'%':'&nbsp;');
+      sub=(c.pp!=null&&c.pp>=20?Math.round(c.pp)+'%':'&nbsp;');
     }
     return '<div class="hour'+(c.now?' now':'')+'"><div class="hh">'+c.lbl+'</div><div class="ic">'+c.ic+'</div><div class="ht">'+main+'</div><div class="hp">'+sub+'</div></div>';
   }
@@ -4909,7 +4840,7 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
       if(!c.sun)v=(__wxCondMode==='precip')?c.pp:(__wxCondMode==='wind')?c.wind:c.temp;
       return {t:c.t,sun:c.sun,temp:c.temp,val:(typeof v==='number'?v:null),html:wxCondCardHtml(c)};
     });
-    wHour.innerHTML=cards.map(function(c){return c.html;}).join('');
+    wHour.innerHTML=wxHourCurveSvg(cards)+cards.map(function(c){return c.html;}).join('');
   };
   window.__wxSetCondMode=function(m){__wxCondMode=m;window.__wxRenderHeroHourly();};
   function renderWxTrend(d){
@@ -5038,7 +4969,7 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
       var dLo=Math.round(d.daily.temperature_2m_min[i]),dHi=Math.round(d.daily.temperature_2m_max[i]);
       var bL=Math.max(0,Math.min(100,(dLo-gLo)/gRg*100)),bW=Math.max(6,Math.min(100-bL,(dHi-dLo)/gRg*100));
       var dot=(i===0&&cur&&typeof cur.temperature_2m==='number')?'<span class="rangedot" style="left:'+Math.max(0,Math.min(100,(cur.temperature_2m-gLo)/gRg*100)).toFixed(1)+'%"></span>':'';
-      html+='<button type="button" class="day'+(i===0?' today':'')+'" data-wxday="'+i+'" aria-expanded="false" aria-controls="wxDayDetail"><span class="d">'+(i===0?'Today':dt.toLocaleDateString('en-US',{weekday:'short'}))+'</span><span class="icwrap"><span class="ic">'+di[0]+'</span>'+(ppmax!=null&&ppmax>0?'<span class="pp">'+ppmax+'%</span>':'')+'</span><span class="lo">'+dLo+'°</span><span class="rangebar"><span class="rangefill" style="left:'+bL.toFixed(1)+'%;width:'+bW.toFixed(1)+'%;background:linear-gradient(90deg,'+wxTempColor(dLo)+','+wxTempColor(dHi)+')"></span>'+dot+'</span><span class="hi">'+dHi+'°</span></button>';
+      html+='<button type="button" class="day'+(i===0?' today':'')+'" data-wxday="'+i+'" aria-expanded="false" aria-controls="wxDayDetail"><div class="d">'+(i===0?'Today':dt.toLocaleDateString('en-US',{weekday:'short'}))+'</div><div class="ic">'+di[0]+'</div>'+(ppmax!=null&&ppmax>0?'<div class="pp">'+ppmax+'%</div>':'<div class="pp">&nbsp;</div>')+'<div class="rangerow"><span class="lo">'+dLo+'°</span><span class="rangebar"><span class="rangefill" style="left:'+bL.toFixed(1)+'%;width:'+bW.toFixed(1)+'%;background:linear-gradient(90deg,'+wxTempColor(dLo)+','+wxTempColor(dHi)+')"></span>'+dot+'</span><span class="hi">'+dHi+'°</span></div></button>';
     });
     document.getElementById('wxDays').innerHTML=html;
     renderWxTrend(d);
