@@ -1,23 +1,17 @@
 {
- "updated_at": "2026-12-04T09:55:05.550716+00:00",
+ "updated_at": "2026-12-04T10:44:29.429679+00:00",
  "source": "PowerOutage (poweroutage.com), fetched server-side",
  "state": {
   "tracked": 8378568,
-  "out": 7,
+  "out": 5,
   "pct": 0.0,
-  "source_updated": "2026-12-04T09:44:31+00:00",
+  "source_updated": "2026-12-04T10:34:12+00:00",
   "name": "New York",
   "utilities": [
    {
     "name": "PSEG Long Island",
     "tracked": 1159719,
     "out": 3,
-    "pct": 0.0
-   },
-   {
-    "name": "National Grid",
-    "tracked": 1701074,
-    "out": 2,
     "pct": 0.0
    },
    {
@@ -47,6 +41,12 @@
    {
     "name": "FirstEnergy",
     "tracked": 3815,
+    "out": 0,
+    "pct": 0.0
+   },
+   {
+    "name": "National Grid",
+    "tracked": 1701074,
     "out": 0,
     "pct": 0.0
    },
@@ -91,7 +91,7 @@
  "county": {
   "tracked": 213112,
   "out": 0,
-  "source_updated": "2026-12-04T09:44:30+00:00",
+  "source_updated": "2026-12-04T10:34:11+00:00",
   "pct": 0.0,
   "name": "Onondaga County",
   "utilities": [
