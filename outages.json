@@ -1,48 +1,54 @@
 {
- "updated_at": "2026-12-04T21:25:45.140661+00:00",
+ "updated_at": "2026-12-04T22:16:25.472374+00:00",
  "source": "PowerOutage (poweroutage.com), fetched server-side",
  "state": {
   "tracked": 8378569,
-  "out": 963,
-  "pct": 0.01,
-  "source_updated": "2026-12-04T21:14:33+00:00",
+  "out": 1615,
+  "pct": 0.02,
+  "source_updated": "2026-12-04T22:04:42+00:00",
   "name": "New York",
   "utilities": [
    {
+    "name": "National Grid",
+    "tracked": 1701074,
+    "out": 806,
+    "pct": 0.05
+   },
+   {
     "name": "New York State Electric & Gas",
     "tracked": 919460,
-    "out": 711,
-    "pct": 0.08
+    "out": 651,
+    "pct": 0.07
    },
    {
     "name": "PSEG Long Island",
     "tracked": 1159719,
-    "out": 114,
+    "out": 111,
     "pct": 0.01
-   },
-   {
-    "name": "National Grid",
-    "tracked": 1701074,
-    "out": 68,
-    "pct": 0.0
-   },
-   {
-    "name": "Con Edison",
-    "tracked": 3626606,
-    "out": 66,
-    "pct": 0.0
    },
    {
     "name": "Central Hudson Gas & Electric Corp",
     "tracked": 315613,
-    "out": 2,
+    "out": 26,
+    "pct": 0.01
+   },
+   {
+    "name": "Con Edison",
+    "tracked": 3626606,
+    "out": 19,
     "pct": 0.0
    },
    {
     "name": "Orange & Rockland Utilities Inc",
     "tracked": 242447,
-    "out": 2,
+    "out": 1,
     "pct": 0.0
+   },
+   {
+    "name": "Otsego Electric Coop",
+    "tracked": 5167,
+    "out": 1,
+    "pct": 0.02
    },
    {
     "name": "Delaware County Electric Coop",
@@ -53,12 +59,6 @@
    {
     "name": "FirstEnergy",
     "tracked": 3815,
-    "out": 0,
-    "pct": 0.0
-   },
-   {
-    "name": "Otsego Electric Coop",
-    "tracked": 5167,
     "out": 0,
     "pct": 0.0
    },
@@ -90,16 +90,16 @@
  },
  "county": {
   "tracked": 213112,
-  "out": 14,
-  "source_updated": "2026-12-04T21:14:32+00:00",
-  "pct": 0.01,
+  "out": 0,
+  "source_updated": "2026-12-04T22:04:40+00:00",
+  "pct": 0.0,
   "name": "Onondaga County",
   "utilities": [
    {
     "name": "National Grid",
     "tracked": 204957,
-    "out": 14,
-    "pct": 0.01
+    "out": 0,
+    "pct": 0.0
    },
    {
     "name": "New York State Electric & Gas",
