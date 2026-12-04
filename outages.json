@@ -1,11 +1,11 @@
 {
- "updated_at": "2026-12-04T10:44:29.429679+00:00",
+ "updated_at": "2026-12-04T11:42:40.655006+00:00",
  "source": "PowerOutage (poweroutage.com), fetched server-side",
  "state": {
   "tracked": 8378568,
-  "out": 5,
+  "out": 6,
   "pct": 0.0,
-  "source_updated": "2026-12-04T10:34:12+00:00",
+  "source_updated": "2026-12-04T11:34:39+00:00",
   "name": "New York",
   "utilities": [
    {
@@ -18,6 +18,12 @@
     "name": "Orange & Rockland Utilities Inc",
     "tracked": 242447,
     "out": 2,
+    "pct": 0.0
+   },
+   {
+    "name": "National Grid",
+    "tracked": 1701074,
+    "out": 1,
     "pct": 0.0
    },
    {
@@ -41,12 +47,6 @@
    {
     "name": "FirstEnergy",
     "tracked": 3815,
-    "out": 0,
-    "pct": 0.0
-   },
-   {
-    "name": "National Grid",
-    "tracked": 1701074,
     "out": 0,
     "pct": 0.0
    },
@@ -91,7 +91,7 @@
  "county": {
   "tracked": 213112,
   "out": 0,
-  "source_updated": "2026-12-04T10:34:11+00:00",
+  "source_updated": "2026-12-04T11:34:38+00:00",
   "pct": 0.0,
   "name": "Onondaga County",
   "utilities": [
