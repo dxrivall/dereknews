@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-05T15:27:02Z",
-  "fetched_at": "2026-12-05T15:27:02.771Z",
+  "updated_at": "2026-12-05T16:22:09Z",
+  "fetched_at": "2026-12-05T16:22:09.044Z",
   "source": "clashboard.gg/clan/2JQVGQRC9",
   "clan": {
     "name": "WAR II",
@@ -215,7 +215,7 @@
         "name": "Albert",
         "role": "coLeader",
         "th": 14,
-        "expLevel": 129,
+        "expLevel": 130,
         "trophies": 0,
         "league": "Unranked",
         "leagueTier": "Unranked",
@@ -1376,9 +1376,9 @@
           "name": "WAR II",
           "tag": "#2JQVGQRC9",
           "badge": "https://api-assets.clashofclans.com/badges/200/JQwgSULiPlCrIIhzSOzd8yd227E-KtZWh4Pmm2Antn8.png",
-          "stars": 3,
-          "destructionPercentage": 6.666666666666667,
-          "attacks": 1,
+          "stars": 6,
+          "destructionPercentage": 13.333333333333334,
+          "attacks": 2,
           "members": [
             {
               "tag": "#P22YG2PJU",
@@ -1481,9 +1481,14 @@
               "mapPosition": 10,
               "th": 14,
               "attackLimit": 1,
-              "warAttacks": [],
-              "attackCount": 0,
-              "attacksComplete": false
+              "warAttacks": [
+                {
+                  "stars": 3,
+                  "pct": 100
+                }
+              ],
+              "attackCount": 1,
+              "attacksComplete": true
             },
             {
               "tag": "#GQ2YJQQ0J",
@@ -1541,9 +1546,9 @@
           "name": "SaBaHaN",
           "tag": "#2CCGJLQCL",
           "badge": "https://api-assets.clashofclans.com/badges/200/pqYo7R4HOGjLJfndFwUxz_wwLhDdqbnGeb6hJW9Yv_s.png",
-          "stars": 11,
-          "destructionPercentage": 31.6,
-          "attacks": 9,
+          "stars": 14,
+          "destructionPercentage": 40.666666666666664,
+          "attacks": 11,
           "members": [
             {
               "tag": "#GGV20UYG2",
@@ -2061,6 +2066,42 @@
         "avgPct": 71
       },
       {
+        "tag": "#Q828YPY8J",
+        "name": "Albert",
+        "th": 14,
+        "stars": 3,
+        "pctSum": 100,
+        "atksDone": 1,
+        "atksAvail": 4,
+        "wars": 4,
+        "pending": [
+          {
+            "round": 1,
+            "opp": "{KALWE}KING",
+            "kind": "missed"
+          },
+          {
+            "round": 2,
+            "opp": "GHOSTWARZ",
+            "kind": "missed"
+          },
+          {
+            "round": 3,
+            "opp": "bengal hunter",
+            "kind": "missed"
+          }
+        ],
+        "attacks": [
+          {
+            "round": 4,
+            "opp": "SaBaHaN",
+            "stars": 3,
+            "pct": 100
+          }
+        ],
+        "avgPct": 100
+      },
+      {
         "tag": "#P22YG2PJU",
         "name": "boxing noah",
         "th": 18,
@@ -2237,40 +2278,6 @@
         "tag": "#QP9QPJQGL",
         "name": "Niihuu",
         "th": 17,
-        "stars": 0,
-        "pctSum": 0,
-        "atksDone": 0,
-        "atksAvail": 4,
-        "wars": 4,
-        "pending": [
-          {
-            "round": 1,
-            "opp": "{KALWE}KING",
-            "kind": "missed"
-          },
-          {
-            "round": 2,
-            "opp": "GHOSTWARZ",
-            "kind": "missed"
-          },
-          {
-            "round": 3,
-            "opp": "bengal hunter",
-            "kind": "missed"
-          },
-          {
-            "round": 4,
-            "opp": "SaBaHaN",
-            "kind": "live"
-          }
-        ],
-        "attacks": [],
-        "avgPct": 0
-      },
-      {
-        "tag": "#Q828YPY8J",
-        "name": "Albert",
-        "th": 14,
         "stars": 0,
         "pctSum": 0,
         "atksDone": 0,
