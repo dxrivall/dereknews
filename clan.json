@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-05T03:43:44Z",
-  "fetched_at": "2026-12-05T03:43:44.031Z",
+  "updated_at": "2026-12-05T04:43:42Z",
+  "fetched_at": "2026-12-05T04:43:42.209Z",
   "source": "clashboard.gg/clan/2JQVGQRC9",
   "clan": {
     "name": "WAR II",
@@ -104,7 +104,7 @@
         "role": "coLeader",
         "th": 14,
         "expLevel": 135,
-        "trophies": 28,
+        "trophies": 68,
         "league": "Unranked",
         "leagueTier": "Valkyrie League 15",
         "donations": 0,
@@ -1091,9 +1091,9 @@
           "name": "WAR II",
           "tag": "#2JQVGQRC9",
           "badge": "https://api-assets.clashofclans.com/badges/200/JQwgSULiPlCrIIhzSOzd8yd227E-KtZWh4Pmm2Antn8.png",
-          "stars": 3,
-          "destructionPercentage": 6.666666666666667,
-          "attacks": 1,
+          "stars": 6,
+          "destructionPercentage": 13.333333333333334,
+          "attacks": 2,
           "members": [
             {
               "tag": "#P22YG2PJU",
@@ -1141,9 +1141,14 @@
               "mapPosition": 8,
               "th": 14,
               "attackLimit": 1,
-              "warAttacks": [],
-              "attackCount": 0,
-              "attacksComplete": false
+              "warAttacks": [
+                {
+                  "stars": 3,
+                  "pct": 100
+                }
+              ],
+              "attackCount": 1,
+              "attacksComplete": true
             },
             {
               "tag": "#YU2JUR8LU",
@@ -1658,6 +1663,38 @@
         "avgPct": 100
       },
       {
+        "tag": "#GL80JCCU2",
+        "name": "not real 315",
+        "th": 14,
+        "stars": 6,
+        "pctSum": 200,
+        "atksDone": 2,
+        "atksAvail": 3,
+        "wars": 3,
+        "pending": [
+          {
+            "round": 2,
+            "opp": "GHOSTWARZ",
+            "kind": "missed"
+          }
+        ],
+        "attacks": [
+          {
+            "round": 1,
+            "opp": "{KALWE}KING",
+            "stars": 3,
+            "pct": 100
+          },
+          {
+            "round": 3,
+            "opp": "bengal hunter",
+            "stars": 3,
+            "pct": 100
+          }
+        ],
+        "avgPct": 100
+      },
+      {
         "tag": "#P8VGJCLY",
         "name": "dxrival",
         "th": 17,
@@ -1720,37 +1757,6 @@
           }
         ],
         "avgPct": 71
-      },
-      {
-        "tag": "#GL80JCCU2",
-        "name": "not real 315",
-        "th": 14,
-        "stars": 3,
-        "pctSum": 100,
-        "atksDone": 1,
-        "atksAvail": 3,
-        "wars": 3,
-        "pending": [
-          {
-            "round": 2,
-            "opp": "GHOSTWARZ",
-            "kind": "missed"
-          },
-          {
-            "round": 3,
-            "opp": "bengal hunter",
-            "kind": "live"
-          }
-        ],
-        "attacks": [
-          {
-            "round": 1,
-            "opp": "{KALWE}KING",
-            "stars": 3,
-            "pct": 100
-          }
-        ],
-        "avgPct": 100
       },
       {
         "tag": "#P22YG2PJU",
