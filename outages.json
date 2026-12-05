@@ -1,35 +1,35 @@
 {
- "updated_at": "2026-12-05T21:12:04.027168+00:00",
+ "updated_at": "2026-12-05T21:57:37.606651+00:00",
  "source": "PowerOutage (poweroutage.com), fetched server-side",
  "state": {
   "tracked": 8378697,
-  "out": 3872,
-  "pct": 0.05,
-  "source_updated": "2026-12-05T21:04:22+00:00",
+  "out": 554,
+  "pct": 0.01,
+  "source_updated": "2026-12-05T21:54:18+00:00",
   "name": "New York",
   "utilities": [
    {
-    "name": "National Grid",
-    "tracked": 1701074,
-    "out": 3415,
-    "pct": 0.2
-   },
-   {
     "name": "New York State Electric & Gas",
     "tracked": 919513,
-    "out": 233,
-    "pct": 0.03
+    "out": 214,
+    "pct": 0.02
    },
    {
     "name": "Orange & Rockland Utilities Inc",
     "tracked": 242447,
-    "out": 146,
+    "out": 145,
     "pct": 0.06
+   },
+   {
+    "name": "National Grid",
+    "tracked": 1701074,
+    "out": 115,
+    "pct": 0.01
    },
    {
     "name": "Con Edison",
     "tracked": 3626606,
-    "out": 26,
+    "out": 29,
     "pct": 0.0
    },
    {
@@ -41,7 +41,7 @@
    {
     "name": "Rochester Gas & Electric Corp",
     "tracked": 392419,
-    "out": 21,
+    "out": 20,
     "pct": 0.01
    },
    {
@@ -91,7 +91,7 @@
  "county": {
   "tracked": 213112,
   "out": 0,
-  "source_updated": "2026-12-05T21:04:21+00:00",
+  "source_updated": "2026-12-05T21:54:16+00:00",
   "pct": 0.0,
   "name": "Onondaga County",
   "utilities": [
