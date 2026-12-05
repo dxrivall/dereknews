@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-05T13:51:46Z",
-  "fetched_at": "2026-12-05T13:51:46.535Z",
+  "updated_at": "2026-12-05T14:39:33Z",
+  "fetched_at": "2026-12-05T14:39:33.785Z",
   "source": "clashboard.gg/clan/2JQVGQRC9",
   "clan": {
     "name": "WAR II",
@@ -146,7 +146,7 @@
         "role": "admin",
         "th": 11,
         "expLevel": 79,
-        "trophies": 171,
+        "trophies": 183,
         "league": "Unranked",
         "leagueTier": "Wizard League 10",
         "donations": 0,
@@ -490,7 +490,7 @@
       "losses": 1,
       "ties": 0,
       "ongoing": 1,
-      "prep": 0
+      "prep": 1
     },
     "wars": [
       {
@@ -1536,9 +1536,9 @@
           "name": "SaBaHaN",
           "tag": "#2CCGJLQCL",
           "badge": "https://api-assets.clashofclans.com/badges/200/pqYo7R4HOGjLJfndFwUxz_wwLhDdqbnGeb6hJW9Yv_s.png",
-          "stars": 3,
-          "destructionPercentage": 6.666666666666667,
-          "attacks": 1,
+          "stars": 4,
+          "destructionPercentage": 14.333333333333334,
+          "attacks": 3,
           "members": [
             {
               "tag": "#GGV20UYG2",
@@ -1629,6 +1629,276 @@
               "name": "Darren",
               "mapPosition": 15,
               "th": 9
+            }
+          ]
+        }
+      },
+      {
+        "round": 5,
+        "warTag": "#8JL0V0LQR",
+        "state": "preparation",
+        "teamSize": 15,
+        "attacksPerMember": 1,
+        "preparationStartTime": "20261205T140250.000Z",
+        "startTime": "20261206T140248.000Z",
+        "endTime": "20261207T140248.000Z",
+        "decl": {
+          "name": "WAR II",
+          "tag": "#2JQVGQRC9",
+          "badge": "https://api-assets.clashofclans.com/badges/200/JQwgSULiPlCrIIhzSOzd8yd227E-KtZWh4Pmm2Antn8.png",
+          "stars": 0,
+          "destructionPercentage": 0,
+          "attacks": 0,
+          "members": [
+            {
+              "tag": "#P22YG2PJU",
+              "name": "boxing noah",
+              "mapPosition": 2,
+              "th": 18,
+              "attackLimit": 1,
+              "warAttacks": [],
+              "attackCount": 0,
+              "attacksComplete": false
+            },
+            {
+              "tag": "#LQC8UJCVP",
+              "name": "lakersfan06",
+              "mapPosition": 11,
+              "th": 13,
+              "attackLimit": 1,
+              "warAttacks": [],
+              "attackCount": 0,
+              "attacksComplete": false
+            },
+            {
+              "tag": "#QUYPQCCJC",
+              "name": "Andrew the best",
+              "mapPosition": 17,
+              "th": 9,
+              "attackLimit": 1,
+              "warAttacks": [],
+              "attackCount": 0,
+              "attacksComplete": false
+            },
+            {
+              "tag": "#R80PGRL0C",
+              "name": "NightHawk",
+              "mapPosition": 14,
+              "th": 11,
+              "attackLimit": 1,
+              "warAttacks": [],
+              "attackCount": 0,
+              "attacksComplete": false
+            },
+            {
+              "tag": "#GL80JCCU2",
+              "name": "not real 315",
+              "mapPosition": 8,
+              "th": 14,
+              "attackLimit": 1,
+              "warAttacks": [],
+              "attackCount": 0,
+              "attacksComplete": false
+            },
+            {
+              "tag": "#YU2JUR8LU",
+              "name": "WRAndrew",
+              "mapPosition": 5,
+              "th": 16,
+              "attackLimit": 1,
+              "warAttacks": [],
+              "attackCount": 0,
+              "attacksComplete": false
+            },
+            {
+              "tag": "#QRQ2QLJJU",
+              "name": "gowe",
+              "mapPosition": 12,
+              "th": 13,
+              "attackLimit": 1,
+              "warAttacks": [],
+              "attackCount": 0,
+              "attacksComplete": false
+            },
+            {
+              "tag": "#QP9QPJQGL",
+              "name": "Niihuu",
+              "mapPosition": 6,
+              "th": 17,
+              "attackLimit": 1,
+              "warAttacks": [],
+              "attackCount": 0,
+              "attacksComplete": false
+            },
+            {
+              "tag": "#GUVC2U9Q",
+              "name": "Nastypu",
+              "mapPosition": 1,
+              "th": 19,
+              "attackLimit": 1,
+              "warAttacks": [],
+              "attackCount": 0,
+              "attacksComplete": false
+            },
+            {
+              "tag": "#Q828YPY8J",
+              "name": "Albert",
+              "mapPosition": 10,
+              "th": 14,
+              "attackLimit": 1,
+              "warAttacks": [],
+              "attackCount": 0,
+              "attacksComplete": false
+            },
+            {
+              "tag": "#GQ2YJQQ0J",
+              "name": "unstoppablepeka",
+              "mapPosition": 16,
+              "th": 9,
+              "attackLimit": 1,
+              "warAttacks": [],
+              "attackCount": 0,
+              "attacksComplete": false
+            },
+            {
+              "tag": "#80GVR9CG",
+              "name": "tony",
+              "mapPosition": 7,
+              "th": 15,
+              "attackLimit": 1,
+              "warAttacks": [],
+              "attackCount": 0,
+              "attacksComplete": false
+            },
+            {
+              "tag": "#Q9GCRU2PL",
+              "name": "hulk_smash",
+              "mapPosition": 3,
+              "th": 17,
+              "attackLimit": 1,
+              "warAttacks": [],
+              "attackCount": 0,
+              "attacksComplete": false
+            },
+            {
+              "tag": "#Q8YV0JYUG",
+              "name": "Icy",
+              "mapPosition": 9,
+              "th": 14,
+              "attackLimit": 1,
+              "warAttacks": [],
+              "attackCount": 0,
+              "attacksComplete": false
+            },
+            {
+              "tag": "#P8VGJCLY",
+              "name": "dxrival",
+              "mapPosition": 4,
+              "th": 17,
+              "attackLimit": 1,
+              "warAttacks": [],
+              "attackCount": 0,
+              "attacksComplete": false
+            }
+          ]
+        },
+        "opp": {
+          "name": "GLADIADORES",
+          "tag": "#2GLP8RGYQ",
+          "badge": "https://api-assets.clashofclans.com/badges/200/Fx8kHQbuE5jd92IldPTs1QMsIGR6AGuwS_5jFWYNkaw.png",
+          "stars": 0,
+          "destructionPercentage": 0,
+          "attacks": 0,
+          "members": [
+            {
+              "tag": "#G0U2L8YR9",
+              "name": "TheKing21",
+              "mapPosition": 8,
+              "th": 16
+            },
+            {
+              "tag": "#R0R0V0V80",
+              "name": "elsanto14",
+              "mapPosition": 12,
+              "th": 12
+            },
+            {
+              "tag": "#QPCP2YJJL",
+              "name": "endermaestro2.0",
+              "mapPosition": 5,
+              "th": 15
+            },
+            {
+              "tag": "#22U92VRV9",
+              "name": "luciano",
+              "mapPosition": 2,
+              "th": 17
+            },
+            {
+              "tag": "#LQULR0Y0J",
+              "name": "FERNANDO♥️",
+              "mapPosition": 7,
+              "th": 15
+            },
+            {
+              "tag": "#GJ82JUC8V",
+              "name": "乐安歆玥",
+              "mapPosition": 18,
+              "th": 9
+            },
+            {
+              "tag": "#RP8C20CC8",
+              "name": "andy",
+              "mapPosition": 44,
+              "th": 6
+            },
+            {
+              "tag": "#GJJPG22PC",
+              "name": "郅仑梦柏",
+              "mapPosition": 31,
+              "th": 9
+            },
+            {
+              "tag": "#GL2V009L0",
+              "name": "修远",
+              "mapPosition": 48,
+              "th": 6
+            },
+            {
+              "tag": "#GJJ9RR8JP",
+              "name": "雅志听芹",
+              "mapPosition": 43,
+              "th": 9
+            },
+            {
+              "tag": "#QRCYPVQUL",
+              "name": "Lauty10!",
+              "mapPosition": 13,
+              "th": 12
+            },
+            {
+              "tag": "#R9RGGYPLQ",
+              "name": "lamati",
+              "mapPosition": 16,
+              "th": 8
+            },
+            {
+              "tag": "#GJYYLCGPP",
+              "name": "宇昂碧琴",
+              "mapPosition": 32,
+              "th": 9
+            },
+            {
+              "tag": "#GVVR82J9U",
+              "name": "Héctor 070525",
+              "mapPosition": 15,
+              "th": 11
+            },
+            {
+              "tag": "#L0R80C98U",
+              "name": "oRxapzy",
+              "mapPosition": 3,
+              "th": 16
             }
           ]
         }
