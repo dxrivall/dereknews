@@ -1,15 +1,6 @@
 {
-  "updated_at": "2026-12-05T05:43:31.488391+00:00",
+  "updated_at": "2026-12-05T06:43:05.881652+00:00",
   "games": [
-    {
-      "series": "KXNHLGAME",
-      "event": "nhl-sea-ana-2026-12-04",
-      "title": "Kraken vs. Ducks",
-      "teams": {
-        "Kraken": 0,
-        "Ducks": 100
-      }
-    },
     {
       "series": "KXNBAGAME",
       "event": "nba-bos-det-2026-12-05",
@@ -213,8 +204,8 @@
       "event": "nba-phx-hou-2026-12-06",
       "title": "Suns vs. Rockets",
       "teams": {
-        "Suns": 23,
-        "Rockets": 77
+        "Suns": 22,
+        "Rockets": 78
       }
     },
     {
@@ -258,8 +249,8 @@
       "event": "nba-mil-uta-2026-12-06",
       "title": "Bucks vs. Jazz",
       "teams": {
-        "Bucks": 46,
-        "Jazz": 54
+        "Bucks": 44,
+        "Jazz": 56
       }
     },
     {
@@ -277,7 +268,7 @@
       "title": "Magic vs. Cavaliers",
       "teams": {
         "Magic": 46,
-        "Cavaliers": 55
+        "Cavaliers": 54
       }
     },
     {
@@ -375,8 +366,8 @@
       "event": "nba-mia-ind-2026-12-07",
       "title": "Heat vs. Pacers",
       "teams": {
-        "Heat": 55,
-        "Pacers": 46
+        "Heat": 56,
+        "Pacers": 44
       }
     },
     {
@@ -420,8 +411,8 @@
       "event": "nba-gsw-nop-2026-12-07",
       "title": "Warriors vs. Pelicans",
       "teams": {
-        "Warriors": 61,
-        "Pelicans": 39
+        "Warriors": 62,
+        "Pelicans": 38
       }
     },
     {
@@ -528,8 +519,8 @@
       "event": "nhl-sea-sj-2026-12-08",
       "title": "Kraken vs. Sharks",
       "teams": {
-        "Kraken": 47,
-        "Sharks": 53
+        "Kraken": 46,
+        "Sharks": 54
       }
     },
     {
@@ -591,8 +582,8 @@
       "event": "nba-nop-bkn-2026-12-10",
       "title": "Pelicans vs. Nets",
       "teams": {
-        "Pelicans": 48,
-        "Nets": 52
+        "Pelicans": 47,
+        "Nets": 53
       }
     },
     {
@@ -663,8 +654,8 @@
       "event": "nba-hou-lac-2026-12-10",
       "title": "Rockets vs. Clippers",
       "teams": {
-        "Rockets": 72,
-        "Clippers": 28
+        "Rockets": 71,
+        "Clippers": 29
       }
     },
     {
