@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-05T14:39:33Z",
-  "fetched_at": "2026-12-05T14:39:33.785Z",
+  "updated_at": "2026-12-05T15:27:02Z",
+  "fetched_at": "2026-12-05T15:27:02.771Z",
   "source": "clashboard.gg/clan/2JQVGQRC9",
   "clan": {
     "name": "WAR II",
@@ -1376,9 +1376,9 @@
           "name": "WAR II",
           "tag": "#2JQVGQRC9",
           "badge": "https://api-assets.clashofclans.com/badges/200/JQwgSULiPlCrIIhzSOzd8yd227E-KtZWh4Pmm2Antn8.png",
-          "stars": 0,
-          "destructionPercentage": 0,
-          "attacks": 0,
+          "stars": 3,
+          "destructionPercentage": 6.666666666666667,
+          "attacks": 1,
           "members": [
             {
               "tag": "#P22YG2PJU",
@@ -1466,9 +1466,14 @@
               "mapPosition": 1,
               "th": 19,
               "attackLimit": 1,
-              "warAttacks": [],
-              "attackCount": 0,
-              "attacksComplete": false
+              "warAttacks": [
+                {
+                  "stars": 3,
+                  "pct": 100
+                }
+              ],
+              "attackCount": 1,
+              "attacksComplete": true
             },
             {
               "tag": "#Q828YPY8J",
@@ -1536,9 +1541,9 @@
           "name": "SaBaHaN",
           "tag": "#2CCGJLQCL",
           "badge": "https://api-assets.clashofclans.com/badges/200/pqYo7R4HOGjLJfndFwUxz_wwLhDdqbnGeb6hJW9Yv_s.png",
-          "stars": 4,
-          "destructionPercentage": 14.333333333333334,
-          "attacks": 3,
+          "stars": 11,
+          "destructionPercentage": 31.6,
+          "attacks": 9,
           "members": [
             {
               "tag": "#GGV20UYG2",
@@ -1909,18 +1914,12 @@
         "tag": "#GUVC2U9Q",
         "name": "Nastypu",
         "th": 19,
-        "stars": 9,
-        "pctSum": 300,
-        "atksDone": 3,
+        "stars": 12,
+        "pctSum": 400,
+        "atksDone": 4,
         "atksAvail": 4,
         "wars": 4,
-        "pending": [
-          {
-            "round": 4,
-            "opp": "SaBaHaN",
-            "kind": "live"
-          }
-        ],
+        "pending": [],
         "attacks": [
           {
             "round": 1,
@@ -1937,6 +1936,12 @@
           {
             "round": 3,
             "opp": "bengal hunter",
+            "stars": 3,
+            "pct": 100
+          },
+          {
+            "round": 4,
+            "opp": "SaBaHaN",
             "stars": 3,
             "pct": 100
           }
@@ -2436,14 +2441,14 @@
   },
   "capital": {
     "participationAvailable": true,
-    "startTime": "20261127T070000.000Z",
-    "endTime": "20261130T070000.000Z",
-    "state": "ended",
-    "capitalTotalLoot": 5760,
+    "startTime": "20261204T070000.000Z",
+    "endTime": "20261207T070000.000Z",
+    "state": "ongoing",
+    "capitalTotalLoot": 6094,
     "raidsCompleted": 0,
     "totalAttacks": 6,
     "enemyDistrictsDestroyed": 2,
-    "offensiveReward": 60,
+    "offensiveReward": 0,
     "defensiveReward": 0,
     "members": [
       {
@@ -2452,7 +2457,7 @@
         "attacks": 6,
         "attackLimit": 5,
         "bonusAttackLimit": 1,
-        "capitalResourcesLooted": 5760
+        "capitalResourcesLooted": 6094
       }
     ],
     "skipped": [
