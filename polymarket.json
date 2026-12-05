@@ -1,22 +1,13 @@
 {
-  "updated_at": "2026-12-05T02:39:29.602443+00:00",
+  "updated_at": "2026-12-05T03:43:03.444170+00:00",
   "games": [
-    {
-      "series": "KXNHLGAME",
-      "event": "nhl-sj-nyi-2026-12-04",
-      "title": "Sharks vs. Islanders",
-      "teams": {
-        "Sharks": 92,
-        "Islanders": 8
-      }
-    },
     {
       "series": "KXNHLGAME",
       "event": "nhl-chi-stl-2026-12-04",
       "title": "Blackhawks vs. Blues",
       "teams": {
-        "Blackhawks": 4,
-        "Blues": 96
+        "Blackhawks": 0,
+        "Blues": 100
       }
     },
     {
@@ -24,8 +15,8 @@
       "event": "nhl-buf-van-2026-12-04",
       "title": "Sabres vs. Canucks",
       "teams": {
-        "Sabres": 62,
-        "Canucks": 38
+        "Sabres": 80,
+        "Canucks": 20
       }
     },
     {
@@ -33,8 +24,8 @@
       "event": "nba-sas-dal-2026-12-04",
       "title": "Spurs vs. Mavericks",
       "teams": {
-        "Spurs": 74,
-        "Mavericks": 26
+        "Spurs": 76,
+        "Mavericks": 24
       }
     },
     {
@@ -42,8 +33,8 @@
       "event": "nhl-sea-ana-2026-12-04",
       "title": "Kraken vs. Ducks",
       "teams": {
-        "Kraken": 34,
-        "Ducks": 66
+        "Kraken": 22,
+        "Ducks": 78
       }
     },
     {
@@ -150,8 +141,8 @@
       "event": "nba-mem-por-2026-12-05",
       "title": "Grizzlies vs. Trail Blazers",
       "teams": {
-        "Grizzlies": 38,
-        "Trail Blazers": 62
+        "Grizzlies": 40,
+        "Trail Blazers": 60
       }
     },
     {
@@ -312,8 +303,8 @@
       "event": "nba-orl-cle-2026-12-06",
       "title": "Magic vs. Cavaliers",
       "teams": {
-        "Magic": 48,
-        "Cavaliers": 52
+        "Magic": 46,
+        "Cavaliers": 55
       }
     },
     {
@@ -429,8 +420,8 @@
       "event": "nhl-nj-nyr-2026-12-07",
       "title": "Devils vs. Rangers",
       "teams": {
-        "Devils": 56,
-        "Rangers": 44
+        "Devils": 55,
+        "Rangers": 45
       }
     },
     {
@@ -456,8 +447,8 @@
       "event": "nba-gsw-nop-2026-12-07",
       "title": "Warriors vs. Pelicans",
       "teams": {
-        "Warriors": 62,
-        "Pelicans": 38
+        "Warriors": 61,
+        "Pelicans": 39
       }
     },
     {
@@ -484,7 +475,7 @@
       "title": "Bruins vs. Panthers",
       "teams": {
         "Bruins": 42,
-        "Panthers": 58
+        "Panthers": 57
       }
     },
     {
@@ -564,8 +555,8 @@
       "event": "nhl-sea-sj-2026-12-08",
       "title": "Kraken vs. Sharks",
       "teams": {
-        "Kraken": 48,
-        "Sharks": 52
+        "Kraken": 47,
+        "Sharks": 53
       }
     },
     {
@@ -591,8 +582,8 @@
       "event": "nhl-sj-lak-2026-12-09",
       "title": "Sharks vs. Kings",
       "teams": {
-        "Sharks": 34,
-        "Kings": 66
+        "Sharks": 36,
+        "Kings": 64
       }
     },
     {
@@ -600,8 +591,8 @@
       "event": "nba-nyk-cha-2026-12-10",
       "title": "Knicks vs. Hornets",
       "teams": {
-        "Knicks": 63,
-        "Hornets": 37
+        "Knicks": 62,
+        "Hornets": 38
       }
     },
     {
@@ -618,8 +609,8 @@
       "event": "nba-ind-was-2026-12-10",
       "title": "Pacers vs. Wizards",
       "teams": {
-        "Pacers": 55,
-        "Wizards": 45
+        "Pacers": 56,
+        "Wizards": 44
       }
     },
     {
@@ -627,8 +618,8 @@
       "event": "nba-nop-bkn-2026-12-10",
       "title": "Pelicans vs. Nets",
       "teams": {
-        "Pelicans": 48,
-        "Nets": 52
+        "Pelicans": 49,
+        "Nets": 51
       }
     },
     {
@@ -654,8 +645,8 @@
       "event": "nfl-min-ne-2026-12-11",
       "title": "Vikings vs. Patriots",
       "teams": {
-        "Vikings": 71,
-        "Patriots": 29
+        "Vikings": 72,
+        "Patriots": 28
       }
     },
     {
@@ -699,8 +690,8 @@
       "event": "nba-hou-lac-2026-12-10",
       "title": "Rockets vs. Clippers",
       "teams": {
-        "Rockets": 70,
-        "Clippers": 30
+        "Rockets": 72,
+        "Clippers": 28
       }
     },
     {
@@ -708,8 +699,8 @@
       "event": "nba-mil-mem-2026-12-12",
       "title": "Bucks vs. Grizzlies",
       "teams": {
-        "Bucks": 26,
-        "Grizzlies": 74
+        "Bucks": 28,
+        "Grizzlies": 72
       }
     }
   ]
