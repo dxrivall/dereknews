@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-05T12:39:06Z",
-  "fetched_at": "2026-12-05T12:39:06.521Z",
+  "updated_at": "2026-12-05T13:51:46Z",
+  "fetched_at": "2026-12-05T13:51:46.535Z",
   "source": "clashboard.gg/clan/2JQVGQRC9",
   "clan": {
     "name": "WAR II",
@@ -48,7 +48,7 @@
         "role": "coLeader",
         "th": 19,
         "expLevel": 247,
-        "trophies": 664,
+        "trophies": 680,
         "league": "Legend League",
         "leagueTier": "Electro League 32",
         "donations": 0,
@@ -486,11 +486,11 @@
     "season": "2026-12-01",
     "state": "inWar",
     "record": {
-      "wins": 1,
+      "wins": 2,
       "losses": 1,
       "ties": 0,
       "ongoing": 1,
-      "prep": 1
+      "prep": 0
     },
     "wars": [
       {
@@ -1081,7 +1081,7 @@
       {
         "round": 3,
         "warTag": "#8JYJ9G2CY",
-        "state": "inWar",
+        "state": "warEnded",
         "teamSize": 15,
         "attacksPerMember": 1,
         "preparationStartTime": "20261203T124634.000Z",
@@ -1366,7 +1366,7 @@
       {
         "round": 4,
         "warTag": "#8JYUGVCYR",
-        "state": "preparation",
+        "state": "inWar",
         "teamSize": 15,
         "attacksPerMember": 1,
         "preparationStartTime": "20261204T131738.000Z",
@@ -1536,9 +1536,9 @@
           "name": "SaBaHaN",
           "tag": "#2CCGJLQCL",
           "badge": "https://api-assets.clashofclans.com/badges/200/pqYo7R4HOGjLJfndFwUxz_wwLhDdqbnGeb6hJW9Yv_s.png",
-          "stars": 0,
-          "destructionPercentage": 0,
-          "attacks": 0,
+          "stars": 3,
+          "destructionPercentage": 6.666666666666667,
+          "attacks": 1,
           "members": [
             {
               "tag": "#GGV20UYG2",
@@ -1642,9 +1642,15 @@
         "stars": 9,
         "pctSum": 300,
         "atksDone": 3,
-        "atksAvail": 3,
-        "wars": 3,
-        "pending": [],
+        "atksAvail": 4,
+        "wars": 4,
+        "pending": [
+          {
+            "round": 4,
+            "opp": "SaBaHaN",
+            "kind": "live"
+          }
+        ],
         "attacks": [
           {
             "round": 1,
@@ -1674,9 +1680,15 @@
         "stars": 9,
         "pctSum": 300,
         "atksDone": 3,
-        "atksAvail": 3,
-        "wars": 3,
-        "pending": [],
+        "atksAvail": 4,
+        "wars": 4,
+        "pending": [
+          {
+            "round": 4,
+            "opp": "SaBaHaN",
+            "kind": "live"
+          }
+        ],
         "attacks": [
           {
             "round": 1,
@@ -1706,13 +1718,18 @@
         "stars": 6,
         "pctSum": 200,
         "atksDone": 2,
-        "atksAvail": 3,
-        "wars": 3,
+        "atksAvail": 4,
+        "wars": 4,
         "pending": [
           {
             "round": 2,
             "opp": "GHOSTWARZ",
             "kind": "missed"
+          },
+          {
+            "round": 4,
+            "opp": "SaBaHaN",
+            "kind": "live"
           }
         ],
         "attacks": [
@@ -1738,12 +1755,17 @@
         "stars": 4,
         "pctSum": 142,
         "atksDone": 2,
-        "atksAvail": 3,
-        "wars": 3,
+        "atksAvail": 4,
+        "wars": 4,
         "pending": [
           {
             "round": 3,
             "opp": "bengal hunter",
+            "kind": "missed"
+          },
+          {
+            "round": 4,
+            "opp": "SaBaHaN",
             "kind": "live"
           }
         ],
@@ -1770,12 +1792,17 @@
         "stars": 3,
         "pctSum": 154,
         "atksDone": 2,
-        "atksAvail": 3,
-        "wars": 3,
+        "atksAvail": 4,
+        "wars": 4,
         "pending": [
           {
             "round": 3,
             "opp": "bengal hunter",
+            "kind": "missed"
+          },
+          {
+            "round": 4,
+            "opp": "SaBaHaN",
             "kind": "live"
           }
         ],
@@ -1802,8 +1829,8 @@
         "stars": 0,
         "pctSum": 0,
         "atksDone": 0,
-        "atksAvail": 3,
-        "wars": 3,
+        "atksAvail": 4,
+        "wars": 4,
         "pending": [
           {
             "round": 1,
@@ -1818,6 +1845,11 @@
           {
             "round": 3,
             "opp": "bengal hunter",
+            "kind": "missed"
+          },
+          {
+            "round": 4,
+            "opp": "SaBaHaN",
             "kind": "live"
           }
         ],
@@ -1831,8 +1863,8 @@
         "stars": 0,
         "pctSum": 0,
         "atksDone": 0,
-        "atksAvail": 3,
-        "wars": 3,
+        "atksAvail": 4,
+        "wars": 4,
         "pending": [
           {
             "round": 1,
@@ -1847,6 +1879,11 @@
           {
             "round": 3,
             "opp": "bengal hunter",
+            "kind": "missed"
+          },
+          {
+            "round": 4,
+            "opp": "SaBaHaN",
             "kind": "live"
           }
         ],
@@ -1860,8 +1897,8 @@
         "stars": 0,
         "pctSum": 0,
         "atksDone": 0,
-        "atksAvail": 3,
-        "wars": 3,
+        "atksAvail": 4,
+        "wars": 4,
         "pending": [
           {
             "round": 1,
@@ -1876,6 +1913,11 @@
           {
             "round": 3,
             "opp": "bengal hunter",
+            "kind": "missed"
+          },
+          {
+            "round": 4,
+            "opp": "SaBaHaN",
             "kind": "live"
           }
         ],
@@ -1889,8 +1931,8 @@
         "stars": 0,
         "pctSum": 0,
         "atksDone": 0,
-        "atksAvail": 3,
-        "wars": 3,
+        "atksAvail": 4,
+        "wars": 4,
         "pending": [
           {
             "round": 1,
@@ -1905,6 +1947,11 @@
           {
             "round": 3,
             "opp": "bengal hunter",
+            "kind": "missed"
+          },
+          {
+            "round": 4,
+            "opp": "SaBaHaN",
             "kind": "live"
           }
         ],
@@ -1918,8 +1965,8 @@
         "stars": 0,
         "pctSum": 0,
         "atksDone": 0,
-        "atksAvail": 3,
-        "wars": 3,
+        "atksAvail": 4,
+        "wars": 4,
         "pending": [
           {
             "round": 1,
@@ -1934,6 +1981,11 @@
           {
             "round": 3,
             "opp": "bengal hunter",
+            "kind": "missed"
+          },
+          {
+            "round": 4,
+            "opp": "SaBaHaN",
             "kind": "live"
           }
         ],
@@ -1947,8 +1999,8 @@
         "stars": 0,
         "pctSum": 0,
         "atksDone": 0,
-        "atksAvail": 3,
-        "wars": 3,
+        "atksAvail": 4,
+        "wars": 4,
         "pending": [
           {
             "round": 1,
@@ -1963,6 +2015,11 @@
           {
             "round": 3,
             "opp": "bengal hunter",
+            "kind": "missed"
+          },
+          {
+            "round": 4,
+            "opp": "SaBaHaN",
             "kind": "live"
           }
         ],
@@ -1976,8 +2033,8 @@
         "stars": 0,
         "pctSum": 0,
         "atksDone": 0,
-        "atksAvail": 3,
-        "wars": 3,
+        "atksAvail": 4,
+        "wars": 4,
         "pending": [
           {
             "round": 1,
@@ -1992,6 +2049,11 @@
           {
             "round": 3,
             "opp": "bengal hunter",
+            "kind": "missed"
+          },
+          {
+            "round": 4,
+            "opp": "SaBaHaN",
             "kind": "live"
           }
         ],
@@ -2005,8 +2067,8 @@
         "stars": 0,
         "pctSum": 0,
         "atksDone": 0,
-        "atksAvail": 3,
-        "wars": 3,
+        "atksAvail": 4,
+        "wars": 4,
         "pending": [
           {
             "round": 1,
@@ -2021,6 +2083,11 @@
           {
             "round": 3,
             "opp": "bengal hunter",
+            "kind": "missed"
+          },
+          {
+            "round": 4,
+            "opp": "SaBaHaN",
             "kind": "live"
           }
         ],
@@ -2034,8 +2101,8 @@
         "stars": 0,
         "pctSum": 0,
         "atksDone": 0,
-        "atksAvail": 3,
-        "wars": 3,
+        "atksAvail": 4,
+        "wars": 4,
         "pending": [
           {
             "round": 1,
@@ -2050,6 +2117,11 @@
           {
             "round": 3,
             "opp": "bengal hunter",
+            "kind": "missed"
+          },
+          {
+            "round": 4,
+            "opp": "SaBaHaN",
             "kind": "live"
           }
         ],
@@ -2063,8 +2135,8 @@
         "stars": 0,
         "pctSum": 0,
         "atksDone": 0,
-        "atksAvail": 3,
-        "wars": 3,
+        "atksAvail": 4,
+        "wars": 4,
         "pending": [
           {
             "round": 1,
@@ -2079,6 +2151,11 @@
           {
             "round": 3,
             "opp": "bengal hunter",
+            "kind": "missed"
+          },
+          {
+            "round": 4,
+            "opp": "SaBaHaN",
             "kind": "live"
           }
         ],
