@@ -1,8 +1,8 @@
 {
- "updated_at": "2026-12-06T08:57:58.892979+00:00",
+ "updated_at": "2026-12-06T15:15:27.680281+00:00",
  "level": 5,
  "label": "Normal Activity",
- "as_of": "Dec 6, 2026, 8:52 AM UTC",
+ "as_of": "Dec 6, 2026, 3:07 PM UTC",
  "venues": [
   {
    "name": "Extreme Pizza",
@@ -21,17 +21,17 @@
   },
   {
    "name": "Pizzato Pizza",
-   "vs_usual": -20
+   "vs_usual": null,
+   "note": "No data"
   },
   {
    "name": "Domino's Pizza",
    "vs_usual": null,
-   "note": "No data"
+   "note": "No baseline"
   },
   {
    "name": "Papa Johns Pizza",
-   "vs_usual": null,
-   "note": "No data"
+   "vs_usual": -28
   }
  ],
  "source": "World Monitor Pentagon Pizza Index"
