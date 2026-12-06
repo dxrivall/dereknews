@@ -1,29 +1,23 @@
 {
- "updated_at": "2026-12-06T18:21:50.687887+00:00",
+ "updated_at": "2026-12-06T19:23:25.589275+00:00",
  "source": "PowerOutage (poweroutage.com), fetched server-side",
  "state": {
   "tracked": 8378627,
-  "out": 753,
+  "out": 549,
   "pct": 0.01,
-  "source_updated": "2026-12-06T18:14:30+00:00",
+  "source_updated": "2026-12-06T19:14:28+00:00",
   "name": "New York",
   "utilities": [
    {
-    "name": "National Grid",
-    "tracked": 1701074,
-    "out": 363,
-    "pct": 0.02
-   },
-   {
     "name": "Con Edison",
     "tracked": 3626606,
-    "out": 296,
+    "out": 347,
     "pct": 0.01
    },
    {
-    "name": "New York State Electric & Gas",
-    "tracked": 919467,
-    "out": 61,
+    "name": "National Grid",
+    "tracked": 1701074,
+    "out": 169,
     "pct": 0.01
    },
    {
@@ -33,9 +27,15 @@
     "pct": 0.01
    },
    {
+    "name": "New York State Electric & Gas",
+    "tracked": 919467,
+    "out": 4,
+    "pct": 0.0
+   },
+   {
     "name": "PSEG Long Island",
     "tracked": 1159719,
-    "out": 7,
+    "out": 3,
     "pct": 0.0
    },
    {
@@ -91,7 +91,7 @@
  "county": {
   "tracked": 213112,
   "out": 0,
-  "source_updated": "2026-12-06T18:14:28+00:00",
+  "source_updated": "2026-12-06T19:14:27+00:00",
   "pct": 0.0,
   "name": "Onondaga County",
   "utilities": [
