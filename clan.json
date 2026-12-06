@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-06T12:34:18Z",
-  "fetched_at": "2026-12-06T12:34:18.617Z",
+  "updated_at": "2026-12-06T13:43:40Z",
+  "fetched_at": "2026-12-06T13:43:40.182Z",
   "source": "clashboard.gg/clan/2JQVGQRC9",
   "clan": {
     "name": "WAR II",
@@ -487,9 +487,9 @@
     "state": "inWar",
     "record": {
       "wins": 2,
-      "losses": 1,
+      "losses": 2,
       "ties": 0,
-      "ongoing": 1,
+      "ongoing": 0,
       "prep": 1
     },
     "wars": [
@@ -1366,7 +1366,7 @@
       {
         "round": 4,
         "warTag": "#8JYUGVCYR",
-        "state": "inWar",
+        "state": "warEnded",
         "teamSize": 15,
         "attacksPerMember": 1,
         "preparationStartTime": "20261204T131738.000Z",
@@ -1966,7 +1966,7 @@
           {
             "round": 4,
             "opp": "SaBaHaN",
-            "kind": "live"
+            "kind": "missed"
           }
         ],
         "attacks": [
@@ -2009,7 +2009,7 @@
           {
             "round": 4,
             "opp": "SaBaHaN",
-            "kind": "live"
+            "kind": "missed"
           }
         ],
         "attacks": [
@@ -2046,7 +2046,7 @@
           {
             "round": 4,
             "opp": "SaBaHaN",
-            "kind": "live"
+            "kind": "missed"
           }
         ],
         "attacks": [
@@ -2119,7 +2119,7 @@
           {
             "round": 4,
             "opp": "SaBaHaN",
-            "kind": "live"
+            "kind": "missed"
           }
         ],
         "attacks": [
@@ -2166,7 +2166,7 @@
           {
             "round": 4,
             "opp": "SaBaHaN",
-            "kind": "live"
+            "kind": "missed"
           }
         ],
         "attacks": [],
@@ -2200,7 +2200,7 @@
           {
             "round": 4,
             "opp": "SaBaHaN",
-            "kind": "live"
+            "kind": "missed"
           }
         ],
         "attacks": [],
@@ -2234,7 +2234,7 @@
           {
             "round": 4,
             "opp": "SaBaHaN",
-            "kind": "live"
+            "kind": "missed"
           }
         ],
         "attacks": [],
@@ -2268,7 +2268,7 @@
           {
             "round": 4,
             "opp": "SaBaHaN",
-            "kind": "live"
+            "kind": "missed"
           }
         ],
         "attacks": [],
@@ -2302,7 +2302,7 @@
           {
             "round": 4,
             "opp": "SaBaHaN",
-            "kind": "live"
+            "kind": "missed"
           }
         ],
         "attacks": [],
@@ -2336,7 +2336,7 @@
           {
             "round": 4,
             "opp": "SaBaHaN",
-            "kind": "live"
+            "kind": "missed"
           }
         ],
         "attacks": [],
@@ -2370,7 +2370,7 @@
           {
             "round": 4,
             "opp": "SaBaHaN",
-            "kind": "live"
+            "kind": "missed"
           }
         ],
         "attacks": [],
@@ -2404,7 +2404,7 @@
           {
             "round": 4,
             "opp": "SaBaHaN",
-            "kind": "live"
+            "kind": "missed"
           }
         ],
         "attacks": [],
@@ -2438,7 +2438,7 @@
           {
             "round": 4,
             "opp": "SaBaHaN",
-            "kind": "live"
+            "kind": "missed"
           }
         ],
         "attacks": [],
