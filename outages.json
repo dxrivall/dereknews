@@ -1,42 +1,30 @@
 {
- "updated_at": "2026-12-06T00:42:38.516145+00:00",
+ "updated_at": "2026-12-06T01:57:40.492571+00:00",
  "source": "PowerOutage (poweroutage.com), fetched server-side",
  "state": {
   "tracked": 8378627,
-  "out": 315,
+  "out": 225,
   "pct": 0.0,
-  "source_updated": "2026-12-06T00:34:23+00:00",
+  "source_updated": "2026-12-06T01:54:20+00:00",
   "name": "New York",
   "utilities": [
    {
     "name": "Orange & Rockland Utilities Inc",
     "tracked": 242447,
-    "out": 141,
+    "out": 147,
     "pct": 0.06
    },
    {
     "name": "National Grid",
     "tracked": 1701074,
-    "out": 58,
+    "out": 30,
     "pct": 0.0
    },
    {
     "name": "Con Edison",
     "tracked": 3626606,
-    "out": 39,
+    "out": 18,
     "pct": 0.0
-   },
-   {
-    "name": "PSEG Long Island",
-    "tracked": 1159719,
-    "out": 25,
-    "pct": 0.0
-   },
-   {
-    "name": "Steuben Rural Electric Coop",
-    "tracked": 6705,
-    "out": 25,
-    "pct": 0.37
    },
    {
     "name": "Rochester Gas & Electric Corp",
@@ -48,6 +36,12 @@
     "name": "New York State Electric & Gas",
     "tracked": 919467,
     "out": 10,
+    "pct": 0.0
+   },
+   {
+    "name": "PSEG Long Island",
+    "tracked": 1159719,
+    "out": 3,
     "pct": 0.0
    },
    {
@@ -75,6 +69,12 @@
     "pct": 0.0
    },
    {
+    "name": "Steuben Rural Electric Coop",
+    "tracked": 6705,
+    "out": 0,
+    "pct": 0.0
+   },
+   {
     "name": "Sussex REC",
     "tracked": 202,
     "out": 0,
@@ -90,15 +90,15 @@
  },
  "county": {
   "tracked": 213112,
-  "out": 1,
-  "source_updated": "2026-12-06T00:34:21+00:00",
+  "out": 0,
+  "source_updated": "2026-12-06T01:54:18+00:00",
   "pct": 0.0,
   "name": "Onondaga County",
   "utilities": [
    {
     "name": "National Grid",
     "tracked": 204957,
-    "out": 1,
+    "out": 0,
     "pct": 0.0
    },
    {
