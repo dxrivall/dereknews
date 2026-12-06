@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-06T14:31:35Z",
-  "fetched_at": "2026-12-06T14:31:35.008Z",
+  "updated_at": "2026-12-06T15:23:01Z",
+  "fetched_at": "2026-12-06T15:23:01.636Z",
   "source": "clashboard.gg/clan/2JQVGQRC9",
   "clan": {
     "name": "WAR II",
@@ -490,7 +490,7 @@
       "losses": 2,
       "ties": 0,
       "ongoing": 1,
-      "prep": 0
+      "prep": 1
     },
     "wars": [
       {
@@ -1909,6 +1909,276 @@
               "name": "oRxapzy",
               "mapPosition": 3,
               "th": 16
+            }
+          ]
+        }
+      },
+      {
+        "round": 6,
+        "warTag": "#8JL9YP2PQ",
+        "state": "preparation",
+        "teamSize": 15,
+        "attacksPerMember": 1,
+        "preparationStartTime": "20261206T152055.000Z",
+        "startTime": "20261207T152053.000Z",
+        "endTime": "20261208T152053.000Z",
+        "decl": {
+          "name": "WAR II",
+          "tag": "#2JQVGQRC9",
+          "badge": "https://api-assets.clashofclans.com/badges/200/JQwgSULiPlCrIIhzSOzd8yd227E-KtZWh4Pmm2Antn8.png",
+          "stars": 0,
+          "destructionPercentage": 0,
+          "attacks": 0,
+          "members": [
+            {
+              "tag": "#P22YG2PJU",
+              "name": "boxing noah",
+              "mapPosition": 2,
+              "th": 18,
+              "attackLimit": 1,
+              "warAttacks": [],
+              "attackCount": 0,
+              "attacksComplete": false
+            },
+            {
+              "tag": "#LQC8UJCVP",
+              "name": "lakersfan06",
+              "mapPosition": 11,
+              "th": 13,
+              "attackLimit": 1,
+              "warAttacks": [],
+              "attackCount": 0,
+              "attacksComplete": false
+            },
+            {
+              "tag": "#QUYPQCCJC",
+              "name": "Andrew the best",
+              "mapPosition": 17,
+              "th": 9,
+              "attackLimit": 1,
+              "warAttacks": [],
+              "attackCount": 0,
+              "attacksComplete": false
+            },
+            {
+              "tag": "#R80PGRL0C",
+              "name": "NightHawk",
+              "mapPosition": 14,
+              "th": 11,
+              "attackLimit": 1,
+              "warAttacks": [],
+              "attackCount": 0,
+              "attacksComplete": false
+            },
+            {
+              "tag": "#GL80JCCU2",
+              "name": "not real 315",
+              "mapPosition": 8,
+              "th": 14,
+              "attackLimit": 1,
+              "warAttacks": [],
+              "attackCount": 0,
+              "attacksComplete": false
+            },
+            {
+              "tag": "#YU2JUR8LU",
+              "name": "WRAndrew",
+              "mapPosition": 5,
+              "th": 16,
+              "attackLimit": 1,
+              "warAttacks": [],
+              "attackCount": 0,
+              "attacksComplete": false
+            },
+            {
+              "tag": "#QRQ2QLJJU",
+              "name": "gowe",
+              "mapPosition": 12,
+              "th": 13,
+              "attackLimit": 1,
+              "warAttacks": [],
+              "attackCount": 0,
+              "attacksComplete": false
+            },
+            {
+              "tag": "#QP9QPJQGL",
+              "name": "Niihuu",
+              "mapPosition": 6,
+              "th": 17,
+              "attackLimit": 1,
+              "warAttacks": [],
+              "attackCount": 0,
+              "attacksComplete": false
+            },
+            {
+              "tag": "#GUVC2U9Q",
+              "name": "Nastypu",
+              "mapPosition": 1,
+              "th": 19,
+              "attackLimit": 1,
+              "warAttacks": [],
+              "attackCount": 0,
+              "attacksComplete": false
+            },
+            {
+              "tag": "#Q828YPY8J",
+              "name": "Albert",
+              "mapPosition": 10,
+              "th": 14,
+              "attackLimit": 1,
+              "warAttacks": [],
+              "attackCount": 0,
+              "attacksComplete": false
+            },
+            {
+              "tag": "#GQ2YJQQ0J",
+              "name": "unstoppablepeka",
+              "mapPosition": 16,
+              "th": 9,
+              "attackLimit": 1,
+              "warAttacks": [],
+              "attackCount": 0,
+              "attacksComplete": false
+            },
+            {
+              "tag": "#80GVR9CG",
+              "name": "tony",
+              "mapPosition": 7,
+              "th": 15,
+              "attackLimit": 1,
+              "warAttacks": [],
+              "attackCount": 0,
+              "attacksComplete": false
+            },
+            {
+              "tag": "#Q9GCRU2PL",
+              "name": "hulk_smash",
+              "mapPosition": 3,
+              "th": 17,
+              "attackLimit": 1,
+              "warAttacks": [],
+              "attackCount": 0,
+              "attacksComplete": false
+            },
+            {
+              "tag": "#Q8YV0JYUG",
+              "name": "Icy",
+              "mapPosition": 9,
+              "th": 14,
+              "attackLimit": 1,
+              "warAttacks": [],
+              "attackCount": 0,
+              "attacksComplete": false
+            },
+            {
+              "tag": "#P8VGJCLY",
+              "name": "dxrival",
+              "mapPosition": 4,
+              "th": 17,
+              "attackLimit": 1,
+              "warAttacks": [],
+              "attackCount": 0,
+              "attacksComplete": false
+            }
+          ]
+        },
+        "opp": {
+          "name": "SAINT SEIYA",
+          "tag": "#2CJJ9R22L",
+          "badge": "https://api-assets.clashofclans.com/badges/200/d9v5S9tv7nJPKiVj4E_YSVksTLWEITyAUcYwEnPp-rk.png",
+          "stars": 0,
+          "destructionPercentage": 0,
+          "attacks": 0,
+          "members": [
+            {
+              "tag": "#GG0UGR0RU",
+              "name": "SAINT REI",
+              "mapPosition": 12,
+              "th": 10
+            },
+            {
+              "tag": "#GGY0GYL88",
+              "name": "mochi",
+              "mapPosition": 4,
+              "th": 12
+            },
+            {
+              "tag": "#9QQRU89GP",
+              "name": "TatakiV2",
+              "mapPosition": 5,
+              "th": 12
+            },
+            {
+              "tag": "#P0LVLR0LP",
+              "name": "Yoruki",
+              "mapPosition": 11,
+              "th": 10
+            },
+            {
+              "tag": "#R0PCP9020",
+              "name": "SAINT SHAKA",
+              "mapPosition": 9,
+              "th": 11
+            },
+            {
+              "tag": "#GGLG82J2U",
+              "name": "SAINT ZENN",
+              "mapPosition": 2,
+              "th": 14
+            },
+            {
+              "tag": "#G2RRV9C80",
+              "name": "Ayane",
+              "mapPosition": 6,
+              "th": 12
+            },
+            {
+              "tag": "#Q9GCLCJ2G",
+              "name": "SAINT ARACHI",
+              "mapPosition": 10,
+              "th": 11
+            },
+            {
+              "tag": "#GRYGUV92G",
+              "name": "HAKIM ZP",
+              "mapPosition": 3,
+              "th": 13
+            },
+            {
+              "tag": "#R2LRGQLPP",
+              "name": "SAINT ATHENA",
+              "mapPosition": 7,
+              "th": 11
+            },
+            {
+              "tag": "#GY0CUJRYP",
+              "name": "Chen Kagenou.",
+              "mapPosition": 13,
+              "th": 8
+            },
+            {
+              "tag": "#R9LQYY09V",
+              "name": "SAINT SHIRYU",
+              "mapPosition": 8,
+              "th": 11
+            },
+            {
+              "tag": "#G0QG0LVY2",
+              "name": "Ryu Kagenou.",
+              "mapPosition": 15,
+              "th": 8
+            },
+            {
+              "tag": "#YCVQCCUUL",
+              "name": "SAINT REIA",
+              "mapPosition": 1,
+              "th": 15
+            },
+            {
+              "tag": "#G0L82Q8GJ",
+              "name": "Kitsune",
+              "mapPosition": 14,
+              "th": 8
             }
           ]
         }
