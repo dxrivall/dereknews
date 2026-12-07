@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-07T16:31:40Z",
-  "fetched_at": "2026-12-07T16:31:40.397Z",
+  "updated_at": "2026-12-07T17:34:50Z",
+  "fetched_at": "2026-12-07T17:34:50.340Z",
   "source": "clashboard.gg/clan/2JQVGQRC9",
   "clan": {
     "name": "WAR II",
@@ -489,8 +489,8 @@
       "wins": 2,
       "losses": 3,
       "ties": 0,
-      "ongoing": 0,
-      "prep": 1
+      "ongoing": 1,
+      "prep": 0
     },
     "wars": [
       {
@@ -1926,7 +1926,7 @@
       {
         "round": 6,
         "warTag": "#8JL9YP2PQ",
-        "state": "preparation",
+        "state": "inWar",
         "teamSize": 15,
         "attacksPerMember": 1,
         "preparationStartTime": "20261206T152055.000Z",
@@ -2202,9 +2202,15 @@
         "stars": 15,
         "pctSum": 500,
         "atksDone": 5,
-        "atksAvail": 5,
-        "wars": 5,
-        "pending": [],
+        "atksAvail": 6,
+        "wars": 6,
+        "pending": [
+          {
+            "round": 6,
+            "opp": "SAINT SEIYA",
+            "kind": "live"
+          }
+        ],
         "attacks": [
           {
             "round": 1,
@@ -2246,8 +2252,8 @@
         "stars": 9,
         "pctSum": 300,
         "atksDone": 3,
-        "atksAvail": 5,
-        "wars": 5,
+        "atksAvail": 6,
+        "wars": 6,
         "pending": [
           {
             "round": 4,
@@ -2258,6 +2264,11 @@
             "round": 5,
             "opp": "GLADIADORES",
             "kind": "missed"
+          },
+          {
+            "round": 6,
+            "opp": "SAINT SEIYA",
+            "kind": "live"
           }
         ],
         "attacks": [
@@ -2289,8 +2300,8 @@
         "stars": 6,
         "pctSum": 200,
         "atksDone": 2,
-        "atksAvail": 5,
-        "wars": 5,
+        "atksAvail": 6,
+        "wars": 6,
         "pending": [
           {
             "round": 2,
@@ -2306,6 +2317,11 @@
             "round": 5,
             "opp": "GLADIADORES",
             "kind": "missed"
+          },
+          {
+            "round": 6,
+            "opp": "SAINT SEIYA",
+            "kind": "live"
           }
         ],
         "attacks": [
@@ -2331,8 +2347,8 @@
         "stars": 5,
         "pctSum": 225,
         "atksDone": 3,
-        "atksAvail": 5,
-        "wars": 5,
+        "atksAvail": 6,
+        "wars": 6,
         "pending": [
           {
             "round": 3,
@@ -2343,6 +2359,11 @@
             "round": 4,
             "opp": "SaBaHaN",
             "kind": "missed"
+          },
+          {
+            "round": 6,
+            "opp": "SAINT SEIYA",
+            "kind": "live"
           }
         ],
         "attacks": [
@@ -2374,8 +2395,8 @@
         "stars": 4,
         "pctSum": 142,
         "atksDone": 2,
-        "atksAvail": 5,
-        "wars": 5,
+        "atksAvail": 6,
+        "wars": 6,
         "pending": [
           {
             "round": 3,
@@ -2391,6 +2412,11 @@
             "round": 5,
             "opp": "GLADIADORES",
             "kind": "missed"
+          },
+          {
+            "round": 6,
+            "opp": "SAINT SEIYA",
+            "kind": "live"
           }
         ],
         "attacks": [
@@ -2416,8 +2442,8 @@
         "stars": 3,
         "pctSum": 100,
         "atksDone": 1,
-        "atksAvail": 5,
-        "wars": 5,
+        "atksAvail": 6,
+        "wars": 6,
         "pending": [
           {
             "round": 1,
@@ -2438,6 +2464,11 @@
             "round": 5,
             "opp": "GLADIADORES",
             "kind": "missed"
+          },
+          {
+            "round": 6,
+            "opp": "SAINT SEIYA",
+            "kind": "live"
           }
         ],
         "attacks": [
@@ -2457,8 +2488,8 @@
         "stars": 0,
         "pctSum": 0,
         "atksDone": 0,
-        "atksAvail": 5,
-        "wars": 5,
+        "atksAvail": 6,
+        "wars": 6,
         "pending": [
           {
             "round": 1,
@@ -2484,6 +2515,11 @@
             "round": 5,
             "opp": "GLADIADORES",
             "kind": "missed"
+          },
+          {
+            "round": 6,
+            "opp": "SAINT SEIYA",
+            "kind": "live"
           }
         ],
         "attacks": [],
@@ -2496,8 +2532,8 @@
         "stars": 0,
         "pctSum": 0,
         "atksDone": 0,
-        "atksAvail": 5,
-        "wars": 5,
+        "atksAvail": 6,
+        "wars": 6,
         "pending": [
           {
             "round": 1,
@@ -2523,6 +2559,11 @@
             "round": 5,
             "opp": "GLADIADORES",
             "kind": "missed"
+          },
+          {
+            "round": 6,
+            "opp": "SAINT SEIYA",
+            "kind": "live"
           }
         ],
         "attacks": [],
@@ -2535,8 +2576,8 @@
         "stars": 0,
         "pctSum": 0,
         "atksDone": 0,
-        "atksAvail": 5,
-        "wars": 5,
+        "atksAvail": 6,
+        "wars": 6,
         "pending": [
           {
             "round": 1,
@@ -2562,6 +2603,11 @@
             "round": 5,
             "opp": "GLADIADORES",
             "kind": "missed"
+          },
+          {
+            "round": 6,
+            "opp": "SAINT SEIYA",
+            "kind": "live"
           }
         ],
         "attacks": [],
@@ -2574,8 +2620,8 @@
         "stars": 0,
         "pctSum": 0,
         "atksDone": 0,
-        "atksAvail": 5,
-        "wars": 5,
+        "atksAvail": 6,
+        "wars": 6,
         "pending": [
           {
             "round": 1,
@@ -2601,6 +2647,11 @@
             "round": 5,
             "opp": "GLADIADORES",
             "kind": "missed"
+          },
+          {
+            "round": 6,
+            "opp": "SAINT SEIYA",
+            "kind": "live"
           }
         ],
         "attacks": [],
@@ -2613,8 +2664,8 @@
         "stars": 0,
         "pctSum": 0,
         "atksDone": 0,
-        "atksAvail": 5,
-        "wars": 5,
+        "atksAvail": 6,
+        "wars": 6,
         "pending": [
           {
             "round": 1,
@@ -2640,6 +2691,11 @@
             "round": 5,
             "opp": "GLADIADORES",
             "kind": "missed"
+          },
+          {
+            "round": 6,
+            "opp": "SAINT SEIYA",
+            "kind": "live"
           }
         ],
         "attacks": [],
@@ -2652,8 +2708,8 @@
         "stars": 0,
         "pctSum": 0,
         "atksDone": 0,
-        "atksAvail": 5,
-        "wars": 5,
+        "atksAvail": 6,
+        "wars": 6,
         "pending": [
           {
             "round": 1,
@@ -2679,6 +2735,11 @@
             "round": 5,
             "opp": "GLADIADORES",
             "kind": "missed"
+          },
+          {
+            "round": 6,
+            "opp": "SAINT SEIYA",
+            "kind": "live"
           }
         ],
         "attacks": [],
@@ -2691,8 +2752,8 @@
         "stars": 0,
         "pctSum": 0,
         "atksDone": 0,
-        "atksAvail": 5,
-        "wars": 5,
+        "atksAvail": 6,
+        "wars": 6,
         "pending": [
           {
             "round": 1,
@@ -2718,6 +2779,11 @@
             "round": 5,
             "opp": "GLADIADORES",
             "kind": "missed"
+          },
+          {
+            "round": 6,
+            "opp": "SAINT SEIYA",
+            "kind": "live"
           }
         ],
         "attacks": [],
@@ -2730,8 +2796,8 @@
         "stars": 0,
         "pctSum": 0,
         "atksDone": 0,
-        "atksAvail": 5,
-        "wars": 5,
+        "atksAvail": 6,
+        "wars": 6,
         "pending": [
           {
             "round": 1,
@@ -2757,6 +2823,11 @@
             "round": 5,
             "opp": "GLADIADORES",
             "kind": "missed"
+          },
+          {
+            "round": 6,
+            "opp": "SAINT SEIYA",
+            "kind": "live"
           }
         ],
         "attacks": [],
@@ -2769,8 +2840,8 @@
         "stars": 0,
         "pctSum": 0,
         "atksDone": 0,
-        "atksAvail": 5,
-        "wars": 5,
+        "atksAvail": 6,
+        "wars": 6,
         "pending": [
           {
             "round": 1,
@@ -2796,6 +2867,11 @@
             "round": 5,
             "opp": "GLADIADORES",
             "kind": "missed"
+          },
+          {
+            "round": 6,
+            "opp": "SAINT SEIYA",
+            "kind": "live"
           }
         ],
         "attacks": [],
