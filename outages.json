@@ -1,54 +1,54 @@
 {
- "updated_at": "2026-12-07T03:26:43.152707+00:00",
+ "updated_at": "2026-12-07T04:43:47.604035+00:00",
  "source": "PowerOutage (poweroutage.com), fetched server-side",
  "state": {
   "tracked": 8378623,
-  "out": 15270,
-  "pct": 0.18,
-  "source_updated": "2026-12-07T03:15:24+00:00",
+  "out": 22772,
+  "pct": 0.27,
+  "source_updated": "2026-12-07T04:34:44+00:00",
   "name": "New York",
   "utilities": [
    {
     "name": "National Grid",
     "tracked": 1701074,
-    "out": 7511,
-    "pct": 0.44
+    "out": 11570,
+    "pct": 0.68
    },
    {
     "name": "New York State Electric & Gas",
     "tracked": 919462,
-    "out": 5977,
-    "pct": 0.65
+    "out": 7017,
+    "pct": 0.76
    },
    {
     "name": "Rochester Gas & Electric Corp",
     "tracked": 392395,
-    "out": 1451,
-    "pct": 0.37
-   },
-   {
-    "name": "PSEG Long Island",
-    "tracked": 1159719,
-    "out": 197,
-    "pct": 0.02
+    "out": 3898,
+    "pct": 0.99
    },
    {
     "name": "Steuben Rural Electric Coop",
     "tracked": 6706,
-    "out": 56,
-    "pct": 0.84
-   },
-   {
-    "name": "Con Edison",
-    "tracked": 3626606,
-    "out": 49,
-    "pct": 0.0
+    "out": 108,
+    "pct": 1.61
    },
    {
     "name": "Central Hudson Gas & Electric Corp",
     "tracked": 315613,
-    "out": 22,
-    "pct": 0.01
+    "out": 74,
+    "pct": 0.02
+   },
+   {
+    "name": "Con Edison",
+    "tracked": 3626606,
+    "out": 57,
+    "pct": 0.0
+   },
+   {
+    "name": "PSEG Long Island",
+    "tracked": 1159719,
+    "out": 41,
+    "pct": 0.0
    },
    {
     "name": "Orange & Rockland Utilities Inc",
@@ -90,22 +90,22 @@
  },
  "county": {
   "tracked": 213112,
-  "out": 210,
-  "source_updated": "2026-12-07T03:15:22+00:00",
-  "pct": 0.1,
+  "out": 317,
+  "source_updated": "2026-12-07T04:34:43+00:00",
+  "pct": 0.15,
   "name": "Onondaga County",
   "utilities": [
    {
     "name": "National Grid",
     "tracked": 204957,
-    "out": 200,
-    "pct": 0.1
+    "out": 314,
+    "pct": 0.15
    },
    {
     "name": "New York State Electric & Gas",
     "tracked": 8154,
-    "out": 10,
-    "pct": 0.12
+    "out": 3,
+    "pct": 0.04
    },
    {
     "name": "Rochester Gas & Electric Corp",
