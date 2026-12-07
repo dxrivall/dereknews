@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-07T21:11:22Z",
-  "fetched_at": "2026-12-07T21:11:22.233Z",
+  "updated_at": "2026-12-07T22:19:27Z",
+  "fetched_at": "2026-12-07T22:19:27.274Z",
   "source": "clashboard.gg/clan/2JQVGQRC9",
   "clan": {
     "name": "WAR II",
@@ -1936,9 +1936,9 @@
           "name": "WAR II",
           "tag": "#2JQVGQRC9",
           "badge": "https://api-assets.clashofclans.com/badges/200/JQwgSULiPlCrIIhzSOzd8yd227E-KtZWh4Pmm2Antn8.png",
-          "stars": 6,
-          "destructionPercentage": 13.333333333333334,
-          "attacks": 2,
+          "stars": 9,
+          "destructionPercentage": 20,
+          "attacks": 3,
           "members": [
             {
               "tag": "#P22YG2PJU",
@@ -2046,9 +2046,14 @@
               "mapPosition": 10,
               "th": 14,
               "attackLimit": 1,
-              "warAttacks": [],
-              "attackCount": 0,
-              "attacksComplete": false
+              "warAttacks": [
+                {
+                  "stars": 3,
+                  "pct": 100
+                }
+              ],
+              "attackCount": 1,
+              "attacksComplete": true
             },
             {
               "tag": "#GQ2YJQQ0J",
@@ -2622,6 +2627,53 @@
         "avgPct": 100
       },
       {
+        "tag": "#Q828YPY8J",
+        "name": "Albert",
+        "th": 14,
+        "stars": 6,
+        "pctSum": 200,
+        "atksDone": 2,
+        "atksAvail": 6,
+        "wars": 6,
+        "pending": [
+          {
+            "round": 1,
+            "opp": "{KALWE}KING",
+            "kind": "missed"
+          },
+          {
+            "round": 2,
+            "opp": "GHOSTWARZ",
+            "kind": "missed"
+          },
+          {
+            "round": 3,
+            "opp": "bengal hunter",
+            "kind": "missed"
+          },
+          {
+            "round": 5,
+            "opp": "GLADIADORES",
+            "kind": "missed"
+          }
+        ],
+        "attacks": [
+          {
+            "round": 4,
+            "opp": "SaBaHaN",
+            "stars": 3,
+            "pct": 100
+          },
+          {
+            "round": 6,
+            "opp": "SAINT SEIYA",
+            "stars": 3,
+            "pct": 100
+          }
+        ],
+        "avgPct": 100
+      },
+      {
         "tag": "#P22YG2PJU",
         "name": "boxing noah",
         "th": 18,
@@ -2715,52 +2767,6 @@
           }
         ],
         "avgPct": 71
-      },
-      {
-        "tag": "#Q828YPY8J",
-        "name": "Albert",
-        "th": 14,
-        "stars": 3,
-        "pctSum": 100,
-        "atksDone": 1,
-        "atksAvail": 6,
-        "wars": 6,
-        "pending": [
-          {
-            "round": 1,
-            "opp": "{KALWE}KING",
-            "kind": "missed"
-          },
-          {
-            "round": 2,
-            "opp": "GHOSTWARZ",
-            "kind": "missed"
-          },
-          {
-            "round": 3,
-            "opp": "bengal hunter",
-            "kind": "missed"
-          },
-          {
-            "round": 5,
-            "opp": "GLADIADORES",
-            "kind": "missed"
-          },
-          {
-            "round": 6,
-            "opp": "SAINT SEIYA",
-            "kind": "live"
-          }
-        ],
-        "attacks": [
-          {
-            "round": 4,
-            "opp": "SaBaHaN",
-            "stars": 3,
-            "pct": 100
-          }
-        ],
-        "avgPct": 100
       },
       {
         "tag": "#LQC8UJCVP",
