@@ -4379,6 +4379,24 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
     }
     return s/2.54; // cm -> inches
   }
+  function snowEffHours(d,dateStr,hFrom,hTo){
+    // Probability-weighted snowfall (inches): each hour's snow counts
+    // less when the forecast itself gives it low odds, so a model blip
+    // at 15% precip chance cannot drive the percent like a sure thing.
+    if(!d||!d.hourly||!d.hourly.time||!d.hourly.snowfall)return 0;
+    var s=0;
+    for(var i=0;i<d.hourly.time.length;i++){
+      var t=d.hourly.time[i];
+      if(t.slice(0,10)!==dateStr)continue;
+      var h=parseInt(t.slice(11,13),10);
+      if(h>=hFrom&&h<hTo){
+        var p=(d.hourly.precipitation_probability&&d.hourly.precipitation_probability[i]!=null)?d.hourly.precipitation_probability[i]:null;
+        var w=(p==null)?0.8:(0.5+0.5*(p/100));
+        s+=(d.hourly.snowfall[i]||0)*w;
+      }
+    }
+    return s/2.54;
+  }
   function snowDayFmtIn(v){
     if(v<0.3)return 'Less than \u00BD inch expected';
     var r=Math.round(v*2)/2;
@@ -4394,9 +4412,15 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
     }
     if(ti<0)return null;
     var dateStr=d.daily.time[ti],prevStr=d.daily.time[ti-1];
-    var total=(d.daily.snowfall_sum&&d.daily.snowfall_sum[ti]!=null)?d.daily.snowfall_sum[ti]/2.54:snowHours(d,dateStr,0,24);
-    var overnight=snowHours(d,prevStr,18,24)+snowHours(d,dateStr,0,7);
-    var daySnow=snowHours(d,dateStr,7,16);
+    // School-relevant window only: snow from the afternoon before
+    // through noon on the school day. Evening snow after school and
+    // low-odds model snow no longer inflate the percent.
+    var rawTotal=snowHours(d,prevStr,15,24)+snowHours(d,dateStr,0,12);
+    var overnight=snowEffHours(d,prevStr,18,24)+snowEffHours(d,dateStr,0,7);
+    var prevTMax=(d.daily.temperature_2m_max&&d.daily.temperature_2m_max[ti-1]!=null)?d.daily.temperature_2m_max[ti-1]:null;
+    if(prevTMax!=null&&prevTMax>=50)overnight*=0.8; // warm ground melts early snow
+    var daySnow=snowEffHours(d,dateStr,7,12);
+    var total=snowEffHours(d,prevStr,15,18)+overnight+daySnow;
     var tMin=d.daily.temperature_2m_min?d.daily.temperature_2m_min[ti]:null;
     var tMax=d.daily.temperature_2m_max?d.daily.temperature_2m_max[ti]:null;
     var wMax=d.daily.wind_speed_10m_max?d.daily.wind_speed_10m_max[ti]:null;
@@ -4408,19 +4432,19 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
     if(total<0.05){
       pct=hasAlert('blizzard warning')?35:hasAlert('winter storm warning')||hasAlert('lake effect snow warning')?30:hasAlert('winter storm watch')||hasAlert('lake effect snow watch')?18:hasAlert('winter weather advisory')?10:0;
     }else{
-      if(total<0.5)pct=5+total*10;
-      else if(total<1)pct=10+(total-0.5)*20;
-      else if(total<2)pct=20+(total-1)*18;
-      else if(total<4)pct=38+(total-2)*13;
-      else if(total<6)pct=64+(total-4)*8;
-      else if(total<9)pct=80+(total-6)*3;
-      else pct=90;
+      if(total<0.5)pct=3+total*8;
+      else if(total<1)pct=7+(total-0.5)*16;
+      else if(total<2)pct=15+(total-1)*16;
+      else if(total<4)pct=31+(total-2)*13;
+      else if(total<6)pct=57+(total-4)*8;
+      else if(total<9)pct=73+(total-6)*4;
+      else pct=88;
       if(total>=0.5&&overnight>=Math.max(0.5,total*0.45))pct+=8; // snow down before the morning buses
       else if(total>=0.5&&daySnow>=0.5)pct+=3;
       if(tMin!=null&&tMin<=0)pct+=5;else if(tMin!=null&&tMin<=10)pct+=3;
       if(tMax!=null&&tMax>=38&&total<1)pct-=4;
-      if((gMax!=null&&gMax>=40)||(wMax!=null&&wMax>=30))pct+=8;
-      else if((gMax!=null&&gMax>=30)||(wMax!=null&&wMax>=22))pct+=4;
+      if(total>=1&&((gMax!=null&&gMax>=40)||(wMax!=null&&wMax>=30)))pct+=8;
+      else if(total>=1&&((gMax!=null&&gMax>=30)||(wMax!=null&&wMax>=22)))pct+=4;
       if(hasAlert('blizzard warning'))pct=Math.max(pct+10,88);
       else if(hasAlert('winter storm warning')||hasAlert('lake effect snow warning'))pct+=15;
       else if(hasAlert('winter storm watch')||hasAlert('lake effect snow watch'))pct+=10;
@@ -4429,10 +4453,10 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
     pct=Math.max(0,Math.min(95,Math.round(pct)));
     var delayPct;
     if(total<0.05){delayPct=hasAlert('blizzard warning')?55:hasAlert('winter storm warning')||hasAlert('lake effect snow warning')?48:hasAlert('winter storm watch')||hasAlert('lake effect snow watch')?32:hasAlert('winter weather advisory')?22:pct;delayPct=Math.max(pct,delayPct);}
-    else{var dBase;if(total<0.5)dBase=16+overnight*30+total*10;else if(total<1)dBase=30+overnight*22;else if(total<2)dBase=48+overnight*14;else if(total<4)dBase=68+(total-2)*6;else if(total<6)dBase=82;else dBase=90;if(tMin!=null&&tMin<=0)dBase+=6;else if(tMin!=null&&tMin<=10)dBase+=3;if(hasAlert('blizzard warning'))dBase=Math.max(dBase,92);else if(hasAlert('winter storm warning')||hasAlert('lake effect snow warning'))dBase+=10;else if(hasAlert('winter storm watch')||hasAlert('lake effect snow watch'))dBase+=7;else if(hasAlert('winter weather advisory'))dBase+=5;delayPct=Math.max(pct,Math.round(dBase));}
+    else{var dBase;if(total<0.5)dBase=8+overnight*20+total*8;else if(total<1)dBase=18+overnight*16;else if(total<2)dBase=34+overnight*10;else if(total<4)dBase=54+(total-2)*7;else if(total<6)dBase=72;else dBase=84;if(tMin!=null&&tMin<=0)dBase+=6;else if(tMin!=null&&tMin<=10)dBase+=3;if(hasAlert('blizzard warning'))dBase=Math.max(dBase,92);else if(hasAlert('winter storm warning')||hasAlert('lake effect snow warning'))dBase+=10;else if(hasAlert('winter storm watch')||hasAlert('lake effect snow watch'))dBase+=7;else if(hasAlert('winter weather advisory'))dBase+=5;delayPct=Math.max(pct,Math.round(dBase));}
     delayPct=Math.max(0,Math.min(95,delayPct));
     var dayName=new Date(dateStr+'T12:00:00').toLocaleDateString('en-US',{weekday:'long'});
-    var line=total<0.05?'No snow expected':snowDayFmtIn(total);
+    var line=rawTotal<0.05?'No snow expected':snowDayFmtIn(rawTotal);
     return {pct:pct,delayPct:delayPct,dayName:dayName,line:line};
   }
   function updateSnowDay(){
@@ -4447,9 +4471,9 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
     if(lineEl)lineEl.textContent=r.line;
     if(ring)ring.style.strokeDashoffset=String((552.9*(1-r.pct/100)).toFixed(1));
     if(delayEl)delayEl.textContent='Chance of a delay: '+(r.delayPct!=null?r.delayPct+'%':'\u2014');
-    /* Auto-hide (Nov 21, 2026): show only when the chance is meaningful
-       (>= 5%). A near-zero chance stays hidden. Calculation unchanged. */
-    if(w)w.style.display=(r.pct<5?'none':'');
+    /* Auto-hide: show only when the chance is meaningful (snow day
+       >= 5% or delay >= 25%). Near-zero chances stay hidden. */
+    if(w)w.style.display=(r.pct<5&&r.delayPct<25?'none':'');
   }
   // ---- Tappable 7-day detail (Weather tab only) ----
   var wxData=null, wxOpenDay=-1, wxDragDist=0, wxDragX=null, wxDragY=null;
