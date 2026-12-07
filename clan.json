@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-07T03:37:17Z",
-  "fetched_at": "2026-12-07T03:37:17.576Z",
+  "updated_at": "2026-12-07T04:52:42Z",
+  "fetched_at": "2026-12-07T04:52:42.837Z",
   "source": "clashboard.gg/clan/2JQVGQRC9",
   "clan": {
     "name": "WAR II",
@@ -1656,9 +1656,9 @@
           "name": "WAR II",
           "tag": "#2JQVGQRC9",
           "badge": "https://api-assets.clashofclans.com/badges/200/JQwgSULiPlCrIIhzSOzd8yd227E-KtZWh4Pmm2Antn8.png",
-          "stars": 0,
-          "destructionPercentage": 0,
-          "attacks": 0,
+          "stars": 3,
+          "destructionPercentage": 6.666666666666667,
+          "attacks": 1,
           "members": [
             {
               "tag": "#P22YG2PJU",
@@ -1746,9 +1746,14 @@
               "mapPosition": 1,
               "th": 19,
               "attackLimit": 1,
-              "warAttacks": [],
-              "attackCount": 0,
-              "attacksComplete": false
+              "warAttacks": [
+                {
+                  "stars": 3,
+                  "pct": 100
+                }
+              ],
+              "attackCount": 1,
+              "attacksComplete": true
             },
             {
               "tag": "#Q828YPY8J",
@@ -2189,18 +2194,12 @@
         "tag": "#GUVC2U9Q",
         "name": "Nastypu",
         "th": 19,
-        "stars": 12,
-        "pctSum": 400,
-        "atksDone": 4,
+        "stars": 15,
+        "pctSum": 500,
+        "atksDone": 5,
         "atksAvail": 5,
         "wars": 5,
-        "pending": [
-          {
-            "round": 5,
-            "opp": "GLADIADORES",
-            "kind": "live"
-          }
-        ],
+        "pending": [],
         "attacks": [
           {
             "round": 1,
@@ -2223,6 +2222,12 @@
           {
             "round": 4,
             "opp": "SaBaHaN",
+            "stars": 3,
+            "pct": 100
+          },
+          {
+            "round": 5,
+            "opp": "GLADIADORES",
             "stars": 3,
             "pct": 100
           }
