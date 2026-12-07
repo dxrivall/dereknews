@@ -1,36 +1,36 @@
 {
- "updated_at": "2026-12-07T11:51:50.178728+00:00",
+ "updated_at": "2026-12-07T12:48:45.849237+00:00",
  "source": "PowerOutage (poweroutage.com), fetched server-side",
  "state": {
   "tracked": 8378622,
-  "out": 24962,
+  "out": 24729,
   "pct": 0.3,
-  "source_updated": "2026-12-07T11:45:04+00:00",
+  "source_updated": "2026-12-07T12:44:30+00:00",
   "name": "New York",
   "utilities": [
    {
     "name": "National Grid",
     "tracked": 1701074,
-    "out": 15508,
-    "pct": 0.91
+    "out": 14678,
+    "pct": 0.86
    },
    {
     "name": "New York State Electric & Gas",
     "tracked": 919462,
-    "out": 4547,
-    "pct": 0.49
+    "out": 5693,
+    "pct": 0.62
    },
    {
     "name": "Rochester Gas & Electric Corp",
     "tracked": 392395,
-    "out": 2896,
-    "pct": 0.74
+    "out": 2459,
+    "pct": 0.63
    },
    {
     "name": "PSEG Long Island",
     "tracked": 1159719,
-    "out": 862,
-    "pct": 0.07
+    "out": 1045,
+    "pct": 0.09
    },
    {
     "name": "Delaware County Electric Coop",
@@ -39,28 +39,22 @@
     "pct": 8.48
    },
    {
-    "name": "Central Hudson Gas & Electric Corp",
-    "tracked": 315613,
-    "out": 437,
-    "pct": 0.14
-   },
-   {
     "name": "Con Edison",
     "tracked": 3626606,
-    "out": 145,
+    "out": 158,
     "pct": 0.0
    },
    {
     "name": "Steuben Rural Electric Coop",
     "tracked": 6706,
-    "out": 66,
-    "pct": 0.98
+    "out": 134,
+    "pct": 2.0
    },
    {
-    "name": "Orange & Rockland Utilities Inc",
-    "tracked": 242447,
-    "out": 44,
-    "pct": 0.02
+    "name": "Central Hudson Gas & Electric Corp",
+    "tracked": 315613,
+    "out": 106,
+    "pct": 0.03
    },
    {
     "name": "Tri-County Rural Electric Coop",
@@ -69,14 +63,20 @@
     "pct": 3.39
    },
    {
-    "name": "Otsego Electric Coop",
-    "tracked": 5169,
-    "out": 1,
-    "pct": 0.02
-   },
-   {
     "name": "FirstEnergy",
     "tracked": 3815,
+    "out": 0,
+    "pct": 0.0
+   },
+   {
+    "name": "Orange & Rockland Utilities Inc",
+    "tracked": 242447,
+    "out": 0,
+    "pct": 0.0
+   },
+   {
+    "name": "Otsego Electric Coop",
+    "tracked": 5169,
     "out": 0,
     "pct": 0.0
    },
@@ -90,22 +90,22 @@
  },
  "county": {
   "tracked": 213112,
-  "out": 2520,
-  "source_updated": "2026-12-07T11:45:02+00:00",
-  "pct": 1.18,
+  "out": 2848,
+  "source_updated": "2026-12-07T12:44:29+00:00",
+  "pct": 1.34,
   "name": "Onondaga County",
   "utilities": [
    {
     "name": "National Grid",
     "tracked": 204957,
-    "out": 2358,
-    "pct": 1.15
+    "out": 1635,
+    "pct": 0.8
    },
    {
     "name": "New York State Electric & Gas",
     "tracked": 8154,
-    "out": 162,
-    "pct": 1.99
+    "out": 1213,
+    "pct": 14.88
    },
    {
     "name": "Rochester Gas & Electric Corp",
