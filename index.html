@@ -7581,8 +7581,31 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
      period is NOT a story. A story needs a significant-storm signal:
      heavy snow, a winter storm, lake effect, blizzard / ice, heavy rain
      or flooding, high / damaging wind, or a severe storm. */
-  var bigRe=/winter storm|heavy snow|lake effect|blizzard|ice storm|significant (snow|storm|rain|wind)|heavy rain|flash flood|flooding|high wind|damaging wind|severe thunderstorm|tornado|hurricane|nor'?easter|major storm|snow (accumulation|of) (of )?[5-9]|([5-9]|[1-9][0-9]) (inches|in\.?) of snow/i;
-  var bigAlertRe=/winter storm|blizzard|lake effect|ice storm|heavy snow|flash flood|flood (warning|watch)|high wind|severe thunderstorm (warning|watch)|tornado/i;
+  /* Every real storm signal is a story (Derek, Dec 7, 2026): any active
+     NWS alert for the point — advisory, watch, or warning — plus any
+     hazardous weather named in the NWS outlook. It does not need to be
+     a blizzard or tornado: 45 mph gusts people should prepare for
+     count. Only a genuinely quiet NWS picture shows the empty line. */
+  var sevRank={'Extreme':0,'Severe':1,'Moderate':2,'Minor':3,'Unknown':4};
+  function alertWhen(p){
+    var end=p.ends||p.expires;
+    if(!end)return 'NWS alert \u00b7 active now';
+    var d=new Date(end);
+    if(isNaN(d))return 'NWS alert \u00b7 active now';
+    return 'NWS alert \u00b7 until '+d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})+' '+d.toLocaleDateString('en-US',{weekday:'short'});
+  }
+  function alertBody(p){
+    var desc=clean(p.description||'');
+    var what='';
+    var m=desc.match(/\*\s*WHAT\.\.\.([^*]+)/i);
+    if(m)what=clean(m[1]);
+    var imp=desc.match(/\*\s*IMPACTS\.\.\.([^*]+)/i);
+    var body=what||shortBody(p.headline||desc);
+    if(imp&&body.indexOf(clean(imp[1]).slice(0,24))<0)body+=' '+clean(imp[1]);
+    var ins=clean(p.instruction||'');
+    if(ins)body+=' '+ins;
+    return shortBody(body);
+  }
   function clean(t){return String(t||'').replace(/\s+/g,' ').trim();}
   function shortBody(t){t=clean(t);var parts=t.match(/[^.!?]+[.!?]+/g)||[t];var s=parts.slice(0,2).join(' ').trim()||t;if(s.length>340)s=s.slice(0,337).replace(/\s+\S*$/,'')+'…';return s;}
   function parseHWO(text){
@@ -7600,15 +7623,15 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
     var body=dayOneQuiet?'':dayOne;
     if(days27&&!daysQuiet)body=(body?body+' ':'')+days27;
     if(!body)return null;
-    /* Drop the outlook entirely unless it names a big storm. */
-    if(!bigRe.test(body))return null;
-    return{title:'Big storm in the outlook for '+__sLoc.label,when:'Big storm \u00b7 NWS outlook',body:shortBody(body)};
+    /* Any non-quiet outlook text is a story: NWS only writes a Day One
+       hazard section when hazardous weather is actually expected. */
+    return{title:'Storm weather in the outlook for '+__sLoc.label,when:'NWS Hazardous Weather Outlook',body:shortBody(body)};
   }
   function render(stories){
     var wx=document.getElementById('wxStormStories');
     if(!stories.length){
       /* No big storm: one short line only — no card, no daily detail. */
-      if(wx)wx.innerHTML='<p style="margin:6px 2px;font-size:14px;opacity:.92">No big storms heading for '+__sLoc.label+' right now.</p>';
+      if(wx)wx.innerHTML='<p style="margin:6px 2px;font-size:14px;opacity:.92">No storm alerts or hazardous weather for '+__sLoc.label+' right now.</p>';
       return;
     }
     if(wx)wx.innerHTML=stories.map(function(s){return '<article class="storm-card"><p class="storm-when">'+esc(s.when)+'</p><h4>'+esc(s.title)+'</h4><p>'+esc(s.body)+'</p></article>';}).join('');
@@ -7618,22 +7641,29 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
       var props=(pt&&pt.properties)||{};
       var office=props.gridId||'';
       var srcEl=document.getElementById('wxStormSrc');
-      if(srcEl&&office)srcEl.innerHTML='Big storms only: <a href="https://www.weather.gov/" target="_blank" rel="noopener">National Weather Service</a> ('+esc(office)+' office) alerts &amp; Hazardous Weather Outlook for '+esc(__sLoc.label)+'';
+      if(srcEl&&office)srcEl.innerHTML='Live storm alerts &amp; outlook: <a href="https://www.weather.gov/" target="_blank" rel="noopener">National Weather Service</a> ('+esc(office)+' office) for '+esc(__sLoc.label)+'';
       var hP=office?fetchJSON('https://api.weather.gov/products/types/HWO/locations/'+office,'application/ld+json').then(function(list){var g=(list&&list['@graph'])||[];if(!g.length||!g[0].id)return null;return fetchJSON('https://api.weather.gov/products/'+g[0].id,'application/ld+json');}).catch(function(){return null;}):Promise.resolve(null);
       var aP=fetchJSON('https://api.weather.gov/alerts/active?point='+__sLoc.lat+','+__sLoc.lon).catch(function(){return null;});
       return Promise.all([hP,aP]);
     }).then(function(res){
       var hwo=res[0],alerts=res[1],stories=[];
-      /* Headline-style stories from big-storm alerts first. Routine
-         advisories and every daily forecast period are left out. */
-      ((alerts&&alerts.features)||[]).forEach(function(f){
+      /* Every active NWS alert is a story — warnings first, then
+         watches, then advisories (Derek, Dec 7, 2026: if it's a storm,
+         it's a storm, and people should be able to prepare). */
+      var feats=((alerts&&alerts.features)||[]).slice();
+      feats.sort(function(a,b){
+        var pa=(a&&a.properties)||{},pb=(b&&b.properties)||{};
+        var ra=sevRank[pa.severity]!=null?sevRank[pa.severity]:4;
+        var rb=sevRank[pb.severity]!=null?sevRank[pb.severity]:4;
+        return ra-rb;
+      });
+      feats.forEach(function(f){
         var p=(f&&f.properties)||{};
-        if(!p.event||!bigAlertRe.test(p.event))return;
-        var hl=p.headline||p.description||'';
-        stories.push({title:p.event+' — '+__sLoc.label,when:'Big storm alert \u00b7 NWS',body:shortBody(hl)});
+        if(!p.event)return;
+        stories.push({title:p.event+' — '+__sLoc.label,when:alertWhen(p),body:alertBody(p)});
       });
       window.__dnHWOText=(hwo&&hwo.productText)||'';var hs=parseHWO(hwo&&hwo.productText);if(hs)stories.push(hs);
-      render(stories.slice(0,3));
+      render(stories.slice(0,4));
     }).catch(function(){
       var wx=document.getElementById('wxStormStories');
       if(wx)wx.innerHTML='<p style="margin:6px 2px;font-size:14px;opacity:.92">Storm stories could not load right now — check the alerts above or weather.gov.</p>';
