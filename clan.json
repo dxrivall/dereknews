@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-07T10:38:28Z",
-  "fetched_at": "2026-12-07T10:38:28.621Z",
+  "updated_at": "2026-12-07T11:41:32Z",
+  "fetched_at": "2026-12-07T11:41:32.794Z",
   "source": "clashboard.gg/clan/2JQVGQRC9",
   "clan": {
     "name": "WAR II",
@@ -1656,9 +1656,9 @@
           "name": "WAR II",
           "tag": "#2JQVGQRC9",
           "badge": "https://api-assets.clashofclans.com/badges/200/JQwgSULiPlCrIIhzSOzd8yd227E-KtZWh4Pmm2Antn8.png",
-          "stars": 3,
-          "destructionPercentage": 6.666666666666667,
-          "attacks": 1,
+          "stars": 5,
+          "destructionPercentage": 11.4,
+          "attacks": 2,
           "members": [
             {
               "tag": "#P22YG2PJU",
@@ -1666,9 +1666,14 @@
               "mapPosition": 2,
               "th": 18,
               "attackLimit": 1,
-              "warAttacks": [],
-              "attackCount": 0,
-              "attacksComplete": false
+              "warAttacks": [
+                {
+                  "stars": 2,
+                  "pct": 71
+                }
+              ],
+              "attackCount": 1,
+              "attacksComplete": true
             },
             {
               "tag": "#LQC8UJCVP",
@@ -1821,9 +1826,9 @@
           "name": "GLADIADORES",
           "tag": "#2GLP8RGYQ",
           "badge": "https://api-assets.clashofclans.com/badges/200/Fx8kHQbuE5jd92IldPTs1QMsIGR6AGuwS_5jFWYNkaw.png",
-          "stars": 11,
-          "destructionPercentage": 24.933333333333334,
-          "attacks": 4,
+          "stars": 12,
+          "destructionPercentage": 30.133333333333333,
+          "attacks": 5,
           "members": [
             {
               "tag": "#G0U2L8YR9",
@@ -2320,6 +2325,49 @@
         "avgPct": 100
       },
       {
+        "tag": "#P22YG2PJU",
+        "name": "boxing noah",
+        "th": 18,
+        "stars": 5,
+        "pctSum": 225,
+        "atksDone": 3,
+        "atksAvail": 5,
+        "wars": 5,
+        "pending": [
+          {
+            "round": 3,
+            "opp": "bengal hunter",
+            "kind": "missed"
+          },
+          {
+            "round": 4,
+            "opp": "SaBaHaN",
+            "kind": "missed"
+          }
+        ],
+        "attacks": [
+          {
+            "round": 1,
+            "opp": "{KALWE}KING",
+            "stars": 1,
+            "pct": 78
+          },
+          {
+            "round": 2,
+            "opp": "GHOSTWARZ",
+            "stars": 2,
+            "pct": 76
+          },
+          {
+            "round": 5,
+            "opp": "GLADIADORES",
+            "stars": 2,
+            "pct": 71
+          }
+        ],
+        "avgPct": 75
+      },
+      {
         "tag": "#YU2JUR8LU",
         "name": "WRAndrew",
         "th": 16,
@@ -2401,48 +2449,6 @@
           }
         ],
         "avgPct": 100
-      },
-      {
-        "tag": "#P22YG2PJU",
-        "name": "boxing noah",
-        "th": 18,
-        "stars": 3,
-        "pctSum": 154,
-        "atksDone": 2,
-        "atksAvail": 5,
-        "wars": 5,
-        "pending": [
-          {
-            "round": 3,
-            "opp": "bengal hunter",
-            "kind": "missed"
-          },
-          {
-            "round": 4,
-            "opp": "SaBaHaN",
-            "kind": "missed"
-          },
-          {
-            "round": 5,
-            "opp": "GLADIADORES",
-            "kind": "live"
-          }
-        ],
-        "attacks": [
-          {
-            "round": 1,
-            "opp": "{KALWE}KING",
-            "stars": 1,
-            "pct": 78
-          },
-          {
-            "round": 2,
-            "opp": "GHOSTWARZ",
-            "stars": 2,
-            "pct": 76
-          }
-        ],
-        "avgPct": 77
       },
       {
         "tag": "#LQC8UJCVP",
