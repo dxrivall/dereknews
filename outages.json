@@ -1,54 +1,48 @@
 {
- "updated_at": "2026-12-08T09:11:41.019970+00:00",
+ "updated_at": "2026-12-08T10:21:04.887598+00:00",
  "source": "PowerOutage (poweroutage.com), fetched server-side",
  "state": {
   "tracked": 8379613,
-  "out": 11160,
+  "out": 10683,
   "pct": 0.13,
-  "source_updated": "2026-12-08T09:04:43+00:00",
+  "source_updated": "2026-12-08T10:15:23+00:00",
   "name": "New York",
   "utilities": [
    {
     "name": "National Grid",
     "tracked": 1701074,
-    "out": 4535,
-    "pct": 0.27
+    "out": 4480,
+    "pct": 0.26
    },
    {
     "name": "New York State Electric & Gas",
     "tracked": 919532,
-    "out": 4115,
+    "out": 4128,
     "pct": 0.45
    },
    {
     "name": "Central Hudson Gas & Electric Corp",
     "tracked": 316496,
-    "out": 1129,
-    "pct": 0.36
+    "out": 1097,
+    "pct": 0.35
    },
    {
     "name": "Orange & Rockland Utilities Inc",
     "tracked": 242447,
-    "out": 810,
-    "pct": 0.33
-   },
-   {
-    "name": "Rochester Gas & Electric Corp",
-    "tracked": 392430,
-    "out": 346,
-    "pct": 0.09
+    "out": 775,
+    "pct": 0.32
    },
    {
     "name": "PSEG Long Island",
     "tracked": 1159719,
-    "out": 99,
+    "out": 95,
     "pct": 0.01
    },
    {
-    "name": "Con Edison",
-    "tracked": 3626606,
-    "out": 70,
-    "pct": 0.0
+    "name": "Rochester Gas & Electric Corp",
+    "tracked": 392430,
+    "out": 42,
+    "pct": 0.01
    },
    {
     "name": "Steuben Rural Electric Coop",
@@ -61,6 +55,12 @@
     "tracked": 202,
     "out": 21,
     "pct": 10.4
+   },
+   {
+    "name": "Con Edison",
+    "tracked": 3626606,
+    "out": 10,
+    "pct": 0.0
    },
    {
     "name": "Delaware County Electric Coop",
@@ -90,15 +90,15 @@
  },
  "county": {
   "tracked": 213112,
-  "out": 78,
-  "source_updated": "2026-12-08T09:04:41+00:00",
+  "out": 89,
+  "source_updated": "2026-12-08T10:15:22+00:00",
   "pct": 0.04,
   "name": "Onondaga County",
   "utilities": [
    {
     "name": "National Grid",
     "tracked": 204957,
-    "out": 78,
+    "out": 89,
     "pct": 0.04
    },
    {
