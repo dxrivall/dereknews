@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-08T11:45:48Z",
-  "fetched_at": "2026-12-08T11:45:48.392Z",
+  "updated_at": "2026-12-08T12:52:46Z",
+  "fetched_at": "2026-12-08T12:52:46.699Z",
   "source": "clashboard.gg/clan/2JQVGQRC9",
   "clan": {
     "name": "WAR II",
@@ -1936,9 +1936,9 @@
           "name": "WAR II",
           "tag": "#2JQVGQRC9",
           "badge": "https://api-assets.clashofclans.com/badges/200/JQwgSULiPlCrIIhzSOzd8yd227E-KtZWh4Pmm2Antn8.png",
-          "stars": 10,
-          "destructionPercentage": 22.866666666666667,
-          "attacks": 4,
+          "stars": 13,
+          "destructionPercentage": 29.533333333333335,
+          "attacks": 5,
           "members": [
             {
               "tag": "#P22YG2PJU",
@@ -2106,9 +2106,14 @@
               "mapPosition": 4,
               "th": 17,
               "attackLimit": 1,
-              "warAttacks": [],
-              "attackCount": 0,
-              "attacksComplete": false
+              "warAttacks": [
+                {
+                  "stars": 3,
+                  "pct": 100
+                }
+              ],
+              "attackCount": 1,
+              "attacksComplete": true
             }
           ]
         },
@@ -2536,6 +2541,55 @@
         "avgPct": 100
       },
       {
+        "tag": "#P8VGJCLY",
+        "name": "dxrival",
+        "th": 17,
+        "stars": 12,
+        "pctSum": 400,
+        "atksDone": 4,
+        "atksAvail": 6,
+        "wars": 6,
+        "pending": [
+          {
+            "round": 4,
+            "opp": "SaBaHaN",
+            "kind": "missed"
+          },
+          {
+            "round": 5,
+            "opp": "GLADIADORES",
+            "kind": "missed"
+          }
+        ],
+        "attacks": [
+          {
+            "round": 1,
+            "opp": "{KALWE}KING",
+            "stars": 3,
+            "pct": 100
+          },
+          {
+            "round": 2,
+            "opp": "GHOSTWARZ",
+            "stars": 3,
+            "pct": 100
+          },
+          {
+            "round": 3,
+            "opp": "bengal hunter",
+            "stars": 3,
+            "pct": 100
+          },
+          {
+            "round": 6,
+            "opp": "SAINT SEIYA",
+            "stars": 3,
+            "pct": 100
+          }
+        ],
+        "avgPct": 100
+      },
+      {
         "tag": "#GL80JCCU2",
         "name": "not real 315",
         "th": 14,
@@ -2577,54 +2631,6 @@
           {
             "round": 6,
             "opp": "SAINT SEIYA",
-            "stars": 3,
-            "pct": 100
-          }
-        ],
-        "avgPct": 100
-      },
-      {
-        "tag": "#P8VGJCLY",
-        "name": "dxrival",
-        "th": 17,
-        "stars": 9,
-        "pctSum": 300,
-        "atksDone": 3,
-        "atksAvail": 6,
-        "wars": 6,
-        "pending": [
-          {
-            "round": 4,
-            "opp": "SaBaHaN",
-            "kind": "missed"
-          },
-          {
-            "round": 5,
-            "opp": "GLADIADORES",
-            "kind": "missed"
-          },
-          {
-            "round": 6,
-            "opp": "SAINT SEIYA",
-            "kind": "live"
-          }
-        ],
-        "attacks": [
-          {
-            "round": 1,
-            "opp": "{KALWE}KING",
-            "stars": 3,
-            "pct": 100
-          },
-          {
-            "round": 2,
-            "opp": "GHOSTWARZ",
-            "stars": 3,
-            "pct": 100
-          },
-          {
-            "round": 3,
-            "opp": "bengal hunter",
             "stars": 3,
             "pct": 100
           }
