@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-08T15:19:51Z",
-  "fetched_at": "2026-12-08T15:19:51.065Z",
+  "updated_at": "2026-12-08T16:32:00Z",
+  "fetched_at": "2026-12-08T16:32:00.612Z",
   "source": "clashboard.gg/clan/2JQVGQRC9",
   "clan": {
     "name": "WAR II",
@@ -487,9 +487,9 @@
     "state": "inWar",
     "record": {
       "wins": 2,
-      "losses": 3,
+      "losses": 4,
       "ties": 0,
-      "ongoing": 1,
+      "ongoing": 0,
       "prep": 1
     },
     "wars": [
@@ -1926,7 +1926,7 @@
       {
         "round": 6,
         "warTag": "#8JL9YP2PQ",
-        "state": "inWar",
+        "state": "warEnded",
         "teamSize": 15,
         "attacksPerMember": 1,
         "preparationStartTime": "20261206T152055.000Z",
@@ -2761,7 +2761,7 @@
           {
             "round": 6,
             "opp": "SAINT SEIYA",
-            "kind": "live"
+            "kind": "missed"
           }
         ],
         "attacks": [
@@ -2818,7 +2818,7 @@
           {
             "round": 6,
             "opp": "SAINT SEIYA",
-            "kind": "live"
+            "kind": "missed"
           }
         ],
         "attacks": [],
@@ -2862,7 +2862,7 @@
           {
             "round": 6,
             "opp": "SAINT SEIYA",
-            "kind": "live"
+            "kind": "missed"
           }
         ],
         "attacks": [],
@@ -2906,7 +2906,7 @@
           {
             "round": 6,
             "opp": "SAINT SEIYA",
-            "kind": "live"
+            "kind": "missed"
           }
         ],
         "attacks": [],
@@ -2950,7 +2950,7 @@
           {
             "round": 6,
             "opp": "SAINT SEIYA",
-            "kind": "live"
+            "kind": "missed"
           }
         ],
         "attacks": [],
@@ -2994,7 +2994,7 @@
           {
             "round": 6,
             "opp": "SAINT SEIYA",
-            "kind": "live"
+            "kind": "missed"
           }
         ],
         "attacks": [],
@@ -3038,7 +3038,7 @@
           {
             "round": 6,
             "opp": "SAINT SEIYA",
-            "kind": "live"
+            "kind": "missed"
           }
         ],
         "attacks": [],
@@ -3082,7 +3082,7 @@
           {
             "round": 6,
             "opp": "SAINT SEIYA",
-            "kind": "live"
+            "kind": "missed"
           }
         ],
         "attacks": [],
@@ -3126,7 +3126,7 @@
           {
             "round": 6,
             "opp": "SAINT SEIYA",
-            "kind": "live"
+            "kind": "missed"
           }
         ],
         "attacks": [],
@@ -3170,7 +3170,7 @@
           {
             "round": 6,
             "opp": "SAINT SEIYA",
-            "kind": "live"
+            "kind": "missed"
           }
         ],
         "attacks": [],
