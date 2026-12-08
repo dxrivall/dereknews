@@ -1,53 +1,53 @@
 {
- "updated_at": "2026-12-08T03:42:25.391993+00:00",
+ "updated_at": "2026-12-08T04:44:45.045337+00:00",
  "source": "PowerOutage (poweroutage.com), fetched server-side",
  "state": {
   "tracked": 8379613,
-  "out": 18046,
-  "pct": 0.22,
-  "source_updated": "2026-12-08T03:36:22+00:00",
+  "out": 17463,
+  "pct": 0.21,
+  "source_updated": "2026-12-08T04:35:12+00:00",
   "name": "New York",
   "utilities": [
    {
     "name": "National Grid",
     "tracked": 1701074,
-    "out": 10620,
-    "pct": 0.62
+    "out": 10168,
+    "pct": 0.6
    },
    {
     "name": "New York State Electric & Gas",
     "tracked": 919532,
-    "out": 4556,
-    "pct": 0.5
+    "out": 4699,
+    "pct": 0.51
    },
    {
     "name": "Central Hudson Gas & Electric Corp",
     "tracked": 316496,
-    "out": 1354,
-    "pct": 0.43
+    "out": 1315,
+    "pct": 0.42
    },
    {
     "name": "Orange & Rockland Utilities Inc",
     "tracked": 242447,
-    "out": 1004,
+    "out": 986,
     "pct": 0.41
-   },
-   {
-    "name": "PSEG Long Island",
-    "tracked": 1159719,
-    "out": 267,
-    "pct": 0.02
    },
    {
     "name": "Con Edison",
     "tracked": 3626606,
-    "out": 139,
+    "out": 111,
     "pct": 0.0
+   },
+   {
+    "name": "PSEG Long Island",
+    "tracked": 1159719,
+    "out": 84,
+    "pct": 0.01
    },
    {
     "name": "Rochester Gas & Electric Corp",
     "tracked": 392430,
-    "out": 49,
+    "out": 44,
     "pct": 0.01
    },
    {
@@ -59,8 +59,8 @@
    {
     "name": "Sussex REC",
     "tracked": 202,
-    "out": 22,
-    "pct": 10.89
+    "out": 21,
+    "pct": 10.4
    },
    {
     "name": "Delaware County Electric Coop",
@@ -90,15 +90,15 @@
  },
  "county": {
   "tracked": 213112,
-  "out": 84,
-  "source_updated": "2026-12-08T03:36:21+00:00",
+  "out": 91,
+  "source_updated": "2026-12-08T04:35:11+00:00",
   "pct": 0.04,
   "name": "Onondaga County",
   "utilities": [
    {
     "name": "National Grid",
     "tracked": 204957,
-    "out": 83,
+    "out": 90,
     "pct": 0.04
    },
    {
