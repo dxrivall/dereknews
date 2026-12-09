@@ -8833,7 +8833,8 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
   function weatherKeep(sp,it){
     var src=String(sp.source||''),link=String((it&&it.link)||'');
     if(/facebook|instagram|tiktok|youtube|twitter|x\.com/i.test(src+' '+link))return false;
-    if(/[\u0400-\u04FF]/.test(String(sp.title||'')))return false;
+    if(/[\u0400-\u04FF]/.test(String(sp.title||'')+' '+src))return false;
+    if(/\b(romania|ukraine|poltava|kyiv|kiev|moscow|russia|london|britain|europe|canada|toronto|ontario|mexico|india|australia|germany|france|spain|italy|poland|turkey|japan|china|philippines|pakistan|bangladesh|nigeria|kenya|south africa)\b/i.test(String(sp.title||'')))return false;
     return WEATHER_RE.test(String(sp.title||''));
   }
   function fetchWeatherNews(){
@@ -8965,16 +8966,26 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
       return d.sections;
     });
   }
-  function newsItems(list){
-    return (list||[]).map(function(it){
+  var WX_NONUS=/\b(romania|ukraine|poltava|kyiv|kiev|moscow|russia|london|britain|europe|canada|toronto|ontario|mexico|india|australia|germany|france|spain|italy|poland|turkey|japan|china|philippines|pakistan|bangladesh|nigeria|kenya|south africa)\b/i;
+  function wxItemOk(a){
+    if(!a)return false;
+    if(/facebook|instagram|tiktok|youtube|twitter|x\.com/i.test((a.source||'')+' '+(a.link||'')))return false;
+    if(/[\u0400-\u04FF]/.test((a.title||'')+' '+(a.source||'')))return false;
+    if(WX_NONUS.test(a.title||''))return false;
+    return WEATHER_RE.test(a.title||'');
+  }
+  function newsItems(list,key){
+    var items=(list||[]).map(function(it){
       if(!it||!it.title||!it.link)return null;
       var ts=Date.parse(it.published||'');
       if(isNaN(ts))return null;
       return {title:window.__dnDecodeEnt(it.title),source:it.source||'',when:ago(new Date(ts).toISOString()),ts:ts,link:it.link,thumb:it.thumb||''};
     }).filter(Boolean);
+    if(key==='weather')items=items.filter(wxItemOk);
+    return items;
   }
   function newsSection(key,fallback){
-    return fetchNewsFile().then(function(s){return newsItems(s[key]);}).catch(function(){return fallback();});
+    return fetchNewsFile().then(function(s){return newsItems(s[key],key);}).catch(function(){return fallback();});
   }
   var SECTIONS={
     topnews:{label:'Top Stories',note:true,empty:'No top stories right now.',err:'Couldn\u2019t load top stories right now.',load:'Loading top stories\u2026',fetch:function(){return fetchTopNews();}},
@@ -9109,7 +9120,7 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
     var serverDone=false;
     function serverTry(n){
     fetchNewsFile().then(function(sections){
-      var items=newsItems(sections[key]);
+      var items=newsItems(sections[key],key);
       if(items.length&&(!cache[key]||!cache[key].items||!cache[key].items.length)){
         cache[key]={items:items,fetchedAt:(newsFileCache&&newsFileCache.upd)||Date.now(),error:false,server:true};
         serverDone=true;
