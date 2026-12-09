@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-09T18:28:15Z",
-  "fetched_at": "2026-12-09T18:28:15.531Z",
+  "updated_at": "2026-12-09T19:42:52Z",
+  "fetched_at": "2026-12-09T19:42:52.459Z",
   "source": "clashboard.gg/clan/2JQVGQRC9",
   "clan": {
     "name": "WAR II",
@@ -48,7 +48,7 @@
         "role": "coLeader",
         "th": 19,
         "expLevel": 247,
-        "trophies": 333,
+        "trophies": 456,
         "league": "Legend League",
         "leagueTier": "Electro League 33",
         "donations": 0,
@@ -487,9 +487,9 @@
     "state": "inWar",
     "record": {
       "wins": 2,
-      "losses": 4,
+      "losses": 5,
       "ties": 0,
-      "ongoing": 1,
+      "ongoing": 0,
       "prep": 0
     },
     "wars": [
@@ -2221,7 +2221,7 @@
       {
         "round": 7,
         "warTag": "#8JLYULU9R",
-        "state": "inWar",
+        "state": "warEnded",
         "teamSize": 15,
         "attacksPerMember": 1,
         "preparationStartTime": "20261207T180714.000Z",
@@ -2579,7 +2579,7 @@
           {
             "round": 7,
             "opp": "PRAJURIT MALAM",
-            "kind": "live"
+            "kind": "missed"
           }
         ],
         "attacks": [
@@ -2638,7 +2638,7 @@
           {
             "round": 7,
             "opp": "PRAJURIT MALAM",
-            "kind": "live"
+            "kind": "missed"
           }
         ],
         "attacks": [
@@ -2751,7 +2751,7 @@
           {
             "round": 7,
             "opp": "PRAJURIT MALAM",
-            "kind": "live"
+            "kind": "missed"
           }
         ],
         "attacks": [
@@ -2803,7 +2803,7 @@
           {
             "round": 7,
             "opp": "PRAJURIT MALAM",
-            "kind": "live"
+            "kind": "missed"
           }
         ],
         "attacks": [
@@ -2865,7 +2865,7 @@
           {
             "round": 7,
             "opp": "PRAJURIT MALAM",
-            "kind": "live"
+            "kind": "missed"
           }
         ],
         "attacks": [],
@@ -2914,7 +2914,7 @@
           {
             "round": 7,
             "opp": "PRAJURIT MALAM",
-            "kind": "live"
+            "kind": "missed"
           }
         ],
         "attacks": [],
@@ -2963,7 +2963,7 @@
           {
             "round": 7,
             "opp": "PRAJURIT MALAM",
-            "kind": "live"
+            "kind": "missed"
           }
         ],
         "attacks": [],
@@ -3012,7 +3012,7 @@
           {
             "round": 7,
             "opp": "PRAJURIT MALAM",
-            "kind": "live"
+            "kind": "missed"
           }
         ],
         "attacks": [],
@@ -3061,7 +3061,7 @@
           {
             "round": 7,
             "opp": "PRAJURIT MALAM",
-            "kind": "live"
+            "kind": "missed"
           }
         ],
         "attacks": [],
@@ -3110,7 +3110,7 @@
           {
             "round": 7,
             "opp": "PRAJURIT MALAM",
-            "kind": "live"
+            "kind": "missed"
           }
         ],
         "attacks": [],
@@ -3159,7 +3159,7 @@
           {
             "round": 7,
             "opp": "PRAJURIT MALAM",
-            "kind": "live"
+            "kind": "missed"
           }
         ],
         "attacks": [],
@@ -3208,7 +3208,7 @@
           {
             "round": 7,
             "opp": "PRAJURIT MALAM",
-            "kind": "live"
+            "kind": "missed"
           }
         ],
         "attacks": [],
@@ -3257,7 +3257,7 @@
           {
             "round": 7,
             "opp": "PRAJURIT MALAM",
-            "kind": "live"
+            "kind": "missed"
           }
         ],
         "attacks": [],
