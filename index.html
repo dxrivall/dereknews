@@ -8334,11 +8334,21 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
   function fresh(iso,maxAge){var t=new Date(iso).getTime();if(!t||isNaN(t))return false;var a=Date.now()-t;return a>=-3600000&&a<=(maxAge||7*24*3600*1000);}
   function splitTitle(t){var i=String(t||'').lastIndexOf(' - ');if(i>12)return{title:t.slice(0,i),source:t.slice(i+3)};return{title:String(t||''),source:'Google News'};}
   function fetchJSON(u){return fetch(u).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();});}
+  /* One-at-a-time feed queue: the CORS proxy throttles bursts of
+     parallel requests, which was starving the Local feed. */
+  window.__dnQueueFetch=window.__dnQueueFetch||(function(){
+    var chain=Promise.resolve();
+    return function(url){
+      var p=chain.then(function(){return fetch(url);});
+      chain=p.then(function(){return new Promise(function(r){setTimeout(r,250);});},function(){return new Promise(function(r){setTimeout(r,250);});});
+      return p;
+    };
+  })();
   function rss(feed){
     var C=window.__dnRssCache||(window.__dnRssCache={});
     var hit=C[feed];
     if(hit&&Date.now()-hit.at<3*60*1000)return Promise.resolve(hit.items);
-    return fetch('https://api.allorigins.win/raw?url='+encodeURIComponent(feed)).then(function(r){
+    return window.__dnQueueFetch('https://api.allorigins.win/raw?url='+encodeURIComponent(feed)).then(function(r){
       if(!r.ok)throw new Error(r.status);
       return r.text();
     }).then(function(xml){
@@ -8466,9 +8476,10 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
        hammer the proxy into throttling. */
     var C=window.__dnRssCache||(window.__dnRssCache={});
     var hit=C[feed];
-    if(hit&&Date.now()-hit.at<3*60*1000)return Promise.resolve(hit.items);
+    if(hit&&Date.now()-hit.at<5*60*1000)return Promise.resolve(hit.items);
     function viaXml(){
-      return fetch('https://api.allorigins.win/raw?url='+encodeURIComponent(feed)).then(function(r){
+      var qf=window.__dnQueueFetch||function(u){return fetch(u);};
+      return qf('https://api.allorigins.win/raw?url='+encodeURIComponent(feed)).then(function(r){
         if(!r.ok)throw new Error(r.status);
         return r.text();
       }).then(function(xml){
@@ -8552,18 +8563,21 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
         return a.title.length>=30&&!/^(breaking news|live updates?)$/i.test(a.title.trim());
       });
       var seen={},out=[];
-      main.concat(fill).forEach(function(a){
+      function add(list){list.forEach(function(a){
         var k=a.title.toLowerCase();
         if(seen[k])return;
         seen[k]=1;out.push(a);
-      });
+      });}
+      add(main);add(fill);
       if(out.length<8){
-        collectItems((top||[]).concat(extra),null,20,null,72*3600*1000).forEach(function(a){
-          var k=a.title.toLowerCase();
-          if(seen[k])return;
-          seen[k]=1;out.push(a);
-        });
+        /* Widen the curated feed and the allowlisted fill only —
+           never raw search results (press-release junk). */
+        add(collectItems(top||[],null,20,null,72*3600*1000));
+        add(collectItems(extra,function(sp){return TOP_OK.test(String(sp.source||''));},20,null,24*3600*1000).filter(function(a){
+          return a.title.length>=30&&!/^(breaking news|live updates?)$/i.test(a.title.trim());
+        }));
       }
+      out.sort(function(a,b){return b.ts-a.ts;});
       return out.slice(0,20);
     });
   }
@@ -8579,7 +8593,11 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
   /* Apple News-style sections (Derek, Dec 8, 2026): Top Stories,
      Local, Politics (wires only, no he-said pieces), Entertainment.
      Sports news lives on the Sports tab now. */
-  function fetchLocal(){return rssCollect(LOCAL_Q,localKeep,12,72*3600*1000);}
+  function fetchLocal(){
+    return rssCollect(LOCAL_Q,localKeep,12,72*3600*1000).catch(function(){
+      return rssCollect(LOCAL_Q,localKeep,12,7*24*3600*1000);
+    });
+  }
   function fetchPolitics(){return rssFeed('https://news.google.com/rss/headlines/section/topic/POLITICS?hl=en-US&gl=US&ceid=US:en').then(function(items){return collectItems(items,polKeep,12,null,36*3600*1000);});}
   function fetchEntertainment(){return rssFeed('https://news.google.com/rss/headlines/section/topic/ENTERTAINMENT?hl=en-US&gl=US&ceid=US:en').then(function(items){return collectItems(items,null,12,null,72*3600*1000);});}
   function splitTitle(t){
@@ -8626,7 +8644,7 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
   var LOCAL_Q=['Syracuse news site:localsyr.com when:3d','Syracuse news site:cnycentral.com when:3d','Central New York news when:3d'];
   function rssCollect(queries,keep,cap,maxAge){
     return rssCollectOnce(queries,keep,cap,maxAge).catch(function(){
-      return new Promise(function(res){setTimeout(res,2000);}).then(function(){return rssCollectOnce(queries,keep,cap,maxAge);});
+      return new Promise(function(res){setTimeout(res,3000);}).then(function(){return rssCollectOnce(queries,keep,cap,maxAge);});
     });
   }
   function rssCollectOnce(queries,keep,cap,maxAge){
@@ -8834,7 +8852,7 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
        (window.__dnNewsSig) has every section's headlines, mirroring
        what the old grid loaded on page load. Staggered a few
        seconds apart; per-tick refreshes never do this. */
-    ['local','politics'].forEach(function(k,i){
+    ['local'].forEach(function(k,i){
       setTimeout(function(){if(!cache[k])fetchSection(k);},3000*(i+1));
     });
   }
