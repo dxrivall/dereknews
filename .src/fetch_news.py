@@ -82,7 +82,7 @@ ENT_FEEDS = [
 # outlet from the title's " - Source" suffix.
 WEATHER_FEEDS = [
     ("wx-severe", "https://news.google.com/rss/search?q=severe+weather+storm+warning+United+States+when%3A2d&hl=en-US&gl=US&ceid=US%3Aen", None),
-    ("wx-winter", "https://news.google.com/rss/search?q=winter+storm+blizzard+snow+forecast+when%3A2d&hl=en-US&gl=US&ceid=US%3Aen", None),
+    ("wx-winter", "https://news.google.com/rss/search?q=winter+storm+blizzard+snow+forecast+United+States+when%3A2d&hl=en-US&gl=US&ceid=US%3Aen", None),
     ("wx-cny", "https://news.google.com/rss/search?q=Syracuse+OR+%22Central+New+York%22+weather+snow+storm+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen", None),
 ]
 
@@ -322,7 +322,10 @@ def main():
     wx_items, ok4 = gather(WEATHER_FEEDS)
     wx_pool = [it for it in clean(wx_items, now, cutoff)
                if WEATHER_RE.search(it["title"])
-               and not is_spanish(it["title"])]
+               and not is_spanish(it["title"])
+               and not re.search(r"[\u0400-\u04FF]", it["title"])
+               and not re.search(r"facebook|instagram|tiktok|youtube|twitter|x\.com",
+                                 (it["source"] or "") + " " + (it["link"] or ""), re.I)]
     wx_local = [it for it in local_all
                 if WEATHER_RE.search(it["title"] + " " + (it["desc"] or ""))]
     wx_all = wx_pool + [it for it in wx_local if it not in wx_pool]
