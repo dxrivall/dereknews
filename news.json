@@ -1,7 +1,28 @@
 {
-  "updated_at": "2026-12-09T12:58:54.221883Z",
+  "updated_at": "2026-12-09T13:03:57.439486Z",
   "sections": {
     "topnews": [
+      {
+        "title": "Republican pushes to ban lawmakers, presidents from buying stocks",
+        "source": "CBS News",
+        "link": "https://www.cbsnews.com/news/pete-ricketts-senate-stock-ban-bill/",
+        "published": "2026-12-09T13:00:01Z",
+        "thumb": ""
+      },
+      {
+        "title": "Hacks on water facilities more widespread than previously thought, new research finds",
+        "source": "NPR",
+        "link": "https://www.npr.org/2026/12/09/nx-s1-6069939/cyberattack-water-facilities-research",
+        "published": "2026-12-09T13:00:00Z",
+        "thumb": ""
+      },
+      {
+        "title": "Fed expected to raise interest rates despite Trump pressure – US politics live",
+        "source": "The Guardian",
+        "link": "https://www.theguardian.com/us-news/live/2026/dec/09/donald-trump-fed-reserve-interest-rates-supreme-court-deportations-third-countries-shutdowns-latest-news-updates",
+        "published": "2026-12-09T12:58:32Z",
+        "thumb": "https://i.guim.co.uk/img/media/e31e77cf1534fd85c1ce5df27310666e42f43006/1075_259_3806_3046/master/3806.jpg?width=140&quality=85&auto=format&fit=max&s=c6f5f389c7fad39b39d2e6198c0ed629"
+      },
       {
         "title": "Two charged after girl, 11, dies crossing Channel",
         "source": "BBC News",
@@ -85,27 +106,6 @@
         "link": "https://www.aljazeera.com/news/2026/12/9/hezbollah-v-the-lebanese-state-key-flashpoints-since-2008?traffic_source=rss",
         "published": "2026-12-09T12:29:22Z",
         "thumb": ""
-      },
-      {
-        "title": "Cummins booed as Australia score 294-6 in first Test against New Zealand",
-        "source": "Al Jazeera",
-        "link": "https://www.aljazeera.com/sports/2026/12/9/cummins-booed-as-australia-score-294-6-in-first-test-against-new-zealand?traffic_source=rss",
-        "published": "2026-12-09T12:26:21Z",
-        "thumb": ""
-      },
-      {
-        "title": "'Take the bullet out of the gun': Johnson backs bipartisan effort to avert shutdown",
-        "source": "ABC News",
-        "link": "https://abcnews.com/Politics/republicans-remain-odds-fund-government-house-plows-ahead/story?id=138762127",
-        "published": "2026-12-09T12:23:54Z",
-        "thumb": "https://s.abcnews.com/images/Politics/johnson-rt-er-261208_1796764300649_hpMain_4x3t_384.jpg"
-      },
-      {
-        "title": "Fed expected to raise interest rates despite Trump pressure – US politics live",
-        "source": "The Guardian",
-        "link": "https://www.theguardian.com/us-news/live/2026/dec/09/donald-trump-fed-reserve-interest-rates-supreme-court-deportations-third-countries-shutdowns-latest-news-updates",
-        "published": "2026-12-09T12:23:12Z",
-        "thumb": "https://i.guim.co.uk/img/media/e31e77cf1534fd85c1ce5df27310666e42f43006/1075_259_3806_3046/master/3806.jpg?width=140&quality=85&auto=format&fit=max&s=c6f5f389c7fad39b39d2e6198c0ed629"
       }
     ],
     "local": [
@@ -196,6 +196,20 @@
     ],
     "politics": [
       {
+        "title": "Republican pushes to ban lawmakers, presidents from buying stocks",
+        "source": "CBS News",
+        "link": "https://www.cbsnews.com/news/pete-ricketts-senate-stock-ban-bill/",
+        "published": "2026-12-09T13:00:01Z",
+        "thumb": ""
+      },
+      {
+        "title": "Fed expected to raise interest rates despite Trump pressure – US politics live",
+        "source": "The Guardian",
+        "link": "https://www.theguardian.com/us-news/live/2026/dec/09/donald-trump-fed-reserve-interest-rates-supreme-court-deportations-third-countries-shutdowns-latest-news-updates",
+        "published": "2026-12-09T12:58:32Z",
+        "thumb": "https://i.guim.co.uk/img/media/e31e77cf1534fd85c1ce5df27310666e42f43006/1075_259_3806_3046/master/3806.jpg?width=140&quality=85&auto=format&fit=max&s=c6f5f389c7fad39b39d2e6198c0ed629"
+      },
+      {
         "title": "Burnham and Badenoch clash over BBC funding at PMQs ahead of their cross-party meeting on social care – UK politics live",
         "source": "The Guardian",
         "link": "https://www.theguardian.com/politics/live/2026/dec/09/andy-burnham-kemi-badenoch-pmqs-cyber-attacks-social-care-bbc-education-reforms-latest-news-updates",
@@ -222,13 +236,6 @@
         "link": "https://abcnews.com/Politics/potential-government-shutdown-funding-deadline-approaches/story?id=138774556",
         "published": "2026-12-09T12:30:32Z",
         "thumb": "https://s.abcnews.com/images/Politics/USA-CONGRESS-_1796791415827_hpMain_4x3t_384.jpg"
-      },
-      {
-        "title": "Fed expected to raise interest rates despite Trump pressure – US politics live",
-        "source": "The Guardian",
-        "link": "https://www.theguardian.com/us-news/live/2026/dec/09/donald-trump-fed-reserve-interest-rates-supreme-court-deportations-third-countries-shutdowns-latest-news-updates",
-        "published": "2026-12-09T12:23:12Z",
-        "thumb": "https://i.guim.co.uk/img/media/e31e77cf1534fd85c1ce5df27310666e42f43006/1075_259_3806_3046/master/3806.jpg?width=140&quality=85&auto=format&fit=max&s=c6f5f389c7fad39b39d2e6198c0ed629"
       },
       {
         "title": "Girl who wrote to Trump from ICE detention center released with her mother",
@@ -271,16 +278,23 @@
         "link": "https://www.theguardian.com/commentisfree/2026/dec/09/aoc-senate-run-2028-president",
         "published": "2026-12-09T11:00:36Z",
         "thumb": "https://i.guim.co.uk/img/media/35c8872ebaa78608a06c18bf3d4acb8a0793a777/755_0_5413_4333/master/5413.jpg?width=140&quality=85&auto=format&fit=max&s=8ff84df8fb40b566ff5de96e49fbf2a0"
-      },
-      {
-        "title": "Nancy Pelosi, 1st woman House speaker, delivers farewell address to Congress",
-        "source": "ABC News",
-        "link": "https://abcnews.com/Politics/nancy-pelosi-1st-woman-house-speaker-deliver-farewell/story?id=138726286",
-        "published": "2026-12-09T10:56:35Z",
-        "thumb": "https://s.abcnews.com/images/Politics/pelosi-address-20261208-ap-jh_1796778210889_hpMain_4x3t_384.jpg"
       }
     ],
     "entertainment": [
+      {
+        "title": "CNBC Readies Launch of ‘Alpha’ Subscription Service for Everyday Investors",
+        "source": "Variety",
+        "link": "https://variety.com/2026/tv/news/cnbc-alpha-launch-subscription-service-streaming-investors-1236969837/",
+        "published": "2026-12-09T13:00:00Z",
+        "thumb": "https://variety.com/wp-content/uploads/2026/12/CNBC_ALPHA_LAUNCH_2027_PR_v01b.jpg"
+      },
+      {
+        "title": "The 25 Best Country and Americana Albums of 2026",
+        "source": "Rolling Stone",
+        "link": "https://www.rollingstone.com/music/music-country-lists/best-country-albums-of-2026-1235657585/",
+        "published": "2026-12-09T13:00:00Z",
+        "thumb": ""
+      },
       {
         "title": "Fleetwood Mac Can’t Believe They’re All Back in Their Studio Together in First Look at ‘The Chain’ Documentary: Watch",
         "source": "Billboard",
@@ -350,20 +364,6 @@
         "link": "https://www.hollywoodreporter.com/movies/movie-news/dubai-sets-40-percent-film-tv-rebate-international-shoots-1236772783/",
         "published": "2026-12-09T10:24:00Z",
         "thumb": ""
-      },
-      {
-        "title": "‘The Avengers,’ ‘9 to 5’ and ‘Finding Nemo’ Among 25 Movies Added to National Film Registry for Preservation",
-        "source": "Variety",
-        "link": "https://variety.com/2026/film/news/national-film-registry-avengers-finding-nemo-1236969039/",
-        "published": "2026-12-09T10:00:00Z",
-        "thumb": "https://variety.com/wp-content/uploads/2026/12/MCDAVEN_EC045.jpg"
-      },
-      {
-        "title": "‘9 to 5,’ ‘Aladdin,’ ‘Moulin Rouge!’ & More Films Selected for the National Film Registry: Full List of 2026 Additions",
-        "source": "Billboard",
-        "link": "https://www.billboard.com/lists/national-film-registry-2026-additions-full-list/",
-        "published": "2026-12-09T10:00:00Z",
-        "thumb": ""
       }
     ],
     "weather": [
@@ -379,6 +379,13 @@
         "source": "Facebook",
         "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxOdUNRLXNJUlNWRllJNWluZ1djOVVJcG1TX2pGMmpyMndzVy02Nng3Uy1tS3hURFdRd0RwclN2M2JQdDRXN0lXa0RHeDlta3hCLVlBR04yMi1SUGItcU1hZ3Y5Q1NiZ0djRUtOdUlYVGZKeC1FSk1TQkNwUjRTalExTkt0cDlkZXpnQkVEZ2xkenA4bTJWMEJoYjBZVXJlLXNiNFpuRFJNa1RSWEotWjFKMjdUV2pWSlVlS3NIY3VsV1ZxZ294cGJyZThZNEs2SlBVZG4xS3VrRnFlSGZHSUE?oc=5",
         "published": "2026-12-09T11:39:25Z",
+        "thumb": ""
+      },
+      {
+        "title": "Cyclone Kaani triggers flood and landslide warnings across Sri Lanka",
+        "source": "Latest news from Azerbaijan",
+        "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQUDJ6ajJUeHh2N0lETklrdXVNcU9yb04zYzFjYmhVUEhQamZLdkxrUk0tbDI5MERrclJmMFhQUVhrcjkwdzVBSmhSTkRNVmJRUDVHM0x6NmJUbVJabjVWREpwZktkbzZ1TGs1bWJvQ01MWnAwSmlIWHBHczhsLTVTN05zTEpYZmZwWjlYaS16SFY1S00?oc=5",
+        "published": "2026-12-09T11:04:19Z",
         "thumb": ""
       },
       {
@@ -442,13 +449,6 @@
         "source": "KATU",
         "link": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxPTTlRak1ZMGZwQWFob2lQX1JIOG5MU0ltbU0tX3lMdi0yYjZMQVhWM25ldEJFeUdGRVh2T2xoa0FsbUNqTC14dGZZeWxCbXd3dHBqalBRMlZtMGt1bHBqd2FpN1BmVi1mbmZzVl9SUS1vSUZxakl6WFN6TzB2LU1YcFFZME5Dc2ZsUmtMVFdhYThPWGp3RGZRRE5hZk45NF9FWHo2UEZzQlZBTmthU0hURjZ6aFpuSmhkTHVYN01fOGV0U1NIOUNIN0lNcEExcWhRTFZ3WlBOVzMwelh4WGdLdmtmeGtDYXVKazE5SjNuSzZ5SkVGNWRmZG9zUXk0b0U?oc=5",
         "published": "2026-12-08T23:40:36Z",
-        "thumb": ""
-      },
-      {
-        "title": "Atmospheric Rivers Bring Heavy Rain Snow and Winds to Pacific Northwest",
-        "source": "bsinews.id",
-        "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5WbzRRWGtjZV81eEt6Z3J5N1RRa2xXcXpqd0lvM090Mk9jenZsYzRCbFdkb2h2RkM3Tmpvd052WmQ1d2taRHBjVnZNNC1pdnNpakY0b1g3c3ZpaWl5TUJjTUxBaFlMQ0N6OXc?oc=5",
-        "published": "2026-12-08T23:33:00Z",
         "thumb": ""
       }
     ]
