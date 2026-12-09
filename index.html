@@ -114,6 +114,10 @@ html,body{overflow-x:hidden}
 .pager-track{display:flex;flex-direction:row;align-items:flex-start;width:100%;will-change:transform}
 .pager-track>.view{display:block;flex:0 0 100%;width:100%;max-width:none;margin:0;min-width:0;visibility:hidden}
 .pager-track>.view.pg-on{visibility:visible}
+.pager-track>.view{padding-bottom:calc(124px + env(safe-area-inset-bottom,0px))}
+.bday-banner{display:flex;align-items:center;justify-content:center;text-align:center;padding:14px 16px;border-radius:20px;background:linear-gradient(120deg,#1d4ed8,#7c3aed 55%,#db2777);color:#fff;font-size:clamp(19px,5.4vw,24px);font-weight:700;letter-spacing:.01em;box-shadow:0 6px 18px rgba(20,20,60,.35)}
+.nav-garland{top:-8px;height:16px}
+.hn-retry{display:inline-block;margin-top:10px;padding:9px 20px;border-radius:999px;border:0;background:#1f7ae0;color:#fff;font:inherit;font-weight:600;cursor:pointer}
 /* NEWS RE-ENABLED (Nov 24, 2026) — tab + bottom-bar button restored after users noticed it gone; 6 tabs, CoC tab still deactivated (see tabOrder) */
 .pager-track.pg-settling{transition:transform .38s cubic-bezier(.32,.72,0,1)}
 .pager-viewport.pg-settling{transition:height .38s cubic-bezier(.32,.72,0,1)}
@@ -930,6 +934,12 @@ img.nfeed-thumb[src=""],img.nfeed-thumb:not([src]){display:none}
   <div class="dateline" id="todayLine">Loading date…</div></div>
   <div class="widget-stack">
 
+  <!-- Andrew's birthday banner (Dec 9, 2026, Derek's ask): slim
+       banner shown on Dec 9 only; ?bday=1 forces it for testing. -->
+  <section class="bday-banner" id="homeAndrewBday" aria-label="Happy birthday Andrew" hidden>
+    <span class="xb-text">🎂 Happy Birthday, Andrew! 🎉</span>
+  </section>
+  <script>(function(){var n=new Date();if((n.getMonth()===11&&n.getDate()===9)||location.search.indexOf('bday=1')>-1){var b=document.getElementById('homeAndrewBday');if(b)b.hidden=false;}})();</script>
   <!-- Christmas widget: first on Home (Nov 27, 2026) — countdown + play button only -->
   <section class="xmas-banner" id="homeChristmasWidget" aria-label="Christmas countdown">
     <span class="xb-text" id="homeXBig">🎄 <b id="homeXDays">—</b><span id="homeXSuffix"> days until Christmas</span></span><button class="xmas-radio-btn" id="homeXmasRadioBtn" type="button" aria-pressed="false" aria-label="Play Christmas Radio"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" focusable="false"><path d="M7.5 7v10l9-5z"/></svg></button>
@@ -2596,7 +2606,7 @@ body.on-sports footer{color:#d8b8b2!important}
    stories. Refreshes every 4 minutes. */
 (function(){
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
-  function fetchJSON(u){return fetch(u).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();});}
+  function fetchJSON(u){var ac=('AbortController' in window)?new AbortController():null;var to=ac?setTimeout(function(){ac.abort();},10000):null;return fetch(u,ac?{signal:ac.signal}:undefined).then(function(r){if(to)clearTimeout(to);if(!r.ok)throw new Error(r.status);return r.json();},function(e){if(to)clearTimeout(to);throw e;});}
   function ago(iso){var t=new Date(iso).getTime();if(isNaN(t))return'';var s=Math.floor((Date.now()-t)/1000);if(s<60)return'just now';if(s<3600)return Math.floor(s/60)+'m ago';if(s<86400)return Math.floor(s/3600)+'h ago';return Math.floor(s/86400)+'d ago';}
   var KEYS=['yankees','yankee','judge','cole','schlittler','soto','stanton','volpe','rodon','gil','wells','chisholm','bellinger','fried','williams','boone'];
   function isYankees(a){var t=((a.headline||'')+' '+(a.description||'')).toLowerCase();return KEYS.some(function(k){return t.indexOf(k)>-1;});}
@@ -5147,7 +5157,7 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
     return '<img src="'+u+'" data-alt="'+alt+'" data-abbr="'+ab+'" data-size="'+size+'" alt="'+ab+' logo" loading="eager" decoding="async" onerror="window.__logoErr&&__logoErr(this)">';
   }
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
-  function fetchJSON(u){return fetch(u).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();});}
+  function fetchJSON(u){var ac=('AbortController' in window)?new AbortController():null;var to=ac?setTimeout(function(){ac.abort();},10000):null;return fetch(u,ac?{signal:ac.signal}:undefined).then(function(r){if(to)clearTimeout(to);if(!r.ok)throw new Error(r.status);return r.json();},function(e){if(to)clearTimeout(to);throw e;});}
   var dayFmt=new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'});
   function etKey(iso){var d=new Date(iso);return isNaN(d)?'':dayFmt.format(d);}
   function todayKey(){return dayFmt.format(new Date());}
@@ -5351,7 +5361,7 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
    abbreviation slug, never from a feed logo field; badge fallback on error. */
 (function(){
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
-  function fetchJSON(u){return fetch(u).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();});}
+  function fetchJSON(u){var ac=('AbortController' in window)?new AbortController():null;var to=ac?setTimeout(function(){ac.abort();},10000):null;return fetch(u,ac?{signal:ac.signal}:undefined).then(function(r){if(to)clearTimeout(to);if(!r.ok)throw new Error(r.status);return r.json();},function(e){if(to)clearTimeout(to);throw e;});}
   var dayFmt=new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'});
   function etKey(iso){var d=new Date(iso);return isNaN(d)?'':dayFmt.format(d);}
   function keyPlus(baseKey,n){var p=baseKey.split('-');var d=new Date(Date.UTC(+p[0],+p[1]-1,+p[2]+n));function z(x){return (x<10?'0':'')+x;}return d.getUTCFullYear()+'-'+z(d.getUTCMonth()+1)+'-'+z(d.getUTCDate());}
@@ -5772,7 +5782,7 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
    prop line. */
 (function(){
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
-  function fetchJSON(u){return fetch(u).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();});}
+  function fetchJSON(u){var ac=('AbortController' in window)?new AbortController():null;var to=ac?setTimeout(function(){ac.abort();},10000):null;return fetch(u,ac?{signal:ac.signal}:undefined).then(function(r){if(to)clearTimeout(to);if(!r.ok)throw new Error(r.status);return r.json();},function(e){if(to)clearTimeout(to);throw e;});}
   var dayFmt=new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'});
   function etKeyPlus(n){var base=dayFmt.format(new Date());var q=base.split('-');var d=new Date(Date.UTC(+q[0],+q[1]-1,+q[2]+n));function z(x){return (x<10?'0':'')+x;}return d.getUTCFullYear()+z(d.getUTCMonth()+1)+z(d.getUTCDate());}
   function dnNormName(s){return String(s||'').toLowerCase().replace(/[^a-z0-9 ]/g,'').replace(/\s+/g,' ').trim();}
@@ -7398,7 +7408,7 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
    "no live legs to price yet" note when nothing can be priced. */
 (function(){
   function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
-  function fetchJSON(u){return fetch(u).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();});}
+  function fetchJSON(u){var ac=('AbortController' in window)?new AbortController():null;var to=ac?setTimeout(function(){ac.abort();},10000):null;return fetch(u,ac?{signal:ac.signal}:undefined).then(function(r){if(to)clearTimeout(to);if(!r.ok)throw new Error(r.status);return r.json();},function(e){if(to)clearTimeout(to);throw e;});}
   var dayFmt=new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'});
   function etKeyPlus(n){var base=dayFmt.format(new Date());var q=base.split('-');var d=new Date(Date.UTC(+q[0],+q[1]-1,+q[2]+n));function z(x){return (x<10?'0':'')+x;}return d.getUTCFullYear()+z(d.getUTCMonth()+1)+z(d.getUTCDate());}
   function erf(x){var s=x<0?-1:1;x=Math.abs(x);var t=1/(1+0.3275911*x);var y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-x*x);return s*y;}
@@ -7877,7 +7887,7 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
    not featured on Home — Hockey lives in the Sports tab only. */
 (function(){
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
-  function fetchJSON(u){return fetch(u).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();});}
+  function fetchJSON(u){var ac=('AbortController' in window)?new AbortController():null;var to=ac?setTimeout(function(){ac.abort();},10000):null;return fetch(u,ac?{signal:ac.signal}:undefined).then(function(r){if(to)clearTimeout(to);if(!r.ok)throw new Error(r.status);return r.json();},function(e){if(to)clearTimeout(to);throw e;});}
   var dayFmt=new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'});
   function etKey(iso){var d=new Date(iso);return isNaN(d)?'':dayFmt.format(d);}
   function todayKey(){return dayFmt.format(new Date());}
@@ -8045,7 +8055,7 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
    never a game from months away. */
 (function(){
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
-  function fetchJSON(u){return fetch(u).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();});}
+  function fetchJSON(u){var ac=('AbortController' in window)?new AbortController():null;var to=ac?setTimeout(function(){ac.abort();},10000):null;return fetch(u,ac?{signal:ac.signal}:undefined).then(function(r){if(to)clearTimeout(to);if(!r.ok)throw new Error(r.status);return r.json();},function(e){if(to)clearTimeout(to);throw e;});}
   var dayFmt=new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'});
   function etKey(iso){var d=new Date(iso);return isNaN(d)?'':dayFmt.format(d);}
   function todayKey(){return dayFmt.format(new Date());}
@@ -8333,13 +8343,13 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
   function ago(iso){var d=new Date(iso);if(isNaN(d))return'';var m=Math.max(1,Math.round((Date.now()-d.getTime())/60000));if(m<60)return m+'m ago';var h=Math.round(m/60);if(h<24)return h+'h ago';return Math.round(h/24)+'d ago';}
   function fresh(iso,maxAge){var t=new Date(iso).getTime();if(!t||isNaN(t))return false;var a=Date.now()-t;return a>=-3600000&&a<=(maxAge||7*24*3600*1000);}
   function splitTitle(t){var i=String(t||'').lastIndexOf(' - ');if(i>12)return{title:t.slice(0,i),source:t.slice(i+3)};return{title:String(t||''),source:'Google News'};}
-  function fetchJSON(u){return fetch(u).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();});}
+  function fetchJSON(u){var ac=('AbortController' in window)?new AbortController():null;var to=ac?setTimeout(function(){ac.abort();},10000):null;return fetch(u,ac?{signal:ac.signal}:undefined).then(function(r){if(to)clearTimeout(to);if(!r.ok)throw new Error(r.status);return r.json();},function(e){if(to)clearTimeout(to);throw e;});}
   /* One-at-a-time feed queue: the CORS proxy throttles bursts of
      parallel requests, which was starving the Local feed. */
   window.__dnQueueFetch=window.__dnQueueFetch||(function(){
     var chain=Promise.resolve();
     return function(url){
-      var p=chain.then(function(){return fetch(url);});
+      var p=chain.then(function(){var ac=('AbortController' in window)?new AbortController():null;var to=ac?setTimeout(function(){ac.abort();},8000):null;return fetch(url,ac?{signal:ac.signal}:undefined).then(function(r){if(to)clearTimeout(to);return r;},function(e){if(to)clearTimeout(to);throw e;});});
       chain=p.then(function(){return new Promise(function(r){setTimeout(r,100);});},function(){return new Promise(function(r){setTimeout(r,100);});});
       return p;
     };
@@ -8425,13 +8435,24 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
       });
     }
     var topP=topFeed();
-    Promise.all([localP,topP]).then(function(res){
+    var st={local:null,top:null},done=false;
+    function renderHome(){
       var html='';
-      if(res[0].length)html+='<div class="hn-sec">Local</div>'+res[0].map(row).join('');
-      if(res[1].length)html+='<div class="hn-sec">Top Stories</div>'+res[1].slice(0,res[0].length?4:6).map(row).join('');
-      listEl.innerHTML=html||'<p class="hn-status">Headlines couldn\u2019t load right now — tap See News to try the full feed.</p>';
-      if(updEl)updEl.textContent='Updated '+new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
-    });
+      if(st.local&&st.local.length)html+='<div class="hn-sec">Local</div>'+st.local.map(row).join('');
+      if(st.top&&st.top.length)html+='<div class="hn-sec">Top Stories</div>'+st.top.slice(0,(st.local&&st.local.length)?4:6).map(row).join('');
+      if(html){done=true;listEl.innerHTML=html;if(updEl)updEl.textContent='Updated '+new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});}
+    }
+    localP.then(function(r){st.local=r;renderHome();}).catch(function(){});
+    topP.then(function(r){st.top=r;renderHome();}).catch(function(){});
+    setTimeout(function(){
+      if(done)return;
+      renderHome();
+      if(!done){
+        listEl.innerHTML='<p class="hn-status">Headlines couldn\u2019t load right now.</p><button class="hn-retry" id="hnRetry" type="button">Retry</button>';
+        var rb=document.getElementById('hnRetry');
+        if(rb)rb.addEventListener('click',function(){listEl.innerHTML='<p class="hn-status">Loading headlines\u2026</p>';load();});
+      }
+    },12000);
   }
   load();
   setInterval(load,5*60*1000);
@@ -8452,7 +8473,7 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
    invented content. Plus the live Polymarket 2028 outlook. */
 (function(){
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
-  function fetchJSON(u){return fetch(u).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();});}
+  function fetchJSON(u){var ac=('AbortController' in window)?new AbortController():null;var to=ac?setTimeout(function(){ac.abort();},10000):null;return fetch(u,ac?{signal:ac.signal}:undefined).then(function(r){if(to)clearTimeout(to);if(!r.ok)throw new Error(r.status);return r.json();},function(e){if(to)clearTimeout(to);throw e;});}
   var FILLER=[/how to watch/i,/where to watch/i,/live stream/i,/streaming guide/i,/what channel/i,/start time/i,/tv channel/i,/odds:/i,/best bets/i,/betting/i,/fantasy/i,/draftkings/i,/fanduel/i,/horoscope/i,/astrology/i,/zodiac/i,/\bquiz\b/i,/recipe/i,/\bdeals?\b/i,/% off/i,/gift guide/i,/shopping/i,/celebrity/i,/kardashian/i,/the bachelor/i,/spoilers/i,/power rankings/i,/ranked:/i,/every .* ranked/i,/look:/i];
   var BAD=[/murder/i,/shooting/i,/shot (dead|and)/i,/stabbing/i,/\bkilled\b/i,/\bkilling\b/i,/massacre/i,/hostage/i,/bombing/i,/terrorist/i,/suicide/i,/overdose/i,/\brape\b/i,/child abuse/i,/deadly (crash|fire)/i,/\bfatal\b/i,/death toll/i,/war crimes/i,/executed/i,/ Amber Alert/i];
   function okStory(title,desc){
@@ -8878,7 +8899,7 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
   }
   function fetchSection(key){
     if(inFlight[key])return inFlight[key];
-    var p=SECTIONS[key].fetch().then(function(items){
+    var p=Promise.race([SECTIONS[key].fetch(),new Promise(function(_,rej){setTimeout(function(){rej(new Error('timeout'));},25000);})]).then(function(items){
       cache[key]={items:items,fetchedAt:Date.now(),error:false};
       delete inFlight[key];
       if(active===key)renderFeed();
@@ -9423,7 +9444,7 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
    Logos from the ESPN abbreviation slug; a missing logo hides itself. */
 (function(){
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
-  function fetchJSON(u){return fetch(u).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();});}
+  function fetchJSON(u){var ac=('AbortController' in window)?new AbortController():null;var to=ac?setTimeout(function(){ac.abort();},10000):null;return fetch(u,ac?{signal:ac.signal}:undefined).then(function(r){if(to)clearTimeout(to);if(!r.ok)throw new Error(r.status);return r.json();},function(e){if(to)clearTimeout(to);throw e;});}
   function statMap(e){var m={};(e.stats||[]).forEach(function(s){m[s.name]=s;});return m;}
   function sv(m,k){var s=m[k];return s?(s.displayValue!=null?s.displayValue:''):'';}
   function fmtPct(s){if(!s)return'';var v=s.displayValue||'';if(v.charAt(0)==='0'&&v.charAt(1)==='.')v=v.slice(1);return v;}
@@ -9460,7 +9481,7 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
 (function(){
   var FAVS=(window.__dnTeams?window.__dnTeams.favs('mlb'):{'10':1});
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
-  function fetchJSON(u){return fetch(u).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();});}
+  function fetchJSON(u){var ac=('AbortController' in window)?new AbortController():null;var to=ac?setTimeout(function(){ac.abort();},10000):null;return fetch(u,ac?{signal:ac.signal}:undefined).then(function(r){if(to)clearTimeout(to);if(!r.ok)throw new Error(r.status);return r.json();},function(e){if(to)clearTimeout(to);throw e;});}
   var dayFmt=new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'});
   function etKey(iso){var d=new Date(iso);return isNaN(d)?'':dayFmt.format(d);}
   function todayKey(){return dayFmt.format(new Date());}
