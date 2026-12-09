@@ -101,6 +101,29 @@ jobs:
           # Bing News RSS, source queries only — these return proper RSS with
           # fresh items. Generic "US news"/"world news" return HTML instead.
           BING_QUERIES = ["reuters", "apnews", "associated press"]
+          # Extra top-news sources mirroring the site's live allowlist fill
+          # (Dec 8, 2026): BBC/NPR/ABC/CBS/NBC/PBS/Al Jazeera/Guardian.
+          TOP_QUERIES = ["bbc news", "npr news", "abc news", "cbs news",
+                         "nbc news", "pbs newshour", "al jazeera", "the guardian"]
+          TOP_OK = re.compile(
+              r"reuters|associated press|ap news|(^|\s)ap(\s|$)|united press|\bupi\b|"
+              r"bbc|npr|abc news|cbs news|nbc news|pbs|al jazeera|the guardian|"
+              r"washington post|new york times", re.I)
+          # Sports results belong on the Sports tab, not in News (Dec 8, 2026
+          # rebuild removed sports from News). Local keeps SU/local sports.
+          SPORTS_RE = re.compile(
+              r"\b(nfl|nba|nhl|mlb|ncaa|super bowl|world series|stanley cup|"
+              r"touchdown|home run|hat trick|overtime win|beat the|beats the|"
+              r"rally from|victory against|win over|wins over|defeat(s|ed)? the|"
+              r"quarterback|pitcher|goalie|playoffs?|championship game|"
+              r"point streak|winning streak|losing streak|double-double|"
+              r"triple-double|\bbeats\b|\bdefeats\b|scored \d+ points)\b|"
+              r"\b\d{1,3}-\d{1,3}\b.*\b(win|victory|beat|overtime|OT)\b", re.I)
+          SPANISH_RE = re.compile(r"\b(de|los|las|una|para|con|por|es|en|del|su)\b", re.I)
+
+
+          def is_spanish(title):
+              return len(SPANISH_RE.findall(title or "")) >= 3
           LOCAL_FEEDS = [
               "https://www.localsyr.com/feed/",
           ]
@@ -319,10 +342,26 @@ jobs:
                           n += 1
               return n
 
+          ENT_QUERIES = ["variety", "hollywood reporter", "billboard", "rolling stone"]
+
+          POLITICS_RE = re.compile(
+              r"\b(congress|senate|senator|house of representatives|white house|"
+              r"president|presidential|election|elections|vote|voters|voting|"
+              r"campaign|candidate|governor|supreme court|federal reserve|"
+              r"treasury|pentagon|state department|legislation|bill passes|"
+              r"impeach|primary|midterm|democrat|republican|gop|dnc|rnc)\b", re.I)
+
+          ENT_RE = re.compile(
+              r"\b(movie|film|album|song|tour|concert|actor|actress|singer|"
+              r"rapper|band|netflix|hbo|streaming series|box office|grammy|"
+              r"oscar|emmys|celebrity|premiere|soundtrack|music video)\b", re.I)
+
+
           def main():
               now = datetime.now(timezone.utc)
               cutoff = now - timedelta(days=7)
               bing_items = []
+              ent_items = []
               local_items = []
               any_ok = False
               for q in BING_QUERIES:
@@ -333,6 +372,25 @@ jobs:
                       print(f"bing '{q}': {len(got)} items")
                   except Exception as e:
                       print(f"bing query failed ({q}): {e}")
+                  time.sleep(1)
+              top_items = []
+              for q in TOP_QUERIES:
+                  try:
+                      got = fetch_source("bing-top:" + q, bing_url(q))
+                      top_items.extend(got)
+                      any_ok = True
+                      print(f"bing-top '{q}': {len(got)} items")
+                  except Exception as e:
+                      print(f"bing-top query failed ({q}): {e}")
+                  time.sleep(1)
+              for q in ENT_QUERIES:
+                  try:
+                      got = fetch_source("bing-ent:" + q, bing_url(q))
+                      ent_items.extend(got)
+                      any_ok = True
+                      print(f"bing-ent '{q}': {len(got)} items")
+                  except Exception as e:
+                      print(f"bing-ent query failed ({q}): {e}")
                   time.sleep(1)
               for url in LOCAL_FEEDS:
                   try:
@@ -350,16 +408,49 @@ jobs:
               if not any_ok:
                   print("All news sources failed; keeping last good news.json.")
                   return
-              nat = [it for it in clean(bing_items, now, cutoff) if pol_keep(it)]
-              us = [it for it in nat if is_us(it)]
-              world = [it for it in nat if not is_us(it)]
-              local = [it for it in clean(local_items, now, cutoff) if local_keep(it)]
-              top = nat[:15]
+              # Freshness windows mirror the site (Dec 8-9, 2026): top/politics
+              # 36h, local/entertainment 72h; widen only when a pool runs thin.
+              h36 = now - timedelta(hours=36)
+              h72 = now - timedelta(hours=72)
+              wire = [it for it in clean(bing_items, now, cutoff) if pol_keep(it)
+                      and not SPORTS_RE.search(it["title"] + " " + (it["desc"] or ""))
+                      and not is_spanish(it["title"])]
+              top_pool = [it for it in clean(bing_items + top_items, now, cutoff)
+                          if TOP_OK.search(it["source"] or "")
+                          and not POL_BLOCK.search(it["source"] or "")
+                          and not SPORTS_RE.search(it["title"] + " " + (it["desc"] or ""))
+                          and not is_spanish(it["title"])
+                          and not any(r.search(it["title"] + " " + (it["desc"] or "")) for r in HE_SAID)]
+              top = [it for it in top_pool if it["when"] >= h36]
+              if len(top) < 10:
+                  top = [it for it in top_pool if it["when"] >= h72]
+              politics = [it for it in wire if it["when"] >= h36
+                          and POLITICS_RE.search(it["title"] + " " + (it["desc"] or ""))]
+              if len(politics) < 6:
+                  politics = [it for it in wire if it["when"] >= h72
+                              and POLITICS_RE.search(it["title"] + " " + (it["desc"] or ""))]
+              if len(politics) < 8:
+                  # The site's live Politics is wires-only; fill a thin keyword
+                  # pool with the newest remaining wire stories.
+                  politics = politics + [it for it in wire if it["when"] >= h72
+                                         and it not in politics]
+                  politics.sort(key=lambda x: x["when"], reverse=True)
+                  politics = politics[:8]
+              ent = [it for it in clean(ent_items, now, cutoff) if it["when"] >= h72]
+              if len(ent) < 6:
+                  ent = ent + [it for it in wire if it["when"] >= h72
+                               and ENT_RE.search(it["title"] + " " + (it["desc"] or ""))
+                               and it not in ent]
+                  ent.sort(key=lambda x: x["when"], reverse=True)
+              local_all = [it for it in clean(local_items, now, cutoff) if local_keep(it)]
+              local = [it for it in local_all if it["when"] >= h72]
+              if len(local) < 4:
+                  local = local_all
               sections = {
-                  "top": [to_json_item(it) for it in top],
-                  "local": [to_json_item(it) for it in local[:10]],
-                  "nationwide": [to_json_item(it) for it in us[:10]],
-                  "global": [to_json_item(it) for it in world[:10]],
+                  "topnews": [to_json_item(it) for it in top[:15]],
+                  "local": [to_json_item(it) for it in local[:12]],
+                  "politics": [to_json_item(it) for it in politics[:12]],
+                  "entertainment": [to_json_item(it) for it in ent[:12]],
               }
               dropped = drop_bad_thumbs(sections)
               if dropped:
@@ -367,8 +458,8 @@ jobs:
               out = {"updated_at": now.isoformat().replace("+00:00", "Z"),
                      "sections": sections}
               OUT.write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n")
-              print(f"wrote {OUT}: top {len(sections['top'])}, local {len(sections['local'])}, "
-                    f"nationwide {len(sections['nationwide'])}, global {len(sections['global'])}")
+              print(f"wrote {OUT}: topnews {len(sections['topnews'])}, local {len(sections['local'])}, "
+                    f"politics {len(sections['politics'])}, entertainment {len(sections['entertainment'])}")
 
 
           if __name__ == "__main__":
