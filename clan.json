@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-09T04:49:59Z",
-  "fetched_at": "2026-12-09T04:49:59.608Z",
+  "updated_at": "2026-12-09T06:27:39Z",
+  "fetched_at": "2026-12-09T06:27:39.430Z",
   "source": "clashboard.gg/clan/2JQVGQRC9",
   "clan": {
     "name": "WAR II",
@@ -16,7 +16,7 @@
     "league": "Silver League I",
     "capitalLeague": "Bronze League III",
     "clanPoints": 16700,
-    "clanBuilderPoints": 12875,
+    "clanBuilderPoints": 12885,
     "clanCapitalPoints": 376,
     "requiredTownhallLevel": 1,
     "requiredTrophies": 5500,
@@ -48,7 +48,7 @@
         "role": "coLeader",
         "th": 19,
         "expLevel": 247,
-        "trophies": 146,
+        "trophies": 307,
         "league": "Legend League",
         "leagueTier": "Electro League 33",
         "donations": 0,
@@ -2231,9 +2231,9 @@
           "name": "WAR II",
           "tag": "#2JQVGQRC9",
           "badge": "https://api-assets.clashofclans.com/badges/200/JQwgSULiPlCrIIhzSOzd8yd227E-KtZWh4Pmm2Antn8.png",
-          "stars": 3,
-          "destructionPercentage": 6.666666666666667,
-          "attacks": 1,
+          "stars": 6,
+          "destructionPercentage": 13.333333333333334,
+          "attacks": 2,
           "members": [
             {
               "tag": "#P22YG2PJU",
@@ -2326,9 +2326,14 @@
               "mapPosition": 1,
               "th": 19,
               "attackLimit": 1,
-              "warAttacks": [],
-              "attackCount": 0,
-              "attacksComplete": false
+              "warAttacks": [
+                {
+                  "stars": 3,
+                  "pct": 100
+                }
+              ],
+              "attackCount": 1,
+              "attacksComplete": true
             },
             {
               "tag": "#Q828YPY8J",
@@ -2499,18 +2504,12 @@
         "tag": "#GUVC2U9Q",
         "name": "Nastypu",
         "th": 19,
-        "stars": 18,
-        "pctSum": 600,
-        "atksDone": 6,
+        "stars": 21,
+        "pctSum": 700,
+        "atksDone": 7,
         "atksAvail": 7,
         "wars": 7,
-        "pending": [
-          {
-            "round": 7,
-            "opp": "PRAJURIT MALAM",
-            "kind": "live"
-          }
-        ],
+        "pending": [],
         "attacks": [
           {
             "round": 1,
@@ -2545,6 +2544,12 @@
           {
             "round": 6,
             "opp": "SAINT SEIYA",
+            "stars": 3,
+            "pct": 100
+          },
+          {
+            "round": 7,
+            "opp": "PRAJURIT MALAM",
             "stars": 3,
             "pct": 100
           }
