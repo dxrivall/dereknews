@@ -763,6 +763,8 @@ img.nfeed-thumb[src=""],img.nfeed-thumb:not([src]){display:none}
 #view-news #newsFeedNote{display:none!important}
 #view-news .nfeed-refresh-row{margin:4px 0 0}
 #view-news .nfeed-more[hidden]{display:none!important}
+#view-news .ncard{padding-bottom:96px}
+#view-news .nfeed-more{position:relative;z-index:2}
 </style>
 </head>
 <body>
@@ -8333,6 +8335,9 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
   function splitTitle(t){var i=String(t||'').lastIndexOf(' - ');if(i>12)return{title:t.slice(0,i),source:t.slice(i+3)};return{title:String(t||''),source:'Google News'};}
   function fetchJSON(u){return fetch(u).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();});}
   function rss(feed){
+    var C=window.__dnRssCache||(window.__dnRssCache={});
+    var hit=C[feed];
+    if(hit&&Date.now()-hit.at<3*60*1000)return Promise.resolve(hit.items);
     return fetch('https://api.allorigins.win/raw?url='+encodeURIComponent(feed)).then(function(r){
       if(!r.ok)throw new Error(r.status);
       return r.text();
@@ -8345,6 +8350,7 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
         function tx(sel){var e=n.querySelector(sel);return e?e.textContent:'';}
         out.push({title:tx('title'),link:tx('link'),pubDate:tx('pubDate')});
       });
+      C[feed]={at:Date.now(),items:out};
       return out;
     }).catch(function(){
       return fetchJSON('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(feed)+'&t='+Date.now()).then(function(d){if(!d||d.status!=='ok')throw new Error('rss');return d.items||[];});
@@ -8455,27 +8461,41 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
     /* Fetch the RSS XML itself through a CORS proxy and parse it —
        rss2json's search feeds are rate-limited by Google and its
        top-stories copy runs about a day stale (checked Dec 8, 2026).
-       rss2json stays as the fallback. */
-    return fetch('https://api.allorigins.win/raw?url='+encodeURIComponent(feed)).then(function(r){
-      if(!r.ok)throw new Error(r.status);
-      return r.text();
-    }).then(function(xml){
-      var doc=new DOMParser().parseFromString(xml,'text/xml');
-      var nodes=doc.querySelectorAll('item');
-      if(!nodes.length)throw new Error('empty');
-      var out=[];
-      nodes.forEach(function(n){
-        function tx(sel){var e=n.querySelector(sel);return e?e.textContent:'';}
-        var desc=tx('description');
-        var m=desc.match(/<img[^>]+src="([^"]+)"/i);
-        out.push({title:tx('title'),link:tx('link'),pubDate:tx('pubDate'),description:desc,thumbnail:m?m[1]:''});
+       rss2json stays as the fallback. Results are cached 3 minutes
+       (shared with the Home widget) so parallel sections don't
+       hammer the proxy into throttling. */
+    var C=window.__dnRssCache||(window.__dnRssCache={});
+    var hit=C[feed];
+    if(hit&&Date.now()-hit.at<3*60*1000)return Promise.resolve(hit.items);
+    function viaXml(){
+      return fetch('https://api.allorigins.win/raw?url='+encodeURIComponent(feed)).then(function(r){
+        if(!r.ok)throw new Error(r.status);
+        return r.text();
+      }).then(function(xml){
+        var doc=new DOMParser().parseFromString(xml,'text/xml');
+        var nodes=doc.querySelectorAll('item');
+        if(!nodes.length)throw new Error('empty');
+        var out=[];
+        nodes.forEach(function(n){
+          function tx(sel){var e=n.querySelector(sel);return e?e.textContent:'';}
+          var desc=tx('description');
+          var m=desc.match(/<img[^>]+src="([^"]+)"/i);
+          out.push({title:tx('title'),link:tx('link'),pubDate:tx('pubDate'),description:desc,thumbnail:m?m[1]:''});
+        });
+        return out;
       });
-      return out;
-    }).catch(function(){
+    }
+    function viaJson(){
       return fetchJSON('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(feed)+'&t='+Date.now()).then(function(d){
         if(!d||d.status!=='ok')throw new Error('rss');
         return d.items||[];
       });
+    }
+    return viaXml().catch(function(){
+      return new Promise(function(res){setTimeout(res,1200);}).then(viaXml);
+    }).catch(viaJson).then(function(items){
+      C[feed]={at:Date.now(),items:items};
+      return items;
     });
   }
   function rssItems(query){
@@ -8512,21 +8532,39 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
     });
     return out;
   }
+  var TOP_OK=/associated press|ap news|reuters|cnn|cbs news|nbc news|abc news|fox news|new york times|washington post|politico|bloomberg|wall street journal|npr|bbc|the hill|axios|usa today|cnbc|the guardian|time magazine|newsweek|huffpost|vox|the atlantic|forbes|business insider|weather channel|accuweather|syracuse\.com|localsyr|cny central/i;
   function fetchTopNews(){
-    /* Google's top-stories feed alone runs ~a day stale (cluster
-       timestamps), so merge it with fresh 12-hour searches and keep
-       only genuinely recent stories, newest first. */
-    var feeds=[
-      rssFeed('https://news.google.com/rss?hl=en-US&gl=US&ceid=US:en'),
-      rssItems('breaking news when:12h'),
-      rssItems('United States when:12h')
-    ];
-    return Promise.all(feeds.map(function(p){return p.catch(function(){return null;});})).then(function(lists){
-      if(lists.every(function(x){return !x;}))throw new Error('rss');
-      var all=[];lists.forEach(function(items){(items||[]).forEach(function(it){all.push(it);});});
-      var fresh=collectItems(all,null,15,null,24*3600*1000);
-      if(fresh.length>=6)return fresh;
-      return collectItems(all,null,15,null,48*3600*1000);
+    /* Curated top-stories feed first (its timestamps run old, so a
+       36h window), then fresh 12-hour search stories from major
+       outlets only — raw search results drag in press releases. */
+    var topP=rssFeed('https://news.google.com/rss?hl=en-US&gl=US&ceid=US:en').catch(function(){return null;});
+    var srchP=Promise.all([
+      rssItems('breaking news when:12h').catch(function(){return null;}),
+      rssItems('United States when:12h').catch(function(){return null;})
+    ]);
+    return Promise.all([topP,srchP]).then(function(res){
+      var top=res[0],srch=res[1];
+      if(!top&&srch.every(function(x){return !x;}))throw new Error('rss');
+      var main=collectItems(top||[],null,20,null,36*3600*1000);
+      var extra=[];
+      srch.forEach(function(items){(items||[]).forEach(function(it){extra.push(it);});});
+      var fill=collectItems(extra,function(sp){return TOP_OK.test(String(sp.source||''));},20,null,12*3600*1000).filter(function(a){
+        return a.title.length>=30&&!/^(breaking news|live updates?)$/i.test(a.title.trim());
+      });
+      var seen={},out=[];
+      main.concat(fill).forEach(function(a){
+        var k=a.title.toLowerCase();
+        if(seen[k])return;
+        seen[k]=1;out.push(a);
+      });
+      if(out.length<8){
+        collectItems((top||[]).concat(extra),null,20,null,72*3600*1000).forEach(function(a){
+          var k=a.title.toLowerCase();
+          if(seen[k])return;
+          seen[k]=1;out.push(a);
+        });
+      }
+      return out.slice(0,20);
     });
   }
   function fetchCny(){
@@ -8585,8 +8623,13 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
   }
   var NAT_Q=['US news United States site:apnews.com','United States news site:reuters.com','America news site:apnews.com OR site:reuters.com'];
   var GLOB_Q=['world news site:apnews.com','world news site:reuters.com','international news site:apnews.com OR site:reuters.com'];
-  var LOCAL_Q=['Syracuse news site:localsyr.com','Syracuse news site:cnycentral.com','Central New York news site:localsyr.com OR site:cnycentral.com'];
+  var LOCAL_Q=['Syracuse news site:localsyr.com when:3d','Syracuse news site:cnycentral.com when:3d','Central New York news when:3d'];
   function rssCollect(queries,keep,cap,maxAge){
+    return rssCollectOnce(queries,keep,cap,maxAge).catch(function(){
+      return new Promise(function(res){setTimeout(res,2000);}).then(function(){return rssCollectOnce(queries,keep,cap,maxAge);});
+    });
+  }
+  function rssCollectOnce(queries,keep,cap,maxAge){
     return Promise.all(queries.map(function(q){return rssItems(q).catch(function(){return null;});})).then(function(lists){
       if(lists.every(function(x){return !x;}))throw new Error('rss');
       var all=[];
