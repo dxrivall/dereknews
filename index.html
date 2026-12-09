@@ -762,6 +762,7 @@ img.nfeed-thumb[src=""],img.nfeed-thumb:not([src]){display:none}
 #view-news .nfeed-chips{gap:6px;padding:2px 12px 8px 2px}
 #view-news #newsFeedNote{display:none!important}
 #view-news .nfeed-refresh-row{margin:4px 0 0}
+#view-news .nfeed-more[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -8331,7 +8332,24 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
   function fresh(iso,maxAge){var t=new Date(iso).getTime();if(!t||isNaN(t))return false;var a=Date.now()-t;return a>=-3600000&&a<=(maxAge||7*24*3600*1000);}
   function splitTitle(t){var i=String(t||'').lastIndexOf(' - ');if(i>12)return{title:t.slice(0,i),source:t.slice(i+3)};return{title:String(t||''),source:'Google News'};}
   function fetchJSON(u){return fetch(u).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();});}
-  function rss(feed){return fetchJSON('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(feed)+'&t='+Date.now()).then(function(d){if(!d||d.status!=='ok')throw new Error('rss');return d.items||[];});}
+  function rss(feed){
+    return fetch('https://api.allorigins.win/raw?url='+encodeURIComponent(feed)).then(function(r){
+      if(!r.ok)throw new Error(r.status);
+      return r.text();
+    }).then(function(xml){
+      var doc=new DOMParser().parseFromString(xml,'text/xml');
+      var nodes=doc.querySelectorAll('item');
+      if(!nodes.length)throw new Error('empty');
+      var out=[];
+      nodes.forEach(function(n){
+        function tx(sel){var e=n.querySelector(sel);return e?e.textContent:'';}
+        out.push({title:tx('title'),link:tx('link'),pubDate:tx('pubDate')});
+      });
+      return out;
+    }).catch(function(){
+      return fetchJSON('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(feed)+'&t='+Date.now()).then(function(d){if(!d||d.status!=='ok')throw new Error('rss');return d.items||[];});
+    });
+  }
   function pick(items,keep,cap,srcLabel,maxAge){
     var all=(items||[]).slice().sort(function(a,b){return (new Date(b.pubDate).getTime()||0)-(new Date(a.pubDate).getTime()||0);});
     var seen={},out=[];
@@ -8434,9 +8452,30 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
     return age>=-60*60*1000&&age<=(maxAge||NEWS_MAX_AGE_MS);
   }
   function rssFeed(feed){
-    return fetchJSON('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(feed)+'&t='+Date.now()).then(function(d){
-      if(!d||d.status!=='ok')throw new Error('rss');
-      return d.items||[];
+    /* Fetch the RSS XML itself through a CORS proxy and parse it —
+       rss2json's search feeds are rate-limited by Google and its
+       top-stories copy runs about a day stale (checked Dec 8, 2026).
+       rss2json stays as the fallback. */
+    return fetch('https://api.allorigins.win/raw?url='+encodeURIComponent(feed)).then(function(r){
+      if(!r.ok)throw new Error(r.status);
+      return r.text();
+    }).then(function(xml){
+      var doc=new DOMParser().parseFromString(xml,'text/xml');
+      var nodes=doc.querySelectorAll('item');
+      if(!nodes.length)throw new Error('empty');
+      var out=[];
+      nodes.forEach(function(n){
+        function tx(sel){var e=n.querySelector(sel);return e?e.textContent:'';}
+        var desc=tx('description');
+        var m=desc.match(/<img[^>]+src="([^"]+)"/i);
+        out.push({title:tx('title'),link:tx('link'),pubDate:tx('pubDate'),description:desc,thumbnail:m?m[1]:''});
+      });
+      return out;
+    }).catch(function(){
+      return fetchJSON('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(feed)+'&t='+Date.now()).then(function(d){
+        if(!d||d.status!=='ok')throw new Error('rss');
+        return d.items||[];
+      });
     });
   }
   function rssItems(query){
