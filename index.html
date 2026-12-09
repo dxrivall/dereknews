@@ -741,6 +741,28 @@ img.nfeed-thumb[src=""],img.nfeed-thumb:not([src]){display:none}
 .pp-nav button:disabled{opacity:.35;cursor:default}
 #ppDayLabel{font-size:13px;font-weight:700;min-width:110px;text-align:center}
 </style>
+
+<style id="dn-dec8-fix">
+/* Dec 8 fix (Derek): News was a UI mess with day-old stories; radio
+   is just a play button — no station label eating space. */
+.wx-radio-label{display:none!important}
+.wx-radio-btn{width:40px;height:40px}
+.wx-radio-status{font-size:11px}
+.wx-locrow{gap:8px}
+#view-news .ncard{padding:14px 12px;border-radius:20px}
+#view-news .an-title{font-size:22px}
+#view-news .an-hero{padding:12px}
+#view-news .an-hero-t{font-size:19px;line-height:1.25}
+#view-news .an-card{padding:10px 12px;gap:10px}
+#view-news .an-card-t{font-size:15px;line-height:1.3}
+#view-news .an-card img{width:64px;height:64px}
+#view-news .an-src{font-size:11.5px}
+#view-news .an-when{font-size:11.5px}
+#view-news .nchip{font-size:13px;padding:7px 12px;min-height:34px}
+#view-news .nfeed-chips{gap:6px;padding:2px 12px 8px 2px}
+#view-news #newsFeedNote{display:none!important}
+#view-news .nfeed-refresh-row{margin:4px 0 0}
+</style>
 </head>
 <body>
 <script>window.__dnTest=(function(){try{return new URLSearchParams(location.search).get('test')||'';}catch(e){return '';}})();</script>
@@ -1568,14 +1590,14 @@ body.on-weather #view-weather .wx-herolabel,body.on-weather #view-weather .wxsec
     }
     a.addEventListener('playing',function(){
       if(timer){clearTimeout(timer);timer=null;}
-      if(st)st.textContent='Live — '+(cur?cur.call+' '+cur.city:'NOAA Weather Radio');
+      if(st)st.textContent='';
     });
     a.addEventListener('error',fail);
     b.addEventListener('click',function(){
       if(want){
         want=false;if(timer){clearTimeout(timer);timer=null;}
         try{a.pause();}catch(e){}
-        setBtn();if(st)st.textContent='Paused.';
+        setBtn();if(st)st.textContent='';
         return;
       }
       fellBack=false;
@@ -8307,18 +8329,18 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
   if(!listEl)return;
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
   function ago(iso){var d=new Date(iso);if(isNaN(d))return'';var m=Math.max(1,Math.round((Date.now()-d.getTime())/60000));if(m<60)return m+'m ago';var h=Math.round(m/60);if(h<24)return h+'h ago';return Math.round(h/24)+'d ago';}
-  function fresh(iso){var t=new Date(iso).getTime();if(!t||isNaN(t))return false;var a=Date.now()-t;return a>=-3600000&&a<=7*24*3600*1000;}
+  function fresh(iso,maxAge){var t=new Date(iso).getTime();if(!t||isNaN(t))return false;var a=Date.now()-t;return a>=-3600000&&a<=(maxAge||7*24*3600*1000);}
   function splitTitle(t){var i=String(t||'').lastIndexOf(' - ');if(i>12)return{title:t.slice(0,i),source:t.slice(i+3)};return{title:String(t||''),source:'Google News'};}
   function fetchJSON(u){return fetch(u).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();});}
-  function rss(feed){return fetchJSON('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(feed)).then(function(d){if(!d||d.status!=='ok')throw new Error('rss');return d.items||[];});}
-  function pick(items,keep,cap,srcLabel){
+  function rss(feed){return fetchJSON('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(feed)+'&t='+Date.now()).then(function(d){if(!d||d.status!=='ok')throw new Error('rss');return d.items||[];});}
+  function pick(items,keep,cap,srcLabel,maxAge){
     var all=(items||[]).slice().sort(function(a,b){return (new Date(b.pubDate).getTime()||0)-(new Date(a.pubDate).getTime()||0);});
     var seen={},out=[];
     all.forEach(function(it){
       if(out.length>=cap)return;
       var sp=splitTitle(it.title);
       if(!sp.title||seen[sp.title]||!it.link)return;
-      if(!fresh(it.pubDate))return;
+      if(!fresh(it.pubDate,maxAge))return;
       if(keep&&!keep(sp,it))return;
       seen[sp.title]=1;
       out.push({title:sp.title,source:srcLabel||sp.source,when:ago(it.pubDate),link:it.link});
@@ -8339,8 +8361,8 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
   }
   function load(){
     loadBreaking();
-    var localP=rss('https://news.google.com/rss/search?q='+encodeURIComponent('Syracuse news site:localsyr.com OR site:cnycentral.com')+'&hl=en-US&gl=US&ceid=US:en').then(function(items){return pick(items,localKeep,3,null);}).catch(function(){return[];});
-    var topP=rss('https://news.google.com/rss?hl=en-US&gl=US&ceid=US:en').then(function(items){return pick(items,null,3,null);}).catch(function(){return[];});
+    var localP=rss('https://news.google.com/rss/search?q='+encodeURIComponent('Syracuse news site:localsyr.com OR site:cnycentral.com')+'&hl=en-US&gl=US&ceid=US:en').then(function(items){return pick(items,localKeep,4,null,72*3600*1000);}).catch(function(){return[];});
+    var topP=rss('https://news.google.com/rss?hl=en-US&gl=US&ceid=US:en').then(function(items){var f=pick(items,null,4,null,24*3600*1000);return f.length>=3?f:pick(items,null,4,null,72*3600*1000);}).catch(function(){return[];});
     Promise.all([localP,topP]).then(function(res){
       var html='';
       if(res[0].length)html+='<div class="hn-sec">Local</div>'+res[0].map(row).join('');
@@ -8390,14 +8412,14 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
      older than 7 days — and nothing undated or future-dated — is
      ever shown in any News tab section. */
   var NEWS_MAX_AGE_MS=7*24*60*60*1000;
-  function isFresh(iso){
+  function isFresh(iso,maxAge){
     var ts=new Date(iso).getTime();
     if(!ts||isNaN(ts))return false;
     var age=Date.now()-ts;
-    return age>=-60*60*1000&&age<=NEWS_MAX_AGE_MS;
+    return age>=-60*60*1000&&age<=(maxAge||NEWS_MAX_AGE_MS);
   }
   function rssFeed(feed){
-    return fetchJSON('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(feed)).then(function(d){
+    return fetchJSON('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(feed)+'&t='+Date.now()).then(function(d){
       if(!d||d.status!=='ok')throw new Error('rss');
       return d.items||[];
     });
@@ -8420,14 +8442,14 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
     if(/cnycentral\.com/i.test(link))return true;
     return CNY_OK.test(src);
   }
-  function collectItems(items,keep,cap,srcLabel){
+  function collectItems(items,keep,cap,srcLabel,maxAge){
     var all=(items||[]).slice().sort(function(a,b){return (new Date(b.pubDate).getTime()||0)-(new Date(a.pubDate).getTime()||0);});
     var seen={},out=[];
     all.forEach(function(it){
       if(out.length>=cap)return;
       var sp=splitTitle(it.title);
       if(!sp.title||seen[sp.title])return;
-      if(!isFresh(it.pubDate))return;
+      if(!isFresh(it.pubDate,maxAge))return;
       if(!okStory(sp.title,it.description))return;
       if(keep&&!keep(sp,it))return;
       if(!it.link)return;
@@ -8438,7 +8460,9 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
   }
   function fetchTopNews(){
     return rssFeed('https://news.google.com/rss?hl=en-US&gl=US&ceid=US:en').then(function(items){
-      return collectItems(items,null,15,null);
+      var fresh=collectItems(items,null,15,null,24*3600*1000);
+      if(fresh.length>=6)return fresh;
+      return collectItems(items,null,15,null,72*3600*1000);
     });
   }
   function fetchCny(){
@@ -8453,9 +8477,9 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
   /* Apple News-style sections (Derek, Dec 8, 2026): Top Stories,
      Local, Politics (wires only, no he-said pieces), Entertainment.
      Sports news lives on the Sports tab now. */
-  function fetchLocal(){return rssCollect(LOCAL_Q,localKeep,12);}
-  function fetchPolitics(){return rssFeed('https://news.google.com/rss/headlines/section/topic/POLITICS?hl=en-US&gl=US&ceid=US:en').then(function(items){return collectItems(items,polKeep,12,null);});}
-  function fetchEntertainment(){return rssFeed('https://news.google.com/rss/headlines/section/topic/ENTERTAINMENT?hl=en-US&gl=US&ceid=US:en').then(function(items){return collectItems(items,null,12,null);});}
+  function fetchLocal(){return rssCollect(LOCAL_Q,localKeep,12,72*3600*1000);}
+  function fetchPolitics(){return rssFeed('https://news.google.com/rss/headlines/section/topic/POLITICS?hl=en-US&gl=US&ceid=US:en').then(function(items){return collectItems(items,polKeep,12,null,36*3600*1000);});}
+  function fetchEntertainment(){return rssFeed('https://news.google.com/rss/headlines/section/topic/ENTERTAINMENT?hl=en-US&gl=US&ceid=US:en').then(function(items){return collectItems(items,null,12,null,72*3600*1000);});}
   function splitTitle(t){
     var i=String(t||'').lastIndexOf(' - ');
     if(i>12)return{title:t.slice(0,i),source:t.slice(i+3)};
@@ -8498,7 +8522,7 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
   var NAT_Q=['US news United States site:apnews.com','United States news site:reuters.com','America news site:apnews.com OR site:reuters.com'];
   var GLOB_Q=['world news site:apnews.com','world news site:reuters.com','international news site:apnews.com OR site:reuters.com'];
   var LOCAL_Q=['Syracuse news site:localsyr.com','Syracuse news site:cnycentral.com','Central New York news site:localsyr.com OR site:cnycentral.com'];
-  function rssCollect(queries,keep,cap){
+  function rssCollect(queries,keep,cap,maxAge){
     return Promise.all(queries.map(function(q){return rssItems(q).catch(function(){return null;});})).then(function(lists){
       if(lists.every(function(x){return !x;}))throw new Error('rss');
       var all=[];
@@ -8509,7 +8533,7 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
         if(out.length>=cap)return;
         var sp=splitTitle(it.title);
         if(!sp.title||seen[sp.title])return;
-        if(!isFresh(it.pubDate))return;
+        if(!isFresh(it.pubDate,maxAge))return;
         if(!okStory(sp.title,it.description))return;
         if(keep&&!keep(sp,it))return;
         if(!it.link)return;
