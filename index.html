@@ -517,12 +517,12 @@ img.nfeed-thumb[src=""],img.nfeed-thumb:not([src]){display:none}
    markup; the rule below is a belt-and-braces hide if it ever returns. */
 #view-weather .wx-pin{display:none!important}
 .wx-locbar-wrap{position:relative;display:flex;flex-direction:column;align-items:center;margin:0 auto 4px;z-index:8}
-.wx-locbar{appearance:none;display:inline-flex;align-items:center;gap:8px;max-width:100%;background:rgba(6,18,26,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.55);color:#fff;font:inherit;font-size:18px;font-weight:600;line-height:1.2;border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.28);text-shadow:0 1px 3px rgba(0,0,0,.5)}
+.wx-locbar{appearance:none;display:inline-flex;align-items:center;gap:7px;max-width:100%;background:rgba(6,18,26,.5);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.45);color:#fff;font:inherit;font-size:15.5px;font-weight:600;line-height:1.2;border-radius:999px;padding:7px 13px;min-height:38px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.24);text-shadow:0 1px 3px rgba(0,0,0,.5)}
 .wx-locbar .dn-loc-ic{flex:none;opacity:.95}
-.wx-locbar .wxloc{font-size:18px;font-weight:600;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+.wx-locbar .wxloc{font-size:15.5px;font-weight:600;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 3px rgba(0,0,0,.5)}
 .wx-locbar-chev{flex:none;font-size:15px;line-height:1;transition:transform .2s ease;opacity:.95}
 .wx-locbar[aria-expanded="true"] .wx-locbar-chev{transform:rotate(180deg)}
-#view-weather .wx-locpop{position:absolute;top:calc(100% + 8px);left:50%;right:auto;transform:translateX(-50%);width:min(320px,calc(100vw - 48px));max-width:320px;z-index:9;text-align:left}
+#view-weather .wx-locpop{position:absolute;top:calc(100% + 8px);left:50%;right:auto;transform:translateX(-50%);width:min(320px,calc(100vw - 48px));max-width:320px;z-index:9;text-align:left;border-radius:16px;padding:14px}
 @media(max-width:380px){.wx-locbar{font-size:17px;padding:9px 14px}}
 </style>
 <style>
@@ -681,7 +681,7 @@ img.nfeed-thumb[src=""],img.nfeed-thumb:not([src]){display:none}
 .hn-breaking .hn-m{opacity:.9}
 /* Weather: radio up top by location */
 .wx-locrow{display:flex;align-items:center;gap:10px;justify-content:center}
-.wxradio-top-btn{flex:none;width:40px;height:40px;min-height:40px;border-radius:50%;border:1.5px solid rgba(255,255,255,.9);background:rgba(255,255,255,.10);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;line-height:0}
+.wxradio-top-btn{flex:none;width:38px;height:38px;min-height:38px;border-radius:50%;border:1.5px solid rgba(255,255,255,.85);background:rgba(6,18,26,.5);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;line-height:0}
 .wxradio-top-btn svg{display:block}
 .wxradio-top-label{font-size:12.5px;font-weight:700;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.55);white-space:nowrap}
 .wxradio-top-status{font-size:12px;color:#fff;opacity:.92;text-shadow:0 1px 4px rgba(0,0,0,.55);min-height:15px;margin:2px 0 0;text-align:center}
@@ -1114,6 +1114,15 @@ button.wxalerts-head{width:100%;border:0;cursor:pointer;text-align:left;font:inh
 .storm-card h4{margin:0 0 6px;font-size:16px;line-height:1.3;color:#7a1710}
 .storm-card .storm-when{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#475569;margin:0 0 6px}
 .storm-card p{font-size:14px;line-height:1.6;margin:0;color:#334155}
+.sev-badge{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#fff;border-radius:6px;padding:3px 8px;margin:0 0 8px}
+.sev-badge.warn{background:#b42318}.sev-badge.watch{background:#dc6803}.sev-badge.adv{background:#b54708}.sev-badge.outlook{background:#175cd3}
+.storm-card .sev-head{font-size:19px;line-height:1.25;color:#102a43;margin:0 0 6px}
+.storm-card .sev-meta{font-size:12.5px;font-weight:650;color:#475569;margin:0 0 8px}
+.storm-card .sev-toggle{background:none;border:0;color:#175cd3;font:inherit;font-size:14px;font-weight:700;padding:6px 0;cursor:pointer}
+.storm-card .sev-detail{margin-top:6px}
+.storm-card .sev-cov{display:block;margin-top:10px;padding-top:10px;border-top:1px solid #e2e8f0;font-size:14px;line-height:1.45;color:#102a43;text-decoration:none}
+.storm-card .sev-cov b{color:#b42318}
+.storm-card .sev-src{display:inline-block;margin-top:8px;font-size:13.5px;font-weight:700;color:#175cd3;text-decoration:none}
 .storm-src{font-size:12px;color:#fff;opacity:.95;margin-top:12px;line-height:1.5}
 .storm-src a,.wxstamp a{color:#fff;text-decoration:underline}
 .nws-line{text-align:center;margin:18px 0 0}
@@ -1145,8 +1154,8 @@ button.wxalerts-head{width:100%;border:0;cursor:pointer;text-align:left;font:inh
    padding and margin, Now included. The Now highlight is drawn inside
    the card (outline-offset:-2px) so it adds no extra space before,
    around, or inside the first card. */
-.wx-hero-hourly .hour{flex:0 0 86px;width:86px;min-width:86px;max-width:86px;padding:18px 10px;margin:0}
-.wx-hero-hourly .hour.now{outline:2px solid rgba(255,255,255,.65);outline-offset:-2px;padding:18px 10px;margin:0}
+.wx-hero-hourly .hour{flex:0 0 76px;width:76px;min-width:76px;max-width:76px;padding:12px 8px;margin:0}
+.wx-hero-hourly .hour.now{outline:2px solid rgba(255,255,255,.65);outline-offset:-2px;padding:12px 8px;margin:0}
 .wx-hero-hourly .hour:first-child{margin-left:0;padding-left:10px}
 .wx-hero-hourly .hour.sun{background:rgba(255,166,35,.20);border-color:rgba(255,205,110,.65)}
 .wx-hero-hourly .hour.sun .ht{font-size:14px;white-space:nowrap}
@@ -1187,9 +1196,11 @@ button.wxalerts-head{width:100%;border:0;cursor:pointer;text-align:left;font:inh
 .wx-locpop{position:absolute;top:58px;right:2px;z-index:6;background:rgba(6,18,26,.92);border:1px solid rgba(255,255,255,.4);border-radius:14px;padding:12px 14px;max-width:260px;text-align:left}
 .wx-locpop[hidden]{display:none}
 .wx-locpop .wxloc{font-size:16px;font-weight:600;text-align:left}
-.wx-locpop .wxloc-controls{justify-content:flex-start;margin-top:8px}
+.wx-locpop .wxloc-controls{display:flex;flex-direction:column;gap:8px;justify-content:flex-start;margin-top:2px}
+.wx-locpop .wxloc-btn{width:100%;justify-content:center}
 .wx-locpop .wxloc-status{text-align:left}
 .wx-locmanual{display:flex;gap:6px;margin-top:10px}
+.wx-locpop .wxloc-status{font-size:12.5px;line-height:1.45;margin-top:8px}
 .wx-locmanual input{flex:1;min-width:0;border:1px solid rgba(255,255,255,.6);background:rgba(255,255,255,.14);color:#fff;font:inherit;font-size:13.5px;border-radius:999px;padding:8px 12px;min-height:38px}
 .wx-locmanual input::placeholder{color:rgba(255,255,255,.75)}
 .wx-locmanual button{flex:none;border:1.5px solid rgba(255,255,255,.85);background:#b42318;color:#fff;font:inherit;font-size:13.5px;font-weight:700;border-radius:999px;padding:8px 14px;cursor:pointer;min-height:38px}
@@ -1199,11 +1210,11 @@ button.wxalerts-head{width:100%;border:0;cursor:pointer;text-align:left;font:inh
 .wxradio-mini-status{font-size:11.5px;opacity:.92;margin:0;line-height:1.35;text-align:center;max-width:150px}
 .wxradio-mini-status:empty{display:none}
 .wxradio-mini-label{font-size:13px;font-weight:600;opacity:.92;text-align:center}
-.wxhero-main .temp{font-size:clamp(96px,30vw,148px);font-weight:200;line-height:.95;letter-spacing:-.02em;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.55),0 0 30px rgba(0,0,0,.35)}
-.wxhero-cond{text-align:center;padding-top:16px;flex:none}
-.wxhero-icon{font-size:clamp(50px,14vw,70px);line-height:1}
-.wxhero-condword{font-size:clamp(19px,5vw,24px);font-weight:300;margin-top:8px;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.65),0 0 16px rgba(0,0,0,.4)}
-.wxhero-feels{font-size:clamp(17px,4.6vw,21px);font-weight:300;text-align:left;margin:12px 0 0;color:#fff;line-height:1.4;text-shadow:0 1px 6px rgba(0,0,0,.65),0 0 16px rgba(0,0,0,.4)}
+.wxhero-main .temp{font-size:clamp(62px,19vw,92px);font-weight:200;line-height:.95;letter-spacing:-.02em;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.55),0 0 30px rgba(0,0,0,.35)}
+.wxhero-cond{text-align:center;padding-top:6px;flex:none}
+.wxhero-icon{font-size:clamp(34px,9.5vw,46px);line-height:1}
+.wxhero-condword{font-size:clamp(16px,4.4vw,20px);font-weight:300;margin-top:5px;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.65),0 0 16px rgba(0,0,0,.4)}
+.wxhero-feels{font-size:clamp(15px,4.2vw,18px);font-weight:300;text-align:left;margin:7px 0 0;color:#fff;line-height:1.35;text-shadow:0 1px 6px rgba(0,0,0,.65),0 0 16px rgba(0,0,0,.4)}
 .wxpair{display:block;margin:0}
 .snowday.slim{width:100%;max-width:680px;margin:26px auto 0;aspect-ratio:auto;flex-direction:row;justify-content:flex-start;text-align:left;gap:20px;padding:16px 20px;border-radius:18px}
 .snowday.slim .snowday-dialrow{margin:0;flex:none}
@@ -1218,9 +1229,9 @@ button.wxalerts-head{width:100%;border:0;cursor:pointer;text-align:left;font:inh
    caps section labels), condition-led hero. */
 svg.wx-fog-ic{vertical-align:-0.14em}
 #view-weather{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Segoe UI",Roboto,Helvetica,Arial,sans-serif}
-#view-weather .wx-herolabel{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;opacity:.85;margin:34px 0 12px}
+#view-weather .wx-herolabel{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;opacity:.85;margin:20px 0 10px}
 #view-weather .wxsec{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;opacity:.85;margin:34px 0 12px;text-shadow:none}
-#view-weather .wxhero{margin:0 -20px;padding:28px 20px 40px}
+#view-weather .wxhero{margin:0 -20px;padding:16px 20px 22px}
 /* Hero unboxed (Nov 22, 2026): Apple Weather has no box around the hero —
    the temp/condition/feels/H-L float directly on the photo. Text-shadow
    only for legibility; no background, scrim, or box. */
@@ -1240,7 +1251,7 @@ svg.wx-fog-ic{vertical-align:-0.14em}
    bar chart, larger radii + softer shadows. */
 #view-weather .wx-hero-hourly{position:relative}
 .wx-hour-curve{position:absolute;top:2px;left:0;pointer-events:none}
-#view-weather .wx-hero-hourly .hour{margin-top:52px}
+#view-weather .wx-hero-hourly .hour{margin-top:44px}
 #view-weather .day,#view-weather .hour,#view-weather .wdet,#view-weather .wxtrend,#view-weather .outage,#view-weather .wxday-detail,#view-weather .snowday.slim{border-radius:24px;box-shadow:0 12px 32px rgba(0,0,0,.24)}
 /* Daily temp range bar removed (Derek, Nov 22, 2026) — hi/lo numbers stay. */
 #view-weather .day .d{font-size:13px;font-weight:600;letter-spacing:.02em}
@@ -1251,7 +1262,7 @@ svg.wx-fog-ic{vertical-align:-0.14em}
 #view-weather .wdet .wdet-ic{margin:6px 0}
 .wx-compass{display:block}
 .wx-sunarc{display:block}
-#view-weather .wxhero-main{flex-direction:column;align-items:center;justify-content:center;text-align:center;margin:26px 0 2px;gap:0}
+#view-weather .wxhero-main{flex-direction:column;align-items:center;justify-content:center;text-align:center;margin:12px 0 0;gap:0}
 #view-weather .wxhero-main .temp{font-size:clamp(110px,32vw,164px);font-weight:100;letter-spacing:-.03em;line-height:.92}
 #view-weather .wxhero-cond{padding-top:8px;text-align:center}
 #view-weather .wxhero-icon{font-size:clamp(44px,12vw,60px)}
@@ -1393,8 +1404,10 @@ body.on-weather #view-weather .wx-herolabel,body.on-weather #view-weather .wxsec
 <h3 class="wx-herolabel">7-day outlook</h3>
   <div class="days" id="wxDays" aria-label="7-day forecast"></div>
   <div class="wxday-detail" id="wxDayDetail" hidden role="region" aria-label="Day detail" aria-live="polite"></div>
-  <h3 class="wxsec">📰 Storm Stories — Cicero &amp; Upstate NY</h3>
-  <div class="storm-list" id="wxStormStories" aria-label="Storm stories from the National Weather Service"><p style="margin:6px 2px;font-size:14px;opacity:.9">Checking the National Weather Service for storm stories…</p></div>
+  <div id="wxSevereWrap" hidden>
+  <h3 class="wxsec">⚠️ Severe Weather — <span id="wxSevereLoc">Cicero, NY</span></h3>
+  <div class="storm-list" id="wxSevereCards" aria-label="Severe weather alerts and coverage from the National Weather Service"></div>
+  </div>
   <section class="leo-card" id="leoForecast" aria-label="Leonida forecast — GTA VI">
     <div class="leo-head"><h3>🌴 Leonida Forecast</h3><span class="leo-tag">GTA VI · Vice City</span></div>
     <p class="leo-sub">The Weather Channel × Rockstar — a real forecast for a fictional state. The same team that forecasts your weather just forecasted Leonida.</p>
@@ -1530,7 +1543,7 @@ body.on-weather #view-weather .wx-herolabel,body.on-weather #view-weather .wxsec
       {slug:'NY-Albany-WXL34',call:'WXL34',city:'Albany',lat:42.65,lon:-73.76},
       {slug:'NY-Middleville-WXM45',call:'WXM45',city:'Middleville',lat:43.17,lon:-74.97},
       {slug:'NY-Highland-WXL37',call:'WXL37',city:'Highland',lat:41.72,lon:-73.97},
-      {slug:'NY-New-York-City-KWO35',call:'KWO35',city:'New York City',lat:40.71,lon:-74.01},
+      {slug:'NY-NewYorkCity-KWO35',call:'KWO35',city:'New York City',lat:40.71,lon:-74.01},
       {slug:'VT-Burlington-KIG60',call:'KIG60',city:'Burlington',lat:44.48,lon:-73.21},
       {slug:'MA-Boston-KHB35',call:'KHB35',city:'Boston',lat:42.36,lon:-71.06},
       {slug:'PA-Philadelphia-KIH28',call:'KIH28',city:'Philadelphia',lat:39.95,lon:-75.16},
@@ -1541,7 +1554,10 @@ body.on-weather #view-weather .wx-herolabel,body.on-weather #view-weather .wxsec
       {slug:'MD-Baltimore-KEC83',call:'KEC83',city:'Baltimore',lat:39.29,lon:-76.61},
       {slug:'NC-Charlotte-KIG77',call:'KIG77',city:'Charlotte',lat:35.22,lon:-80.84},
       {slug:'GA-Atlanta-KEC80',call:'KEC80',city:'Atlanta',lat:33.75,lon:-84.39},
-      {slug:'FL-Miami-KHB34',call:'KHB34',city:'Miami',lat:25.76,lon:-80.19},
+      {slug:'FL-Orlando-KIH63',call:'KIH63',city:'Orlando',lat:28.54,lon:-81.38},
+      {slug:'FL-TampaBay-KHB32',call:'KHB32',city:'Tampa Bay',lat:27.95,lon:-82.46},
+      {slug:'FL-DaytonaBeach-KIH26',call:'KIH26',city:'Daytona Beach',lat:29.21,lon:-81.02},
+      {slug:'FL-Miami-KHB34',call:'KHB34',city:'Miami',lat:25.76,lon:-80.19,url:'https://www.weather.gov/source/bhx/MP3/KHB34.mp3'},
       {slug:'IL-Chicago-KWO39',call:'KWO39',city:'Chicago',lat:41.88,lon:-87.63},
       {slug:'MI-Detroit-KEC63',call:'KEC63',city:'Detroit',lat:42.33,lon:-83.05},
       {slug:'WI-Milwaukee-KEC60',call:'KEC60',city:'Milwaukee',lat:43.04,lon:-87.91},
@@ -1558,24 +1574,23 @@ body.on-weather #view-weather .wx-herolabel,body.on-weather #view-weather .wxsec
       {slug:'WA-Seattle-KHB60',call:'KHB60',city:'Seattle',lat:47.61,lon:-122.33},
       {slug:'OR-Portland-KIG98',call:'KIG98',city:'Portland',lat:45.52,lon:-122.68}
     ];
-    function nearestStation(){
+    function rankedStations(){
       var loc=null;
       try{loc=(window.__dnLoc&&window.__dnLoc.get)?window.__dnLoc.get():null;}catch(e){}
       var lat=(loc&&isFinite(loc.lat))?loc.lat:43.1713, lon=(loc&&isFinite(loc.lon))?loc.lon:-76.1250;
-      var best=STATIONS[0],bd=1e18;
-      STATIONS.forEach(function(stn){
-        var dLat=(stn.lat-lat)*69, dLon=(stn.lon-lon)*53, d=dLat*dLat+dLon*dLon;
-        if(d<bd){bd=d;best=stn;}
-      });
-      return best;
+      return STATIONS.map(function(stn){
+        var dLat=(stn.lat-lat)*69, dLon=(stn.lon-lon)*53;
+        return{stn:stn,d:dLat*dLat+dLon*dLon};
+      }).sort(function(x,y){return x.d-y.d;}).map(function(x){return x.stn;});
     }
+    function nearestStation(){return rankedStations()[0];}
     var want=false,timer=null,fellBack=false,cur=null;
     var RP_PLAY='<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M7.5 7v10l9-5z"/></svg>';
     var RP_PAUSE='<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M7.5 6.5h3.2v11H7.5zM13.3 6.5h3.2v11h-3.2z"/></svg>';
     function setBtn(){b.innerHTML=want?RP_PAUSE:RP_PLAY;b.setAttribute('aria-pressed',want?'true':'false');b.setAttribute('aria-label',(want?'Pause':'Play')+' NOAA Weather Radio — '+(cur?cur.call+' '+cur.city:''));}
     function applyStation(stn){
       cur=stn;
-      a.src='https://wxradio.org/'+stn.slug;
+      a.src=stn.url||('https://wxradio.org/'+stn.slug);
       if(lb)lb.textContent='NOAA Radio · '+stn.call+' '+stn.city;
       setBtn();
     }
@@ -1588,10 +1603,17 @@ body.on-weather #view-weather .wx-herolabel,body.on-weather #view-weather .wxsec
     }
     function fail(){
       if(!want)return;
-      if(!fellBack&&cur&&cur.slug!==STATIONS[0].slug){
+      /* Fail over to the NEXT nearest station, never straight to
+         Syracuse (Derek, Dec 9, 2026: Orlando kept landing on
+         Syracuse because the dead Miami mount fell back there).
+         Up to 4 stations are tried, nearest first. */
+      var ranked=rankedStations();
+      var idx=cur?ranked.indexOf(cur):-1;
+      if(idx>-1&&idx<3&&idx+1<ranked.length){
         fellBack=true;
-        applyStation(STATIONS[0]);
-        if(st)st.textContent='That station is quiet — trying Syracuse…';
+        var nxt=ranked[idx+1];
+        applyStation(nxt);
+        if(st)st.textContent='That station is quiet — trying '+nxt.city+'…';
         startPlay();
         return;
       }
@@ -1723,6 +1745,14 @@ body.on-weather #view-weather .wx-herolabel,body.on-weather #view-weather .wxsec
 #view-news .ntool b{display:block;font-size:16.5px;margin-bottom:3px}
 #view-news .ntool span{font-size:13.5px;color:var(--soft);line-height:1.5}
 #view-news .nnote{font-size:13px;color:var(--soft);line-height:1.5;margin:2px 0 4px}
+#view-news .ecd-main-lab{font-size:14px;font-weight:700;color:var(--ink);margin:2px 0 10px;text-align:left}
+#view-news .ecd-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 12px}
+#view-news .ecd-tile{background:rgba(127,127,127,.10);border:1px solid var(--border);border-radius:12px;padding:10px 4px 8px;text-align:center}
+#view-news .ecd-num{display:block;font-size:26px;font-weight:800;line-height:1.1;color:var(--ink);font-variant-numeric:tabular-nums}
+#view-news .ecd-unit{display:block;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);margin-top:2px}
+#view-news .ecd-row{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--ink);padding:8px 0;border-top:1px solid var(--border)}
+#view-news .ecd-when{color:var(--soft);white-space:nowrap}
+#view-news .ecd-note{font-size:13px;color:var(--soft);margin:10px 0 0}
 #view-news .isw{display:block;border-top:1px solid var(--border);margin-top:18px;padding-top:16px;color:var(--ink);text-decoration:none;text-align:left}
 #view-news .isw-kick{display:block;font-size:11px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#b42318;margin:0 0 4px}
 #view-news .isw b{display:block;font-size:17px;font-weight:800;margin:0 0 3px}
@@ -1871,18 +1901,30 @@ body.on-weather #view-weather .wx-herolabel,body.on-weather #view-weather .wxsec
       <button type="button" class="nchip" data-nfeed="local" role="tab" aria-selected="false">Local</button>
       <button type="button" class="nchip" data-nfeed="politics" role="tab" aria-selected="false">Politics</button>
       <button type="button" class="nchip" data-nfeed="entertainment" role="tab" aria-selected="false">Entertainment</button>
+      <button type="button" class="nchip" data-nfeed="weather" role="tab" aria-selected="false">Weather</button>
     </div>
     <div class="nfeed-refresh-row"><button type="button" class="nfeed-refresh" id="newsFeedRefresh" aria-label="Refresh feed">↻</button></div>
-    <p class="nnote nfeed-note" id="newsFeedNote">Top stories from Google News with the outlet credited. Local is CNY Central &amp; LocalSYR. Sports news lives on the Sports tab. Updates automatically.</p>
+    <p class="nnote nfeed-note" id="newsFeedNote">Top stories from Google News with the outlet credited. Local is CNY Central &amp; LocalSYR. Sports news lives on the Sports tab. Weather is storm coverage from Google News + local outlets. Updates automatically.</p>
     <p class="lstatus" id="newsFeedStatus">Loading top news…</p>
     <div class="nfeed" id="newsFeedList"></div>
     <button type="button" class="nfeed-more" id="newsFeedMore" hidden>Show more</button>
     <p class="nfeed-updated" id="newsFeedUpdated"></p>
   </section>
-  <section class="ncard" aria-label="2028 election outlook">
-    <span class="nkick">Politics · Election 2028</span><h2>🇺🇸 2028 Election Outlook</h2>
-    <div id="electionOutlook"><p class="lstatus">Loading the live 2028 outlook…</p></div>
-    <a class="isw" href="https://www.isidewith.com/" target="_blank" rel="noopener"><span class="isw-kick">Politics · Your Alignment</span><b>iSideWith →</b><span>Answer the issues quiz and see how you align with the candidates — right under the live outlook above.</span></a>
+  <section class="ncard" aria-label="Election countdown">
+    <span class="nkick">Politics · Election Countdown</span><h2>🇺🇸 Election Countdown</h2>
+    <div id="electionCountdown">
+      <p class="ecd-main-lab">2028 Presidential Election · Tue Nov 7, 2028</p>
+      <div class="ecd-tiles" role="timer" aria-label="Countdown to the 2028 presidential election">
+        <div class="ecd-tile"><span class="ecd-num" id="ecdDays">—</span><span class="ecd-unit">Days</span></div>
+        <div class="ecd-tile"><span class="ecd-num" id="ecdHrs">—</span><span class="ecd-unit">Hrs</span></div>
+        <div class="ecd-tile"><span class="ecd-num" id="ecdMin">—</span><span class="ecd-unit">Min</span></div>
+        <div class="ecd-tile"><span class="ecd-num" id="ecdSec">—</span><span class="ecd-unit">Sec</span></div>
+      </div>
+      <div class="ecd-row"><span>NY General Election</span><span class="ecd-when">Tue Nov 2, 2027 · <b id="ecdNy27">—</b></span></div>
+      <div class="ecd-row"><span>2028 Presidential Primaries</span><span class="ecd-when">Early 2028</span></div>
+      <p class="ecd-note">No polls, no odds — just the dates. Make your own call.</p>
+    </div>
+    <a class="isw" href="https://www.isidewith.com/" target="_blank" rel="noopener"><span class="isw-kick">Politics · Your Alignment</span><b>iSideWith →</b><span>Answer the issues quiz and see how you align with the candidates.</span></a>
   </section>
 </main>
 <script>
@@ -7831,24 +7873,108 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
        hazard section when hazardous weather is actually expected. */
     return{title:'Storm weather in the outlook for '+__sLoc.label,when:'NWS Hazardous Weather Outlook',body:shortBody(body)};
   }
-  function render(stories){
-    var wx=document.getElementById('wxStormStories');
-    if(!stories.length){
-      /* No big storm: one short line only — no card, no daily detail. */
-      if(wx)wx.innerHTML='<p style="margin:6px 2px;font-size:14px;opacity:.92">No storm alerts or hazardous weather for '+__sLoc.label+' right now.</p>';
-      return;
+  /* Severe-weather article cards (Derek, Dec 9, 2026 — replaces Storm
+     Stories, modeled on Apple Weather's advisory article card): each
+     active NWS alert becomes a news-style card — severity badge, a
+     headline built from the alert's own numbers (gusts, snow totals),
+     source + end time, tap for the full WHAT/IMPACTS/prep detail, and
+     a matched local-coverage article link when one exists. The widget
+     only appears when there is an alert or a hazardous outlook —
+     quiet weather, no card. Derek's Dec 7 rule still holds: every
+     active alert counts, advisories included. */
+  function badgeFor(p){
+    var ev=String((p&&p.event)||'');
+    if(/warning/i.test(ev))return['warn','Warning'];
+    if(/watch/i.test(ev))return['watch','Watch'];
+    if(/advisory|statement/i.test(ev))return['adv','Advisory'];
+    return['adv','Alert'];
+  }
+  function headlineFor(p){
+    var ev=String((p&&p.event)||'Weather alert');
+    var desc=clean((p&&p.description)||'');
+    var m;
+    if((m=desc.match(/gusts?\s+(?:up\s+to|to|of)?\s*(\d{2,3})\s*mph/i)))return ev+': gusts to '+m[1]+' mph expected';
+    if((m=desc.match(/(\d+)\s+to\s+(\d+)\s+inches?\s+of\s+snow/i)))return ev+': '+m[1]+' to '+m[2]+' inches of snow expected';
+    if((m=desc.match(/up\s+to\s+(\d+)\s+inches?\s+of\s+snow/i)))return ev+': up to '+m[1]+' inches of snow expected';
+    if((m=desc.match(/snow\s+accumulations?\s+of\s+([^.,]+)/i)))return ev+': snow accumulations of '+clean(m[1]).toLowerCase()+' expected';
+    if((m=desc.match(/ice\s+accumulations?\s+of\s+([^.,]+)/i)))return ev+': ice accumulations of '+clean(m[1]).toLowerCase()+' expected';
+    if((m=desc.match(/wind\s+chills?\s+(?:as\s+low\s+as\s+)?(-?\d+)\s*(?:degrees|below)/i)))return ev+': wind chills as low as '+m[1]+'° expected';
+    if((m=desc.match(/heat\s+index\s+values?\s+up\s+to\s+(\d+)/i)))return ev+': heat index up to '+m[1]+'° expected';
+    if((m=desc.match(/rainfall\s+amounts?\s+of\s+([^.,]+)/i)))return ev+': rainfall of '+clean(m[1]).toLowerCase()+' expected';
+    var what=desc.match(/\*\s*WHAT\.\.\.([^*]+)/i);
+    if(what){var w=clean(what[1]).replace(/\.+$/,'');if(w.length>90)w=w.slice(0,87).replace(/\s+\S*$/,'')+'…';return ev+': '+w.charAt(0).toLowerCase()+w.slice(1);}
+    return ev+' for '+__sLoc.label;
+  }
+  function hazardWords(p){
+    var ev=String((p&&p.event)||'').toLowerCase();
+    if(/wind/.test(ev))return['wind','gust'];
+    if(/snow|blizzard|winter/.test(ev))return['snow','blizzard','winter storm','lake effect'];
+    if(/ice|freezing/.test(ev))return['ice','freezing rain'];
+    if(/flood/.test(ev))return['flood','flooding'];
+    if(/thunder|tornado/.test(ev))return['storm','thunderstorm','tornado'];
+    if(/heat/.test(ev))return['heat'];
+    if(/cold|freeze|frost/.test(ev))return['cold','freeze','frost'];
+    if(/rain/.test(ev))return['rain'];
+    return['storm','weather'];
+  }
+  function localCoverage(p){
+    var items=(window.__dnLocalItems||[]);
+    var words=hazardWords(p);
+    for(var i=0;i<items.length;i++){
+      var t=String(items[i].title||'').toLowerCase();
+      for(var j=0;j<words.length;j++){if(t.indexOf(words[j])>-1)return items[i];}
     }
-    if(wx)wx.innerHTML=stories.map(function(s){return '<article class="storm-card"><p class="storm-when">'+esc(s.when)+'</p><h4>'+esc(s.title)+'</h4><p>'+esc(s.body)+'</p></article>';}).join('');
+    return null;
+  }
+  function alertCard(p,office){
+    var b=badgeFor(p);
+    var cov=localCoverage(p);
+    var h='<article class="storm-card"><span class="sev-badge '+b[0]+'">'+b[1]+'</span>';
+    h+='<h4 class="sev-head">'+esc(headlineFor(p))+'</h4>';
+    h+='<p class="sev-meta">National Weather Service · '+esc(alertWhen(p).replace(/^NWS alert · /,''))+'</p>';
+    h+='<button type="button" class="sev-toggle" aria-expanded="false">What to expect ▾</button>';
+    h+='<div class="sev-detail" hidden><p>'+esc(alertBody(p))+'</p>';
+    if(office)h+='<a class="sev-src" href="https://www.weather.gov/'+esc(office.toLowerCase())+'/" target="_blank" rel="noopener">Full alert at weather.gov →</a>';
+    h+='</div>';
+    if(cov)h+='<a class="sev-cov" href="'+esc(cov.link)+'" target="_blank" rel="noopener"><b>Local coverage:</b> '+esc(cov.title)+' — '+esc(cov.source||'Local news')+'</a>';
+    h+='</article>';
+    return h;
+  }
+  function outlookCard(hs){
+    var h='<article class="storm-card"><span class="sev-badge outlook">Coming up</span>';
+    h+='<h4 class="sev-head">'+esc(hs.title)+'</h4>';
+    h+='<p class="sev-meta">National Weather Service · Hazardous Weather Outlook</p>';
+    h+='<p>'+esc(hs.body)+'</p></article>';
+    return h;
+  }
+  function render(cards){
+    var wrap=document.getElementById('wxSevereWrap');
+    var box=document.getElementById('wxSevereCards');
+    var loc=document.getElementById('wxSevereLoc');
+    if(loc)loc.textContent=__sLoc.label;
+    if(!cards.length){if(wrap)wrap.hidden=true;return;}
+    if(box)box.innerHTML=cards.join('');
+    if(wrap)wrap.hidden=false;
+    if(box)box.querySelectorAll('.sev-toggle').forEach(function(btn){
+      btn.addEventListener('click',function(){
+        var d=btn.nextElementSibling;if(!d)return;
+        var open=d.hidden;d.hidden=!open;
+        btn.setAttribute('aria-expanded',open?'true':'false');
+        btn.textContent=open?'Hide details ▴':'What to expect ▾';
+      });
+    });
   }
   function loadStormStories(){
+    var office='';
     fetchJSON('https://api.weather.gov/points/'+__sLoc.lat+','+__sLoc.lon).then(function(pt){
       var props=(pt&&pt.properties)||{};
-      var office=props.gridId||'';
+      office=props.gridId||'';
       var srcEl=document.getElementById('wxStormSrc');
       if(srcEl&&office)srcEl.innerHTML='Live storm alerts &amp; outlook: <a href="https://www.weather.gov/" target="_blank" rel="noopener">National Weather Service</a> ('+esc(office)+' office) for '+esc(__sLoc.label)+'';
       var hP=office?fetchJSON('https://api.weather.gov/products/types/HWO/locations/'+office,'application/ld+json').then(function(list){var g=(list&&list['@graph'])||[];if(!g.length||!g[0].id)return null;return fetchJSON('https://api.weather.gov/products/'+g[0].id,'application/ld+json');}).catch(function(){return null;}):Promise.resolve(null);
       var aP=fetchJSON('https://api.weather.gov/alerts/active?point='+__sLoc.lat+','+__sLoc.lon).catch(function(){return null;});
-      return Promise.all([hP,aP]);
+      var lP=fetch('news.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(d){window.__dnLocalItems=((d&&d.sections&&d.sections.local)||[]);return null;}).catch(function(){return null;});
+    return Promise.all([hP,aP,lP]);
     }).then(function(res){
       var hwo=res[0],alerts=res[1],stories=[];
       /* Every active NWS alert is a story — warnings first, then
@@ -7864,13 +7990,14 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
       feats.forEach(function(f){
         var p=(f&&f.properties)||{};
         if(!p.event)return;
-        stories.push({title:p.event+' — '+__sLoc.label,when:alertWhen(p),body:alertBody(p)});
+        stories.push(alertCard(p,office));
       });
-      window.__dnHWOText=(hwo&&hwo.productText)||'';var hs=parseHWO(hwo&&hwo.productText);if(hs)stories.push(hs);
+      window.__dnHWOText=(hwo&&hwo.productText)||'';var hs=parseHWO(hwo&&hwo.productText);if(hs)stories.push(outlookCard(hs));
       render(stories.slice(0,4));
     }).catch(function(){
-      var wx=document.getElementById('wxStormStories');
-      if(wx)wx.innerHTML='<p style="margin:6px 2px;font-size:14px;opacity:.92">Storm stories could not load right now — check the alerts above or weather.gov.</p>';
+      /* Supplementary widget: on failure it stays hidden — the alerts
+         banner and Home takeover fetch independently. */
+      render([]);
     });
   }
   loadStormStories();
@@ -8697,6 +8824,21 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
   }
   function fetchPolitics(){return rssFeed('https://news.google.com/rss/headlines/section/topic/POLITICS?hl=en-US&gl=US&ceid=US:en').then(function(items){return collectItems(items,polKeep,12,null,36*3600*1000);});}
   function fetchEntertainment(){return rssFeed('https://news.google.com/rss/headlines/section/topic/ENTERTAINMENT?hl=en-US&gl=US&ceid=US:en').then(function(items){return collectItems(items,null,12,null,72*3600*1000);});}
+  /* Weather category (Derek, Dec 9, 2026): storm coverage as its own
+     News section — national severe-weather stories plus CNY weather
+     from local outlets. Server copy comes from news.json (weather
+     section); this live path is the background refresh/fallback. */
+  var WEATHER_RE=/\b(storm|blizzard|snow|ice|freezing rain|flood|tornado|hurricane|thunderstorm|lightning|hail|wind|gust|heat wave|cold snap|winter weather|nor'easter|lake effect|whiteout|downpour|rainfall|drought|wildfire smoke|air quality)\b/i;
+  var WEATHER_Q=['severe weather storm warning United States when:2d','winter storm blizzard snow forecast when:2d','Syracuse Central New York weather snow storm when:3d','site:localsyr.com weather when:3d'];
+  function weatherKeep(sp,it){
+    var t=String(sp.title||'')+' '+String((it&&it.description)||'');
+    return WEATHER_RE.test(t);
+  }
+  function fetchWeatherNews(){
+    return rssCollect(WEATHER_Q,weatherKeep,12,72*3600*1000).catch(function(){
+      return rssCollect(WEATHER_Q,weatherKeep,12,7*24*3600*1000);
+    });
+  }
   function splitTitle(t){
     var i=String(t||'').lastIndexOf(' - ');
     if(i>12)return{title:t.slice(0,i),source:t.slice(i+3)};
@@ -8836,7 +8978,8 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
     topnews:{label:'Top Stories',note:true,empty:'No top stories right now.',err:'Couldn\u2019t load top stories right now.',load:'Loading top stories\u2026',fetch:function(){return fetchTopNews();}},
     local:{label:'Local News',note:true,empty:'No local stories right now.',err:'Couldn\u2019t load local news right now.',load:'Loading local news\u2026',fetch:function(){return fetchLocal();}},
     politics:{label:'Politics',note:true,empty:'No politics stories right now.',err:'Couldn\u2019t load politics right now.',load:'Loading politics\u2026',fetch:function(){return fetchPolitics();}},
-    entertainment:{label:'Entertainment',note:true,empty:'No entertainment stories right now.',err:'Couldn\u2019t load entertainment right now.',load:'Loading entertainment\u2026',fetch:function(){return fetchEntertainment();}}
+    entertainment:{label:'Entertainment',note:true,empty:'No entertainment stories right now.',err:'Couldn\u2019t load entertainment right now.',load:'Loading entertainment\u2026',fetch:function(){return fetchEntertainment();}},
+    weather:{label:'Weather',note:true,empty:'No weather stories right now.',err:'Couldn\u2019t load weather stories right now.',load:'Loading weather stories\u2026',fetch:function(){return fetchWeatherNews();}}
   };
   var REFRESH_MS=240000;
   var cache={},inFlight={},active='topnews',expanded=false,prefetched=false;
@@ -9051,7 +9194,7 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
   /* Auto-refresh: every 4 minutes, the ACTIVE section — plus one
      background section in rotation, so a section you haven't tapped
      (like Local) still stays fresh instead of freezing at page load. */
-  var bgOrder=['espn','cny','topnews'],bgIdx=0;
+  var bgOrder=['local','weather','politics','entertainment','topnews'],bgIdx=0;
   setInterval(function(){
     fetchSection(active);
     var k=bgOrder[bgIdx%bgOrder.length];bgIdx++;
@@ -9080,49 +9223,36 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
   }
   refreshTabNews();
   setInterval(refreshTabNews,REFRESH_MS);
-  /* 2028 outlook: live from Polymarket's public Gamma API (CORS *).
-     Numbers render only from the live response. */
-  var ebox=document.getElementById('electionOutlook');
-  function topOutcomes(ev,limit){
-    var byName={};
-    ((ev&&ev.markets)||[]).forEach(function(m){
-      if(!m||m.active===false||m.closed)return;
-      var name=m.groupItemTitle||'';
-      if(!name||/^Person [A-Z]+$/.test(name)||/^Party [A-Z]$/.test(name))return;
-      var prices=null;
-      try{prices=JSON.parse(m.outcomePrices||'null');}catch(e){}
-      if(!prices||prices[0]==null)return;
-      var pct=parseFloat(prices[0])*100;
-      if(isNaN(pct))return;
-      var vol=parseFloat(m.volume)||0;
-      if(!byName[name]||vol>byName[name].vol)byName[name]={name:name,pct:pct,vol:vol};
-    });
-    return Object.keys(byName).map(function(k){return byName[k];}).sort(function(a,b){return b.pct-a.pct;}).slice(0,limit);
-  }
-  function gevent(slug){
-    return fetch('https://gamma-api.polymarket.com/events?slug='+slug).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(d){return (d&&d[0])||null;});
-  }
-  if(ebox){
-    Promise.all([gevent('presidential-election-winner-2028'),gevent('which-party-wins-2028-us-presidential-election')]).then(function(evs){
-      var top=topOutcomes(evs[0],6);
-      if(!top.length)throw new Error('empty');
-      var party={};
-      topOutcomes(evs[1],10).forEach(function(o){party[o.name]=o.pct;});
-      var html='';
-      if(party['Democratic']!=null&&party['Republican']!=null){
-        var dp=Math.round(party['Democratic']),rp=Math.round(party['Republican']);
-        html+='<div class="eparty" role="img" aria-label="Party to win 2028: Democratic '+dp+' percent, Republican '+rp+' percent"><div class="edem" style="width:'+party['Democratic']+'%">Democratic '+dp+'%</div><div class="erep" style="width:'+party['Republican']+'%">Republican '+rp+'%</div></div><p class="eparty-lab"><span>Chance by party</span><span>Live · Polymarket</span></p>';
+  /* Election countdown (Derek, Dec 9, 2026): the 2028 polls/odds
+     are hidden on purpose — no one should lean their opinion
+     because their opponent is up or down. Just the dates, so
+     people make their own call. Main countdown: Tue Nov 7, 2028
+     (first Tuesday after the first Monday). Also listed: NY
+     General Election Tue Nov 2, 2027. */
+  (function(){
+    var dEl=document.getElementById('ecdDays'),hEl=document.getElementById('ecdHrs'),
+        mEl=document.getElementById('ecdMin'),sEl=document.getElementById('ecdSec'),
+        nyEl=document.getElementById('ecdNy27');
+    if(!dEl)return;
+    var target=new Date('2028-11-07T00:00:00-05:00').getTime();
+    var ny27=new Date('2027-11-02T00:00:00-05:00').getTime();
+    function pad(n){return (n<10?'0':'')+n;}
+    function tick(){
+      var now=Date.now();
+      var diff=Math.max(0,target-now);
+      var d=Math.floor(diff/86400000);
+      var h=Math.floor(diff%86400000/3600000);
+      var m=Math.floor(diff%3600000/60000);
+      var sec=Math.floor(diff%60000/1000);
+      dEl.textContent=d;hEl.textContent=pad(h);mEl.textContent=pad(m);sEl.textContent=pad(sec);
+      if(nyEl){
+        var nd=Math.ceil((ny27-now)/86400000);
+        nyEl.textContent=nd>0?('in '+nd+' days'):'today';
       }
-      html+=top.map(function(o,i){
-        var pct=o.pct>=10?Math.round(o.pct):Math.round(o.pct*10)/10;
-        return '<div class="erow"><span class="erank">'+(i+1)+'</span><span><span class="ename">'+esc(o.name)+'</span><span class="ebar"><i style="width:'+Math.min(100,o.pct)+'%"></i></span></span><span class="epct">'+pct+'%</span></div>';
-      }).join('');
-      html+='<p class="esrc">Market-implied chance of winning the presidency — market odds, not a poll. Source: <a href="https://polymarket.com/event/presidential-election-winner-2028" target="_blank" rel="noopener">Polymarket</a> · Updated '+new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',timeZone:'America/New_York'})+' ET · Prices move constantly.</p>';
-      ebox.innerHTML=html;
-    }).catch(function(){
-      ebox.innerHTML='<p class="lstatus">The live outlook couldn\u2019t load right now — see the current standings on <a href="https://polymarket.com/event/presidential-election-winner-2028" target="_blank" rel="noopener">Polymarket</a>.</p>';
-    });
-  }
+    }
+    tick();
+    setInterval(tick,1000);
+  })();
 })();
 
 </script>
