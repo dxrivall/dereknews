@@ -652,6 +652,95 @@ img.nfeed-thumb[src=""],img.nfeed-thumb:not([src]){display:none}
 #homeWxWidget .wx-behind .wx-bm{position:absolute;top:-0.16em;right:0;font-size:0.64em;line-height:1;z-index:0}
 #homeWxWidget .wx-behind .wx-bc{position:absolute;left:0;bottom:-0.08em;font-size:1.04em;line-height:1;z-index:1}
 </style>
+<style id="dn-dec8-compact">
+/* ===== Dec 8, 2026 compact redesign (Derek) ===== */
+/* Home countdown banners */
+.xmas-banner{display:flex;align-items:center;justify-content:space-between;gap:10px;background:linear-gradient(135deg,rgba(176,24,24,.85),rgba(18,94,52,.85));border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:8px 14px;margin:0 0 10px;color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.xmas-banner .xb-text{font-size:16px;font-weight:600;letter-spacing:.01em}
+.xmas-banner .xb-text b{font-size:20px;font-weight:800}
+.xmas-banner .xmas-radio-btn{flex:none;width:36px;height:36px;min-height:36px;border-radius:50%}
+.tg-banner{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:8px 14px;margin:0 0 10px;color:#fff}
+.tg-banner .xb-text{font-size:15px;font-weight:600}
+.tg-banner .xb-text b{font-size:18px;font-weight:800}
+/* Home News widget */
+.hn-list{display:flex;flex-direction:column}
+.hn-sec{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#ff8f88;margin:10px 0 4px}
+.hn-sec:first-child{margin-top:2px}
+.hn-row{display:block;padding:8px 2px;border-bottom:1px solid rgba(255,255,255,.12);color:#fff;text-decoration:none}
+.hn-row:last-child{border-bottom:0}
+.hn-t{display:block;font-size:15px;font-weight:650;line-height:1.3}
+.hn-m{display:block;font-size:12px;opacity:.75;margin-top:2px}
+.hn-status{font-size:14px;opacity:.85;margin:4px 0}
+.hn-updated{font-size:11.5px;opacity:.65;margin:6px 0 0}
+.hn-breaking{background:rgba(193,39,29,.9);border-radius:10px;padding:8px 10px;margin-bottom:6px}
+.hn-breaking .hn-t{font-size:15px}
+.hn-breaking .hn-m{opacity:.9}
+/* Weather: radio up top by location */
+.wx-locrow{display:flex;align-items:center;gap:10px;justify-content:center}
+.wxradio-top-btn{flex:none;width:40px;height:40px;min-height:40px;border-radius:50%;border:1.5px solid rgba(255,255,255,.9);background:rgba(255,255,255,.10);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;line-height:0}
+.wxradio-top-btn svg{display:block}
+.wxradio-top-label{font-size:12.5px;font-weight:700;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.55);white-space:nowrap}
+.wxradio-top-status{font-size:12px;color:#fff;opacity:.92;text-shadow:0 1px 4px rgba(0,0,0,.55);min-height:15px;margin:2px 0 0;text-align:center}
+/* Weather compact: trend + details */
+#view-weather .wxtrend{padding:10px 12px}
+#view-weather .wxtrend-summary{font-size:15px;margin:0 0 2px}
+#view-weather .wxtrend-sub{font-size:12.5px;margin:0 0 4px}
+#view-weather .wxtrend-legend{font-size:11.5px;margin-top:2px}
+#view-weather .wxtrend-stats{font-size:12.5px;margin-top:4px}
+#view-weather .wdetails{gap:8px}
+#view-weather .wdet{padding:8px 10px;border-radius:12px}
+#view-weather .wdet .wl{font-size:11px}
+#view-weather .wdet .wv{font-size:19px;line-height:1.15}
+#view-weather .wdet .ws{font-size:11.5px}
+#view-weather .wxdetails-toggle{margin:22px 0 10px}
+/* Apple News-style News tab */
+.an-logo{font-size:44px;font-weight:900;letter-spacing:-.02em;color:#fff;margin:0;line-height:1}
+.an-date{font-size:26px;font-weight:800;color:rgba(255,255,255,.55);letter-spacing:-.01em;margin:2px 0 6px}
+#view-news .nfeed-chips{display:flex;gap:8px;overflow-x:auto;padding:6px 0 10px;-webkit-overflow-scrolling:touch}
+#view-news .nchip{flex:none;background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:999px;padding:8px 16px;font-size:15px;font-weight:650;cursor:pointer}
+#view-news .nchip.is-active{background:#e5484d;color:#fff}
+#view-news #newsFeedTitle{color:#ff5a5f;font-size:28px;font-weight:900;letter-spacing:-.01em;margin:6px 0 10px}
+.an-local-banner{background:linear-gradient(90deg,#1c6dd9,#2f8cff);color:#fff;font-weight:800;font-size:15px;border-radius:10px;padding:8px 12px;margin:0 0 10px}
+.an-local-banner span{font-weight:600;opacity:.85}
+.an-hero{display:block;background:rgba(28,28,30,.92);border-radius:18px;overflow:hidden;margin:0 0 14px;color:#fff;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+.an-hero img{display:block;width:100%;height:220px;object-fit:cover}
+.an-hero-body{padding:14px 16px 12px}
+.an-src{display:block;font-size:13px;font-weight:800;letter-spacing:.02em;opacity:.95}
+.an-hero-t{display:block;font-size:23px;font-weight:800;line-height:1.22;margin-top:5px}
+.an-when{display:block;font-size:12.5px;opacity:.6;margin-top:8px}
+.an-card{display:flex;gap:12px;background:rgba(28,28,30,.92);border-radius:16px;padding:13px 14px;margin:0 0 10px;color:#fff;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.an-card-main{flex:1;min-width:0}
+.an-card-t{display:block;font-size:17px;font-weight:750;line-height:1.28;margin-top:4px}
+.an-card img{flex:none;width:104px;height:104px;object-fit:cover;border-radius:12px}
+#view-news .nfeed-more{background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:999px;padding:9px 18px;font-size:14px;font-weight:650;cursor:pointer;margin:4px auto;display:block}
+/* Sports compact */
+#view-sports .acard{padding:10px 12px;margin-bottom:10px;border-radius:14px}
+#view-sports .acard h2{font-size:16px;margin:0 0 6px}
+#view-sports .league-banner{font-size:17px;padding:8px 8px;border-radius:10px;gap:7px}
+#view-sports .league-banner img{width:20px;height:20px}
+#view-sports .astatus{font-size:12.5px;margin:4px 0}
+#view-sports .asrc{font-size:11px;margin:4px 0 0}
+#view-sports .agame{padding:6px 8px}
+#view-sports .ateam{font-size:13.5px}
+#view-sports .nfeed-item{padding:7px 2px}
+#view-sports .nfeed-t{font-size:14px}
+/* Faith mass embed */
+.mass-embed{position:relative;width:100%;padding-top:56.25%;border-radius:14px;overflow:hidden;background:#000;margin:8px 0}
+.mass-embed iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+/* Christmas: single White Christmas + Polar Post */
+.xp-white-main{text-align:left}
+.xp-white .xp-wc{font-size:44px;font-weight:900;line-height:1;margin:0}
+.xp-white .xp-wc-note{font-size:14px;opacity:.9;margin:2px 0 0}
+.polar-post{background:linear-gradient(160deg,rgba(20,70,140,.85),rgba(10,40,90,.9));border:1px solid rgba(255,255,255,.25);border-radius:16px;padding:14px 16px;margin:0 0 12px;color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.pp-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.pp-head h2{margin:0;font-size:20px}
+.pp-date{font-size:12.5px;opacity:.85;font-weight:650}
+.pp-story{font-size:15.5px;line-height:1.5;margin:8px 0 10px}
+.pp-nav{display:flex;align-items:center;justify-content:center;gap:14px}
+.pp-nav button{width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.12);color:#fff;font-size:18px;cursor:pointer;line-height:1}
+.pp-nav button:disabled{opacity:.35;cursor:default}
+#ppDayLabel{font-size:13px;font-weight:700;min-width:110px;text-align:center}
+</style>
 </head>
 <body>
 <script>window.__dnTest=(function(){try{return new URLSearchParams(location.search).get('test')||'';}catch(e){return '';}})();</script>
@@ -817,14 +906,12 @@ img.nfeed-thumb[src=""],img.nfeed-thumb:not([src]){display:none}
   <div class="widget-stack">
 
   <!-- Christmas widget: first on Home (Nov 27, 2026) — countdown + play button only -->
-  <section class="hwidget" id="homeChristmasWidget" aria-label="Christmas widget">
-    <div class="hwidget-head"><h2>Christmas</h2></div>
-    <div class="xmas-row"><div class="xmas-big" id="homeXBig"><span id="homeXDays">—</span><span id="homeXSuffix"> days until Christmas</span></div><button class="xmas-radio-btn" id="homeXmasRadioBtn" type="button" aria-pressed="false" aria-label="Play Christmas Radio"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" focusable="false"><path d="M7.5 7v10l9-5z"/></svg></button></div>
+  <section class="xmas-banner" id="homeChristmasWidget" aria-label="Christmas countdown">
+    <span class="xb-text" id="homeXBig">🎄 <b id="homeXDays">—</b><span id="homeXSuffix"> days until Christmas</span></span><button class="xmas-radio-btn" id="homeXmasRadioBtn" type="button" aria-pressed="false" aria-label="Play Christmas Radio"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" focusable="false"><path d="M7.5 7v10l9-5z"/></svg></button>
   </section>
   <!-- Thanksgiving widget: above the weather widget -->
-  <section class="hwidget" id="homeThanksgivingWidget" aria-label="Thanksgiving widget">
-    <div class="hwidget-head"><h2>🦃 Thanksgiving</h2></div>
-    <div class="tg-row"><div class="tg-big" id="homeTGBig"><span id="homeTGDays">—</span><span id="homeTGSuffix"> days until Thanksgiving</span></div></div>
+  <section class="tg-banner" id="homeThanksgivingWidget" aria-label="Thanksgiving countdown">
+    <span class="xb-text" id="homeTGBig">🦃 <b id="homeTGDays">—</b><span id="homeTGSuffix"> days until Thanksgiving</span></span>
   </section>
   <!-- Weather widget: SIMPLE Apple-style (Nov 16) — place + icon on top,
        huge temp with condition word + H/L on the right, then ONE row of
@@ -842,6 +929,14 @@ img.nfeed-thumb[src=""],img.nfeed-thumb:not([src]){display:none}
     <button type="button" class="wxd-fullbtn" data-go="weather">Full forecast →</button>
   </section>
   <script>(function(){var p=document.getElementById('homeLocBar'),pop=document.getElementById('homeLocPop');if(!p||!pop)return;function close(){pop.hidden=true;p.setAttribute('aria-expanded','false');}p.addEventListener('click',function(e){e.stopPropagation();if(pop.hidden){pop.hidden=false;p.setAttribute('aria-expanded','true');}else{close();}});p.addEventListener('keydown',function(e){e.stopPropagation();});pop.addEventListener('click',function(e){e.stopPropagation();});pop.addEventListener('keydown',function(e){e.stopPropagation();});document.addEventListener('click',function(){if(!pop.hidden)close();});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!pop.hidden)close();});})();</script>
+  <!-- News widget (Derek, Dec 8, 2026): breaking + local + top headlines
+       filtered onto Home; the full Apple-style feed lives on the News tab. -->
+  <section class="hwidget" id="homeNewsWidget" aria-label="News widget">
+    <div class="hwidget-head"><h2>📰 News</h2><button class="hw-go" data-go="news">See News →</button></div>
+    <div id="homeNewsBreaking" hidden></div>
+    <div class="hn-list" id="homeNewsList"><p class="hn-status">Loading headlines…</p></div>
+    <p class="hn-updated" id="homeNewsUpdated"></p>
+  </section>
   <!-- Clan War widget: the CoC tab's live war scoreboard, on Home
        (Derek, Nov 24, 2026) — matches #cocFeaturedWar; the CoC tab
        is deactivated, so this is where the live war lives now. -->
@@ -1211,7 +1306,13 @@ body.on-weather #view-weather .wx-herolabel,body.on-weather #view-weather .wxsec
   <div class="garland" aria-hidden="true"><svg viewBox="0 0 600 78" role="presentation" focusable="false"><defs><g id="ptw"><path d="M0 0 L-10 11 M0 0 L-3 14 M0 0 L4 14 M0 0 L11 10" stroke="#1e6b3d" stroke-width="3" stroke-linecap="round" fill="none"/><circle r="6.5" fill="#175233"/><circle cx="-4" cy="-3" r="4.5" fill="#1d6540"/><circle cx="5" cy="-2" r="4" fill="#123f27"/></g><g id="brw"><circle r="3.4" fill="#c1271d"/><circle cx="7.5" cy="2" r="3" fill="#d92f24"/><circle cx="3" cy="6.5" r="2.8" fill="#a91e15"/><circle cx="-1" cy="-1" r="1" fill="#fff" opacity=".55"/></g><g id="ltw"><circle r="7.5" fill="#ffd98a" opacity=".38"/><circle r="3.2" fill="#fff3b0" stroke="#ffb454" stroke-width=".8"/><circle cx="-1" cy="-1" r="1" fill="#fff"/></g><g id="ornw"><path d="M0 0 V7" stroke="#3a3a3a" stroke-width="1.4"/><circle cy="14" r="6.8" fill="#b91f16" stroke="#7f130e"/><circle cx="-2.2" cy="11" r="2" fill="#fff" opacity=".65"/></g><g id="wxflake"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none"/><circle cx="12" cy="12" r="2.4" fill="#fff"/></g></defs><path d="M12 12 Q300 74 588 12" fill="none" stroke="#123b24" stroke-width="11" stroke-linecap="round"/><path d="M12 9 Q300 71 588 9" fill="none" stroke="#1c5a35" stroke-width="6" stroke-linecap="round" opacity=".9"/><use href="#ptw" transform="translate(12 10)"/><use href="#ptw" transform="translate(41 16)"/><use href="#ptw" transform="translate(70 21)"/><use href="#ptw" transform="translate(99 25)"/><use href="#ptw" transform="translate(128 29)"/><use href="#ptw" transform="translate(157 33)"/><use href="#ptw" transform="translate(186 35)"/><use href="#ptw" transform="translate(215 37)"/><use href="#ptw" transform="translate(244 39)"/><use href="#ptw" transform="translate(272 40)"/><use href="#ptw" transform="translate(300 40)"/><use href="#ptw" transform="translate(328 40)"/><use href="#ptw" transform="translate(356 39)"/><use href="#ptw" transform="translate(385 37)"/><use href="#ptw" transform="translate(414 35)"/><use href="#ptw" transform="translate(443 33)"/><use href="#ptw" transform="translate(472 29)"/><use href="#ptw" transform="translate(501 25)"/><use href="#ptw" transform="translate(530 21)"/><use href="#ptw" transform="translate(559 16)"/><use href="#ptw" transform="translate(588 10)"/><use href="#ptw" transform="translate(12 16) rotate(24)"/><use href="#ptw" transform="translate(588 16) rotate(-24)"/><use href="#ornw" transform="translate(150 32)"/><use href="#ornw" transform="translate(300 40)"/><use href="#ornw" transform="translate(450 32)"/><use href="#brw" transform="translate(72 19)"/><use href="#brw" transform="translate(182 31)"/><use href="#brw" transform="translate(262 36)"/><use href="#brw" transform="translate(378 34)"/><use href="#brw" transform="translate(498 21)"/><use href="#ltw" class="tw" transform="translate(40 13)"/><use href="#ltw" class="tw d1" transform="translate(120 26)"/><use href="#ltw" class="tw d2" transform="translate(210 34)"/><use href="#ltw" class="tw" transform="translate(285 37)"/><use href="#ltw" class="tw d1" transform="translate(362 36)"/><use href="#ltw" class="tw d2" transform="translate(468 26)"/><use href="#ltw" class="tw" transform="translate(545 13)"/></svg><div class="garland-snow" aria-hidden="true"><svg viewBox="0 0 48 48" role="presentation" focusable="false"><path d="M24 9 V1.5" stroke="#dceefb" stroke-width="1.6" stroke-linecap="round" fill="none"/><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M24 9 V39 M11 16.5 L37 31.5 M37 16.5 L11 31.5 M24 16.5 L20.5 13 M24 16.5 L27.5 13 M24 31.5 L20.5 35 M24 31.5 L27.5 35 M17.5 20.2 L16.2 15.5 M17.5 20.2 L12.7 21.5 M30.5 27.8 L32.3 32.5 M30.5 27.8 L35.3 26.5 M30.5 20.2 L35.3 21.5 M30.5 20.2 L31.8 15.5 M17.5 27.8 L12.7 26.5 M17.5 27.8 L16.2 32.5" stroke="#8db8d6" stroke-width="5.4"/><path d="M24 9 V39 M11 16.5 L37 31.5 M37 16.5 L11 31.5 M24 16.5 L20.5 13 M24 16.5 L27.5 13 M24 31.5 L20.5 35 M24 31.5 L27.5 35 M17.5 20.2 L16.2 15.5 M17.5 20.2 L12.7 21.5 M30.5 27.8 L32.3 32.5 M30.5 27.8 L35.3 26.5 M30.5 20.2 L35.3 21.5 M30.5 20.2 L31.8 15.5 M17.5 27.8 L12.7 26.5 M17.5 27.8 L16.2 32.5" stroke="#ffffff" stroke-width="2.7"/></g><circle cx="24" cy="24" r="2.5" fill="#ffffff" stroke="#8db8d6" stroke-width="1"/></svg></div></div>
   <div class="wx-xmas-snow" aria-hidden="true"><span class="wx-flake f1"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wxflake"/></svg></span><span class="wx-flake f2"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wxflake"/></svg></span><span class="wx-flake f3"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wxflake"/></svg></span><span class="wx-flake f4"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wxflake"/></svg></span><span class="wx-flake f5"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wxflake"/></svg></span><span class="wx-flake f6"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wxflake"/></svg></span><span class="wx-flake f7"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wxflake"/></svg></span><span class="wx-flake f8"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wxflake"/></svg></span></div>
   <div class="wx-locbar-wrap">
+  <div class="wx-locrow">
   <button type="button" class="wx-locbar" id="wxLocBar" aria-label="Location — tap to change it" aria-expanded="false" aria-controls="wxLocPop" title="Location"><svg class="dn-loc-ic" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false"><g transform="rotate(45 12 12)"><path d="M12 3l5 18-5-4-5 4 5-18z"/></g></svg><span class="wxloc" id="wxLocLabel">Cicero, NY</span><span class="wx-locbar-chev" aria-hidden="true">▾</span></button>
+  <button type="button" class="wxradio-top-btn" id="wxRadioBtn" aria-pressed="false" aria-label="Play NOAA Weather Radio"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M7.5 7v10l9-5z"/></svg></button>
+  <span class="wxradio-top-label" id="wxRadioLabel">NOAA Radio</span>
+  </div>
+  <p class="wxradio-top-status" id="wxRadioStatus" role="status"></p>
+  <audio id="wxRadioAudio" preload="none" src="https://wxradio.org/NY-Syracuse-WXL31"></audio>
   <div class="wx-locpop" id="wxLocPop" hidden>
   <div class="wxloc-controls"><button type="button" class="wxloc-btn" id="wxUseLoc"><svg class="dn-loc-ic" viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true" focusable="false"><g transform="rotate(45 12 12)"><path d="M12 3l5 18-5-4-5 4 5-18z"/></g></svg> Use my location</button><button type="button" class="wxloc-btn" id="wxUseCicero" hidden>&larr; Back to Cicero, NY</button></div>
   <p class="wxloc-status" id="wxLocStatus" role="status"></p>
@@ -1258,6 +1359,8 @@ body.on-weather #view-weather .wx-herolabel,body.on-weather #view-weather .wxsec
 <h3 class="wx-herolabel">7-day outlook</h3>
   <div class="days" id="wxDays" aria-label="7-day forecast"></div>
   <div class="wxday-detail" id="wxDayDetail" hidden role="region" aria-label="Day detail" aria-live="polite"></div>
+  <h3 class="wxsec">📰 Storm Stories — Cicero &amp; Upstate NY</h3>
+  <div class="storm-list" id="wxStormStories" aria-label="Storm stories from the National Weather Service"><p style="margin:6px 2px;font-size:14px;opacity:.9">Checking the National Weather Service for storm stories…</p></div>
   <section class="leo-card" id="leoForecast" aria-label="Leonida forecast — GTA VI">
     <div class="leo-head"><h3>🌴 Leonida Forecast</h3><span class="leo-tag">GTA VI · Vice City</span></div>
     <p class="leo-sub">The Weather Channel × Rockstar — a real forecast for a fictional state. The same team that forecasts your weather just forecasted Leonida.</p>
@@ -1281,8 +1384,8 @@ body.on-weather #view-weather .wx-herolabel,body.on-weather #view-weather .wxsec
     <div class="wxtrend-legend" aria-hidden="true"><span><span class="wxtrend-dot" style="background:#ff7a70"></span>High</span><span><span class="wxtrend-dot" style="background:#3ce882"></span>Low</span><span><span class="wxtrend-barswatch"></span>Precip chance</span></div>
     <div class="wxtrend-stats" id="wxTrendStats"></div>
   </section>
-  <button type="button" class="wxdetails-toggle" id="wxDetailsToggle" aria-expanded="true" aria-controls="wxDetailsPanel"><span class="wxsec">📋 Today&rsquo;s Details</span><span class="wxdetails-chev" aria-hidden="true">▾</span></button>
-  <div class="wxdetails-panel" id="wxDetailsPanel">
+  <button type="button" class="wxdetails-toggle" id="wxDetailsToggle" aria-expanded="false" aria-controls="wxDetailsPanel"><span class="wxsec">📋 Today&rsquo;s Details</span><span class="wxdetails-chev" aria-hidden="true">▾</span></button>
+  <div class="wxdetails-panel" id="wxDetailsPanel" hidden>
   <div class="wdetails" id="wxDetails" aria-label="Today's weather details"></div>
   </div>
   <script>
@@ -1296,7 +1399,7 @@ body.on-weather #view-weather .wx-herolabel,body.on-weather #view-weather .wxsec
     });
   })();
   </script>
-  <div class="wxradio-mini"><button class="wxradio-mini-btn" id="wxRadioBtn" type="button" aria-pressed="false" aria-label="Play NOAA Weather Radio — WXL31 Syracuse"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M7.5 7v10l9-5z"/></svg></button><span class="wxradio-mini-label">NOAA Weather Radio · WXL31</span><p class="wxradio-mini-status" id="wxRadioStatus" role="status"></p><audio id="wxRadioAudio" preload="none" src="https://wxradio.org/NY-Syracuse-WXL31"></audio></div>
+
 
   <section class="snowday slim" id="snowDayWidget" aria-label="Snow day calculator">
     <div class="snowday-dialrow"><div class="snowday-dial" id="snowDayDial"><svg viewBox="0 0 200 200" role="presentation" aria-hidden="true"><defs><linearGradient id="snowDialGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#38bdf8"/><stop offset="55%" stop-color="#a5f3fc"/><stop offset="100%" stop-color="#ffffff"/></linearGradient></defs><circle class="ring-bg" cx="100" cy="100" r="88"></circle><circle class="ring-fg" id="snowDayDialRing" cx="100" cy="100" r="88" stroke-dasharray="552.9" stroke-dashoffset="552.9"></circle></svg><div class="snowday-pct" id="snowDayPct">&mdash;</div></div></div>
@@ -1377,19 +1480,87 @@ body.on-weather #view-weather .wx-herolabel,body.on-weather #view-weather .wxsec
     }).catch(fail);
   })();
   </script>
-  <h3 class="wxsec">📰 Storm Stories — Cicero &amp; Upstate NY</h3>
-  <div class="storm-list" id="wxStormStories" aria-label="Storm stories from the National Weather Service"><p style="margin:6px 2px;font-size:14px;opacity:.9">Checking the National Weather Service for storm stories…</p></div>
   <p class="nws-line"><a href="https://www.weather.gov/" target="_blank" rel="noopener">National Weather Service →</a></p>
   <script>
   (function(){
-    var a=document.getElementById('wxRadioAudio'),b=document.getElementById('wxRadioBtn'),st=document.getElementById('wxRadioStatus');
+    var a=document.getElementById('wxRadioAudio'),b=document.getElementById('wxRadioBtn'),st=document.getElementById('wxRadioStatus'),lb=document.getElementById('wxRadioLabel');
     if(!a||!b)return;
-    var want=false,timer=null;
+    /* NOAA Weather Radio (Derek, Dec 8, 2026): the play button lives up
+       top by the location picker and auto-tunes the station nearest
+       the current weather location (wxradio.org streams). Changing
+       the location re-tunes the radio to that city's station. */
+    var STATIONS=[
+      {slug:'NY-Syracuse-WXL31',call:'WXL31',city:'Syracuse',lat:43.05,lon:-76.15},
+      {slug:'NY-Rochester-KHA53',call:'KHA53',city:'Rochester',lat:43.16,lon:-77.61},
+      {slug:'NY-Buffalo-KEB98',call:'KEB98',city:'Buffalo',lat:42.89,lon:-78.88},
+      {slug:'NY-Albany-WXL34',call:'WXL34',city:'Albany',lat:42.65,lon:-73.76},
+      {slug:'NY-Middleville-WXM45',call:'WXM45',city:'Middleville',lat:43.17,lon:-74.97},
+      {slug:'NY-Highland-WXL37',call:'WXL37',city:'Highland',lat:41.72,lon:-73.97},
+      {slug:'NY-New-York-City-KWO35',call:'KWO35',city:'New York City',lat:40.71,lon:-74.01},
+      {slug:'VT-Burlington-KIG60',call:'KIG60',city:'Burlington',lat:44.48,lon:-73.21},
+      {slug:'MA-Boston-KHB35',call:'KHB35',city:'Boston',lat:42.36,lon:-71.06},
+      {slug:'PA-Philadelphia-KIH28',call:'KIH28',city:'Philadelphia',lat:39.95,lon:-75.16},
+      {slug:'PA-Pittsburgh-KHB52',call:'KHB52',city:'Pittsburgh',lat:40.44,lon:-79.99},
+      {slug:'OH-Cleveland-KHB59',call:'KHB59',city:'Cleveland',lat:41.50,lon:-81.69},
+      {slug:'OH-Columbus-KIG86',call:'KIG86',city:'Columbus',lat:39.96,lon:-83.00},
+      {slug:'DC-Washington-KHB36',call:'KHB36',city:'Washington',lat:38.90,lon:-77.03},
+      {slug:'MD-Baltimore-KEC83',call:'KEC83',city:'Baltimore',lat:39.29,lon:-76.61},
+      {slug:'NC-Charlotte-KIG77',call:'KIG77',city:'Charlotte',lat:35.22,lon:-80.84},
+      {slug:'GA-Atlanta-KEC80',call:'KEC80',city:'Atlanta',lat:33.75,lon:-84.39},
+      {slug:'FL-Miami-KHB34',call:'KHB34',city:'Miami',lat:25.76,lon:-80.19},
+      {slug:'IL-Chicago-KWO39',call:'KWO39',city:'Chicago',lat:41.88,lon:-87.63},
+      {slug:'MI-Detroit-KEC63',call:'KEC63',city:'Detroit',lat:42.33,lon:-83.05},
+      {slug:'WI-Milwaukee-KEC60',call:'KEC60',city:'Milwaukee',lat:43.04,lon:-87.91},
+      {slug:'MN-Minneapolis-KEC65',call:'KEC65',city:'Minneapolis',lat:44.98,lon:-93.27},
+      {slug:'IN-Indianapolis-KEC74',call:'KEC74',city:'Indianapolis',lat:39.77,lon:-86.16},
+      {slug:'TX-Dallas-KEC56',call:'KEC56',city:'Dallas',lat:32.78,lon:-96.80},
+      {slug:'TX-Houston-KGG68',call:'KGG68',city:'Houston',lat:29.76,lon:-95.37},
+      {slug:'CO-Denver-KEC76',call:'KEC76',city:'Denver',lat:39.74,lon:-104.99},
+      {slug:'AZ-Phoenix-KEC94',call:'KEC94',city:'Phoenix',lat:33.45,lon:-112.07},
+      {slug:'NV-Las-Vegas-KIH62',call:'KIH62',city:'Las Vegas',lat:36.17,lon:-115.14},
+      {slug:'UT-Salt-Lake-City-KEC78',call:'KEC78',city:'Salt Lake City',lat:40.76,lon:-111.89},
+      {slug:'CA-Los-Angeles-KWO37',call:'KWO37',city:'Los Angeles',lat:34.05,lon:-118.24},
+      {slug:'CA-San-Francisco-KIH60',call:'KIH60',city:'San Francisco',lat:37.77,lon:-122.42},
+      {slug:'WA-Seattle-KHB60',call:'KHB60',city:'Seattle',lat:47.61,lon:-122.33},
+      {slug:'OR-Portland-KIG98',call:'KIG98',city:'Portland',lat:45.52,lon:-122.68}
+    ];
+    function nearestStation(){
+      var loc=null;
+      try{loc=(window.__dnLoc&&window.__dnLoc.get)?window.__dnLoc.get():null;}catch(e){}
+      var lat=(loc&&isFinite(loc.lat))?loc.lat:43.1713, lon=(loc&&isFinite(loc.lon))?loc.lon:-76.1250;
+      var best=STATIONS[0],bd=1e18;
+      STATIONS.forEach(function(stn){
+        var dLat=(stn.lat-lat)*69, dLon=(stn.lon-lon)*53, d=dLat*dLat+dLon*dLon;
+        if(d<bd){bd=d;best=stn;}
+      });
+      return best;
+    }
+    var want=false,timer=null,fellBack=false,cur=null;
     var RP_PLAY='<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M7.5 7v10l9-5z"/></svg>';
     var RP_PAUSE='<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M7.5 6.5h3.2v11H7.5zM13.3 6.5h3.2v11h-3.2z"/></svg>';
-    function setBtn(){b.innerHTML=want?RP_PAUSE:RP_PLAY;b.setAttribute('aria-pressed',want?'true':'false');b.setAttribute('aria-label',want?'Pause NOAA Weather Radio — WXL31 Syracuse':'Play NOAA Weather Radio — WXL31 Syracuse');}
+    function setBtn(){b.innerHTML=want?RP_PAUSE:RP_PLAY;b.setAttribute('aria-pressed',want?'true':'false');b.setAttribute('aria-label',(want?'Pause':'Play')+' NOAA Weather Radio — '+(cur?cur.call+' '+cur.city:''));}
+    function applyStation(stn){
+      cur=stn;
+      a.src='https://wxradio.org/'+stn.slug;
+      if(lb)lb.textContent='NOAA Radio · '+stn.call+' '+stn.city;
+      setBtn();
+    }
+    function startPlay(){
+      if(st)st.textContent='Connecting…';
+      if(timer)clearTimeout(timer);
+      timer=setTimeout(function(){if(want&&a.readyState<2)fail();},15000);
+      var pr=a.play();
+      if(pr&&pr.catch)pr.catch(function(){fail();});
+    }
     function fail(){
       if(!want)return;
+      if(!fellBack&&cur&&cur.slug!==STATIONS[0].slug){
+        fellBack=true;
+        applyStation(STATIONS[0]);
+        if(st)st.textContent='That station is quiet — trying Syracuse…';
+        startPlay();
+        return;
+      }
       want=false;if(timer){clearTimeout(timer);timer=null;}
       try{a.pause();}catch(e){}
       setBtn();
@@ -1397,7 +1568,7 @@ body.on-weather #view-weather .wx-herolabel,body.on-weather #view-weather .wxsec
     }
     a.addEventListener('playing',function(){
       if(timer){clearTimeout(timer);timer=null;}
-      if(st)st.textContent='Live — WXL31 Syracuse · 162.550 MHz';
+      if(st)st.textContent='Live — '+(cur?cur.call+' '+cur.city:'NOAA Weather Radio');
     });
     a.addEventListener('error',fail);
     b.addEventListener('click',function(){
@@ -1407,13 +1578,20 @@ body.on-weather #view-weather .wx-herolabel,body.on-weather #view-weather .wxsec
         setBtn();if(st)st.textContent='Paused.';
         return;
       }
+      fellBack=false;
+      applyStation(nearestStation());
       want=true;setBtn();
-      if(st)st.textContent='Connecting…';
-      if(timer)clearTimeout(timer);
-      timer=setTimeout(function(){if(want&&a.readyState<2)fail();},15000);
-      var pr=a.play();
-      if(pr&&pr.catch)pr.catch(function(){fail();});
+      startPlay();
     });
+    applyStation(nearestStation());
+    setInterval(function(){
+      var n=nearestStation();
+      if(!cur||n.slug!==cur.slug){
+        fellBack=false;
+        applyStation(n);
+        if(want)startPlay();
+      }
+    },8000);
   })();
   </script>
   <p class="wxstamp" id="wxStamp">Forecast &amp; alerts: <a href="https://www.weather.gov/" target="_blank" rel="noopener">NWS</a> · Data: Open-Meteo · Cicero, NY</p>
@@ -1596,7 +1774,7 @@ body.on-weather #view-weather .wx-herolabel,body.on-weather #view-weather .wxsec
 #view-news .cy-map{display:inline-block;margin-top:12px;font-size:13.5px;font-weight:700;color:var(--link);text-decoration:none;border:1.5px solid var(--border);border-radius:999px;padding:9px 14px}
 #view-news .cy-map:active{opacity:.7}
 </style>
-  <div class="nhero"><div class="garland" aria-hidden="true"><svg viewBox="0 0 600 78" role="presentation" focusable="false"><path d="M12 12 Q300 74 588 12" fill="none" stroke="#123b24" stroke-width="11" stroke-linecap="round"/><path d="M12 9 Q300 71 588 9" fill="none" stroke="#1c5a35" stroke-width="6" stroke-linecap="round" opacity=".9"/><use href="#ptn" transform="translate(12 10)"/><use href="#ptn" transform="translate(70 21)"/><use href="#ptn" transform="translate(128 29)"/><use href="#ptn" transform="translate(186 35)"/><use href="#ptn" transform="translate(244 39)"/><use href="#ptn" transform="translate(300 40)"/><use href="#ptn" transform="translate(356 39)"/><use href="#ptn" transform="translate(414 35)"/><use href="#ptn" transform="translate(472 29)"/><use href="#ptn" transform="translate(530 21)"/><use href="#ptn" transform="translate(588 10)"/><use href="#ornn" transform="translate(180 33)"/><use href="#ornn" transform="translate(420 33)"/><use href="#brn" transform="translate(100 25)"/><use href="#brn" transform="translate(300 40)"/><use href="#brn" transform="translate(500 22)"/><use href="#ltn" class="tw" transform="translate(50 15)"/><use href="#ltn" class="tw d1" transform="translate(240 38)"/><use href="#ltn" class="tw d2" transform="translate(460 28)"/></svg></div><h1>📰 <span class="nred">News</span></h1><div class="nrule" aria-hidden="true"></div></div>
+  <div class="nhero"><div class="garland" aria-hidden="true"><svg viewBox="0 0 600 78" role="presentation" focusable="false"><path d="M12 12 Q300 74 588 12" fill="none" stroke="#123b24" stroke-width="11" stroke-linecap="round"/><path d="M12 9 Q300 71 588 9" fill="none" stroke="#1c5a35" stroke-width="6" stroke-linecap="round" opacity=".9"/><use href="#ptn" transform="translate(12 10)"/><use href="#ptn" transform="translate(70 21)"/><use href="#ptn" transform="translate(128 29)"/><use href="#ptn" transform="translate(186 35)"/><use href="#ptn" transform="translate(244 39)"/><use href="#ptn" transform="translate(300 40)"/><use href="#ptn" transform="translate(356 39)"/><use href="#ptn" transform="translate(414 35)"/><use href="#ptn" transform="translate(472 29)"/><use href="#ptn" transform="translate(530 21)"/><use href="#ptn" transform="translate(588 10)"/><use href="#ornn" transform="translate(180 33)"/><use href="#ornn" transform="translate(420 33)"/><use href="#brn" transform="translate(100 25)"/><use href="#brn" transform="translate(300 40)"/><use href="#brn" transform="translate(500 22)"/><use href="#ltn" class="tw" transform="translate(50 15)"/><use href="#ltn" class="tw d1" transform="translate(240 38)"/><use href="#ltn" class="tw d2" transform="translate(460 28)"/></svg></div><h1 class="an-logo">News</h1><div class="an-date" id="anDate"></div></div>
   <section class="ncard" id="breakingSection" aria-label="Breaking news" hidden>
     <span class="nkick">News · Breaking</span><h2>🚨 Breaking News</h2>
     <div id="breakingSectionBody"><p class="lstatus">Checking for breaking news…</p></div>
@@ -1653,14 +1831,15 @@ body.on-weather #view-weather .wx-herolabel,body.on-weather #view-weather .wxsec
   })();
   </script>
   <section class="ncard" id="newsFeedCard" aria-label="News feed">
-    <span class="nkick">News · Feed</span><h2 id="newsFeedTitle">Top News</h2>
+    <h2 id="newsFeedTitle">Top Stories</h2><div class="an-local-banner" id="anLocalBanner" hidden>Local News <span>| Central New York</span></div>
     <div class="nfeed-chips" role="tablist" aria-label="News sections">
-      <button type="button" class="nchip is-active" data-nfeed="topnews" role="tab" aria-selected="true">Top News</button>
-      <button type="button" class="nchip" data-nfeed="espn" role="tab" aria-selected="false">ESPN</button>
-      <button type="button" class="nchip" data-nfeed="cny" role="tab" aria-selected="false">CNY Central</button>
+      <button type="button" class="nchip is-active" data-nfeed="topnews" role="tab" aria-selected="true">Top Stories</button>
+      <button type="button" class="nchip" data-nfeed="local" role="tab" aria-selected="false">Local</button>
+      <button type="button" class="nchip" data-nfeed="politics" role="tab" aria-selected="false">Politics</button>
+      <button type="button" class="nchip" data-nfeed="entertainment" role="tab" aria-selected="false">Entertainment</button>
     </div>
     <div class="nfeed-refresh-row"><button type="button" class="nfeed-refresh" id="newsFeedRefresh" aria-label="Refresh feed">↻</button></div>
-    <p class="nnote nfeed-note" id="newsFeedNote">Top News from Google News. Articles from ESPN and CNY Central only — breaking news from any source when it happens.</p>
+    <p class="nnote nfeed-note" id="newsFeedNote">Top stories from Google News with the outlet credited. Local is CNY Central &amp; LocalSYR. Sports news lives on the Sports tab. Updates automatically.</p>
     <p class="lstatus" id="newsFeedStatus">Loading top news…</p>
     <div class="nfeed" id="newsFeedList"></div>
     <button type="button" class="nfeed-more" id="newsFeedMore" hidden>Show more</button>
@@ -2837,8 +3016,9 @@ body.on-faith footer{color:#e8cf9f!important}
     <section class="mass" aria-label="Heart of the Nation weekly Mass on YouTube">
     <div style="font-size:46px;line-height:1" aria-hidden="true">⛪</div>
     <h2>Weekly Mass — Heart of the Nation</h2>
-    <p>Watch this week&rsquo;s Catholic Mass from Heart of the Nation on YouTube.</p>
-    <a class="mass-btn" href="https://www.youtube.com/channel/UCv0TUu1tuIdVqRLFwGlos4A" target="_blank" rel="noopener">▶ Watch the Weekly Mass on YouTube &rarr;</a>
+    <p>This week&rsquo;s Mass from Heart of the Nation posts Saturday night for Sunday &mdash; watch it right here.</p>
+    <div class="mass-embed"><iframe src="https://www.youtube.com/embed/videoseries?list=UUv0TUu1tuIdVqRLFwGlos4A&rel=0" title="Heart of the Nation — Weekly Mass" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+    <a class="mass-btn" href="https://www.youtube.com/channel/UCv0TUu1tuIdVqRLFwGlos4A" target="_blank" rel="noopener">Open Heart of the Nation on YouTube &rarr;</a>
     </section>
   <div class="faith-scene" aria-hidden="true"><svg viewBox="0 0 600 90" preserveAspectRatio="xMidYMax slice" role="presentation" focusable="false"><path d="M0 78 Q120 46 240 66 T480 58 T600 70 V90 H0 Z" fill="rgba(0,0,0,.28)"/><path d="M0 86 Q160 62 320 76 T600 80 V90 H0 Z" fill="rgba(0,0,0,.34)"/><g fill="rgba(0,0,0,.45)"><rect x="286" y="34" width="28" height="56"/><path d="M282 36 L300 20 L318 36 Z"/><rect x="297" y="8" width="6" height="16"/><rect x="292" y="2" width="16" height="4"/></g></svg></div>
   <script>(function(){function ph(){var h=new Date().getHours();return (h>=5&&h<8)?'dawn':(h>=8&&h<16)?'day':(h>=16&&h<19)?'dusk':'night';}function set(){document.body.setAttribute('data-faith-phase',ph());}set();setInterval(set,60*60*1000);})();</script>
@@ -2847,7 +3027,6 @@ body.on-faith footer{color:#e8cf9f!important}
     <h2>Upcoming Religious Events</h2>
     <p>Major Catholic holy days and feasts coming up, soonest first. Dates checked against the USCCB Liturgical Calendar for the Dioceses of the United States of America.</p>
     <div id="faithEventsList"><p class="faith-note">Loading upcoming events&hellip;</p></div>
-    <p class="faith-note fe-legend"><span class="fe-dot" aria-hidden="true"></span> = Holy Day of Obligation &mdash; Catholics are required to attend Mass that day.</p>
   </section>
   <script>
   /* Upcoming Religious Events — verified fixed dates for the
@@ -2871,22 +3050,22 @@ body.on-faith footer{color:#e8cf9f!important}
     var EV=[
       {d:'2026-11-22',name:'Christ the King',note:'Last Sunday of the liturgical year'},
       {d:'2026-11-29',name:'First Sunday of Advent',note:'Advent begins \u2014 the new liturgical year starts'},
-      {d:'2026-12-08',name:'Immaculate Conception',note:'Patronal feast of the United States',hdo:true},
-      {d:'2026-12-25',name:'Christmas \u2014 The Nativity of the Lord',hdo:true},
-      {d:'2027-01-01',name:'Mary, Mother of God',hdo:true},
+      {d:'2026-12-08',name:'Immaculate Conception',note:'Patronal feast of the United States'},
+      {d:'2026-12-25',name:'Christmas \u2014 The Nativity of the Lord'},
+      {d:'2027-01-01',name:'Mary, Mother of God'},
       {d:'2027-01-03',name:'Epiphany of the Lord',note:'Observed on Sunday in the U.S. (traditional date Jan 6)'},
       {d:'2027-02-10',name:'Ash Wednesday',note:'Lent begins \u2014 a day of fasting and abstinence'},
       {d:'2027-03-21',name:'Palm Sunday',note:'Holy Week begins'},
       {d:'2027-03-25',name:'Holy Thursday',note:'Mass of the Lord\u2019s Supper'},
       {d:'2027-03-26',name:'Good Friday',note:'A day of fasting and abstinence'},
       {d:'2027-03-28',name:'Easter Sunday',note:'The Resurrection of the Lord'},
-      {d:'2027-05-06',name:'Ascension of the Lord',note:'In many other U.S. dioceses it is observed on Sun, May 9, 2027 instead',hdo:true},
+      {d:'2027-05-06',name:'Ascension of the Lord',note:'In many other U.S. dioceses it is observed on Sun, May 9, 2027 instead'},
       {d:'2027-05-16',name:'Pentecost Sunday',note:'The birthday of the Church'},
-      {d:'2027-08-15',name:'Assumption of Mary',note:'Falls on a Sunday in 2027',hdo:true},
-      {d:'2027-11-01',name:'All Saints Day',note:'A holy day of obligation in the U.S. \u2014 in 2027 it falls on a Monday, so the obligation to attend Mass is lifted in the U.S. that year'},
+      {d:'2027-08-15',name:'Assumption of Mary',note:'Falls on a Sunday in 2027'},
+      {d:'2027-11-01',name:'All Saints Day',note:'Falls on a Monday in 2027'},
       {d:'2027-11-28',name:'First Sunday of Advent',note:'Advent begins'},
-      {d:'2027-12-08',name:'Immaculate Conception',note:'Patronal feast of the United States',hdo:true},
-      {d:'2027-12-25',name:'Christmas \u2014 The Nativity of the Lord',hdo:true}
+      {d:'2027-12-08',name:'Immaculate Conception',note:'Patronal feast of the United States'},
+      {d:'2027-12-25',name:'Christmas \u2014 The Nativity of the Lord'}
     ];
     var WD=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
     var MO=['January','February','March','April','May','June','July','August','September','October','November','December'];
@@ -2902,7 +3081,7 @@ body.on-faith footer{color:#e8cf9f!important}
       box.innerHTML=up.map(function(x){
         var e=x.e;
         var when=x.days===0?'Today':(x.days===1?'Tomorrow':('in '+x.days+' days'));
-        return '<div class="fe-event"><div class="fe-event-main"><div class="fe-event-name">'+e.name+(e.hdo?'<span class="fe-dot" aria-label="Holy Day of Obligation"></span>':'')+'</div><div class="fe-event-date">'+fmt(e.d)+(e.note?' \u00b7 '+e.note:'')+'</div></div><span class="fe-when">'+when+'</span></div>';
+        return '<div class="fe-event"><div class="fe-event-main"><div class="fe-event-name">'+e.name+'</div><div class="fe-event-date">'+fmt(e.d)+(e.note?' \u00b7 '+e.note:'')+'</div></div><span class="fe-when">'+when+'</span></div>';
       }).join('');
     }
     render();
@@ -3018,23 +3197,14 @@ body.on-christmas{color-scheme:light}
       <div class="xp-main"><h2>Google Santa Tracker</h2><p>Track Santa on Christmas Eve with Google.</p></div>
       <a class="xp-btn" href="https://santatracker.google.com/" target="_blank" rel="noopener">Track Santa &rarr;</a>
     </div>
-    <div class="xp-row xp-split">
-      <div class="xp-half">
-        <div class="xp-ic" aria-hidden="true">❄️</div>
-        <h2>Christmas Eve</h2>
-        <p class="xp-date">Thu, Dec 24</p>
-        <p class="xp-wc" id="xEvePct">—</p>
-        <p class="xp-wc-note" id="xEveNote">chance of snow</p>
-        <p id="xEveHalf">Checking the forecast…</p>
-      </div>
-      <div class="xp-half">
-        <div class="xp-ic" aria-hidden="true">⛄</div>
-        <h2>Christmas Day</h2>
-        <p class="xp-date">Fri, Dec 25</p>
-        <p class="xp-wc" id="xWhitePct">—</p>
-        <p class="xp-wc-note" id="xWhiteNote">chance of a White Christmas</p>
-        <p id="xDayHalf">Checking the forecast…</p>
-      </div>
+  <section class="polar-post" aria-label="Polar Post — Santa's daily December update">
+    <div class="pp-head"><h2>📮 Polar Post</h2><span class="pp-date" id="ppDate"></span></div>
+    <p class="pp-story" id="ppStory">Checking the North Pole mail…</p>
+    <div class="pp-nav"><button type="button" id="ppPrev" aria-label="Previous day">‹</button><span id="ppDayLabel"></span><button type="button" id="ppNext" aria-label="Next day">›</button></div>
+  </section>
+    <div class="xp-row xp-white">
+      <div class="xp-ic" aria-hidden="true">❄️</div>
+      <div class="xp-main xp-white-main"><p class="xp-wc" id="xWhiteCombined">—</p><p class="xp-wc-note">White Christmas odds</p></div>
     </div>
     <div class="xp-row">
       <div class="xp-ic" aria-hidden="true">💡</div>
@@ -4656,7 +4826,7 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
      anchors as wxTempColor, lower saturation and a touch lighter — the
      85% version is too loud on the dark day cards. */
   function wxTrendChartSvg(hi,lo,pp,days){
-    var W=680,H=232,PL=18,PR=18,PT=28,PB=30,PW=W-PL-PR,PH=H-PT-PB,n=hi.length;
+    var W=680,H=150,PL=18,PR=18,PT=22,PB=24,PW=W-PL-PR,PH=H-PT-PB,n=hi.length;
     var yMin=Math.min.apply(null,lo)-4,yMax=Math.max.apply(null,hi)+4,yRg=(yMax-yMin)||1;
     function X(i){return n===1?PL+PW/2:PL+i*(PW/(n-1));}
     function Y(v){return PT+(yMax-v)/yRg*PH;}
@@ -8013,70 +8183,74 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
 </script>
 
 <script>
-/* Christmas Eve / Christmas Day split widget + White Christmas chance
-   (Nov 27, 2026): one widget, two matching halves — Dec 24 on the
-   left, Dec 25 on the right. Each half shows one big percent, one
-   short label, and hi/lo. Live Open-Meteo daily forecast for Cicero,
-   NY (43.1713, -76.1250). Dec 24 enters the 16-day window Dec 9,
-   Dec 25 on Dec 10. Until then both percents are long-range
-   estimates from ERA5 (1995-2024): Dec 24 had >=1 inch of snow on
-   the ground 27 of 30 years (90%), Dec 25 26 of 30 (87%). No daily
-   model reaches these dates before the 16-day window, so the
-   estimates stand until the live forecast takes over.
-   Fresh update (Dec 4, 2026): the long-range percents now blend
-   that climatology with the current pattern — Open-Meteo shows
-   no snow for Cicero Dec 4-18 (first snow 0.39in Dec 19, bare
-   ground, lows never below freezing), Syracuse is at 0.5in
-   season-to-date vs 13.9in normal, CPC favors above-normal
-   temps (80-90% Dec 11-17; Week 3-4 warm peak over New England
-   through Dec 25) with above-normal precip, in a very strong
-   El Nino. Bridge: Day 87-25-20-5+6+4=47, Eve 90-25-18-5+6+4=52;
-   conditional-tree cross-check 43/44; blended Day 45%, Eve 48%.
-   A White Christmas now hinges on a cold-side storm or lake
-   band landing Dec 20-24 and surviving.
-   Display (Dec 4, 2026, Derek): percent only — all additional
-   text (labels, hi/lo) is hidden; values and the Dec 9/10 live
-   takeover are unchanged. */
+/* White Christmas — ONE combined widget (Derek, Dec 8, 2026):
+   Christmas Eve and Christmas Day share a single odds number (the
+   two days land around the same chance). Percent + the words
+   "White Christmas odds" — nothing more. Long-range blend: Eve 48%,
+   Day 45% (ERA5 climatology + Dec 4 pattern blend) -> combined 47%.
+   Live Open-Meteo daily forecast for Cicero, NY takes over as each
+   date enters the 16-day window (Dec 24 on Dec 9, Dec 25 on Dec 10);
+   the combined number averages the two days. After Dec 25 the
+   widget reads "Merry Christmas!" */
 (function(){
-  var E=document.getElementById('xEveHalf'),D=document.getElementById('xDayHalf'),
-      EP=document.getElementById('xEvePct'),EN=document.getElementById('xEveNote'),
-      P=document.getElementById('xWhitePct'),N=document.getElementById('xWhiteNote');
-  if(!E&&!D&&!EP&&!P)return;
+  var P=document.getElementById('xWhiteCombined');
+  if(!P)return;
   var now=new Date();
   if(now>new Date(2026,11,25,23,59,59)){
-    if(EP){EP.textContent='Merry Christmas! \uD83C\uDF84';EP.classList.add('xp-wc-msg');}
-    if(P){P.textContent='Merry Christmas! \uD83C\uDF84';P.classList.add('xp-wc-msg');}
+    P.textContent='Merry Christmas! \uD83C\uDF84';P.classList.add('xp-wc-msg');
     return;
   }
   var SNOW={71:1,73:1,75:1,77:1,85:1,86:1};
-  function fmt(v){return v==null?'\u2014':Math.round(v);}
-  function snowTxt(code,prob){if(!SNOW[code])return '0%';return prob==null?'\u2014':Math.round(prob)+'%';}
-  function eveLongRange(){
-    if(EP)EP.textContent='48%';
+  function show(eve,day){
+    if(eve==null&&day==null){P.textContent='\u2014';return;}
+    var v=(eve!=null&&day!=null)?(eve+day)/2:(eve!=null?eve:day);
+    P.textContent=Math.round(v)+'%';
   }
-  function dayLongRange(){
-    if(P)P.textContent='45%';
-  }
+  function longRange(){show(48,45);}
+  longRange();
   fetch('https://api.open-meteo.com/v1/forecast?latitude=43.1713&longitude=-76.1250&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,snowfall_sum&temperature_unit=fahrenheit&precipitation_unit=inch&timezone=America%2FNew_York&forecast_days=16')
   .then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
   .then(function(d){
     var dd=d&&d.daily;
-    if(!dd||!dd.time){eveLongRange();dayLongRange();return;}
-    function day(iso){var i=dd.time.indexOf(iso);if(i<0)return null;return{code:dd.weather_code[i],hi:dd.temperature_2m_max[i],lo:dd.temperature_2m_min[i],prob:dd.precipitation_probability_max[i],snow:dd.snowfall_sum[i]};}
+    if(!dd||!dd.time){longRange();return;}
+    function day(iso){var i=dd.time.indexOf(iso);if(i<0)return null;return{code:dd.weather_code[i],prob:dd.precipitation_probability_max[i]};}
     var c24=day('2026-12-24'),c25=day('2026-12-25');
-    if(c24){
-      if(EP)EP.textContent=snowTxt(c24.code,c24.prob);
-    }else{eveLongRange();}
-    if(c25){
-      if(SNOW[c25.code]){
-        if(P)P.textContent=fmt(c25.prob)+'%';
-      }else{
-        if(P)P.textContent='0%';
-      }
-    }else{dayLongRange();}
-  }).catch(function(){
-    eveLongRange();dayLongRange();
-  });
+    var eve=c24?(SNOW[c24.code]?(c24.prob==null?null:c24.prob):0):48;
+    var dayv=c25?(SNOW[c25.code]?(c25.prob==null?null:c25.prob):0):45;
+    show(eve,dayv);
+  }).catch(function(){longRange();});
+})();
+
+
+/* Polar Post (Derek, Dec 8, 2026): a new Santa story every day of
+   December — what Santa is doing at the North Pole today. Visitors
+   can page back through earlier December days; future days stay
+   sealed until their date arrives. */
+(function(){
+  var storyEl=document.getElementById('ppStory'),dateEl=document.getElementById('ppDate'),labelEl=document.getElementById('ppDayLabel'),prev=document.getElementById('ppPrev'),next=document.getElementById('ppNext');
+  if(!storyEl)return;
+  var STORIES=["December 1 \u2014 The workshop doors swing open! Santa hangs the big countdown wreath, the elves clock in with cocoa, and the first toy of the season rolls off the line: a little red sled, polished twice.", "December 2 \u2014 Reindeer training begins on the frozen lake. Dasher wins the first sprint, and Blitzen discovers he can drift around corners. Santa pretends not to be impressed. He is very impressed.", "December 3 \u2014 Letter day! Sacks of mail arrive from every corner of the world. Santa reads each one himself, and the Nice List gets its first gold stars of the season.", "December 4 \u2014 The toy painters unveil this year's colors. Mrs. Claus insists on extra glitter. Santa agrees, as he does every year, and the workshop sparkles like fresh snow.", "December 5 \u2014 Santa checks the sleigh runners and oils every hinge. The head elf reports the bells are tuned to a perfect jingle. Practice flight at dusk goes flawlessly.", "December 6 \u2014 St. Nicholas Day! Santa leaves a few early treats in shoes by the workshop door for the elves, an old tradition he refuses to skip. Hot cider for everyone.", "December 7 \u2014 The wrapping department opens. Ribbons, bows, and exactly one elf tangled in tinsel before lunch. Santa untangles him personally and declares it a record-fast rescue.", "December 8 \u2014 Santa reviews the Nice List by lamplight, checking it twice. A few names move up after a strong week of kindness. The list is looking wonderful this year.", "December 9 \u2014 Cookie testing day at the North Pole bakery. Santa samples the gingerbread batch and awards it five stars. The reindeer get carrot cake, their favorite.", "December 10 \u2014 The elves finish the first mountain of toys. Santa climbs to the top for the annual photo. Somewhere in the middle, someone is still wrapping.", "December 11 \u2014 Route planning begins. Santa spreads the great world map across the table and traces Christmas Eve's path in red pencil, humming carols the whole time.", "December 12 \u2014 The reindeer get their winter checkups. All healthy, all strong. Rudolph's nose is polished until it shines like a lantern.", "December 13 \u2014 Santa practices his chimney landings on the workshop roof. Three perfect touchdowns in a row. The elves hold up scorecards: 10, 10, 10.", "December 14 \u2014 Toy trains, dolls, and board games roll through quality control. Every toy gets a bounce test, a hug test, and Santa's personal nod of approval.", "December 15 \u2014 The North Pole choir rehearses carols in the great hall. Santa sings bass, slightly off-key, completely unbothered. The elves love it anyway.", "December 16 \u2014 Santa writes back to a few very special letters \u2014 the ones asking for gifts for other people. Those always get read first.", "December 17 \u2014 The sleigh gets its final coat of red paint. It gleams. Santa circles it twice, nods once, and says the words everyone waits for: 'She's ready.'", "December 18 \u2014 Weather watch begins. Santa studies the Christmas Eve forecast with the polar meteorologists. Snow over the rooftops would be just perfect.", "December 19 \u2014 The elves load the first practice sack. It weighs exactly one giggle more than last year. Santa lifts it with one hand to show off. A little.", "December 20 \u2014 Santa takes a quiet walk under the northern lights to think about every child on the list. The aurora puts on its best show of the season.", "December 21 \u2014 The longest night of the year \u2014 perfect for a final rehearsal flight. The sleigh traces a glowing loop over the pole while the elves cheer from the snow.", "December 22 \u2014 Last letters arrive by reindeer post. Santa reads the final stack by the fire, cocoa in hand, and adds the last names to the route.", "December 23 \u2014 The great loading begins! Toys are packed by neighborhood and time zone, every sack labeled, every ribbon checked. The workshop hums until midnight.", "December 24 \u2014 Christmas Eve. Santa suits up, hugs Mrs. Claus, and steps into the sleigh as the reindeer stamp the snow. 'Now, Dasher! Now, Dancer!' \u2014 and away they fly.", "December 25 \u2014 Merry Christmas! The sleigh glides home under a pink dawn sky, every gift delivered. Santa hangs up his hat, kicks off his boots, and smiles the biggest smile of the year.", "December 26 \u2014 Boxing Day at the pole: leftover cocoa, tall tales from the flight, and the elves' annual snowball tournament. Santa's team wins on a technicality. Again.", "December 27 \u2014 Thank-you letters start arriving. Santa reads every single one at breakfast. The one with the crayon drawing of the sleigh goes on the fridge.", "December 28 \u2014 The reindeer enjoy a well-earned rest, and Santa takes them for a slow, easy flight just for the joy of it. No lists, no schedule \u2014 just sky.", "December 29 \u2014 Workshop cleanup day. The elves sweep up the glitter (most of it), oil the machines, and hang the tools in a neat row, ready for next year.", "December 30 \u2014 Santa and Mrs. Claus host the year-end feast for the whole North Pole. Toasts are made, stories are told, and someone always cries happy tears into the pudding.", "December 31 \u2014 New Year's Eve. Santa watches the fireworks over the ice and makes his one resolution, same as always: to make next Christmas even more magical. Happy New Year!"];
+  var now=new Date(),isDec=now.getMonth()===11,today=isDec?now.getDate():0;
+  var cur=isDec?today:1;
+  function fmtDate(d){return new Date(now.getFullYear(),11,d).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});}
+  function render(){
+    if(!isDec){
+      storyEl.textContent='The Polar Post opens December 1 — Santa\u2019s daily December updates will appear right here.';
+      if(dateEl)dateEl.textContent='';
+      if(labelEl)labelEl.textContent='Opens Dec 1';
+      if(prev)prev.disabled=true;
+      if(next)next.disabled=true;
+      return;
+    }
+    storyEl.textContent=STORIES[cur-1];
+    if(dateEl)dateEl.textContent=fmtDate(cur);
+    if(labelEl)labelEl.textContent='December '+cur+' of 31';
+    if(prev)prev.disabled=cur<=1;
+    if(next)next.disabled=cur>=today;
+  }
+  if(prev)prev.addEventListener('click',function(){if(cur>1){cur--;render();}});
+  if(next)next.addEventListener('click',function(){if(cur<today){cur++;render();}});
+  render();
 })();
 
 /* Christmas Checklist (Nov 27, 2026): tappable checkboxes, checked
@@ -8123,6 +8297,62 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
 </script>
 
 <script>
+
+/* Home News widget (Derek, Dec 8, 2026): breaking + local + top
+   headlines filtered onto Home. Same sources and freshness rules as
+   the News tab: breaking.json for breaking, CNY Central/LocalSYR for
+   local, Google News top stories for the rest. Auto-refreshes. */
+(function(){
+  var listEl=document.getElementById('homeNewsList'),brEl=document.getElementById('homeNewsBreaking'),updEl=document.getElementById('homeNewsUpdated');
+  if(!listEl)return;
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function ago(iso){var d=new Date(iso);if(isNaN(d))return'';var m=Math.max(1,Math.round((Date.now()-d.getTime())/60000));if(m<60)return m+'m ago';var h=Math.round(m/60);if(h<24)return h+'h ago';return Math.round(h/24)+'d ago';}
+  function fresh(iso){var t=new Date(iso).getTime();if(!t||isNaN(t))return false;var a=Date.now()-t;return a>=-3600000&&a<=7*24*3600*1000;}
+  function splitTitle(t){var i=String(t||'').lastIndexOf(' - ');if(i>12)return{title:t.slice(0,i),source:t.slice(i+3)};return{title:String(t||''),source:'Google News'};}
+  function fetchJSON(u){return fetch(u).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();});}
+  function rss(feed){return fetchJSON('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(feed)).then(function(d){if(!d||d.status!=='ok')throw new Error('rss');return d.items||[];});}
+  function pick(items,keep,cap,srcLabel){
+    var all=(items||[]).slice().sort(function(a,b){return (new Date(b.pubDate).getTime()||0)-(new Date(a.pubDate).getTime()||0);});
+    var seen={},out=[];
+    all.forEach(function(it){
+      if(out.length>=cap)return;
+      var sp=splitTitle(it.title);
+      if(!sp.title||seen[sp.title]||!it.link)return;
+      if(!fresh(it.pubDate))return;
+      if(keep&&!keep(sp,it))return;
+      seen[sp.title]=1;
+      out.push({title:sp.title,source:srcLabel||sp.source,when:ago(it.pubDate),link:it.link});
+    });
+    return out;
+  }
+  var LOCAL_OK=/localsyr|local syr|wsyr|news\s?channel 9|cny\s?central|wstm|wtvh/i;
+  function localKeep(sp,it){var src=String(sp.source||''),link=String((it&&it.link)||'');if(/localsyr\.com|cnycentral\.com/i.test(link))return true;return LOCAL_OK.test(src);}
+  function row(a){return '<a class="hn-row" href="'+esc(a.link)+'" target="_blank" rel="noopener"><span class="hn-t">'+esc(a.title)+'</span><span class="hn-m">'+esc(a.source)+(a.when?' \u00b7 '+esc(a.when):'')+'</span></a>';}
+  function loadBreaking(){
+    return fetchJSON('breaking.json?t='+Date.now()).then(function(d){
+      if(!brEl)return;
+      if(d&&d.active&&d.item&&d.item.title){
+        brEl.hidden=false;
+        brEl.innerHTML='<div class="hn-breaking"><span class="hn-t">🚨 '+esc(d.item.title)+'</span><span class="hn-m">'+esc(d.item.source||'Breaking news')+'</span></div>';
+      }else{brEl.hidden=true;brEl.innerHTML='';}
+    }).catch(function(){if(brEl){brEl.hidden=true;brEl.innerHTML='';}});
+  }
+  function load(){
+    loadBreaking();
+    var localP=rss('https://news.google.com/rss/search?q='+encodeURIComponent('Syracuse news site:localsyr.com OR site:cnycentral.com')+'&hl=en-US&gl=US&ceid=US:en').then(function(items){return pick(items,localKeep,3,null);}).catch(function(){return[];});
+    var topP=rss('https://news.google.com/rss?hl=en-US&gl=US&ceid=US:en').then(function(items){return pick(items,null,3,null);}).catch(function(){return[];});
+    Promise.all([localP,topP]).then(function(res){
+      var html='';
+      if(res[0].length)html+='<div class="hn-sec">Local</div>'+res[0].map(row).join('');
+      if(res[1].length)html+='<div class="hn-sec">Top Stories</div>'+res[1].map(row).join('');
+      listEl.innerHTML=html||'<p class="hn-status">Headlines couldn\u2019t load right now — tap See News to try the full feed.</p>';
+      if(updEl)updEl.textContent='Updated '+new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
+    });
+  }
+  load();
+  setInterval(load,5*60*1000);
+})();
+
 /* News tab — ONE Apple News-style feed (Derek, Nov 17): a single
    feed card with section chips (Top Stories / Weather / Local /
    Nationwide / Global / Sports) instead of separate widgets.
@@ -8220,6 +8450,12 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
       return collectItems(all,cnyKeep,12,'CNY Central');
     });
   }
+  /* Apple News-style sections (Derek, Dec 8, 2026): Top Stories,
+     Local, Politics (wires only, no he-said pieces), Entertainment.
+     Sports news lives on the Sports tab now. */
+  function fetchLocal(){return rssCollect(LOCAL_Q,localKeep,12);}
+  function fetchPolitics(){return rssFeed('https://news.google.com/rss/headlines/section/topic/POLITICS?hl=en-US&gl=US&ceid=US:en').then(function(items){return collectItems(items,polKeep,12,null);});}
+  function fetchEntertainment(){return rssFeed('https://news.google.com/rss/headlines/section/topic/ENTERTAINMENT?hl=en-US&gl=US&ceid=US:en').then(function(items){return collectItems(items,null,12,null);});}
   function splitTitle(t){
     var i=String(t||'').lastIndexOf(' - ');
     if(i>12)return{title:t.slice(0,i),source:t.slice(i+3)};
@@ -8351,12 +8587,14 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
     return fetchNewsFile().then(function(s){return newsItems(s[key]);}).catch(function(){return fallback();});
   }
   var SECTIONS={
-    topnews:{label:'Top News',note:true,empty:'No top news right now.',err:'Couldn\u2019t load top news right now.',load:'Loading top news\u2026',fetch:function(){return fetchTopNews();}},
-    espn:{label:'ESPN',note:true,empty:'No ESPN stories right now.',err:'Couldn\u2019t load ESPN right now.',load:'Loading ESPN\u2026',fetch:function(){return fetchSports();}},
-    cny:{label:'CNY Central',note:true,empty:'No CNY Central stories right now.',err:'Couldn\u2019t load CNY Central right now.',load:'Loading CNY Central\u2026',fetch:function(){return fetchCny();}},
+    topnews:{label:'Top Stories',note:true,empty:'No top stories right now.',err:'Couldn\u2019t load top stories right now.',load:'Loading top stories\u2026',fetch:function(){return fetchTopNews();}},
+    local:{label:'Local News',note:true,empty:'No local stories right now.',err:'Couldn\u2019t load local news right now.',load:'Loading local news\u2026',fetch:function(){return fetchLocal();}},
+    politics:{label:'Politics',note:true,empty:'No politics stories right now.',err:'Couldn\u2019t load politics right now.',load:'Loading politics\u2026',fetch:function(){return fetchPolitics();}},
+    entertainment:{label:'Entertainment',note:true,empty:'No entertainment stories right now.',err:'Couldn\u2019t load entertainment right now.',load:'Loading entertainment\u2026',fetch:function(){return fetchEntertainment();}}
   };
   var REFRESH_MS=240000;
   var cache={},inFlight={},active='topnews',expanded=false,prefetched=false;
+  (function(){var dEl=document.getElementById('anDate');if(dEl)dEl.textContent=new Date().toLocaleDateString('en-US',{month:'long',day:'numeric'});})();
   var listEl=document.getElementById('newsFeedList');
   var statusEl=document.getElementById('newsFeedStatus');
   var titleEl=document.getElementById('newsFeedTitle');
@@ -8392,21 +8630,25 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
       var b={};for(var k in a)b[k]=a[k];b.thumb='';return b;
     });
   }
+  function thumbUrl(a){var t=((a&&a.thumb)||'').trim().replace(/^http:\/\//i,'https://');return (/^https?:\/\//i.test(t)&&!/logo/i.test(t))?t:'';}
   function feedRow(a){
     if(!a.link)return'';
-    var thumb=(a.thumb||'').trim().replace(/^http:\/\//i,'https://');
-    /* A story with no usable thumbnail renders no <img> at all — never
-       a blank box. Only a real http(s) image URL gets an element, and
-       never a logo image (see the guard above). */
-    var img=(/^https?:\/\//i.test(thumb)&&!/logo/i.test(thumb))?'<img class="nfeed-thumb" src="'+esc(thumb)+'" alt="" loading="lazy" onerror="this.remove()">':'';
-    return '<a class="nfeed-item" href="'+esc(a.link)+'" target="_blank" rel="noopener"><span class="nfeed-main"><span class="nfeed-t">'+esc(a.title)+'</span><span class="nfeed-m">'+esc(a.source)+(a.when?' \u00b7 '+esc(a.when):'')+'</span></span>'+img+'</a>';
+    var t=thumbUrl(a);
+    var img=t?'<img src="'+esc(t)+'" alt="" loading="lazy" onerror="this.remove()">':'';
+    return '<a class="an-card" href="'+esc(a.link)+'" target="_blank" rel="noopener"><span class="an-card-main"><span class="an-src">'+esc(a.source)+'</span><span class="an-card-t">'+esc(a.title)+'</span><span class="an-when">'+esc(a.when||'')+'</span></span>'+img+'</a>';
+  }
+  function feedHero(a){
+    if(!a||!a.link)return'';
+    var t=thumbUrl(a);
+    var img=t?'<img src="'+esc(t)+'" alt="" loading="lazy" onerror="this.remove()">':'';
+    return '<a class="an-hero" href="'+esc(a.link)+'" target="_blank" rel="noopener">'+img+'<span class="an-hero-body"><span class="an-src">'+esc(a.source)+'</span><span class="an-hero-t">'+esc(a.title)+'</span><span class="an-when">'+esc(a.when||'')+'</span></span></a>';
   }
   /* Thumbnail sweep: drop any feed image that finished loading with
      nothing to show (a failed thumb whose onerror never fired, e.g. a
      cached broken image), so no story ever keeps a blank reserved box. */
   function sweepThumbs(root){
     if(!root)return;
-    var imgs=root.querySelectorAll('img.nfeed-thumb');
+    var imgs=root.querySelectorAll('.an-card img,.an-hero img');
     for(var i=0;i<imgs.length;i++){
       var im=imgs[i];
       if(im.complete&&im.naturalWidth===0){im.remove();}
@@ -8443,7 +8685,9 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
     var items=c.items||[];
     if(statusEl)statusEl.textContent=items.length?(c.error?'Couldn\u2019t refresh right now \u2014 showing the last stories.':''):sec.empty;
     var vis=expanded?items.length:Math.min(10,items.length);
-    listEl.innerHTML=dropBadThumbs(items).slice(0,vis).map(feedRow).join('');
+    var shown=dropBadThumbs(items).slice(0,vis);
+    listEl.innerHTML=(shown.length?feedHero(shown[0]):'')+shown.slice(1).map(feedRow).join('');
+    var lbEl=document.getElementById('anLocalBanner');if(lbEl)lbEl.hidden=active!=='local';
     sweepThumbs(listEl);
     if(moreBtn&&items.length>10){
       moreBtn.hidden=false;
@@ -8459,7 +8703,7 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
        (window.__dnNewsSig) has every section's headlines, mirroring
        what the old grid loaded on page load. Staggered a few
        seconds apart; per-tick refreshes never do this. */
-    ['espn','cny'].forEach(function(k,i){
+    ['local','politics'].forEach(function(k,i){
       setTimeout(function(){if(!cache[k])fetchSection(k);},3000*(i+1));
     });
   }
