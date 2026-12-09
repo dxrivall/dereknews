@@ -8458,7 +8458,7 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
     }
     var topP=topFeed();
     localP=localFeed();
-    var st={local:null,top:null},done=false;
+    var st={local:null,top:null},done=false,stampTs=null;
     /* Server-first (Dec 9, 2026): paint from news.json (rebuilt
        every 5 min by the GitHub Action, same-origin) so headlines
        show instantly even when the CORS proxies throttle this
@@ -8481,17 +8481,17 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
         var sl=mapSrv(d.sections.local),stp=mapSrv(d.sections.topnews);
         if(sl.length&&!st.local)st.local=sl.slice(0,4);
         if(stp.length&&!st.top)st.top=stp.slice(0,4);
-        if(st.local||st.top)renderHome();
+        if(st.local||st.top){stampTs=upd;renderHome();}
       }).catch(function(){});
     })();
     function renderHome(){
       var html='';
       if(st.local&&st.local.length)html+='<div class="hn-sec">Local</div>'+st.local.map(row).join('');
       if(st.top&&st.top.length)html+='<div class="hn-sec">Top Stories</div>'+st.top.slice(0,(st.local&&st.local.length)?4:6).map(row).join('');
-      if(html){done=true;listEl.innerHTML=html;if(updEl)updEl.textContent='Updated '+new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});}
+      if(html){done=true;listEl.innerHTML=html;if(updEl)updEl.textContent='Updated '+new Date(stampTs||Date.now()).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',timeZone:'America/New_York'})+' ET';}
     }
-    localP.then(function(r){if(r&&r.length){st.local=r;renderHome();}}).catch(function(){});
-    topP.then(function(r){if(r&&r.length){st.top=r;renderHome();}}).catch(function(){});
+    localP.then(function(r){if(r&&r.length){st.local=r;stampTs=Date.now();renderHome();}}).catch(function(){});
+    topP.then(function(r){if(r&&r.length){st.top=r;stampTs=Date.now();renderHome();}}).catch(function(){});
     setTimeout(function(){
       if(done)return;
       renderHome();
