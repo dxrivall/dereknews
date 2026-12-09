@@ -321,7 +321,7 @@ def main():
         local = local_all
     wx_items, ok4 = gather(WEATHER_FEEDS)
     wx_pool = [it for it in clean(wx_items, now, cutoff)
-               if WEATHER_RE.search(it["title"] + " " + (it["desc"] or ""))
+               if WEATHER_RE.search(it["title"])
                and not is_spanish(it["title"])]
     wx_local = [it for it in local_all
                 if WEATHER_RE.search(it["title"] + " " + (it["desc"] or ""))]
