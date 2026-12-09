@@ -745,7 +745,7 @@ img.nfeed-thumb[src=""],img.nfeed-thumb:not([src]){display:none}
 <style id="dn-dec8-fix">
 /* Dec 8 fix (Derek): News was a UI mess with day-old stories; radio
    is just a play button — no station label eating space. */
-.wx-radio-label{display:none!important}
+.wx-radio-label,.wxradio-top-label{display:none!important}
 .wx-radio-btn{width:40px;height:40px}
 .wx-radio-status{font-size:11px}
 .wx-locrow{gap:8px}
@@ -1331,7 +1331,6 @@ body.on-weather #view-weather .wx-herolabel,body.on-weather #view-weather .wxsec
   <div class="wx-locrow">
   <button type="button" class="wx-locbar" id="wxLocBar" aria-label="Location — tap to change it" aria-expanded="false" aria-controls="wxLocPop" title="Location"><svg class="dn-loc-ic" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false"><g transform="rotate(45 12 12)"><path d="M12 3l5 18-5-4-5 4 5-18z"/></g></svg><span class="wxloc" id="wxLocLabel">Cicero, NY</span><span class="wx-locbar-chev" aria-hidden="true">▾</span></button>
   <button type="button" class="wxradio-top-btn" id="wxRadioBtn" aria-pressed="false" aria-label="Play NOAA Weather Radio"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M7.5 7v10l9-5z"/></svg></button>
-  <span class="wxradio-top-label" id="wxRadioLabel">NOAA Radio</span>
   </div>
   <p class="wxradio-top-status" id="wxRadioStatus" role="status"></p>
   <audio id="wxRadioAudio" preload="none" src="https://wxradio.org/NY-Syracuse-WXL31"></audio>
@@ -8361,12 +8360,28 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
   }
   function load(){
     loadBreaking();
-    var localP=rss('https://news.google.com/rss/search?q='+encodeURIComponent('Syracuse news site:localsyr.com OR site:cnycentral.com')+'&hl=en-US&gl=US&ceid=US:en').then(function(items){return pick(items,localKeep,4,null,72*3600*1000);}).catch(function(){return[];});
-    var topP=rss('https://news.google.com/rss?hl=en-US&gl=US&ceid=US:en').then(function(items){var f=pick(items,null,4,null,24*3600*1000);return f.length>=3?f:pick(items,null,4,null,72*3600*1000);}).catch(function(){return[];});
+    function localFeed(){
+      var qs=['Syracuse news site:localsyr.com when:3d','Syracuse news site:cnycentral.com when:3d','Central New York news when:3d'];
+      return Promise.all(qs.map(function(q){return rss('https://news.google.com/rss/search?q='+encodeURIComponent(q)+'&hl=en-US&gl=US&ceid=US:en').catch(function(){return[];});})).then(function(lists){
+        var all=[];lists.forEach(function(items){(items||[]).forEach(function(it){all.push(it);});});
+        var f=pick(all,localKeep,4,null,72*3600*1000);
+        return f.length?f:pick(all,localKeep,4,null,7*24*3600*1000);
+      });
+    }
+    var localP=localFeed();
+    function topFeed(){
+      var feeds=[rss('https://news.google.com/rss?hl=en-US&gl=US&ceid=US:en'),rss('https://news.google.com/rss/search?q='+encodeURIComponent('breaking news when:12h')+'&hl=en-US&gl=US&ceid=US:en')];
+      return Promise.all(feeds.map(function(p){return p.catch(function(){return[];});})).then(function(lists){
+        var all=[];lists.forEach(function(items){(items||[]).forEach(function(it){all.push(it);});});
+        var f=pick(all,null,6,null,24*3600*1000);
+        return f.length>=3?f:pick(all,null,6,null,48*3600*1000);
+      });
+    }
+    var topP=topFeed();
     Promise.all([localP,topP]).then(function(res){
       var html='';
       if(res[0].length)html+='<div class="hn-sec">Local</div>'+res[0].map(row).join('');
-      if(res[1].length)html+='<div class="hn-sec">Top Stories</div>'+res[1].map(row).join('');
+      if(res[1].length)html+='<div class="hn-sec">Top Stories</div>'+res[1].slice(0,res[0].length?4:6).map(row).join('');
       listEl.innerHTML=html||'<p class="hn-status">Headlines couldn\u2019t load right now — tap See News to try the full feed.</p>';
       if(updEl)updEl.textContent='Updated '+new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
     });
@@ -8459,10 +8474,20 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
     return out;
   }
   function fetchTopNews(){
-    return rssFeed('https://news.google.com/rss?hl=en-US&gl=US&ceid=US:en').then(function(items){
-      var fresh=collectItems(items,null,15,null,24*3600*1000);
+    /* Google's top-stories feed alone runs ~a day stale (cluster
+       timestamps), so merge it with fresh 12-hour searches and keep
+       only genuinely recent stories, newest first. */
+    var feeds=[
+      rssFeed('https://news.google.com/rss?hl=en-US&gl=US&ceid=US:en'),
+      rssItems('breaking news when:12h'),
+      rssItems('United States when:12h')
+    ];
+    return Promise.all(feeds.map(function(p){return p.catch(function(){return null;});})).then(function(lists){
+      if(lists.every(function(x){return !x;}))throw new Error('rss');
+      var all=[];lists.forEach(function(items){(items||[]).forEach(function(it){all.push(it);});});
+      var fresh=collectItems(all,null,15,null,24*3600*1000);
       if(fresh.length>=6)return fresh;
-      return collectItems(items,null,15,null,72*3600*1000);
+      return collectItems(all,null,15,null,48*3600*1000);
     });
   }
   function fetchCny(){
