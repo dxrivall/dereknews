@@ -8340,7 +8340,8 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
   var listEl=document.getElementById('homeNewsList'),brEl=document.getElementById('homeNewsBreaking'),updEl=document.getElementById('homeNewsUpdated');
   if(!listEl)return;
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
-  function decodeEnt(t){if(!t)return t;var ta=document.createElement('textarea');ta.innerHTML=t;return ta.value;}
+  window.__dnDecodeEnt=function(t){if(!t)return t;var ta=document.createElement('textarea');ta.innerHTML=t;return ta.value;};
+  function decodeEnt(t){return window.__dnDecodeEnt(t);}
   function ago(iso){var d=new Date(iso);if(isNaN(d))return'';var m=Math.max(1,Math.round((Date.now()-d.getTime())/60000));if(m<60)return m+'m ago';var h=Math.round(m/60);if(h<24)return h+'h ago';return Math.round(h/24)+'d ago';}
   function fresh(iso,maxAge){var t=new Date(iso).getTime();if(!t||isNaN(t))return false;var a=Date.now()-t;return a>=-3600000&&a<=(maxAge||7*24*3600*1000);}
   function splitTitle(t){var i=String(t||'').lastIndexOf(' - ');if(i>12)return{title:t.slice(0,i),source:t.slice(i+3)};return{title:String(t||''),source:'Google News'};}
@@ -8374,7 +8375,7 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
       if(!nodes.length)throw new Error('empty');
       var out=[];
       nodes.forEach(function(n){
-        function tx(sel){var e=n.querySelector(sel);return e?decodeEnt(e.textContent):'';}
+        function tx(sel){var e=n.querySelector(sel);return e?window.__dnDecodeEnt(e.textContent):'';}
         out.push({title:tx('title'),link:tx('link'),pubDate:tx('pubDate')});
       });
       C[feed]={at:Date.now(),items:out};
@@ -8389,7 +8390,7 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
         if(!nodes.length)throw new Error('empty');
         var out=[];
         nodes.forEach(function(n){
-          function tx(sel){var e=n.querySelector(sel);return e?decodeEnt(e.textContent):'';}
+          function tx(sel){var e=n.querySelector(sel);return e?window.__dnDecodeEnt(e.textContent):'';}
           out.push({title:tx('title'),link:tx('link'),pubDate:tx('pubDate')});
         });
         C[feed]={at:Date.now(),items:out};
@@ -8409,7 +8410,7 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
       if(!fresh(it.pubDate,maxAge))return;
       if(keep&&!keep(sp,it))return;
       seen[sp.title]=1;
-      out.push({title:sp.title,source:srcLabel||sp.source,when:ago(it.pubDate),ts:new Date(it.pubDate).getTime()||0,link:it.link});
+      out.push({title:window.__dnDecodeEnt(sp.title),source:srcLabel||sp.source,when:ago(it.pubDate),ts:new Date(it.pubDate).getTime()||0,link:it.link});
     });
     return out;
   }
@@ -8568,7 +8569,7 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
         if(!nodes.length)throw new Error('empty');
         var out=[];
         nodes.forEach(function(n){
-          function tx(sel){var e=n.querySelector(sel);return e?decodeEnt(e.textContent):'';}
+          function tx(sel){var e=n.querySelector(sel);return e?window.__dnDecodeEnt(e.textContent):'';}
           var desc=tx('description');
           var m=desc.match(/<img[^>]+src="([^"]+)"/i);
           out.push({title:tx('title'),link:tx('link'),pubDate:tx('pubDate'),description:desc,thumbnail:m?m[1]:''});
@@ -8628,7 +8629,7 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
       if(keep&&!keep(sp,it))return;
       if(!it.link)return;
       seen[sp.title]=1;
-      out.push({title:sp.title,source:srcLabel||sp.source,when:ago(it.pubDate),ts:new Date(it.pubDate).getTime()||0,link:it.link,thumb:thumbOf(it)});
+      out.push({title:window.__dnDecodeEnt(sp.title),source:srcLabel||sp.source,when:ago(it.pubDate),ts:new Date(it.pubDate).getTime()||0,link:it.link,thumb:thumbOf(it)});
     });
     return out;
   }
@@ -8759,7 +8760,7 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
         if(keep&&!keep(sp,it))return;
         if(!it.link)return;
         seen[sp.title]=1;
-        out.push({title:sp.title,source:sp.source,when:ago(it.pubDate),ts:new Date(it.pubDate).getTime()||0,link:it.link,thumb:thumbOf(it)});
+        out.push({title:window.__dnDecodeEnt(sp.title),source:sp.source,when:ago(it.pubDate),ts:new Date(it.pubDate).getTime()||0,link:it.link,thumb:thumbOf(it)});
       });
       return out;
     });
@@ -8825,7 +8826,7 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
       if(!it||!it.title||!it.link)return null;
       var ts=Date.parse(it.published||'');
       if(isNaN(ts))return null;
-      return {title:decodeEnt(it.title),source:it.source||'',when:ago(new Date(ts).toISOString()),ts:ts,link:it.link,thumb:it.thumb||''};
+      return {title:window.__dnDecodeEnt(it.title),source:it.source||'',when:ago(new Date(ts).toISOString()),ts:ts,link:it.link,thumb:it.thumb||''};
     }).filter(Boolean);
   }
   function newsSection(key,fallback){
@@ -8961,6 +8962,7 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
        in fresher stories when it succeeds; a live failure keeps
        the server copy on screen instead of erroring. */
     var serverDone=false;
+    function serverTry(n){
     fetchNewsFile().then(function(sections){
       var items=newsItems(sections[key]);
       if(items.length&&(!cache[key]||!cache[key].items||!cache[key].items.length)){
@@ -8969,7 +8971,9 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
         if(active===key)renderFeed();
         if(key==='topnews')schedulePrefetch();
       }
-    }).catch(function(){});
+    }).catch(function(){if(n<1)setTimeout(function(){serverTry(n+1);},2000);});
+    }
+    serverTry(0);
     var p=Promise.race([SECTIONS[key].fetch(),new Promise(function(_,rej){setTimeout(function(){rej(new Error('timeout'));},25000);})]).then(function(items){
       if(items&&items.length){
         cache[key]={items:items,fetchedAt:Date.now(),error:false};
