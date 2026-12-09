@@ -8831,8 +8831,7 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
   var WEATHER_RE=/\b(storm|blizzard|snow|ice|freezing rain|flood|tornado|hurricane|thunderstorm|lightning|hail|wind|gust|heat wave|cold snap|winter weather|nor'easter|lake effect|whiteout|downpour|rainfall|drought|wildfire smoke|air quality)\b/i;
   var WEATHER_Q=['severe weather storm warning United States when:2d','winter storm blizzard snow forecast when:2d','Syracuse Central New York weather snow storm when:3d','site:localsyr.com weather when:3d'];
   function weatherKeep(sp,it){
-    var t=String(sp.title||'')+' '+String((it&&it.description)||'');
-    return WEATHER_RE.test(t);
+    return WEATHER_RE.test(String(sp.title||''));
   }
   function fetchWeatherNews(){
     return rssCollect(WEATHER_Q,weatherKeep,12,72*3600*1000).catch(function(){
