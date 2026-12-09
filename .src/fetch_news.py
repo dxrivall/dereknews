@@ -170,6 +170,7 @@ BAD = [r"murder", r"shooting", r"shot (dead|and)", r"stabbing",
        r"death toll", r"war crimes", r"executed", r" Amber Alert"]
 FILLER_RE = [re.compile(p, re.I) for p in FILLER]
 WEATHER_RE = re.compile(r"\b(storm|blizzard|snow|ice|freezing rain|flood|tornado|hurricane|thunderstorm|lightning|hail|wind|gust|heat wave|cold snap|winter weather|nor'easter|lake effect|whiteout|downpour|rainfall|drought|wildfire smoke|air quality)\b", re.I)
+WX_NONUS_RE = re.compile(r"\b(romania|ukraine|poltava|kyiv|kiev|moscow|russia|london|britain|europe|canada|toronto|ontario|mexico|india|australia|germany|france|spain|italy|poland|turkey|japan|china|philippines|pakistan|bangladesh|nigeria|kenya|south africa)\b", re.I)
 BAD_RE = [re.compile(p, re.I) for p in BAD]
 
 PEOPLE = r"(trump|vance|harris|kamala|biden|walz|newsom|desantis|pelosi|schumer|mcconnell|jeffries|ocasio|aoc|musk)"
@@ -323,7 +324,8 @@ def main():
     wx_pool = [it for it in clean(wx_items, now, cutoff)
                if WEATHER_RE.search(it["title"])
                and not is_spanish(it["title"])
-               and not re.search(r"[\u0400-\u04FF]", it["title"])
+               and not re.search(r"[\u0400-\u04FF]", it["title"] + " " + (it["source"] or ""))
+               and not WX_NONUS_RE.search(it["title"])
                and not re.search(r"facebook|instagram|tiktok|youtube|twitter|x\.com",
                                  (it["source"] or "") + " " + (it["link"] or ""), re.I)]
     wx_local = [it for it in local_all
