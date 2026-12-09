@@ -8459,14 +8459,39 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
     var topP=topFeed();
     localP=localFeed();
     var st={local:null,top:null},done=false;
+    /* Server-first (Dec 9, 2026): paint from news.json (rebuilt
+       every 5 min by the GitHub Action, same-origin) so headlines
+       show instantly even when the CORS proxies throttle this
+       phone; the live fetch below replaces them when it lands. */
+    (function(){
+      var ac=('AbortController' in window)?new AbortController():null;
+      var to=ac?setTimeout(function(){ac.abort();},4000):null;
+      fetch('news.json',{cache:'no-store',signal:ac?ac.signal:undefined}).then(function(r){if(to)clearTimeout(to);if(!r.ok)throw new Error(r.status);return r.json();}).then(function(d){
+        if(!d||!d.sections)return;
+        var upd=Date.parse(d.updated_at||'');
+        if(isNaN(upd)||Date.now()-upd>2*60*60*1000)return;
+        function mapSrv(list){
+          return (list||[]).map(function(it){
+            if(!it||!it.title||!it.link)return null;
+            var ts=Date.parse(it.published||'');
+            if(isNaN(ts))return null;
+            return {title:it.title,link:it.link,ts:ts,source:it.source||''};
+          }).filter(Boolean).sort(function(a,b){return b.ts-a.ts;});
+        }
+        var sl=mapSrv(d.sections.local),stp=mapSrv(d.sections.topnews);
+        if(sl.length&&!st.local)st.local=sl.slice(0,4);
+        if(stp.length&&!st.top)st.top=stp.slice(0,4);
+        if(st.local||st.top)renderHome();
+      }).catch(function(){});
+    })();
     function renderHome(){
       var html='';
       if(st.local&&st.local.length)html+='<div class="hn-sec">Local</div>'+st.local.map(row).join('');
       if(st.top&&st.top.length)html+='<div class="hn-sec">Top Stories</div>'+st.top.slice(0,(st.local&&st.local.length)?4:6).map(row).join('');
       if(html){done=true;listEl.innerHTML=html;if(updEl)updEl.textContent='Updated '+new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});}
     }
-    localP.then(function(r){st.local=r;renderHome();}).catch(function(){});
-    topP.then(function(r){st.top=r;renderHome();}).catch(function(){});
+    localP.then(function(r){if(r&&r.length){st.local=r;renderHome();}}).catch(function(){});
+    topP.then(function(r){if(r&&r.length){st.top=r;renderHome();}}).catch(function(){});
     setTimeout(function(){
       if(done)return;
       renderHome();
@@ -8790,7 +8815,7 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
       if(!d||!d.sections)throw new Error('bad news.json');
       var upd=Date.parse(d.updated_at||'');
       if(isNaN(upd)||now-upd>2*60*60*1000)throw new Error('stale news.json');
-      newsFileCache={sections:d.sections,fetchedAt:now};
+      newsFileCache={sections:d.sections,fetchedAt:now,upd:upd};
       return d.sections;
     });
   }
@@ -8928,14 +8953,38 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
   }
   function fetchSection(key){
     if(inFlight[key])return inFlight[key];
+    /* Server-first (Dec 9, 2026): news.json is rebuilt by the
+       GitHub Action every 5 minutes and served same-origin, so it
+       renders instantly even when the public CORS proxies are
+       throttling this device. The live fetch still runs and swaps
+       in fresher stories when it succeeds; a live failure keeps
+       the server copy on screen instead of erroring. */
+    var serverDone=false;
+    fetchNewsFile().then(function(sections){
+      var items=newsItems(sections[key]);
+      if(items.length&&(!cache[key]||!cache[key].items||!cache[key].items.length)){
+        cache[key]={items:items,fetchedAt:(newsFileCache&&newsFileCache.upd)||Date.now(),error:false,server:true};
+        serverDone=true;
+        if(active===key)renderFeed();
+        if(key==='topnews')schedulePrefetch();
+      }
+    }).catch(function(){});
     var p=Promise.race([SECTIONS[key].fetch(),new Promise(function(_,rej){setTimeout(function(){rej(new Error('timeout'));},25000);})]).then(function(items){
-      cache[key]={items:items,fetchedAt:Date.now(),error:false};
+      if(items&&items.length){
+        cache[key]={items:items,fetchedAt:Date.now(),error:false};
+      }else if(!serverDone&&(!cache[key]||!cache[key].items||!cache[key].items.length)){
+        cache[key]={items:items||[],fetchedAt:Date.now(),error:false};
+      }
       delete inFlight[key];
       if(active===key)renderFeed();
       if(key==='topnews')schedulePrefetch();
     }).catch(function(){
       var prev=cache[key];
-      cache[key]={items:prev?prev.items:null,fetchedAt:prev?prev.fetchedAt:Date.now(),error:true};
+      if(prev&&prev.items&&prev.items.length){
+        cache[key]={items:prev.items,fetchedAt:prev.fetchedAt,error:!prev.server};
+      }else{
+        cache[key]={items:null,fetchedAt:Date.now(),error:true};
+      }
       delete inFlight[key];
       if(active===key)renderFeed();
       if(key==='topnews')schedulePrefetch();
