@@ -11,8 +11,8 @@
 name: News feed
 
 "on":
-  schedule:
-    - cron: "*/5 * * * *"
+  # Schedule removed Dec 9, 2026 (Derek removed News from the site;
+  # manual runs only, so no failure emails).
   workflow_dispatch:
 
 permissions:
