@@ -939,7 +939,7 @@ img.nfeed-thumb[src=""],img.nfeed-thumb:not([src]){display:none}
   <section class="bday-banner" id="homeAndrewBday" aria-label="Happy birthday Andrew" hidden>
     <span class="xb-text">🎂 Happy Birthday, Andrew! 🎉</span>
   </section>
-  <script>(function(){var n=new Date();if((n.getMonth()===11&&n.getDate()===9)||location.search.indexOf('bday=1')>-1){var b=document.getElementById('homeAndrewBday');if(b)b.hidden=false;}})();</script>
+  <script>(function(){var show=false;try{var parts=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',month:'numeric',day:'numeric'}).formatToParts(new Date());var mo=0,da=0;parts.forEach(function(x){if(x.type==='month')mo=+x.value;if(x.type==='day')da=+x.value;});show=(mo===12&&da===9);}catch(e){var n=new Date();show=(n.getMonth()===11&&n.getDate()===9);}if(show||location.search.indexOf('bday=1')>-1){var b=document.getElementById('homeAndrewBday');if(b)b.hidden=false;}})();</script>
   <!-- Christmas widget: first on Home (Nov 27, 2026) — countdown + play button only -->
   <section class="xmas-banner" id="homeChristmasWidget" aria-label="Christmas countdown">
     <span class="xb-text" id="homeXBig">🎄 <b id="homeXDays">—</b><span id="homeXSuffix"> days until Christmas</span></span><button class="xmas-radio-btn" id="homeXmasRadioBtn" type="button" aria-pressed="false" aria-label="Play Christmas Radio"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" focusable="false"><path d="M7.5 7v10l9-5z"/></svg></button>
@@ -8347,10 +8347,16 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
   /* One-at-a-time feed queue: the CORS proxy throttles bursts of
      parallel requests, which was starving the Local feed. */
   window.__dnQueueFetch=window.__dnQueueFetch||(function(){
-    var chain=Promise.resolve();
+    var chains=[Promise.resolve(),Promise.resolve()],turn=0;
+    function timed(url){
+      var ac=('AbortController' in window)?new AbortController():null;
+      var to=ac?setTimeout(function(){ac.abort();},6000):null;
+      return fetch(url,ac?{signal:ac.signal}:undefined).then(function(r){if(to)clearTimeout(to);return r;},function(e){if(to)clearTimeout(to);throw e;});
+    }
     return function(url){
-      var p=chain.then(function(){var ac=('AbortController' in window)?new AbortController():null;var to=ac?setTimeout(function(){ac.abort();},8000):null;return fetch(url,ac?{signal:ac.signal}:undefined).then(function(r){if(to)clearTimeout(to);return r;},function(e){if(to)clearTimeout(to);throw e;});});
-      chain=p.then(function(){return new Promise(function(r){setTimeout(r,100);});},function(){return new Promise(function(r){setTimeout(r,100);});});
+      var i=turn++%2;
+      var p=chains[i].then(function(){return timed(url);});
+      chains[i]=p.then(function(){return new Promise(function(r){setTimeout(r,60);});},function(){return new Promise(function(r){setTimeout(r,60);});});
       return p;
     };
   })();
@@ -8372,6 +8378,22 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
       });
       C[feed]={at:Date.now(),items:out};
       return out;
+    }).catch(function(){
+      return window.__dnQueueFetch('https://api.codetabs.com/v1/proxy?quest='+encodeURIComponent(feed)).then(function(r){
+        if(!r.ok)throw new Error(r.status);
+        return r.text();
+      }).then(function(xml){
+        var doc=new DOMParser().parseFromString(xml,'text/xml');
+        var nodes=doc.querySelectorAll('item');
+        if(!nodes.length)throw new Error('empty');
+        var out=[];
+        nodes.forEach(function(n){
+          function tx(sel){var e=n.querySelector(sel);return e?e.textContent:'';}
+          out.push({title:tx('title'),link:tx('link'),pubDate:tx('pubDate')});
+        });
+        C[feed]={at:Date.now(),items:out};
+        return out;
+      });
     }).catch(function(){
       return fetchJSON('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(feed)+'&t='+Date.now()).then(function(d){if(!d||d.status!=='ok')throw new Error('rss');return d.items||[];});
     });
@@ -8412,7 +8434,7 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
         return f.length?f:pick(all,localKeep,4,null,7*24*3600*1000);
       });
     }
-    var localP=localFeed();
+    var localP=null;
     var TOP_OK_H=/associated press|ap news|reuters|cnn|cbs news|nbc news|abc news|fox news|new york times|washington post|politico|bloomberg|wall street journal|npr|bbc|the hill|axios|usa today|cnbc|the guardian|time magazine|newsweek|huffpost|vox|the atlantic|forbes|business insider|weather channel|accuweather|syracuse\.com|localsyr|cny central|(abc|cbs|nbc|fox)\s?\d|kark|wsyr|wstm|wtvh/i;
     function topFeed(){
       var topP=rss('https://news.google.com/rss?hl=en-US&gl=US&ceid=US:en').catch(function(){return[];});
@@ -8435,6 +8457,7 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
       });
     }
     var topP=topFeed();
+    localP=localFeed();
     var st={local:null,top:null},done=false;
     function renderHome(){
       var html='';
@@ -8513,10 +8536,7 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
     if(hit&&Date.now()-hit.at<5*60*1000)return Promise.resolve(hit.items);
     function viaXml(){
       var qf=window.__dnQueueFetch||function(u){return fetch(u);};
-      return qf('https://api.allorigins.win/raw?url='+encodeURIComponent(feed)).then(function(r){
-        if(!r.ok)throw new Error(r.status);
-        return r.text();
-      }).then(function(xml){
+      function parseXml(xml){
         var doc=new DOMParser().parseFromString(xml,'text/xml');
         var nodes=doc.querySelectorAll('item');
         if(!nodes.length)throw new Error('empty');
@@ -8528,6 +8548,15 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
           out.push({title:tx('title'),link:tx('link'),pubDate:tx('pubDate'),description:desc,thumbnail:m?m[1]:''});
         });
         return out;
+      }
+      function grab(proxy){
+        return qf(proxy).then(function(r){
+          if(!r.ok)throw new Error(r.status);
+          return r.text();
+        }).then(parseXml);
+      }
+      return grab('https://api.allorigins.win/raw?url='+encodeURIComponent(feed)).catch(function(){
+        return grab('https://api.codetabs.com/v1/proxy?quest='+encodeURIComponent(feed));
       });
     }
     function viaJson(){
