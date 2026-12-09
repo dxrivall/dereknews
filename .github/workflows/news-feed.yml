@@ -1,10 +1,11 @@
 # News feed fetcher for Derek News
-# Builds news.json server-side every 5 minutes (Bing News RSS for
-# Reuters/AP + LocalSYR RSS directly) so the News tab no longer
-# depends on rss2json, which serves ~1-day-old cached data. The site
-# reads news.json first and only falls back to live rss2json when the
-# file is missing or older than 2 hours. Same sources, whitelists
-# and freshness rules as the client code.
+# Builds news.json server-side (publisher RSS directly) so the News
+# tab no longer depends on CORS proxies, which throttle by IP and
+# broke phones. Cadence: GitHub drops most */5 scheduled runs
+# (observed Dec 9, 2026: 68-100 min apart), so the workflow runs
+# hourly and loops internally — fetch + commit every ~5 minutes
+# for 11 cycles. The site reads news.json first and only falls
+# back to live fetches in the background.
 # Failure policy: if every source fails, the fetcher keeps the last
 # good news.json and exits 0 — no broken file is ever written.
 # Fetcher source: .src/fetch_news.py (embedded unchanged below).
@@ -12,7 +13,7 @@ name: News feed
 
 "on":
   schedule:
-    - cron: "*/5 * * * *"
+    - cron: "2 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -20,17 +21,52 @@ permissions:
 
 concurrency:
   group: news-feed
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   fetch:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
-      - name: Fetch news feed (Bing News + LocalSYR)
+      - name: Fetch and commit news feed (5-minute loop)
         run: |
-          python3 - <<'PYEOF'
+          git config user.name "derek-news-bot"
+          git config user.email "derek-news-bot@users.noreply.github.com"
+          branch="${GITHUB_REF_NAME:-main}"
+          commit_news() {
+          # news.json is generated, so it can never merge-conflict:
+          # on a push race, reset to the latest main and re-commit
+          # the freshly generated file on top (Dec 9, 2026: the old
+          # rebase-retry died on a content conflict when main moved
+          # mid-run).
+          cp news.json /tmp/news-generated.json
+          for attempt in 1 2 3 4 5; do
+            git fetch origin "$branch"
+            git reset --hard "origin/$branch"
+            cp /tmp/news-generated.json news.json
+            git add news.json
+            if git diff --cached --quiet; then
+              echo "No changes to news.json; nothing to commit."
+              return 0
+            fi
+            git commit -m "Update news feed"
+            if git push origin "HEAD:$branch"; then
+              return 0
+            fi
+            echo "Push rejected (attempt $attempt); retrying on latest $branch"
+            sleep 3
+          done
+          git push origin "HEAD:$branch"
+          }
+          # GitHub drops most */5 scheduled runs (observed Dec 9, 2026:
+          # scheduled runs landed 68-100 minutes apart), so one hourly
+          # run loops internally: fetch + commit every ~5 minutes for
+          # 11 cycles (~55 minutes). The next hourly run cancels this
+          # one via the concurrency group if it is still sleeping.
+          for cycle in $(seq 1 11); do
+            echo "== news cycle $cycle/11 at $(date -u +%H:%M:%S) UTC =="
+            python3 - <<'PYEOF'
           """Server-side News feed for Derek News (v2, Dec 9, 2026).
 
           Rebuilt after the Dec 8-9, 2026 News outage. The site now renders
@@ -353,31 +389,6 @@ jobs:
           if __name__ == "__main__":
               main()
           PYEOF
-      - name: Commit if changed
-        run: |
-          git config user.name "derek-news-bot"
-          git config user.email "derek-news-bot@users.noreply.github.com"
-          branch="${GITHUB_REF_NAME:-main}"
-          # news.json is generated, so it can never merge-conflict:
-          # on a push race, reset to the latest main and re-commit
-          # the freshly generated file on top (Dec 9, 2026: the old
-          # rebase-retry died on a content conflict when main moved
-          # mid-run).
-          cp news.json /tmp/news-generated.json
-          for attempt in 1 2 3 4 5; do
-            git fetch origin "$branch"
-            git reset --hard "origin/$branch"
-            cp /tmp/news-generated.json news.json
-            git add news.json
-            if git diff --cached --quiet; then
-              echo "No changes to news.json; nothing to commit."
-              exit 0
-            fi
-            git commit -m "Update news feed"
-            if git push origin "HEAD:$branch"; then
-              exit 0
-            fi
-            echo "Push rejected (attempt $attempt); retrying on latest $branch"
-            sleep 3
+            commit_news
+            if [ "$cycle" -lt 11 ]; then sleep 280; fi
           done
-          git push origin "HEAD:$branch"
