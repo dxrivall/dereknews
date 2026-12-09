@@ -1,13 +1,27 @@
 {
-  "updated_at": "2026-12-09T20:12:22.173835Z",
+  "updated_at": "2026-12-09T20:17:26.000761Z",
   "sections": {
     "topnews": [
+      {
+        "title": "Pediatric group recommends earlier measles vaccine for some babies",
+        "source": "CBS News",
+        "link": "https://www.cbsnews.com/news/measles-vaccine-american-academy-pediatrics-new-guidelines-mmr/",
+        "published": "2026-12-09T20:11:50Z",
+        "thumb": ""
+      },
       {
         "title": "Anthropic restricts Claude's cryptography work as concerns mount over AI's rapid development",
         "source": "PBS NewsHour",
         "link": "https://www.pbs.org/newshour/nation/anthropic-restricts-claudes-cryptography-work-as-concerns-mount-over-ais-rapid-development",
         "published": "2026-12-09T20:04:07Z",
         "thumb": "https://d3i6fh83elv35t.cloudfront.net/static/2026/12/2026-12-04T014014Z_383538959_RC29LOAOMABC_RTRMADP_3_ANTHROPIC-IPO-INDEX-1024x683.jpg"
+      },
+      {
+        "title": "US House passes stopgap funding bill as government shutdown looms",
+        "source": "Al Jazeera",
+        "link": "https://www.aljazeera.com/news/2026/12/9/us-house-passes-stopgap-funding-bill-as-government-shutdown-looms?traffic_source=rss",
+        "published": "2026-12-09T20:02:41Z",
+        "thumb": ""
       },
       {
         "title": "Authorities warn adding BBC levy to council tax could see non-payment rise",
@@ -73,6 +87,13 @@
         "thumb": "https://i.guim.co.uk/img/media/ffdc8c167ec9670edf3c6b75e41378d3d6876afa/1029_0_7200_5760/master/7200.jpg?width=140&quality=85&auto=format&fit=max&s=c50de0fd85fa278de07662cc8fb9a34a"
       },
       {
+        "title": "House passes its funding bill as Republican tensions persist over potential shutdown",
+        "source": "ABC News",
+        "link": "https://abcnews.com/Politics/tensions-house-senate-republicans-push-government-shutdown/story?id=138786452",
+        "published": "2026-12-09T19:41:31Z",
+        "thumb": "https://s.abcnews.com/images/Politics/johnson-thune-rt-epa-jef-261209_1796831906580_hpMain_4x3t_384.jpg"
+      },
+      {
         "title": "‘We haven’t lost our compass’: A Palestinian remembers the first Intifada",
         "source": "Al Jazeera",
         "link": "https://www.aljazeera.com/features/2026/12/9/we-havent-lost-our-compass-yet-a-palestinian-remembers-the-first-intifada?traffic_source=rss",
@@ -85,27 +106,6 @@
         "link": "https://www.theguardian.com/society/2026/dec/09/infant-measles-vaccine-recommendation",
         "published": "2026-12-09T19:38:42Z",
         "thumb": "https://i.guim.co.uk/img/media/d30fd7a98243373e12145cfb10b771a800e26fec/1636_769_4027_3221/master/4027.jpg?width=140&quality=85&auto=format&fit=max&s=b5edc3c0d546fff7b1c9ef17283cfa2d"
-      },
-      {
-        "title": "Fed votes to raise interest rates for second time this year in bid to curb inflation",
-        "source": "The Guardian",
-        "link": "https://www.theguardian.com/business/2026/dec/09/fed-interest-rates-inflation",
-        "published": "2026-12-09T19:38:16Z",
-        "thumb": "https://i.guim.co.uk/img/media/3af3ebf31961d0a276ba6f6c92ac9a4479cb3f35/596_0_6802_5443/master/6802.jpg?width=140&quality=85&auto=format&fit=max&s=cf9eefdff22c78d1b8050eed30359db6"
-      },
-      {
-        "title": "Four men arrested near RAF Fairford cleared of criminal wrongdoing",
-        "source": "The Guardian",
-        "link": "https://www.theguardian.com/uk-news/2026/dec/09/four-men-arrested-near-raf-fairford-cleared-of-criminal-wrongdoing",
-        "published": "2026-12-09T19:36:54Z",
-        "thumb": "https://i.guim.co.uk/img/media/bb10187352886cf1b1c56f051500f988e070b804/1_0_2997_2399/master/2997.jpg?width=140&quality=85&auto=format&fit=max&s=b62ce63eaa0ee8b8c2b3d956eb096718"
-      },
-      {
-        "title": "Houses passes short-term funding bill with government shutdown looming",
-        "source": "CBS News",
-        "link": "https://www.cbsnews.com/video/houses-passes-short-term-funding-bill-with-government-shutdown-looming/",
-        "published": "2026-12-09T19:35:50Z",
-        "thumb": ""
       }
     ],
     "local": [
@@ -203,6 +203,13 @@
         "thumb": "https://d3i6fh83elv35t.cloudfront.net/static/2026/12/2026-12-04T014014Z_383538959_RC29LOAOMABC_RTRMADP_3_ANTHROPIC-IPO-INDEX-1024x683.jpg"
       },
       {
+        "title": "US House passes stopgap funding bill as government shutdown looms",
+        "source": "Al Jazeera",
+        "link": "https://www.aljazeera.com/news/2026/12/9/us-house-passes-stopgap-funding-bill-as-government-shutdown-looms?traffic_source=rss",
+        "published": "2026-12-09T20:02:41Z",
+        "thumb": ""
+      },
+      {
         "title": "Fed raises rates despite Trump's push for cuts",
         "source": "CBS News",
         "link": "https://www.cbsnews.com/news/fomc-meeting-fed-interest-rate-decision-december-2026/",
@@ -229,6 +236,13 @@
         "link": "https://www.theguardian.com/us-news/live/2026/dec/09/donald-trump-fed-reserve-interest-rates-supreme-court-deportations-third-countries-shutdowns-latest-news-updates",
         "published": "2026-12-09T19:42:10Z",
         "thumb": "https://i.guim.co.uk/img/media/ffdc8c167ec9670edf3c6b75e41378d3d6876afa/1029_0_7200_5760/master/7200.jpg?width=140&quality=85&auto=format&fit=max&s=c50de0fd85fa278de07662cc8fb9a34a"
+      },
+      {
+        "title": "House passes its funding bill as Republican tensions persist over potential shutdown",
+        "source": "ABC News",
+        "link": "https://abcnews.com/Politics/tensions-house-senate-republicans-push-government-shutdown/story?id=138786452",
+        "published": "2026-12-09T19:41:31Z",
+        "thumb": "https://s.abcnews.com/images/Politics/johnson-thune-rt-epa-jef-261209_1796831906580_hpMain_4x3t_384.jpg"
       },
       {
         "title": "Fed votes to raise interest rates for second time this year in bid to curb inflation",
@@ -264,20 +278,6 @@
         "link": "https://www.theguardian.com/us-news/2026/dec/09/congress-naza-screening-israel-funding",
         "published": "2026-12-09T19:26:48Z",
         "thumb": "https://i.guim.co.uk/img/media/a94927a829611faa492974861ff6c9e77b0498ed/667_0_3461_2768/master/3461.jpg?width=140&quality=85&auto=format&fit=max&s=929efcfbf3ea50d4556169c8048d7f82"
-      },
-      {
-        "title": "Fed raises interest rates by 0.25% despite pressure from Trump",
-        "source": "CBS News",
-        "link": "https://www.cbsnews.com/video/fed-raises-interest-rates-by-025/",
-        "published": "2026-12-09T19:24:54Z",
-        "thumb": ""
-      },
-      {
-        "title": "Why the US central bank has raised interest rates despite Trump's call for cuts",
-        "source": "BBC News",
-        "link": "https://www.bbc.co.uk/news/videos/c64gn41vw8k9o?at_medium=RSS&at_campaign=rss",
-        "published": "2026-12-09T19:12:42Z",
-        "thumb": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/3b0d/live/eaa6b870-f403-11f1-a177-cdd300155b36.jpg"
       }
     ],
     "entertainment": [
@@ -389,10 +389,10 @@
         "thumb": ""
       },
       {
-        "title": "Winter travel alerts issued across states after warnings of grounded flights and 18 inches of snow in places",
-        "source": "Yahoo News New Zealand",
-        "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOSDBjWkNhczAzb1Vfb1l3TUVfczNoMWVzWnFqRkZROHp2bFlUMG9aTHBubUhGMkNMQWhNWkotUzA2UWdJdGp0ZWV4N19FSXd4ejNuRERqcUhpT0JqQURiMS1sckFxMEhoamRYdWljUFdpU196WWo5SDBCOU9nYlR1Ug?oc=5",
-        "published": "2026-12-09T17:55:08Z",
+        "title": "Winter travel alerts issued across states after warnings for flights and 18 inches of snow in places",
+        "source": "inkl",
+        "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPcTVLcFUweVJPSG90cng2MFNTN25FWFVRR3o3UTlqY3ZCTlNVN2JsX3ZXV1lzVHpQaE1IRzdRWWh1N3VVaVZ4REhBSHYyRkZlZXItUkU1d0dURG0tVlhCcDRidGF4ZG5rblNGMU9NZXplbXRwTnR3XzNvR2ppZjRqX2RkYlFFMXNTaFpIa3ZxRmxxeWtIMWJmdjlyOGlBOS10S2IwcTM3eHkxYkUtbGQ3Z3FmV3FYbFB1dmNPMFlTMVZNZHhq?oc=5",
+        "published": "2026-12-09T17:58:17Z",
         "thumb": ""
       },
       {
