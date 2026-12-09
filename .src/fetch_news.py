@@ -20,7 +20,7 @@ thumbnails blanked. Freshness windows: top/politics 36h,
 local/entertainment 72h, widening only when a pool runs thin.
 
 Writes news.json at the repo root:
-{updated_at, sections: {topnews, local, politics, entertainment}}
+{updated_at, sections: {topnews, local, politics, entertainment, weather}}
 with items {title, source, link, published (ISO UTC), thumb}.
 
 Failure policy: if every source fails, keep the last good
@@ -77,6 +77,14 @@ ENT_FEEDS = [
     ("rollingstone", "https://www.rollingstone.com/feed/", "Rolling Stone"),
     ("thr", "https://www.hollywoodreporter.com/feed/", "Hollywood Reporter"),
 ]
+# Weather category (Derek, Dec 9, 2026): storm coverage via Google News
+# search RSS (server-side fetch, no proxy needed). Label None = take the
+# outlet from the title's " - Source" suffix.
+WEATHER_FEEDS = [
+    ("wx-severe", "https://news.google.com/rss/search?q=severe+weather+storm+warning+United+States+when%3A2d&hl=en-US&gl=US&ceid=US%3Aen", None),
+    ("wx-winter", "https://news.google.com/rss/search?q=winter+storm+blizzard+snow+forecast+when%3A2d&hl=en-US&gl=US&ceid=US%3Aen", None),
+    ("wx-cny", "https://news.google.com/rss/search?q=Syracuse+OR+%22Central+New+York%22+weather+snow+storm+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen", None),
+]
 
 
 def _thumb(it):
@@ -121,7 +129,15 @@ def fetch_rss(url, source_label):
         thumb = _thumb(it)
         if thumb.startswith("http://"):
             thumb = "https://" + thumb[len("http://"):]
-        items.append({"title": title, "source": source_label, "link": link,
+        label = source_label
+        if label is None:
+            i = title.rfind(" - ")
+            if i > 12:
+                label = title[i + 3:].strip()
+                title = title[:i].strip()
+            else:
+                label = "Google News"
+        items.append({"title": title, "source": label, "link": link,
                       "desc": desc, "when": when, "thumb": thumb})
     return items
 
@@ -153,6 +169,7 @@ BAD = [r"murder", r"shooting", r"shot (dead|and)", r"stabbing",
        r"child abuse", r"deadly (crash|fire)", r"\bfatal\b",
        r"death toll", r"war crimes", r"executed", r" Amber Alert"]
 FILLER_RE = [re.compile(p, re.I) for p in FILLER]
+WEATHER_RE = re.compile(r"\b(storm|blizzard|snow|ice|freezing rain|flood|tornado|hurricane|thunderstorm|lightning|hail|wind|gust|heat wave|cold snap|winter weather|nor'easter|lake effect|whiteout|downpour|rainfall|drought|wildfire smoke|air quality)\b", re.I)
 BAD_RE = [re.compile(p, re.I) for p in BAD]
 
 PEOPLE = r"(trump|vance|harris|kamala|biden|walz|newsom|desantis|pelosi|schumer|mcconnell|jeffries|ocasio|aoc|musk)"
@@ -302,11 +319,23 @@ def main():
     local = [it for it in local_all if it["when"] >= h72]
     if len(local) < 4:
         local = local_all
+    wx_items, ok4 = gather(WEATHER_FEEDS)
+    wx_pool = [it for it in clean(wx_items, now, cutoff)
+               if WEATHER_RE.search(it["title"] + " " + (it["desc"] or ""))
+               and not is_spanish(it["title"])]
+    wx_local = [it for it in local_all
+                if WEATHER_RE.search(it["title"] + " " + (it["desc"] or ""))]
+    wx_all = wx_pool + [it for it in wx_local if it not in wx_pool]
+    wx_all.sort(key=lambda x: x["when"], reverse=True)
+    weather = [it for it in wx_all if it["when"] >= h72]
+    if len(weather) < 6:
+        weather = wx_all
     sections = {
         "topnews": [to_json_item(it) for it in top[:15]],
         "local": [to_json_item(it) for it in local[:12]],
         "politics": [to_json_item(it) for it in politics[:12]],
         "entertainment": [to_json_item(it) for it in ent[:12]],
+        "weather": [to_json_item(it) for it in weather[:12]],
     }
     dropped = drop_bad_thumbs(sections)
     if dropped:
@@ -315,7 +344,8 @@ def main():
            "sections": sections}
     OUT.write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n")
     print(f"wrote {OUT}: topnews {len(sections['topnews'])}, local {len(sections['local'])}, "
-          f"politics {len(sections['politics'])}, entertainment {len(sections['entertainment'])}")
+          f"politics {len(sections['politics'])}, entertainment {len(sections['entertainment'])}, "
+          f"weather {len(sections['weather'])}")
 
 
 if __name__ == "__main__":
