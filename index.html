@@ -8340,7 +8340,7 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
     var chain=Promise.resolve();
     return function(url){
       var p=chain.then(function(){return fetch(url);});
-      chain=p.then(function(){return new Promise(function(r){setTimeout(r,250);});},function(){return new Promise(function(r){setTimeout(r,250);});});
+      chain=p.then(function(){return new Promise(function(r){setTimeout(r,100);});},function(){return new Promise(function(r){setTimeout(r,100);});});
       return p;
     };
   })();
@@ -8376,7 +8376,7 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
       if(!fresh(it.pubDate,maxAge))return;
       if(keep&&!keep(sp,it))return;
       seen[sp.title]=1;
-      out.push({title:sp.title,source:srcLabel||sp.source,when:ago(it.pubDate),link:it.link});
+      out.push({title:sp.title,source:srcLabel||sp.source,when:ago(it.pubDate),ts:new Date(it.pubDate).getTime()||0,link:it.link});
     });
     return out;
   }
@@ -8403,12 +8403,25 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
       });
     }
     var localP=localFeed();
+    var TOP_OK_H=/associated press|ap news|reuters|cnn|cbs news|nbc news|abc news|fox news|new york times|washington post|politico|bloomberg|wall street journal|npr|bbc|the hill|axios|usa today|cnbc|the guardian|time magazine|newsweek|huffpost|vox|the atlantic|forbes|business insider|weather channel|accuweather|syracuse\.com|localsyr|cny central|(abc|cbs|nbc|fox)\s?\d|kark|wsyr|wstm|wtvh/i;
     function topFeed(){
-      var feeds=[rss('https://news.google.com/rss?hl=en-US&gl=US&ceid=US:en'),rss('https://news.google.com/rss/search?q='+encodeURIComponent('breaking news when:12h')+'&hl=en-US&gl=US&ceid=US:en')];
-      return Promise.all(feeds.map(function(p){return p.catch(function(){return[];});})).then(function(lists){
-        var all=[];lists.forEach(function(items){(items||[]).forEach(function(it){all.push(it);});});
-        var f=pick(all,null,6,null,24*3600*1000);
-        return f.length>=3?f:pick(all,null,6,null,48*3600*1000);
+      var topP=rss('https://news.google.com/rss?hl=en-US&gl=US&ceid=US:en').catch(function(){return[];});
+      var srchP=rss('https://news.google.com/rss/search?q='+encodeURIComponent('breaking news when:12h')+'&hl=en-US&gl=US&ceid=US:en').catch(function(){return[];});
+      return Promise.all([topP,srchP]).then(function(res){
+        var main=pick(res[0],null,6,null,36*3600*1000);
+        var fill=pick(res[1],function(sp){return TOP_OK_H.test(String(sp.source||''));},6,null,12*3600*1000).filter(function(a){
+          return a.title.length>=30&&!/^(breaking news|live updates?)$/i.test(a.title.trim());
+        });
+        var seen={},out=[];
+        function add(list){list.forEach(function(a){
+          var k=a.title.toLowerCase();
+          if(seen[k])return;
+          seen[k]=1;out.push(a);
+        });}
+        add(main);add(fill);
+        if(out.length<4)add(pick(res[0],null,6,null,72*3600*1000));
+        out.sort(function(a,b){return b.ts-a.ts;});
+        return out.slice(0,6);
       });
     }
     var topP=topFeed();
@@ -8543,12 +8556,19 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
     });
     return out;
   }
-  var TOP_OK=/associated press|ap news|reuters|cnn|cbs news|nbc news|abc news|fox news|new york times|washington post|politico|bloomberg|wall street journal|npr|bbc|the hill|axios|usa today|cnbc|the guardian|time magazine|newsweek|huffpost|vox|the atlantic|forbes|business insider|weather channel|accuweather|syracuse\.com|localsyr|cny central/i;
+  var TOP_OK=/associated press|ap news|reuters|cnn|cbs news|nbc news|abc news|fox news|new york times|washington post|politico|bloomberg|wall street journal|npr|bbc|the hill|axios|usa today|cnbc|the guardian|time magazine|newsweek|huffpost|vox|the atlantic|forbes|business insider|weather channel|accuweather|syracuse\.com|localsyr|cny central|(abc|cbs|nbc|fox)\s?\d|kark|wsyr|wstm|wtvh/i;
   function fetchTopNews(){
     /* Curated top-stories feed first (its timestamps run old, so a
        36h window), then fresh 12-hour search stories from major
        outlets only — raw search results drag in press releases. */
-    var topP=rssFeed('https://news.google.com/rss?hl=en-US&gl=US&ceid=US:en').catch(function(){return null;});
+    var topP=Promise.all([
+      rssFeed('https://news.google.com/rss?hl=en-US&gl=US&ceid=US:en').catch(function(){return null;}),
+      rssFeed('https://news.google.com/rss/headlines/section/topic/NATION?hl=en-US&gl=US&ceid=US:en').catch(function(){return null;})
+    ]).then(function(lists){
+      if(lists.every(function(x){return !x;}))return null;
+      var all=[];lists.forEach(function(items){(items||[]).forEach(function(it){all.push(it);});});
+      return all;
+    });
     var srchP=Promise.all([
       rssItems('breaking news when:12h').catch(function(){return null;}),
       rssItems('United States when:12h').catch(function(){return null;})
@@ -8569,7 +8589,7 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
         seen[k]=1;out.push(a);
       });}
       add(main);add(fill);
-      if(out.length<8){
+      if(out.length<10){
         /* Widen the curated feed and the allowlisted fill only —
            never raw search results (press-release junk). */
         add(collectItems(top||[],null,20,null,72*3600*1000));
