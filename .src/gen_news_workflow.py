@@ -34,8 +34,8 @@ HEADER = """# News feed fetcher for Derek News
 text = f"""{HEADER}name: News feed
 
 "on":
-  # Schedule removed Dec 9, 2026 (Derek removed News from the site;
-  # manual runs only, so no failure emails).
+  schedule:
+    - cron: "*/5 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -60,20 +60,28 @@ jobs:
         run: |
           git config user.name "derek-news-bot"
           git config user.email "derek-news-bot@users.noreply.github.com"
-          git add news.json
-          if git diff --cached --quiet; then
-            echo "No changes to news.json; nothing to commit."
-            exit 0
-          fi
-          git commit -m "Update news feed"
           branch="${{GITHUB_REF_NAME:-main}}"
-          for attempt in 1 2 3; do
+          # news.json is generated, so it can never merge-conflict:
+          # on a push race, reset to the latest main and re-commit
+          # the freshly generated file on top (Dec 9, 2026: the old
+          # rebase-retry died on a content conflict when main moved
+          # mid-run).
+          cp news.json /tmp/news-generated.json
+          for attempt in 1 2 3 4 5; do
+            git fetch origin "$branch"
+            git reset --hard "origin/$branch"
+            cp /tmp/news-generated.json news.json
+            git add news.json
+            if git diff --cached --quiet; then
+              echo "No changes to news.json; nothing to commit."
+              exit 0
+            fi
+            git commit -m "Update news feed"
             if git push origin "HEAD:$branch"; then
               exit 0
             fi
-            echo "Push rejected (attempt $attempt); rebasing on origin/$branch and retrying"
-            git fetch origin "$branch"
-            git rebase "origin/$branch" || git rebase --abort
+            echo "Push rejected (attempt $attempt); retrying on latest $branch"
+            sleep 3
           done
           git push origin "HEAD:$branch"
 """
