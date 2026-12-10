@@ -186,6 +186,7 @@ body.dn-allpage #view-weather .garland,body.dn-allpage #view-news .garland,body.
 .your-count label.yc-year{display:inline-flex;gap:6px;align-items:center;font-size:13.5px;font-weight:600;color:#24382d}
 .your-count button{padding:9px 15px;border-radius:999px;border:1.5px solid #14532d;background:#14532d;color:#fff;font:inherit;font-weight:700;font-size:13.5px;cursor:pointer}
 .your-count button.yc-ghost{background:#fff;color:#0b3d20}
+.your-count .yc-add[hidden]{display:none!important}
 .your-count .yc-add{display:block;width:100%;padding:13px 16px;border-radius:999px;border:1.5px solid rgba(74,222,128,.5);background:rgba(7,31,18,.55);color:#eafff0;font:inherit;font-weight:800;font-size:15px;cursor:pointer;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .your-count.yc-collapsed{background:transparent;border:0;padding:0;box-shadow:none}
 .your-count .yc-big{font-size:clamp(30px,8vw,40px)}
@@ -877,6 +878,16 @@ img.nfeed-thumb[src=""],img.nfeed-thumb:not([src]){display:none}
 .wx-radio-btn{width:40px;height:40px}
 .wx-radio-status{font-size:11px}
 .wx-locrow{gap:8px}
+/* Corner float (Derek, Dec 10, 2026): location small-caps top-left,
+   radio glass circle top-right, center left to the temperature. */
+.wx-locbar-wrap{align-items:stretch}
+.wx-locrow{justify-content:space-between;width:100%}
+.wx-locbar{background:transparent!important;border:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important;font-size:13px!important;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:6px 2px;min-height:38px;border-radius:8px}
+.wx-locbar .dn-loc-ic{width:13px;height:13px;opacity:.85}
+.wxradio-top-btn{background:rgba(255,255,255,.14)!important;border:1px solid rgba(255,255,255,.4)!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+#view-weather .wx-locpop{left:0;transform:none}
+#homeWxWidget .wxd-loc.home-locpill{background:transparent!important;border:0!important;box-shadow:none!important;font-size:13px!important;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:6px 2px;min-height:38px;border-radius:8px}
+#homeWxWidget .wxd-loc.home-locpill .dn-loc-ic{width:13px;height:13px;opacity:.85}
 #view-news .ncard{padding:14px 12px;border-radius:20px}
 #view-news .an-title{font-size:22px}
 #view-news .an-hero{padding:12px}
@@ -1550,6 +1561,7 @@ body.on-weather #view-weather .wx-herolabel,body.on-weather #view-weather .wxsec
     <div class="wx-outlook-toggle" role="tablist" aria-label="Outlook view">
       <button type="button" class="wx-ot-btn on" id="wxOtIntensity" role="tab" aria-selected="true">Intensity</button>
       <button type="button" class="wx-ot-btn" id="wxOtRadar" role="tab" aria-selected="false">Radar</button>
+      <button type="button" class="wx-ot-btn wx-ot-radio" id="wxOtRadio" aria-pressed="false" aria-label="Play NOAA Weather Radio">📻 Radio</button>
     </div>
     <div class="wx-ot-panel" id="wxOtPanelIntensity">
       <div class="wx-precip60" id="wxPrecip60" aria-label="Precipitation in the next 60 minutes">Next 60 min: —</div>
@@ -1753,6 +1765,7 @@ body.on-weather #view-weather .wx-herolabel,body.on-weather #view-weather .wxsec
     var want=false,timer=null,fellBack=false,cur=null;
     var RP_PLAY='<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M7.5 7v10l9-5z"/></svg>';
     var RP_PAUSE='<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M7.5 6.5h3.2v11H7.5zM13.3 6.5h3.2v11h-3.2z"/></svg>';
+    var ob=document.getElementById('wxOtRadio');
     function setBtn(){b.innerHTML=want?RP_PAUSE:RP_PLAY;b.setAttribute('aria-pressed',want?'true':'false');b.setAttribute('aria-label',(want?'Pause':'Play')+' NOAA Weather Radio — '+(cur?cur.call+' '+cur.city:''));}
     function applyStation(stn){
       cur=stn;
@@ -1805,6 +1818,9 @@ body.on-weather #view-weather .wx-herolabel,body.on-weather #view-weather .wxsec
       want=true;setBtn();
       startPlay();
     });
+    if(ob)ob.addEventListener('click',function(){b.click();});
+    function syncOt(){if(!ob)return;ob.textContent=want?'⏸ Pause':'📻 Radio';ob.classList.toggle('on',want);ob.setAttribute('aria-pressed',want?'true':'false');ob.setAttribute('aria-label',(want?'Pause':'Play')+' NOAA Weather Radio');}
+    var _setBtn=setBtn;setBtn=function(){_setBtn();syncOt();};
     applyStation(nearestStation());
     setInterval(function(){
       var n=nearestStation();
