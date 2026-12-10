@@ -4129,7 +4129,8 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
     currentIdx=idx;currentTab=tabOrder[idx];
     if(allPage){
       document.body.classList.add('on-home');
-      document.body.classList.remove('on-christmas','on-weather','on-news','on-sports','on-faith','on-coc');
+      document.body.classList.toggle('on-weather',currentTab==='weather');
+      document.body.classList.remove('on-christmas','on-news','on-sports','on-faith','on-coc');
       tabEls.forEach(function(t,i){t.setAttribute('aria-selected',i===idx?'true':'false');});
       setPill(idx);
       if(typeof setJumpActive==='function')setJumpActive(tabOrder[idx]);
