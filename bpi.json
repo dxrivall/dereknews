@@ -1,12 +1,12 @@
 {
- "updated_at": "2026-12-10T02:13:37.689279+00:00",
+ "updated_at": "2026-12-10T08:37:12.135507+00:00",
  "source": "ESPN BPI (fitt v3 powerindex), fetched server-side",
  "teams": [
   {
    "id": "24",
    "abbr": "SA",
    "name": "San Antonio Spurs",
-   "winDiv": 82.5,
+   "winDiv": 83.9,
    "playoff": 100.0,
    "top6": 100.0,
    "playIn": 0.0
@@ -15,181 +15,190 @@
    "id": "2",
    "abbr": "BOS",
    "name": "Boston Celtics",
-   "winDiv": 85.2,
+   "winDiv": 85.3,
    "playoff": 100.0,
-   "top6": 99.9,
-   "playIn": 0.1
+   "top6": 99.8,
+   "playIn": 0.2
   },
   {
    "id": "10",
    "abbr": "HOU",
    "name": "Houston Rockets",
-   "winDiv": 17.5,
+   "winDiv": 16.1,
    "playoff": 100.0,
-   "top6": 99.6,
-   "playIn": 0.4
+   "top6": 99.5,
+   "playIn": 0.5
   },
   {
    "id": "16",
    "abbr": "MIN",
    "name": "Minnesota Timberwolves",
-   "winDiv": 93.6,
-   "playoff": 99.9,
-   "top6": 99.6,
-   "playIn": 0.4
+   "winDiv": 93.7,
+   "playoff": 100.0,
+   "top6": 99.7,
+   "playIn": 0.3
   },
   {
    "id": "25",
    "abbr": "OKC",
    "name": "Oklahoma City Thunder",
-   "winDiv": 1.7,
-   "playoff": 91.4,
-   "top6": 60.0,
-   "playIn": 39.8
-  },
-  {
-   "id": "13",
-   "abbr": "LAL",
-   "name": "Los Angeles Lakers",
-   "winDiv": 90.8,
-   "playoff": 98.8,
-   "top6": 93.7,
-   "playIn": 6.3
+   "winDiv": 2.2,
+   "playoff": 91.5,
+   "top6": 60.9,
+   "playIn": 39.0
   },
   {
    "id": "18",
    "abbr": "NY",
    "name": "New York Knicks",
    "winDiv": 3.3,
-   "playoff": 95.3,
-   "top6": 81.0,
-   "playIn": 19.0
+   "playoff": 95.0,
+   "top6": 80.3,
+   "playIn": 19.7
   },
   {
    "id": "22",
    "abbr": "POR",
    "name": "Portland Trail Blazers",
-   "winDiv": 4.2,
-   "playoff": 93.9,
-   "top6": 75.4,
+   "winDiv": 3.7,
+   "playoff": 94.1,
+   "top6": 75.3,
    "playIn": 24.6
   },
   {
    "id": "8",
    "abbr": "DET",
    "name": "Detroit Pistons",
-   "winDiv": 97.5,
-   "playoff": 99.7,
+   "winDiv": 97.9,
+   "playoff": 99.9,
    "top6": 98.4,
    "playIn": 1.6
+  },
+  {
+   "id": "13",
+   "abbr": "LAL",
+   "name": "Los Angeles Lakers",
+   "winDiv": 89.7,
+   "playoff": 98.5,
+   "top6": 92.6,
+   "playIn": 7.4
   },
   {
    "id": "20",
    "abbr": "PHI",
    "name": "Philadelphia 76ers",
    "winDiv": 10.4,
-   "playoff": 98.6,
-   "top6": 93.0,
-   "playIn": 7.0
+   "playoff": 98.7,
+   "top6": 93.3,
+   "playIn": 6.7
   },
   {
    "id": "1",
    "abbr": "ATL",
    "name": "Atlanta Hawks",
-   "winDiv": 45.4,
-   "playoff": 87.4,
-   "top6": 63.8,
-   "playIn": 36.2
+   "winDiv": 45.5,
+   "playoff": 87.0,
+   "top6": 63.6,
+   "playIn": 36.4
   },
   {
    "id": "11",
    "abbr": "IND",
    "name": "Indiana Pacers",
-   "winDiv": 1.1,
-   "playoff": 47.2,
-   "top6": 12.8,
-   "playIn": 85.6
+   "winDiv": 0.9,
+   "playoff": 46.4,
+   "top6": 12.6,
+   "playIn": 85.4
   },
   {
    "id": "7",
    "abbr": "DEN",
    "name": "Denver Nuggets",
-   "winDiv": 0.5,
-   "playoff": 60.1,
-   "top6": 18.9,
-   "playIn": 78.7
+   "winDiv": 0.4,
+   "playoff": 59.1,
+   "top6": 18.2,
+   "playIn": 78.9
   },
   {
    "id": "5",
    "abbr": "CLE",
    "name": "Cleveland Cavaliers",
-   "winDiv": 1.4,
-   "playoff": 48.1,
-   "top6": 14.1,
-   "playIn": 84.6
+   "winDiv": 1.2,
+   "playoff": 48.2,
+   "top6": 14.0,
+   "playIn": 84.7
   },
   {
    "id": "14",
    "abbr": "MIA",
    "name": "Miami Heat",
-   "winDiv": 45.2,
-   "playoff": 85.3,
-   "top6": 61.3,
-   "playIn": 38.6
+   "winDiv": 44.8,
+   "playoff": 84.8,
+   "top6": 60.9,
+   "playIn": 39.1
   },
   {
    "id": "29",
    "abbr": "MEM",
    "name": "Memphis Grizzlies",
    "winDiv": 0.0,
-   "playoff": 58.2,
-   "top6": 18.9,
+   "playoff": 58.9,
+   "top6": 19.2,
    "playIn": 78.2
   },
   {
    "id": "19",
    "abbr": "ORL",
    "name": "Orlando Magic",
-   "winDiv": 9.4,
-   "playoff": 50.8,
-   "top6": 19.3,
-   "playIn": 79.4
+   "winDiv": 9.7,
+   "playoff": 52.2,
+   "top6": 20.0,
+   "playIn": 78.7
   },
   {
    "id": "6",
    "abbr": "DAL",
    "name": "Dallas Mavericks",
    "winDiv": 0.0,
-   "playoff": 16.4,
-   "top6": 1.6,
-   "playIn": 74.5
+   "playoff": 17.2,
+   "top6": 1.8,
+   "playIn": 74.3
   },
   {
    "id": "9",
    "abbr": "GS",
    "name": "Golden State Warriors",
-   "winDiv": 9.2,
-   "playoff": 76.8,
-   "top6": 32.2,
-   "playIn": 66.6
+   "winDiv": 10.3,
+   "playoff": 76.3,
+   "top6": 32.6,
+   "playIn": 66.1
   },
   {
    "id": "28",
    "abbr": "TOR",
    "name": "Toronto Raptors",
-   "winDiv": 1.1,
-   "playoff": 87.2,
-   "top6": 56.6,
-   "playIn": 43.3
+   "winDiv": 0.9,
+   "playoff": 87.5,
+   "top6": 57.1,
+   "playIn": 42.8
   },
   {
    "id": "21",
    "abbr": "PHX",
    "name": "Phoenix Suns",
    "winDiv": 0.0,
-   "playoff": 4.3,
+   "playoff": 4.2,
    "top6": 0.2,
-   "playIn": 29.3
+   "playIn": 28.3
+  },
+  {
+   "id": "26",
+   "abbr": "UTAH",
+   "name": "Utah Jazz",
+   "winDiv": 0.0,
+   "playoff": 0.3,
+   "top6": 0.0,
+   "playIn": 2.2
   },
   {
    "id": "30",
@@ -205,7 +214,7 @@
    "abbr": "WSH",
    "name": "Washington Wizards",
    "winDiv": 0.0,
-   "playoff": 0.2,
+   "playoff": 0.1,
    "top6": 0.0,
    "playIn": 1.9
   },
@@ -223,18 +232,9 @@
    "abbr": "CHI",
    "name": "Chicago Bulls",
    "winDiv": 0.0,
-   "playoff": 0.2,
-   "top6": 0.0,
-   "playIn": 1.7
-  },
-  {
-   "id": "26",
-   "abbr": "UTAH",
-   "name": "Utah Jazz",
-   "winDiv": 0.0,
    "playoff": 0.1,
    "top6": 0.0,
-   "playIn": 1.2
+   "playIn": 1.8
   },
   {
    "id": "3",
