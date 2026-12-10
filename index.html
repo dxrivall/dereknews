@@ -123,6 +123,61 @@ html,body{overflow-x:hidden}
 .pager-viewport.pg-settling{transition:height .38s cubic-bezier(.32,.72,0,1)}
 .tab-pill.pg-settling{transition:transform .38s cubic-bezier(.32,.72,0,1),width .38s cubic-bezier(.32,.72,0,1)}
 @media(prefers-reduced-motion:reduce){.pager-track.pg-settling,.pager-viewport.pg-settling,.tab-pill.pg-settling{transition:none}}
+/* ALL ON ONE PAGE (Beta, Derek Dec 10, 2026) — the beta button at the
+   bottom of Home stacks every tab into one long scroll: the pager
+   track turns vertical, every view stays visible, section labels
+   mark each tab, and the bottom bar becomes jump links (scrollspy
+   moves the pill). The choice is saved on each visitor's own phone
+   (localStorage dn-allpage); ?all=1 / ?all=0 force it. Section
+   backgrounds/vars below mirror each tab's own body.on-* theme so
+   every section keeps its look inside the single page. */
+.dn-ap-beta{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:#b42318;color:#fff;border-radius:999px;padding:3px 9px;vertical-align:2px}
+.dn-ap-card p{color:var(--soft);line-height:1.55;max-width:540px;margin:0 auto}
+.dn-ap-btn{display:block;width:100%;max-width:520px;margin:16px auto 2px;appearance:none;border:2px solid #14532d;background:#b42318;color:#fff;font:inherit;font-weight:800;font-size:16.5px;border-radius:999px;padding:15px 18px;min-height:54px;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.22)}
+.dn-ap-btn:active{transform:scale(.985)}
+.dn-allpage-bar{display:none}
+body.dn-allpage .dn-allpage-bar{display:flex;position:sticky;top:calc(env(safe-area-inset-top,0px) + 8px);z-index:70;align-items:center;gap:10px;max-width:760px;margin:8px auto 0;padding:10px 12px;border-radius:999px;background:rgba(7,31,18,.80);border:1px solid rgba(74,222,128,.45);box-shadow:0 10px 28px rgba(2,10,5,.45);color:#eafff0;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.dn-allpage-bar .ap-title{font-weight:700;font-size:14.5px;white-space:nowrap}
+.dn-allpage-bar .ap-beta{font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:#b42318;color:#fff;border-radius:999px;padding:3px 8px}
+.dn-allpage-bar .ap-exit{margin-left:auto;appearance:none;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.12);color:#fff;font:inherit;font-weight:700;font-size:13.5px;border-radius:999px;padding:8px 14px;min-height:38px;cursor:pointer;white-space:nowrap}
+body.dn-allpage .pager-viewport{overflow:visible;height:auto!important}
+body.dn-allpage .pager-track{flex-direction:column;transform:none!important}
+body.dn-allpage .pager-track>.view{visibility:visible!important;flex:none;width:100%;padding-bottom:30px;scroll-margin-top:80px}
+body.dn-allpage .pager-track>.view+.view{margin-top:26px}
+body.dn-allpage #view-weather::before,body.dn-allpage #view-news::before,body.dn-allpage #view-sports::before,body.dn-allpage #view-faith::before,body.dn-allpage #view-christmas::before{display:block;text-align:center;font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#eafff0;opacity:.9;margin:10px auto 4px}
+body.dn-allpage #view-weather::before{content:"— Weather —"}
+body.dn-allpage #view-news::before{content:"— News —"}
+body.dn-allpage #view-sports::before{content:"— Sports —"}
+body.dn-allpage #view-faith::before{content:"— Faith —"}
+body.dn-allpage #view-christmas::before{content:"— Christmas —"}
+body.dn-allpage #view-weather{background:radial-gradient(ellipse 110% 30% at 50% -4%,rgba(180,35,24,.45),transparent 60%),linear-gradient(180deg,#0b2e1a 0%,#14532d 30%,#0d3b22 62%,#071f12 100%);color:#fff;border-radius:26px}
+body.dn-allpage #view-weather .day,body.dn-allpage #view-weather .hour,body.dn-allpage #view-weather .wdet{background:linear-gradient(180deg,rgba(11,46,26,.62),rgba(7,31,18,.50));border-color:rgba(74,222,128,.45)}
+body.dn-allpage #view-weather .wxtrend,body.dn-allpage #view-weather .outage,body.dn-allpage #view-weather .wxday-detail,body.dn-allpage #view-weather .snowday,body.dn-allpage #view-weather .wx-precip60{background:linear-gradient(180deg,rgba(11,46,26,.66),rgba(7,31,18,.55));border-color:rgba(74,222,128,.45)}
+body.dn-allpage #view-weather .wdd-tile,body.dn-allpage #view-weather .wdd-hour,body.dn-allpage #view-weather .wxtrend-stat{background:rgba(11,46,26,.55);border-color:rgba(74,222,128,.35)}
+body.dn-allpage #view-weather .day.today{outline-color:#4ade80}
+body.dn-allpage #view-weather .wx-hero-hourly .hour.sun{background:rgba(180,35,24,.30);border-color:rgba(255,122,112,.65)}
+body.dn-allpage #view-weather .wx-locbar{background:rgba(7,31,18,.62);border-color:rgba(74,222,128,.55)}
+body.dn-allpage #view-weather .wx-locpop{background:rgba(7,31,18,.95);border-color:rgba(74,222,128,.45)}
+body.dn-allpage #view-weather .wxloc-btn,body.dn-allpage #view-weather .wxradio-mini-btn,body.dn-allpage #view-weather .wxd-locbtn{background:rgba(7,31,18,.55);border-color:rgba(74,222,128,.55)}
+body.dn-allpage #view-weather .wx-locmanual input{background:rgba(7,31,18,.5);border-color:rgba(74,222,128,.55)}
+body.dn-allpage #view-weather .radar{border-color:rgba(74,222,128,.45)}
+body.dn-allpage #view-weather .radar-tint{position:absolute;inset:0;z-index:1;border-radius:18px;pointer-events:none;background:linear-gradient(180deg,rgba(11,46,26,.18),rgba(7,31,18,.28))}
+body.dn-allpage #view-weather .wx-herolabel,body.dn-allpage #view-weather .wxsec{color:#eafff0}
+body.dn-allpage #view-news{--ink:#eafff0;--soft:#c8e6d4;--link:#4ade80;--panel:rgba(11,46,26,.62);--border:rgba(74,222,128,.45);--shadow:0 16px 38px rgba(2,10,5,.5)}
+body.dn-allpage #view-news .nfeed-m{color:#c8e6d4}
+body.dn-allpage #view-news .nchip{background:rgba(11,46,26,.55);border-color:rgba(74,222,128,.45)}
+body.dn-allpage #view-news .ntool{background:rgba(11,46,26,.55);border-color:rgba(74,222,128,.45)}
+body.dn-allpage #view-sports{--ink:#eafff0;--soft:#c8e6d4;--link:#4ade80;--panel:rgba(11,46,26,.62);--border:rgba(74,222,128,.45);--shadow:0 16px 38px rgba(2,10,5,.5)}
+body.dn-allpage #view-sports .card{background:linear-gradient(180deg,rgba(11,46,26,.62),rgba(7,31,18,.50));border-color:rgba(74,222,128,.45)}
+body.dn-allpage #view-sports .dateline,body.dn-allpage #view-sports .sport-intro,body.dn-allpage #view-sports .newslist,body.dn-allpage #view-sports .astatus{color:#c8e6d4}
+body.dn-allpage #view-sports .sette-btn-small{color:#c8e6d4!important}
+body.dn-allpage #view-sports .acard{background:linear-gradient(180deg,rgba(11,46,26,.66),rgba(7,31,18,.55));border-color:rgba(74,222,128,.45)}
+body.dn-allpage #view-sports .props-count,body.dn-allpage #view-sports .props-chev,body.dn-allpage #view-sports .props-filters label{color:#c8e6d4}
+body.dn-allpage #view-sports .props-filters select{background:rgba(7,31,18,.8);border-color:rgba(74,222,128,.45)}
+body.dn-allpage #view-sports .daytabs button{color:#c8e6d4}
+body.dn-allpage #view-faith{background:radial-gradient(ellipse 95% 22% at 50% -2%,rgba(255,198,92,.45),transparent 62%),linear-gradient(180deg,#40220f 0%,#5f2f16 26%,#38202a 58%,#1e130e 100%);border-radius:26px;color:#fff7e8}
+body.dn-allpage #view-christmas{background:linear-gradient(165deg,#7a1710 0%,#b42318 28%,#14532d 68%,#0b3d20 100%);border-radius:26px}
+
 .hero{text-align:center;padding:42px 8px 6px}.hero h1{font-size:clamp(28px,5vw,36px);font-weight:400;margin:0 0 10px}
 #view-home .hero h1{font-family:"Archivo Black","Arial Black",Roboto,Arial,sans-serif;font-size:clamp(44px,10vw,68px);font-weight:400;line-height:.95;letter-spacing:-.03em;text-transform:uppercase;margin:0 0 8px;text-shadow:0 2px 0 rgba(255,255,255,.65),0 6px 18px rgba(20,50,35,.20)}
 #view-home .hero h1 .ht-red{background:repeating-linear-gradient(-45deg,#d92f24 0 10px,#ffffff 10px 26px);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 2px 4px rgba(0,0,0,.45))}
@@ -827,6 +882,10 @@ img.nfeed-thumb[src=""],img.nfeed-thumb:not([src]){display:none}
 <div id="wxBg" aria-hidden="true" data-mode="cloudy"><div class="wxbg-sun"></div><div class="wxbg-clouds"></div><canvas id="wxBgCanvas"></canvas></div>
 <nav class="bottomnav" aria-label="Derek News sections"><div class="nav-garland" aria-hidden="true"><svg viewBox="0 0 600 34" role="presentation" focusable="false"><defs><g id="ptn"><path d="M0 0 L-10 11 M0 0 L-3 14 M0 0 L4 14 M0 0 L11 10" stroke="#1e6b3d" stroke-width="3" stroke-linecap="round" fill="none"/><circle r="6.5" fill="#175233"/><circle cx="-4" cy="-3" r="4.5" fill="#1d6540"/><circle cx="5" cy="-2" r="4" fill="#123f27"/></g><g id="brn"><circle r="3.4" fill="#c1271d"/><circle cx="7.5" cy="2" r="3" fill="#d92f24"/><circle cx="3" cy="6.5" r="2.8" fill="#a91e15"/><circle cx="-1" cy="-1" r="1" fill="#fff" opacity=".55"/></g><g id="ltn"><circle r="7.5" fill="#ffd98a" opacity=".38"/><circle r="3.2" fill="#fff3b0" stroke="#ffb454" stroke-width=".8"/><circle cx="-1" cy="-1" r="1" fill="#fff"/></g><g id="ornn"><path d="M0 0 V7" stroke="#3a3a3a" stroke-width="1.4"/><circle cy="14" r="6.8" fill="#b91f16" stroke="#7f130e"/><circle cx="-2.2" cy="11" r="2" fill="#fff" opacity=".65"/></g><g id="nflake"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none"/><circle cx="12" cy="12" r="2.4" fill="#fff"/></g></defs><path d="M10 6 Q300 30 590 6" fill="none" stroke="#123b24" stroke-width="7" stroke-linecap="round"/><path d="M10 5 Q300 29 590 5" fill="none" stroke="#1c5a35" stroke-width="4" stroke-linecap="round" opacity=".9"/><use href="#ptn" transform="translate(10 7)"/><use href="#ptn" transform="translate(60 10)"/><use href="#ptn" transform="translate(120 14)"/><use href="#ptn" transform="translate(180 17)"/><use href="#ptn" transform="translate(240 17)"/><use href="#ptn" transform="translate(300 18)"/><use href="#ptn" transform="translate(360 17)"/><use href="#ptn" transform="translate(420 17)"/><use href="#ptn" transform="translate(480 14)"/><use href="#ptn" transform="translate(540 10)"/><use href="#ptn" transform="translate(590 7)"/><use href="#ornn" transform="translate(150 14)"/><use href="#ornn" transform="translate(450 14)"/><use href="#brn" transform="translate(90 12)"/><use href="#brn" transform="translate(300 18)"/><use href="#brn" transform="translate(510 12)"/><use href="#ltn" class="tw" transform="translate(210 17)"/><use href="#ltn" class="tw d1" transform="translate(390 17)"/></svg></div><div class="nav-snow" aria-hidden="true"><span class="nav-flake nf1"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#nflake"/></svg></span><span class="nav-flake nf2"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#nflake"/></svg></span><span class="nav-flake nf3"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#nflake"/></svg></span><span class="nav-flake nf4"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#nflake"/></svg></span></div><div class="tabs" role="tablist"><span class="tab-pill" id="tabPill" aria-hidden="true"></span><button class="tab" role="tab" data-go="home" aria-label="Home" title="Home" aria-selected="true"><span class="tab-ic" aria-hidden="true">🏠</span><span class="dn-dot" data-navdot="home" aria-hidden="true"></span></button><button class="tab" role="tab" data-go="weather" aria-label="Weather" title="Weather" aria-selected="false"><span class="tab-ic" aria-hidden="true">🌦️</span><span class="dn-dot" data-navdot="weather" aria-hidden="true"></span></button><button class="tab" role="tab" data-go="news" aria-label="News" title="News" aria-selected="false"><span class="tab-ic" aria-hidden="true">📰</span><span class="dn-dot" data-navdot="news" aria-hidden="true"></span></button><button class="tab" role="tab" data-go="sports" aria-label="Sports" title="Sports" aria-selected="false"><span class="tab-ic" aria-hidden="true">🏟️</span><span class="dn-dot" data-navdot="sports" aria-hidden="true"></span></button><button class="tab" role="tab" data-go="faith" aria-label="Faith" title="Faith" aria-selected="false"><span class="tab-ic" aria-hidden="true">🙏</span><span class="dn-dot" data-navdot="faith" aria-hidden="true"></span></button><button class="tab" role="tab" data-go="christmas" aria-label="Christmas" title="Christmas" aria-selected="false"><span class="tab-ic" aria-hidden="true">🎄</span><span class="dn-dot" data-navdot="christmas" aria-hidden="true"></span></button></div></nav>
 <!-- HOME -->
+<div class="dn-allpage-bar" id="dnAllPageBar" role="region" aria-label="All on One Page mode">
+  <span class="ap-title">📜 All on One Page</span><span class="ap-beta">Beta</span>
+  <button type="button" class="ap-exit" id="dnAllPageExit">Back to Tabs</button>
+</div>
 <main class="wrap view active" id="view-home">
 <style>
 #view-home .wxalerts{margin:28px auto 0;max-width:680px;text-align:left;box-shadow:var(--shadow);border-radius:10px}
@@ -1045,6 +1104,14 @@ img.nfeed-thumb[src=""],img.nfeed-thumb:not([src]){display:none}
     <div class="hw-risk-level" id="homeWarRiskLevel">—</div>
     <p class="hw-risk-market" id="homeWarRiskMarket">Polymarket: —</p>
     <p class="hw-risk-updated" id="homeWarRiskUpdated"></p>
+  </section>
+  <!-- All on One Page beta (Derek, Dec 10, 2026): stacks every tab
+       into one long scroll; the choice is saved on each visitor's
+       own phone. -->
+  <section class="hwidget dn-ap-card" aria-label="All on One Page beta">
+    <div class="hwidget-head"><h2>📜 All on One Page</h2><span class="dn-ap-beta">Beta</span></div>
+    <p>Try Derek News as one long page — Home, Weather, News, Sports, Faith and Christmas in a single scroll. The bottom bar jumps you to each section.</p>
+    <button type="button" class="dn-ap-btn" id="dnAllPageBtn" aria-pressed="false">Try All on One Page</button>
   </section>
   </div>
 </main>
@@ -3979,6 +4046,10 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
   var tabOrder=['home','weather','news','sports','faith','christmas'];
   var currentTab='home';
   var currentIdx=0;
+  var allPage=false;
+  try{allPage=localStorage.getItem('dn-allpage')==='1';}catch(e){}
+  try{if(/[?&]all=1\b/.test(location.search))allPage=true;else if(/[?&]all=0\b/.test(location.search))allPage=false;}catch(e){}
+  if(allPage)document.body.classList.add('dn-allpage');
   var reduceMotion=false;
   try{reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){}
   // ---- iOS-style pager -------------------------------------------------
@@ -4025,6 +4096,14 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
   }
   function syncChrome(idx){
     currentIdx=idx;currentTab=tabOrder[idx];
+    if(allPage){
+      document.body.classList.add('on-home');
+      document.body.classList.remove('on-christmas','on-weather','on-news','on-sports','on-faith','on-coc');
+      tabEls.forEach(function(t,i){t.setAttribute('aria-selected',i===idx?'true':'false');});
+      setPill(idx);
+      try{history.replaceState(null,'',location.pathname+location.search+'#'+currentTab);}catch(e){}
+      return;
+    }
     document.body.classList.toggle('on-home',currentTab==='home');
     document.body.classList.toggle('on-christmas',currentTab==='christmas');
     document.body.classList.toggle('on-weather',currentTab==='weather');
@@ -4037,6 +4116,17 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
   }
   function finalize(idx){
     document.body.classList.add('dn-ready');
+    if(allPage){
+      settling=false;
+      pagerTrack.classList.remove('pg-settling');
+      pagerViewport.classList.remove('pg-settling');
+      if(pill)pill.classList.remove('pg-settling');
+      pagerTrack.style.transform='';
+      pagerViewport.style.height='';
+      slides.forEach(function(s){s.classList.add('pg-on');s.removeAttribute('aria-hidden');try{s.inert=false;}catch(e){}});
+      syncChrome(idx);
+      return;
+    }
     settling=false;
     pagerTrack.classList.remove('pg-settling');
     pagerViewport.classList.remove('pg-settling');
@@ -4053,6 +4143,7 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
   }
   function settleTo(idx,instant){
     idx=Math.max(0,Math.min(tabOrder.length-1,idx));
+    if(allPage){scrollToSection(idx,instant);return;}
     if(settleTimer){clearTimeout(settleTimer);settleTimer=null;}
     if(instant||reduceMotion){finalize(idx);window.scrollTo(0,0);return;}
     settling=true;
@@ -4070,9 +4161,47 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
   function show(name,instant){
     if(!views[name])name='home';
     var idx=tabOrder.indexOf(name);if(idx<0)idx=0;
-    if(idx===currentIdx&&!settling){if(!instant)window.scrollTo(0,0);return;}
+    if(idx===currentIdx&&!settling){if(allPage){scrollToSection(idx,instant);}else if(!instant)window.scrollTo(0,0);return;}
     settleTo(idx,instant);
   }
+  // ---- All on One Page (Beta, Derek Dec 10, 2026) -------------------
+  // The beta button at the bottom of Home stacks every tab into one
+  // long scroll. The bottom bar becomes jump links and a scrollspy
+  // keeps the pill on the section under the middle of the screen.
+  function scrollToSection(idx,instant){
+    syncChrome(idx);
+    var el=slides[idx];if(!el)return;
+    try{el.scrollIntoView({behavior:(instant||reduceMotion)?'auto':'smooth',block:'start'});}catch(e){window.scrollTo(0,el.offsetTop||0);}
+  }
+  function syncAllPageBtn(){
+    var b=document.getElementById('dnAllPageBtn');
+    if(b){b.textContent=allPage?'Back to Tabs':'Try All on One Page';b.setAttribute('aria-pressed',allPage?'true':'false');}
+  }
+  function setAllPage(on){
+    allPage=!!on;
+    document.body.classList.toggle('dn-allpage',allPage);
+    try{localStorage.setItem('dn-allpage',allPage?'1':'0');}catch(e){}
+    syncAllPageBtn();
+    if(settleTimer){clearTimeout(settleTimer);settleTimer=null;}
+    settling=false;dragging=false;pDrag=null;
+    finalize(currentIdx);
+    if(!allPage)window.scrollTo(0,0);
+  }
+  var apBtn=document.getElementById('dnAllPageBtn');
+  if(apBtn)apBtn.addEventListener('click',function(){setAllPage(!allPage);});
+  var apExit=document.getElementById('dnAllPageExit');
+  if(apExit)apExit.addEventListener('click',function(){setAllPage(false);});
+  var spyRaf=0;
+  window.addEventListener('scroll',function(){
+    if(!allPage||spyRaf)return;
+    spyRaf=requestAnimationFrame(function(){
+      spyRaf=0;
+      if(!allPage)return;
+      var mid=window.innerHeight*0.35,idx=0;
+      for(var i=0;i<slides.length;i++){if(slides[i].getBoundingClientRect().top<=mid)idx=i;}
+      if(idx!==currentIdx)syncChrome(idx);else setPill(idx);
+    });
+  },{passive:true});
   document.querySelectorAll('[data-go]').forEach(function(el){el.addEventListener('click',function(e){e.preventDefault();show(el.getAttribute('data-go'));});});
   // ---- Drag engine (Pointer Events) ------------------------------------
   // touch-action: pan-y (in CSS) gives the direction lock: the browser
@@ -4109,6 +4238,7 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
     return x;
   }
   pagerViewport.addEventListener('pointerdown',function(e){
+    if(allPage)return;
     if(!e.isPrimary)return;
     if(e.pointerType==='mouse'&&e.button!==0)return;
     if(e.target&&e.target.closest&&e.target.closest('.bottomnav'))return;
@@ -4196,7 +4326,7 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
   if(window.ResizeObserver){
     try{
       var pgRO=new ResizeObserver(function(entries){
-        if(dragging||settling)return;
+        if(allPage||dragging||settling)return;
         for(var i=0;i<entries.length;i++){
           if(entries[i].target===slides[currentIdx]){
             pagerViewport.style.height=slideH(currentIdx)+'px';
@@ -4210,6 +4340,7 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
   var initIdx=0;
   if(location.hash){var __hi=tabOrder.indexOf(location.hash.slice(1));if(__hi>=0)initIdx=__hi;}
   finalize(initIdx);
+  if(allPage){syncAllPageBtn();if(initIdx>0)requestAnimationFrame(function(){scrollToSection(initIdx,true);});}
   requestAnimationFrame(function(){finalize(currentIdx);});
   window.addEventListener('load',function(){finalize(currentIdx);});
   var now=new Date();
