@@ -187,6 +187,11 @@ body.dn-allpage #view-weather .garland,body.dn-allpage #view-news .garland,body.
 .your-count button{padding:9px 15px;border-radius:999px;border:1.5px solid #14532d;background:#14532d;color:#fff;font:inherit;font-weight:700;font-size:13.5px;cursor:pointer}
 .your-count button.yc-ghost{background:#fff;color:#0b3d20}
 .your-count .yc-add[hidden]{display:none!important}
+.yc-plus{flex:none;width:34px;height:34px;border-radius:50%;border:1.5px solid rgba(255,255,255,.55);background:rgba(255,255,255,.16);color:#fff;font-size:20px;font-weight:700;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+#homeThanksgivingWidget .yc-plus{border-color:rgba(146,64,14,.5);background:rgba(255,255,255,.45);color:#92400e}
+.tg-banner{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.your-count.yc-collapsed{text-align:center}
+.yc-add{display:inline-block;width:auto;padding:8px 16px;font-size:13px}
 .your-count .yc-add{display:block;width:100%;padding:13px 16px;border-radius:999px;border:1.5px solid rgba(74,222,128,.5);background:rgba(7,31,18,.55);color:#eafff0;font:inherit;font-weight:800;font-size:15px;cursor:pointer;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .your-count.yc-collapsed{background:transparent;border:0;padding:0;box-shadow:none}
 .your-count .yc-big{font-size:clamp(30px,8vw,40px)}
@@ -1092,11 +1097,11 @@ img.nfeed-thumb[src=""],img.nfeed-thumb:not([src]){display:none}
   <script>(function(){var show=false;try{var parts=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',month:'numeric',day:'numeric'}).formatToParts(new Date());var mo=0,da=0;parts.forEach(function(x){if(x.type==='month')mo=+x.value;if(x.type==='day')da=+x.value;});show=(mo===12&&da===9);}catch(e){var n=new Date();show=(n.getMonth()===11&&n.getDate()===9);}if(show||location.search.indexOf('bday=1')>-1){var b=document.getElementById('homeAndrewBday');if(b)b.hidden=false;}})();</script>
   <!-- Christmas widget: first on Home (Nov 27, 2026) — countdown + play button only -->
   <section class="xmas-banner" id="homeChristmasWidget" aria-label="Christmas countdown">
-    <span class="xb-text" id="homeXBig">🎄 <b id="homeXDays">—</b><span id="homeXSuffix"> days until Christmas</span></span><button class="xmas-radio-btn" id="homeXmasRadioBtn" type="button" aria-pressed="false" aria-label="Play Christmas Radio"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" focusable="false"><path d="M7.5 7v10l9-5z"/></svg></button>
+    <span class="xb-text" id="homeXBig">🎄 <b id="homeXDays">—</b><span id="homeXSuffix"> days until Christmas</span></span><button class="yc-plus" id="ycPlusXmas" type="button" aria-label="Add your own countdown">+</button>
   </section>
   <!-- Thanksgiving widget: above the weather widget -->
   <section class="tg-banner" id="homeThanksgivingWidget" aria-label="Thanksgiving countdown">
-    <span class="xb-text" id="homeTGBig">🦃 <b id="homeTGDays">—</b><span id="homeTGSuffix"> days until Thanksgiving</span></span>
+    <span class="xb-text" id="homeTGBig">🦃 <b id="homeTGDays">—</b><span id="homeTGSuffix"> days until Thanksgiving</span></span><button class="yc-plus" id="ycPlusTg" type="button" aria-label="Add your own countdown">+</button>
   </section>
   <!-- Weather widget: SIMPLE Apple-style (Nov 16) — place + icon on top,
        huge temp with condition word + H/L on the right, then ONE row of
@@ -4593,6 +4598,7 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
     // off Home entirely; the full Christmas tab is always there.
     var hxW=document.getElementById('homeChristmasWidget');
     if(hxW){var xRelevant=xIsDay||days<=60;hxW.style.display=xRelevant?'':'none';}
+    if(window.dnYcRender)window.dnYcRender();
   }
   updateXmasCountdown();
   // Christmas tree lights — lit daily 5:00–9:00 PM. While lit the slide
@@ -4734,6 +4740,7 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
     if(tgBig){tgBig.classList.toggle('detailed',!!tgDetailed);tgBig.classList.toggle('tg-day',tgIsDay);}
     var tgW=document.getElementById('homeThanksgivingWidget');
     if(tgW){var tgRelevant=tgIsDay||tgDays<=60;tgW.style.display=tgRelevant?'':'none';}
+    if(window.dnYcRender)window.dnYcRender();
   }
   updateTGCountdown();
   // Countdowns tick live (minutes) while the page is open.
@@ -8765,12 +8772,22 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
     if(v.yearly){var now=new Date();now.setHours(0,0,0,0);d=new Date(now.getFullYear(),+parts[1]-1,+parts[2]);if(d<now)d=new Date(now.getFullYear()+1,+parts[1]-1,+parts[2]);}
     return d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'});
   }
+  function bannerVisible(){
+    var x=document.getElementById('homeChristmasWidget'),t=document.getElementById('homeThanksgivingWidget');
+    function vis(el){return !!el&&el.style.display!=='none';}
+    return vis(x)||vis(t);
+  }
   function render(){
     var show=document.getElementById('ycShow'),form=document.getElementById('ycForm');
     var addBtn=document.getElementById('ycAddBtn'),title=document.getElementById('ycTitle'),sec=document.getElementById('ycSection');
     if(!show||!form)return;
     var v=load();
-    if(!v){show.hidden=true;form.hidden=true;if(addBtn)addBtn.hidden=false;if(title)title.hidden=true;if(sec)sec.classList.add('yc-collapsed');return;}
+    if(!v&&!form.hidden)return; /* form open: the 1s tick must not close it */
+    if(!v){show.hidden=true;form.hidden=true;if(title)title.hidden=true;if(sec)sec.classList.add('yc-collapsed');
+      if(bannerVisible()){if(sec)sec.style.display='none';if(addBtn)addBtn.hidden=true;}
+      else{if(sec)sec.style.display='';if(addBtn)addBtn.hidden=false;}
+      return;}
+    if(sec)sec.style.display='';
     var n=daysUntil(v);if(n===null){show.hidden=true;form.hidden=true;if(addBtn)addBtn.hidden=false;if(title)title.hidden=true;if(sec)sec.classList.add('yc-collapsed');return;}
     if(addBtn)addBtn.hidden=true;if(title)title.hidden=true;if(sec)sec.classList.remove('yc-collapsed');
     var big=document.getElementById('ycBig'),sub=document.getElementById('ycSub');
@@ -8804,6 +8821,18 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
   });
   var rm=document.getElementById('ycRemove');
   if(rm)rm.addEventListener('click',function(){save(null);render();});
+  function openForm(){
+    var sec=document.getElementById('ycSection');if(sec){sec.style.display='';sec.classList.remove('yc-collapsed');}
+    var ab=document.getElementById('ycAddBtn');if(ab)ab.hidden=true;
+    var t=document.getElementById('ycTitle');if(t)t.hidden=false;
+    var sh=document.getElementById('ycShow');if(sh)sh.hidden=true;
+    document.getElementById('ycForm').hidden=false;
+    if(sec)sec.scrollIntoView({behavior:'smooth',block:'center'});
+    var nm=document.getElementById('ycName');if(nm)nm.focus({preventScroll:true});
+  }
+  var px=document.getElementById('ycPlusXmas');if(px)px.addEventListener('click',openForm);
+  var pt=document.getElementById('ycPlusTg');if(pt)pt.addEventListener('click',openForm);
+  window.dnYcRender=render;
   render();
 })();
 
