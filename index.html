@@ -4563,7 +4563,7 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
       send.disabled=true;msg.textContent='Sending…';
       var dayTxt=day;
       try{dayTxt=new Date(day+'T12:00:00').toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});}catch(e){}
-      fetch('https://formsubmit.co/ajax/dereknews@muse.ai',{
+      fetch('https://formsubmit.co/ajax/59cdc0ae1ac5b84b029bd741fb4b550e',{
         method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
         body:JSON.stringify({name:name,day:dayTxt,day_iso:day,phone:phone,note:note||'(none)',_subject:'Haircut request — '+name+' — '+dayTxt,_template:'table'})
       }).then(function(r){return r.json();}).then(function(j){
