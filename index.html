@@ -137,6 +137,7 @@ html,body{overflow-x:hidden}
 body.dn-allpage .dn-allpage-bar{display:block;position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);right:10px;z-index:70}
 body.dn-allpage .bottomnav{display:none!important}
 body.dn-allpage #homeWxWidget,body.dn-allpage #homeNewsWidget,body.dn-allpage #homeSportsWidget,body.dn-allpage .faith-widget,body.dn-allpage #homeAlerts,body.dn-allpage #homeAlertsErr{display:none!important}
+.dn-coc-block{width:100%;max-width:780px;margin:0 auto;padding:0 14px 30px;box-sizing:border-box}
 body.dn-allpage footer{padding-bottom:44px!important}
 /* OneSignal's prompt drops from the top of the screen; in stacked
    mode it would cover the fixed All on One Page bar, so nudge it
@@ -1038,14 +1039,6 @@ img.nfeed-thumb[src=""],img.nfeed-thumb:not([src]){display:none}
     <button type="button" class="wxd-fullbtn" data-go="weather">Full forecast →</button>
   </section>
   <script>(function(){var p=document.getElementById('homeLocBar'),pop=document.getElementById('homeLocPop');if(!p||!pop)return;function close(){pop.hidden=true;p.setAttribute('aria-expanded','false');}p.addEventListener('click',function(e){e.stopPropagation();if(pop.hidden){pop.hidden=false;p.setAttribute('aria-expanded','true');}else{close();}});p.addEventListener('keydown',function(e){e.stopPropagation();});pop.addEventListener('click',function(e){e.stopPropagation();});pop.addEventListener('keydown',function(e){e.stopPropagation();});document.addEventListener('click',function(){if(!pop.hidden)close();});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!pop.hidden)close();});})();</script>
-  <!-- News widget (Derek, Dec 8, 2026): breaking + local + top headlines
-       filtered onto Home; the full Apple-style feed lives on the News tab. -->
-  <section class="hwidget" id="homeNewsWidget" aria-label="News widget">
-    <div class="hwidget-head"><h2>📰 News</h2><button class="hw-go" data-go="news">See News →</button></div>
-    <div id="homeNewsBreaking" hidden></div>
-    <div class="hn-list" id="homeNewsList"><p class="hn-status">Loading headlines…</p></div>
-    <p class="hn-updated" id="homeNewsUpdated"></p>
-  </section>
   <!-- Clan War widget: the CoC tab's live war scoreboard, on Home
        (Derek, Nov 24, 2026) — matches #cocFeaturedWar; the CoC tab
        is deactivated, so this is where the live war lives now. -->
@@ -1082,6 +1075,14 @@ img.nfeed-thumb[src=""],img.nfeed-thumb:not([src]){display:none}
     <div class="hwidget-head"><h2>🏰 Coming Up</h2></div>
     <div class="cw-next" id="homeTHLine">New Town Hall in <b id="homeTHCount">—</b></div>
     <div class="cw-next" id="homeNextWar">Next war: ~Dec 2 (War League) · predicted</div>
+  </section>
+  <!-- News widget (Derek, Dec 8, 2026): breaking + local + top headlines
+       filtered onto Home; the full Apple-style feed lives on the News tab. -->
+  <section class="hwidget" id="homeNewsWidget" aria-label="News widget">
+    <div class="hwidget-head"><h2>📰 News</h2><button class="hw-go" data-go="news">See News →</button></div>
+    <div id="homeNewsBreaking" hidden></div>
+    <div class="hn-list" id="homeNewsList"><p class="hn-status">Loading headlines…</p></div>
+    <p class="hn-updated" id="homeNewsUpdated"></p>
   </section>
   <section class="hwidget" id="homeSportsWidget" aria-label="Sports widget">
     <div class="hwidget-head"><h2>🏟️ Sports — Live &amp; Next</h2><button class="hw-go" data-go="sports">See Sports →</button></div>
@@ -4180,9 +4181,29 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
     var el=slides[idx];if(!el)return;
     try{el.scrollIntoView({behavior:(instant||reduceMotion)?'auto':'smooth',block:'start'});}catch(e){window.scrollTo(0,el.offsetTop||0);}
   }
+  // Clash of Clans sits directly above News in stacked mode
+  // (Derek, Dec 10, 2026); in tab mode the widgets live on Home,
+  // above the News widget.
+  var cocBlock=null;
+  function cocToStack(){
+    if(cocBlock)return;
+    var war=document.getElementById('homeWarWidget'),up=document.getElementById('homeCocUpcoming'),news=document.getElementById('view-news');
+    if(!war||!up||!news)return;
+    cocBlock=document.createElement('div');cocBlock.className='dn-coc-block';
+    cocBlock.innerHTML='<div class="dn-ap-label" aria-hidden="true">— Clash of Clans —</div>';
+    news.parentNode.insertBefore(cocBlock,news);
+    cocBlock.appendChild(war);cocBlock.appendChild(up);
+  }
+  function cocToHome(){
+    if(!cocBlock)return;
+    var war=document.getElementById('homeWarWidget'),up=document.getElementById('homeCocUpcoming'),nw=document.getElementById('homeNewsWidget');
+    if(nw&&war&&up){nw.parentNode.insertBefore(war,nw);nw.parentNode.insertBefore(up,nw);}
+    cocBlock.remove();cocBlock=null;
+  }
   function setAllPage(on){
     allPage=!!on;
     document.body.classList.toggle('dn-allpage',allPage);
+    if(allPage)cocToStack();else cocToHome();
     try{localStorage.setItem('dn-allpage',allPage?'1':'0');}catch(e){}
     if(settleTimer){clearTimeout(settleTimer);settleTimer=null;}
     settling=false;dragging=false;pDrag=null;
@@ -4351,7 +4372,7 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
   var initIdx=0;
   if(location.hash){var __hi=tabOrder.indexOf(location.hash.slice(1));if(__hi>=0)initIdx=__hi;}
   finalize(initIdx);
-  if(allPage&&initIdx>0)requestAnimationFrame(function(){scrollToSection(initIdx,true);});
+  if(allPage){cocToStack();if(initIdx>0)requestAnimationFrame(function(){scrollToSection(initIdx,true);});}
   requestAnimationFrame(function(){finalize(currentIdx);});
   window.addEventListener('load',function(){finalize(currentIdx);});
   var now=new Date();
