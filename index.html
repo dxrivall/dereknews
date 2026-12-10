@@ -151,15 +151,19 @@ body.dn-allpage .pager-viewport{margin-top:50px}
    to scroll the whole page to reach Christmas; the active chip
    follows the scroll. Tab mode never shows it. */
 .dn-jump{display:none}
-body.dn-allpage .dn-jump{display:flex;flex-direction:column;position:fixed;top:50%;right:10px;transform:translateY(-50%);z-index:69;gap:6px;padding:6px;border-radius:999px;background:rgba(7,31,18,.55);border:1px solid rgba(74,222,128,.35);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);max-height:72vh;overflow-y:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;transition:max-height .25s ease}
+body.dn-allpage .dn-jump{display:flex;flex-direction:column;position:fixed;top:50%;right:10px;transform:translateY(-50%);z-index:69;gap:6px;padding:7px;border-radius:999px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.38);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 10px 28px rgba(2,10,5,.35);-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);max-height:72vh;overflow-y:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;transition:opacity .35s ease,transform .35s ease}
 body.dn-allpage .dn-jump button{display:none}
 body.dn-allpage .dn-jump button.is-active{display:flex}
-body.dn-allpage .dn-jump.open button{display:flex}
+body.dn-allpage .dn-jump button.dn-near{display:flex;width:34px;height:34px;opacity:.8}
+body.dn-allpage .dn-jump button.dn-near span{font-size:15px}
+body.dn-allpage .dn-jump.open button{display:flex;width:44px;height:44px;opacity:1}
+body.dn-allpage .dn-jump.open button span{font-size:19px}
+body.dn-allpage .dn-jump.dn-idle{opacity:0;pointer-events:none;transform:translateY(-50%) translateX(14px)}
 body.dn-allpage .dn-allpage-bar{display:none}
 body.dn-allpage .dn-jump::-webkit-scrollbar{display:none}
-.dn-jump button{flex:none;appearance:none;border:1px solid rgba(74,222,128,.45);background:rgba(7,31,18,.72);color:#eafff0;font:inherit;font-weight:700;font-size:0;border-radius:50%;width:44px;height:44px;padding:0;cursor:pointer;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(2,10,5,.35);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);-webkit-tap-highlight-color:transparent}
+.dn-jump button{flex:none;appearance:none;border:1px solid rgba(74,222,128,.45);background:rgba(7,31,18,.72);color:#eafff0;font:inherit;font-weight:700;font-size:0;border-radius:50%;width:44px;height:44px;padding:0;cursor:pointer;align-items:center;justify-content:center;background:rgba(255,255,255,.16)!important;border-color:rgba(255,255,255,.4)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.5);box-shadow:0 6px 18px rgba(2,10,5,.35);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);-webkit-tap-highlight-color:transparent}
 .dn-jump button span{font-size:19px;line-height:1}
-.dn-jump button.is-active{background:#eafff0;color:#0b2e1a;border-color:#eafff0}
+.dn-jump button.is-active{background:rgba(234,255,240,.92)!important;color:#0b2e1a;border-color:#eafff0!important;box-shadow:0 0 0 2px rgba(74,222,128,.75),inset 0 1px 0 #fff}
 .dn-jump button:focus-visible{outline:2px solid #4ade80;outline-offset:2px}
 body.dn-allpage .dn-coc-block{scroll-margin-top:14px}
 @media(max-width:380px){body.dn-allpage .dn-jump{right:8px}.dn-jump button{width:42px;height:42px}}
@@ -4388,11 +4392,14 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
   // above News, not a slide, so it is handled by name.
   var lastJumpKey='home';
   function jumpButtons(){return Array.prototype.slice.call(document.querySelectorAll('#dnJump button[data-jump]'));}
+  var jumpOrder=['home','weather','coc','news','sports','faith','christmas'];
   function setJumpActive(key){
     lastJumpKey=key;
+    var ki=jumpOrder.indexOf(key);
     jumpButtons().forEach(function(b){
-      var on=b.getAttribute('data-jump')===key;
+      var k=b.getAttribute('data-jump'),on=k===key;
       b.classList.toggle('is-active',on);
+      b.classList.toggle('dn-near',ki>=0&&(k===jumpOrder[ki-1]||k===jumpOrder[ki+1]));
       if(on)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');
     });
     var rail=document.getElementById('dnJump'),act=rail?rail.querySelector('button.is-active'):null;
@@ -4418,6 +4425,20 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
   document.addEventListener('click',function(e){
     if(jumpRail&&jumpRail.classList.contains('open')&&!jumpRail.contains(e.target))jumpRail.classList.remove('open');
   });
+  // Bubble auto-hide (Dec 10, 2026): fades out 2s after scrolling
+  // stops so screenshots stay clean; any scroll brings it back.
+  // Never hides while the rail is open.
+  var bubbleIdleTimer=0;
+  function bubbleWake(){
+    if(!jumpRail)return;
+    jumpRail.classList.remove('dn-idle');
+    if(bubbleIdleTimer)clearTimeout(bubbleIdleTimer);
+    bubbleIdleTimer=setTimeout(function(){
+      if(jumpRail&&!jumpRail.classList.contains('open'))jumpRail.classList.add('dn-idle');
+    },2000);
+  }
+  window.addEventListener('scroll',function(){if(allPage)bubbleWake();},{passive:true});
+  if(jumpRail){jumpRail.addEventListener('pointerdown',bubbleWake);bubbleWake();}
   var spyRaf=0;
   window.addEventListener('scroll',function(){
     if(!allPage||spyRaf)return;
