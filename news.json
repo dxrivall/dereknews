@@ -1,12 +1,40 @@
 {
-  "updated_at": "2026-12-10T13:42:24.725145Z",
+  "updated_at": "2026-12-10T13:47:26.379433Z",
   "sections": {
     "topnews": [
+      {
+        "title": "Suspected AI cyberattacks hit multiple state unemployment websites",
+        "source": "CBS News",
+        "link": "https://www.cbsnews.com/news/outages-hit-multiple-state-unemployment-websites/",
+        "published": "2026-12-10T13:45:52Z",
+        "thumb": ""
+      },
+      {
+        "title": "Putin says conquest of east Ukraine 'inevitable' despite slow advance in war",
+        "source": "BBC News",
+        "link": "https://www.bbc.co.uk/news/articles/cxvg2mq375leo?at_medium=RSS&at_campaign=rss",
+        "published": "2026-12-10T13:44:50Z",
+        "thumb": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/d746/live/8a5fd0d0-f48c-11f1-95e4-7551c3b45a6e.jpg"
+      },
+      {
+        "title": "U.S. inflation eased in November, new CPI data shows",
+        "source": "CBS News",
+        "link": "https://www.cbsnews.com/news/cpi-report-inflation-november-2026/",
+        "published": "2026-12-10T13:44:23Z",
+        "thumb": ""
+      },
       {
         "title": "Inflation stays high at 3.7% in November even as gas prices fall",
         "source": "NPR",
         "link": "https://www.npr.org/2026/12/10/nx-s1-6068281/inflation-consumer-prices-economy-federal-reserve",
         "published": "2026-12-10T13:40:28Z",
+        "thumb": ""
+      },
+      {
+        "title": "House votes to fund government through mid-March, sending bill to Senate",
+        "source": "CBS News",
+        "link": "https://www.cbsnews.com/video/house-votes-to-fund-government-through-mid-march-sending-bill-to-senate/",
+        "published": "2026-12-10T13:40:08Z",
         "thumb": ""
       },
       {
@@ -55,7 +83,7 @@
         "title": "Here's how much interest a $50,000 CD account can earn in 2027",
         "source": "CBS News",
         "link": "https://www.cbsnews.com/news/how-much-interest-50000-cd-account-earn-in-2027/",
-        "published": "2026-12-10T13:19:22Z",
+        "published": "2026-12-10T13:19:00Z",
         "thumb": ""
       },
       {
@@ -69,7 +97,7 @@
         "title": "Pet insurance vs. a pet emergency fund: Which makes more sense?",
         "source": "CBS News",
         "link": "https://www.cbsnews.com/news/pet-insurance-vs-pet-emergency-fund/",
-        "published": "2026-12-10T13:18:25Z",
+        "published": "2026-12-10T13:18:00Z",
         "thumb": ""
       },
       {
@@ -78,34 +106,6 @@
         "link": "https://www.theguardian.com/uk-news/2026/dec/10/places-worship-clubs-charities-monitored-police-counter-terror-scheme-prevent-foi",
         "published": "2026-12-10T13:14:05Z",
         "thumb": "https://i.guim.co.uk/img/media/6b6c0c52c4862a95e8fac4a2060d62452579f118/427_882_2327_1861/master/2327.jpg?width=140&quality=85&auto=format&fit=max&s=f6a4bbdfabf58e74536b9d9e6587cc31"
-      },
-      {
-        "title": "Eritrean nationals blocked from visiting UK after row over migrant returns",
-        "source": "BBC News",
-        "link": "https://www.bbc.co.uk/news/articles/cw772ynrdl03o?at_medium=RSS&at_campaign=rss",
-        "published": "2026-12-10T13:12:27Z",
-        "thumb": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/30fe/live/86c32970-f489-11f1-82ed-d7a9ea026b70.png"
-      },
-      {
-        "title": "Putin says conquest of east Ukraine 'inevitable' despite slow advance in war",
-        "source": "BBC News",
-        "link": "https://www.bbc.co.uk/news/articles/cxvg2mq375leo?at_medium=RSS&at_campaign=rss",
-        "published": "2026-12-10T13:04:08Z",
-        "thumb": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/d746/live/8a5fd0d0-f48c-11f1-95e4-7551c3b45a6e.jpg"
-      },
-      {
-        "title": "Several areas of South Sudan face risk of famine in 2027: Hunger monitor",
-        "source": "Al Jazeera",
-        "link": "https://www.aljazeera.com/news/2026/12/10/several-areas-of-south-sudan-face-risk-of-famine-in-2027-hunger-monitor?traffic_source=rss",
-        "published": "2026-12-10T13:01:21Z",
-        "thumb": ""
-      },
-      {
-        "title": "Ainslie to helm final GB America's Cup challenge",
-        "source": "BBC News",
-        "link": "https://www.bbc.co.uk/sport/sailing/articles/cqglr3xp4r5ko?at_medium=RSS&at_campaign=rss",
-        "published": "2026-12-10T13:00:43Z",
-        "thumb": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/7afd/live/9ea24300-f493-11f1-95e4-7551c3b45a6e.jpg"
       }
     ],
     "local": [
@@ -196,6 +196,13 @@
     ],
     "politics": [
       {
+        "title": "House votes to fund government through mid-March, sending bill to Senate",
+        "source": "CBS News",
+        "link": "https://www.cbsnews.com/video/house-votes-to-fund-government-through-mid-march-sending-bill-to-senate/",
+        "published": "2026-12-10T13:40:08Z",
+        "thumb": ""
+      },
+      {
         "title": "Israel’s parliament to vote on new government with Eisenkot poised to replace Netanyahu as PM – live",
         "source": "The Guardian",
         "link": "https://www.theguardian.com/world/live/2026/dec/10/israel-gadi-eisenkot-benjamin-netanyahu-knesset-vote-latest-news-updates",
@@ -271,13 +278,6 @@
         "link": "https://www.aljazeera.com/news/2026/12/10/russia-to-deploy-upgraded-military-assets-in-kaliningrad-putin?traffic_source=rss",
         "published": "2026-12-10T11:49:09Z",
         "thumb": ""
-      },
-      {
-        "title": "Mamdani is facing off with Amazon – and Amazon is playing dirty | Steven Greenhouse",
-        "source": "The Guardian",
-        "link": "https://www.theguardian.com/commentisfree/2026/dec/10/zohran-mamdani-amazon-delivery",
-        "published": "2026-12-10T11:00:26Z",
-        "thumb": "https://i.guim.co.uk/img/media/912f66bbfb079aa9d781eaa781b331fe2e7b4ed4/275_0_2753_2203/master/2753.jpg?width=140&quality=85&auto=format&fit=max&s=cd22e0ab17ae0d876cbe94eef35dbe04"
       }
     ],
     "entertainment": [
