@@ -1,40 +1,40 @@
 {
- "updated_at": "2026-12-10T22:02:04.645905+00:00",
+ "updated_at": "2026-12-10T23:22:24.384574+00:00",
  "source": "PowerOutage (poweroutage.com), fetched server-side",
  "state": {
   "tracked": 8380005,
-  "out": 289,
+  "out": 343,
   "pct": 0.0,
-  "source_updated": "2026-12-10T21:55:14+00:00",
+  "source_updated": "2026-12-10T23:11:36+00:00",
   "name": "New York",
   "utilities": [
    {
     "name": "National Grid",
     "tracked": 1701424,
-    "out": 177,
+    "out": 174,
     "pct": 0.01
    },
    {
     "name": "Con Edison",
     "tracked": 3626606,
-    "out": 85,
+    "out": 144,
     "pct": 0.0
    },
    {
     "name": "PSEG Long Island",
     "tracked": 1159719,
-    "out": 19,
+    "out": 17,
     "pct": 0.0
    },
    {
     "name": "Orange & Rockland Utilities Inc",
     "tracked": 242447,
-    "out": 3,
+    "out": 4,
     "pct": 0.0
    },
    {
-    "name": "Rochester Gas & Electric Corp",
-    "tracked": 392458,
+    "name": "New York State Electric & Gas",
+    "tracked": 919545,
     "out": 2,
     "pct": 0.0
    },
@@ -45,16 +45,10 @@
     "pct": 0.0
    },
    {
-    "name": "New York State Electric & Gas",
-    "tracked": 919545,
+    "name": "Rochester Gas & Electric Corp",
+    "tracked": 392458,
     "out": 1,
     "pct": 0.0
-   },
-   {
-    "name": "Steuben Rural Electric Coop",
-    "tracked": 6703,
-    "out": 1,
-    "pct": 0.01
    },
    {
     "name": "Delaware County Electric Coop",
@@ -75,6 +69,12 @@
     "pct": 0.0
    },
    {
+    "name": "Steuben Rural Electric Coop",
+    "tracked": 6703,
+    "out": 0,
+    "pct": 0.0
+   },
+   {
     "name": "Sussex REC",
     "tracked": 202,
     "out": 0,
@@ -90,15 +90,15 @@
  },
  "county": {
   "tracked": 213220,
-  "out": 2,
-  "source_updated": "2026-12-10T21:55:13+00:00",
+  "out": 1,
+  "source_updated": "2026-12-10T23:11:35+00:00",
   "pct": 0.0,
   "name": "Onondaga County",
   "utilities": [
    {
     "name": "National Grid",
     "tracked": 205065,
-    "out": 2,
+    "out": 1,
     "pct": 0.0
    },
    {
