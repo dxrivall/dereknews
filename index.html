@@ -990,7 +990,6 @@ img.nfeed-thumb[src=""],img.nfeed-thumb:not([src]){display:none}
   <button type="button" data-jump="sports"><span aria-hidden="true">🏈</span> Sports</button>
   <button type="button" data-jump="faith"><span aria-hidden="true">🙏</span> Faith</button>
   <button type="button" data-jump="christmas"><span aria-hidden="true">🎄</span> Christmas</button>
-  <button type="button" data-jump="tabs" aria-label="Back to Tabs"><span aria-hidden="true">✕</span> Tabs</button>
 </nav>
 <div class="dn-allpage-bar" id="dnAllPageBar">
   <button type="button" class="ap-exit" id="dnAllPageExit" aria-label="Back to Tabs">✕ Tabs</button>
@@ -1551,7 +1550,7 @@ body.on-weather #view-weather .wx-herolabel,body.on-weather #view-weather .wxsec
   <div class="wx-locbar-wrap">
   <div class="wx-locrow">
   <button type="button" class="wx-locbar" id="wxLocBar" aria-label="Location — tap to change it" aria-expanded="false" aria-controls="wxLocPop" title="Location"><svg class="dn-loc-ic" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false"><g transform="rotate(45 12 12)"><path d="M12 3l5 18-5-4-5 4 5-18z"/></g></svg><span class="wxloc" id="wxLocLabel">Cicero, NY</span><span class="wx-locbar-chev" aria-hidden="true">▾</span></button>
-  <button type="button" class="wxradio-top-btn" id="wxRadioBtn" aria-pressed="false" aria-label="Play NOAA Weather Radio"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M7.5 7v10l9-5z"/></svg></button>
+  <button type="button" class="wxradio-top-btn" id="wxRadioBtn" aria-pressed="false" aria-label="Play NOAA Weather Radio" hidden style="display:none"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M7.5 7v10l9-5z"/></svg></button>
   </div>
   <p class="wxradio-top-status" id="wxRadioStatus" role="status"></p>
   <audio id="wxRadioAudio" preload="none" src="https://wxradio.org/NY-Syracuse-WXL31"></audio>
@@ -4216,7 +4215,13 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
   var currentTab='home';
   var currentIdx=0;
   var allPage=true;
-  try{allPage=localStorage.getItem('dn-allpage')!=='0';}catch(e){}
+  try{
+    if(localStorage.getItem('dn-tabs-retired')!=='1'){
+      localStorage.setItem('dn-tabs-retired','1');
+      if(localStorage.getItem('dn-allpage')==='0')localStorage.removeItem('dn-allpage');
+    }
+    allPage=localStorage.getItem('dn-allpage')!=='0';
+  }catch(e){}
   try{if(/[?&]all=0\b/.test(location.search))allPage=false;else if(/[?&]all=1\b/.test(location.search))allPage=true;}catch(e){}
   if(allPage)document.body.classList.add('dn-allpage');
   var reduceMotion=false;
@@ -4419,7 +4424,6 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
     if(jumpRail&&!jumpRail.classList.contains('open')){jumpRail.classList.add('open');setJumpActive(lastJumpKey);return;}
     var k=b.getAttribute('data-jump');
     if(jumpRail)jumpRail.classList.remove('open');
-    if(k==='tabs'){setAllPage(false);return;}
     jumpToSection(k);
   });});
   document.addEventListener('click',function(e){
