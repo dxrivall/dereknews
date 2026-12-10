@@ -991,6 +991,7 @@ img.nfeed-thumb[src=""],img.nfeed-thumb:not([src]){display:none}
   <button type="button" data-jump="news"><span aria-hidden="true">📰</span> News</button>
   <button type="button" data-jump="sports"><span aria-hidden="true">🏈</span> Sports</button>
   <button type="button" data-jump="faith"><span aria-hidden="true">🙏</span> Faith</button>
+  <button type="button" data-jump="cuts" aria-label="Haircut requests"><span aria-hidden="true">✂️</span> Cuts</button>
   <button type="button" data-jump="christmas"><span aria-hidden="true">🎄</span> Christmas</button>
 </nav>
 <div class="dn-allpage-bar" id="dnAllPageBar">
@@ -1121,7 +1122,31 @@ img.nfeed-thumb[src=""],img.nfeed-thumb:not([src]){display:none}
        huge temp with condition word + H/L on the right, then ONE row of
        6 hours (hour / icon / temp). Nothing else. Whole card taps
        through to the Weather tab. Same live Open-Meteo data as before. -->
-  <section class="your-count yc-collapsed" id="ycSection" aria-label="Your countdown">
+  <section class="hwidget cuts-card" id="cutsCard" aria-label="Request a haircut">
+  <h2>✂️ Request a haircut</h2>
+  <p class="cuts-sub">Drop your name, the day you want, and your number — Derek will reach out to lock it in.</p>
+  <form id="cutsForm" novalidate>
+    <label class="cuts-lbl" for="cutsName">Your name</label>
+    <input id="cutsName" name="name" type="text" autocomplete="name" placeholder="e.g. Marcus" required>
+    <label class="cuts-lbl" for="cutsDay">Day you want</label>
+    <input id="cutsDay" name="day" type="date" required>
+    <label class="cuts-lbl" for="cutsPhone">Phone number</label>
+    <input id="cutsPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(315) 555-0123" required>
+    <label class="cuts-lbl" for="cutsNote">What are you thinking? <span class="cuts-opt">(optional)</span></label>
+    <input id="cutsNote" name="note" type="text" placeholder="e.g. mid fade, keep the top">
+    <button type="submit" class="cuts-send" id="cutsSend">Send request</button>
+    <p class="cuts-msg" id="cutsMsg" role="status" aria-live="polite"></p>
+  </form>
+  <button type="button" class="cuts-see" id="cutsSeeBtn">See requests</button>
+</section>
+<div class="cuts-sheet-wrap" id="cutsSheetWrap" hidden>
+  <div class="cuts-sheet" role="dialog" aria-label="Haircut requests">
+    <div class="cuts-sheet-head"><span>✂️ Haircut requests</span><button type="button" id="cutsSheetClose" aria-label="Close">✕</button></div>
+    <div class="cuts-list" id="cutsList"><p class="cuts-empty">Loading…</p></div>
+    <p class="cuts-note">Numbers stay private with Derek — this list shows names and days only.</p>
+  </div>
+</div>
+<section class="your-count yc-collapsed" id="ycSection" aria-label="Your countdown">
     <button type="button" class="yc-add" id="ycAddBtn">⏳ Add a countdown</button>
     <h2 id="ycTitle" hidden>⏳ Your Countdown</h2>
     <div id="ycShow" hidden>
@@ -1351,6 +1376,28 @@ button.wxalerts-head{width:100%;border:0;cursor:pointer;text-align:left;font:inh
 .wx-radar-bar{display:flex;align-items:center;gap:10px;margin-top:8px}
 .wx-radar-play{appearance:none;border:0;background:#eafff0;color:#0b2e1a;font:inherit;font-weight:800;font-size:12.5px;padding:7px 13px;border-radius:99px;cursor:pointer}
 .wx-radar-time{font-size:12px;opacity:.85}
+.cuts-card{background:linear-gradient(155deg,rgba(255,255,255,.14),rgba(255,255,255,.06));-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);border:1px solid rgba(255,255,255,.32);border-radius:20px;padding:16px 18px;margin:14px 0;color:#eafff0;box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+.cuts-card h2{margin:0 0 4px;color:#fff;font-size:20px}
+.cuts-sub{margin:0 0 10px;font-size:13.5px;opacity:.9;line-height:1.45}
+.cuts-lbl{display:block;font-size:12.5px;font-weight:700;margin:10px 0 4px}
+.cuts-opt{font-weight:400;opacity:.75}
+.cuts-card input{width:100%;box-sizing:border-box;padding:11px 12px;border-radius:12px;border:1.5px solid rgba(255,255,255,.4);background:rgba(6,18,26,.55);color:#fff;font:inherit;font-size:16px}
+.cuts-card input::placeholder{color:rgba(255,255,255,.5)}
+.cuts-send{width:100%;margin-top:14px;padding:13px;border:0;border-radius:99px;background:#eafff0;color:#0b2e1a;font:inherit;font-weight:800;font-size:15px;cursor:pointer}
+.cuts-send:disabled{opacity:.55}
+.cuts-msg{margin:9px 0 0;font-size:13px;font-weight:600;min-height:16px}
+.cuts-see{margin-top:10px;padding:8px 14px;border-radius:99px;border:1.5px solid rgba(255,255,255,.45);background:transparent;color:#eafff0;font:inherit;font-weight:700;font-size:13px;cursor:pointer}
+.cuts-sheet-wrap{position:fixed;inset:0;z-index:90;background:rgba(3,12,7,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:flex;align-items:flex-end;justify-content:center}
+.cuts-sheet-wrap[hidden]{display:none}
+.cuts-sheet{width:min(560px,100%);max-height:78vh;overflow-y:auto;background:linear-gradient(180deg,#0d3520,#0a2c1a);border:1px solid rgba(255,255,255,.3);border-bottom:0;border-radius:22px 22px 0 0;padding:16px 18px calc(18px + env(safe-area-inset-bottom,0px));color:#eafff0;box-shadow:0 -12px 40px rgba(0,0,0,.4)}
+.cuts-sheet-head{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:17px}
+.cuts-sheet-head button{appearance:none;border:0;background:rgba(255,255,255,.14);color:#fff;width:34px;height:34px;border-radius:50%;font-size:15px;cursor:pointer}
+.cuts-list{margin-top:10px;display:flex;flex-direction:column;gap:8px}
+.cuts-item{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:11px 13px}
+.cuts-item .ci-name{font-weight:800;font-size:15px}
+.cuts-item .ci-meta{font-size:12.5px;opacity:.85;margin-top:2px}
+.cuts-empty{opacity:.85;font-size:14px}
+.cuts-note{font-size:11.5px;opacity:.7;margin:12px 0 0}
 .wxtrend{background:rgba(0,0,0,.30);border:1px solid rgba(255,255,255,.22);border-radius:18px;padding:18px 16px 14px;color:#fff;text-align:left;max-width:680px;margin:6px auto 0;box-sizing:border-box}
 .wxtrend-summary{font-size:15.5px;line-height:1.55;margin:0}
 .wxtrend-sub{font-size:13.5px;line-height:1.5;opacity:.92;margin:8px 0 0}
@@ -4492,11 +4539,57 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
     if(jumpRail&&!jumpRail.classList.contains('open')){jumpRail.classList.add('open');setJumpActive(lastJumpKey);return;}
     var k=b.getAttribute('data-jump');
     if(jumpRail)jumpRail.classList.remove('open');
+    if(k==='cuts'){if(window.__dnCutsOpen)window.__dnCutsOpen();return;}
     jumpToSection(k);
   });});
   document.addEventListener('click',function(e){
     if(jumpRail&&jumpRail.classList.contains('open')&&!jumpRail.contains(e.target))jumpRail.classList.remove('open');
   });
+  // Haircut requests (Dec 10, 2026): form -> FormSubmit -> Muse's
+  // mailbox (dereknews@muse.ai). Muse notifies Derek and appends
+  // name/day to requests.json; phone numbers never publish.
+  (function(){
+    var form=document.getElementById('cutsForm');if(!form)return;
+    var msg=document.getElementById('cutsMsg'),send=document.getElementById('cutsSend');
+    var dayEl=document.getElementById('cutsDay');
+    try{var t=new Date();dayEl.min=t.toISOString().slice(0,10);}catch(e){}
+    form.addEventListener('submit',function(ev){
+      ev.preventDefault();
+      var name=document.getElementById('cutsName').value.trim();
+      var day=dayEl.value;
+      var phone=document.getElementById('cutsPhone').value.trim();
+      var note=document.getElementById('cutsNote').value.trim();
+      if(!name||!day||phone.replace(/\D/g,'').length<7){msg.textContent='Add your name, a day, and a phone number so Derek can reach you.';return;}
+      send.disabled=true;msg.textContent='Sending…';
+      var dayTxt=day;
+      try{dayTxt=new Date(day+'T12:00:00').toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});}catch(e){}
+      fetch('https://formsubmit.co/ajax/dereknews@muse.ai',{
+        method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+        body:JSON.stringify({name:name,day:dayTxt,day_iso:day,phone:phone,note:note||'(none)',_subject:'Haircut request — '+name+' — '+dayTxt,_template:'table'})
+      }).then(function(r){return r.json();}).then(function(j){
+        if(j&&(j.success==='true'||j.success===true)){
+          msg.textContent='Got it, '+name.split(' ')[0]+' — Derek will text you to lock in '+dayTxt+'. ✂️';
+          form.reset();
+          try{var mine=JSON.parse(localStorage.getItem('dn-my-cuts')||'[]');mine.push({day:dayTxt,at:Date.now()});localStorage.setItem('dn-my-cuts',JSON.stringify(mine));}catch(e){}
+        }else{msg.textContent='Hmm, that did not go through — try once more.';}
+      }).catch(function(){msg.textContent='Hmm, that did not go through — check your connection and try again.';})
+      .then(function(){send.disabled=false;});
+    });
+    var wrap=document.getElementById('cutsSheetWrap'),list=document.getElementById('cutsList');
+    function renderReqs(reqs){
+      if(!reqs||!reqs.length){list.innerHTML='<p class="cuts-empty">No requests yet — be the first. ✂️</p>';return;}
+      list.innerHTML=reqs.slice().reverse().map(function(r){
+        return '<div class="cuts-item"><div class="ci-name">'+r.name+'</div><div class="ci-meta">Wants: '+r.day+' · requested '+r.received+'</div></div>';
+      }).join('');
+    }
+    window.__dnCutsOpen=function(){
+      wrap.hidden=false;
+      fetch('requests.json?v='+Date.now()).then(function(r){return r.json();}).then(function(j){renderReqs(j.requests||[]);}).catch(function(){renderReqs([]);});
+    };
+    var see=document.getElementById('cutsSeeBtn');if(see)see.addEventListener('click',window.__dnCutsOpen);
+    var close=document.getElementById('cutsSheetClose');if(close)close.addEventListener('click',function(){wrap.hidden=true;});
+    wrap.addEventListener('click',function(e){if(e.target===wrap)wrap.hidden=true;});
+  })();
   // Bubble auto-hide (Dec 10, 2026): fades out 2s after scrolling
   // stops so screenshots stay clean; any scroll brings it back.
   // Never hides while the rail is open.
