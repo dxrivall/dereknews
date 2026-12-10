@@ -146,6 +146,18 @@ body.dn-allpage footer{padding-bottom:44px!important}
 body.dn-allpage #onesignal-slidedown-container{margin-top:calc(env(safe-area-inset-top,0px) + 54px)!important}
 body.dn-allpage .pager-viewport{margin-top:50px}
 .dn-allpage-bar .ap-exit{appearance:none;border:1px solid rgba(74,222,128,.55);background:rgba(7,31,18,.82);color:#eafff0;font:inherit;font-weight:700;font-size:12.5px;border-radius:999px;padding:7px 12px;min-height:34px;cursor:pointer;white-space:nowrap;box-shadow:0 6px 18px rgba(2,10,5,.4);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+/* Section jump chips (Dec 10, 2026) — one-page mode only. A small
+   fixed rail at the top jumps straight to a section so nobody has
+   to scroll the whole page to reach Christmas; the active chip
+   follows the scroll. Tab mode never shows it. */
+.dn-jump{display:none}
+body.dn-allpage .dn-jump{display:flex;position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);left:10px;right:104px;z-index:69;gap:6px;overflow-x:auto;padding:2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+body.dn-allpage .dn-jump::-webkit-scrollbar{display:none}
+.dn-jump button{flex:none;appearance:none;border:1px solid rgba(74,222,128,.45);background:rgba(7,31,18,.72);color:#eafff0;font:inherit;font-weight:700;font-size:12.5px;border-radius:999px;padding:7px 11px;min-height:34px;cursor:pointer;white-space:nowrap;box-shadow:0 6px 18px rgba(2,10,5,.35);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);-webkit-tap-highlight-color:transparent}
+.dn-jump button.is-active{background:#eafff0;color:#0b2e1a;border-color:#eafff0}
+.dn-jump button:focus-visible{outline:2px solid #4ade80;outline-offset:2px}
+body.dn-allpage .dn-coc-block{scroll-margin-top:60px}
+@media(max-width:380px){body.dn-allpage .dn-jump{right:98px}.dn-jump button{font-size:12px;padding:6px 9px}}
 body.dn-allpage .pager-viewport{overflow:visible;height:auto!important}
 body.dn-allpage .pager-track{flex-direction:column;transform:none!important}
 body.dn-allpage .pager-track>.view{visibility:visible!important;flex:none;width:100%;padding-bottom:30px;scroll-margin-top:60px}
@@ -901,6 +913,15 @@ img.nfeed-thumb[src=""],img.nfeed-thumb:not([src]){display:none}
 <div id="wxBg" aria-hidden="true" data-mode="cloudy"><div class="wxbg-sun"></div><div class="wxbg-clouds"></div><canvas id="wxBgCanvas"></canvas></div>
 <nav class="bottomnav" aria-label="Derek News sections"><div class="nav-garland" aria-hidden="true"><svg viewBox="0 0 600 34" role="presentation" focusable="false"><defs><g id="ptn"><path d="M0 0 L-10 11 M0 0 L-3 14 M0 0 L4 14 M0 0 L11 10" stroke="#1e6b3d" stroke-width="3" stroke-linecap="round" fill="none"/><circle r="6.5" fill="#175233"/><circle cx="-4" cy="-3" r="4.5" fill="#1d6540"/><circle cx="5" cy="-2" r="4" fill="#123f27"/></g><g id="brn"><circle r="3.4" fill="#c1271d"/><circle cx="7.5" cy="2" r="3" fill="#d92f24"/><circle cx="3" cy="6.5" r="2.8" fill="#a91e15"/><circle cx="-1" cy="-1" r="1" fill="#fff" opacity=".55"/></g><g id="ltn"><circle r="7.5" fill="#ffd98a" opacity=".38"/><circle r="3.2" fill="#fff3b0" stroke="#ffb454" stroke-width=".8"/><circle cx="-1" cy="-1" r="1" fill="#fff"/></g><g id="ornn"><path d="M0 0 V7" stroke="#3a3a3a" stroke-width="1.4"/><circle cy="14" r="6.8" fill="#b91f16" stroke="#7f130e"/><circle cx="-2.2" cy="11" r="2" fill="#fff" opacity=".65"/></g><g id="nflake"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none"/><circle cx="12" cy="12" r="2.4" fill="#fff"/></g></defs><path d="M10 6 Q300 30 590 6" fill="none" stroke="#123b24" stroke-width="7" stroke-linecap="round"/><path d="M10 5 Q300 29 590 5" fill="none" stroke="#1c5a35" stroke-width="4" stroke-linecap="round" opacity=".9"/><use href="#ptn" transform="translate(10 7)"/><use href="#ptn" transform="translate(60 10)"/><use href="#ptn" transform="translate(120 14)"/><use href="#ptn" transform="translate(180 17)"/><use href="#ptn" transform="translate(240 17)"/><use href="#ptn" transform="translate(300 18)"/><use href="#ptn" transform="translate(360 17)"/><use href="#ptn" transform="translate(420 17)"/><use href="#ptn" transform="translate(480 14)"/><use href="#ptn" transform="translate(540 10)"/><use href="#ptn" transform="translate(590 7)"/><use href="#ornn" transform="translate(150 14)"/><use href="#ornn" transform="translate(450 14)"/><use href="#brn" transform="translate(90 12)"/><use href="#brn" transform="translate(300 18)"/><use href="#brn" transform="translate(510 12)"/><use href="#ltn" class="tw" transform="translate(210 17)"/><use href="#ltn" class="tw d1" transform="translate(390 17)"/></svg></div><div class="nav-snow" aria-hidden="true"><span class="nav-flake nf1"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#nflake"/></svg></span><span class="nav-flake nf2"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#nflake"/></svg></span><span class="nav-flake nf3"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#nflake"/></svg></span><span class="nav-flake nf4"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#nflake"/></svg></span></div><div class="tabs" role="tablist"><span class="tab-pill" id="tabPill" aria-hidden="true"></span><button class="tab" role="tab" data-go="home" aria-label="Home" title="Home" aria-selected="true"><span class="tab-ic" aria-hidden="true">🏠</span><span class="dn-dot" data-navdot="home" aria-hidden="true"></span></button><button class="tab" role="tab" data-go="weather" aria-label="Weather" title="Weather" aria-selected="false"><span class="tab-ic" aria-hidden="true">🌦️</span><span class="dn-dot" data-navdot="weather" aria-hidden="true"></span></button><button class="tab" role="tab" data-go="news" aria-label="News" title="News" aria-selected="false"><span class="tab-ic" aria-hidden="true">📰</span><span class="dn-dot" data-navdot="news" aria-hidden="true"></span></button><button class="tab" role="tab" data-go="sports" aria-label="Sports" title="Sports" aria-selected="false"><span class="tab-ic" aria-hidden="true">🏟️</span><span class="dn-dot" data-navdot="sports" aria-hidden="true"></span></button><button class="tab" role="tab" data-go="faith" aria-label="Faith" title="Faith" aria-selected="false"><span class="tab-ic" aria-hidden="true">🙏</span><span class="dn-dot" data-navdot="faith" aria-hidden="true"></span></button><button class="tab" role="tab" data-go="christmas" aria-label="Christmas" title="Christmas" aria-selected="false"><span class="tab-ic" aria-hidden="true">🎄</span><span class="dn-dot" data-navdot="christmas" aria-hidden="true"></span></button></div></nav>
 <!-- HOME -->
+<nav class="dn-jump" id="dnJump" aria-label="Jump to section">
+  <button type="button" data-jump="home" class="is-active" aria-current="true">Top</button>
+  <button type="button" data-jump="weather">Weather</button>
+  <button type="button" data-jump="coc">CoC</button>
+  <button type="button" data-jump="news">News</button>
+  <button type="button" data-jump="sports">Sports</button>
+  <button type="button" data-jump="faith">Faith</button>
+  <button type="button" data-jump="christmas">Christmas</button>
+</nav>
 <div class="dn-allpage-bar" id="dnAllPageBar">
   <button type="button" class="ap-exit" id="dnAllPageExit" aria-label="Back to Tabs">✕ Tabs</button>
 </div>
@@ -4111,6 +4132,7 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
       document.body.classList.remove('on-christmas','on-weather','on-news','on-sports','on-faith','on-coc');
       tabEls.forEach(function(t,i){t.setAttribute('aria-selected',i===idx?'true':'false');});
       setPill(idx);
+      if(typeof setJumpActive==='function')setJumpActive(tabOrder[idx]);
       try{history.replaceState(null,'',location.pathname+location.search+'#'+currentTab);}catch(e){}
       return;
     }
@@ -4225,6 +4247,32 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
   });
   var apExit=document.getElementById('dnAllPageExit');
   if(apExit)apExit.addEventListener('click',function(){setAllPage(false);});
+  // Section jump chips (Dec 10, 2026): tap a chip to jump straight
+  // to that section in one-page mode; the active chip follows the
+  // scroll (see the scrollspy below). CoC is the stacked block
+  // above News, not a slide, so it is handled by name.
+  var lastJumpKey='home';
+  function jumpButtons(){return Array.prototype.slice.call(document.querySelectorAll('#dnJump button[data-jump]'));}
+  function setJumpActive(key){
+    lastJumpKey=key;
+    jumpButtons().forEach(function(b){
+      var on=b.getAttribute('data-jump')===key;
+      b.classList.toggle('is-active',on);
+      if(on)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');
+    });
+    var rail=document.getElementById('dnJump'),act=rail?rail.querySelector('button.is-active'):null;
+    if(rail&&act){try{rail.scrollTo({left:Math.max(0,act.offsetLeft-(rail.clientWidth-act.offsetWidth)/2),behavior:reduceMotion?'auto':'smooth'});}catch(e){rail.scrollLeft=Math.max(0,act.offsetLeft-20);}}
+  }
+  function jumpToSection(key){
+    if(!allPage)return;
+    setJumpActive(key);
+    if(key==='home'){try{window.scrollTo({top:0,behavior:reduceMotion?'auto':'smooth'});}catch(e){window.scrollTo(0,0);}syncChrome(0);setJumpActive('home');return;}
+    var el=(key==='coc')?(cocBlock||document.getElementById('homeWarWidget')):document.getElementById('view-'+key);
+    if(!el)return;
+    try{el.scrollIntoView({behavior:reduceMotion?'auto':'smooth',block:'start'});}catch(e){window.scrollTo(0,el.offsetTop||0);}
+    if(key!=='coc'){var ji=tabOrder.indexOf(key);if(ji>=0)syncChrome(ji);setJumpActive(key);}
+  }
+  jumpButtons().forEach(function(b){b.addEventListener('click',function(){jumpToSection(b.getAttribute('data-jump'));});});
   var spyRaf=0;
   window.addEventListener('scroll',function(){
     if(!allPage||spyRaf)return;
@@ -4234,6 +4282,9 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
       var mid=window.innerHeight*0.35,idx=0;
       for(var i=0;i<slides.length;i++){if(slides[i].getBoundingClientRect().top<=mid)idx=i;}
       if(idx!==currentIdx)syncChrome(idx);else setPill(idx);
+      var jk=tabOrder[idx];
+      if(cocBlock){var nb=document.getElementById('view-news');if(cocBlock.getBoundingClientRect().top<=mid&&nb&&nb.getBoundingClientRect().top>mid)jk='coc';}
+      if(jk!==lastJumpKey)setJumpActive(jk);
     });
   },{passive:true});
   document.querySelectorAll('[data-go]').forEach(function(el){el.addEventListener('click',function(e){e.preventDefault();show(el.getAttribute('data-go'));});});
