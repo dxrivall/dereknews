@@ -4056,9 +4056,9 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
   var tabOrder=['home','weather','news','sports','faith','christmas'];
   var currentTab='home';
   var currentIdx=0;
-  var allPage=false;
-  try{allPage=localStorage.getItem('dn-allpage')==='1';}catch(e){}
-  try{if(/[?&]all=1\b/.test(location.search))allPage=true;else if(/[?&]all=0\b/.test(location.search))allPage=false;}catch(e){}
+  var allPage=true;
+  try{allPage=localStorage.getItem('dn-allpage')!=='0';}catch(e){}
+  try{if(/[?&]all=0\b/.test(location.search))allPage=false;else if(/[?&]all=1\b/.test(location.search))allPage=true;}catch(e){}
   if(allPage)document.body.classList.add('dn-allpage');
   var reduceMotion=false;
   try{reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){}
