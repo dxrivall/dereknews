@@ -1122,31 +1122,7 @@ img.nfeed-thumb[src=""],img.nfeed-thumb:not([src]){display:none}
        huge temp with condition word + H/L on the right, then ONE row of
        6 hours (hour / icon / temp). Nothing else. Whole card taps
        through to the Weather tab. Same live Open-Meteo data as before. -->
-  <section class="hwidget cuts-card" id="cutsCard" aria-label="Request a haircut">
-  <h2>✂️ Request a haircut</h2>
-  <p class="cuts-sub">Drop your name, the day you want, and your number — Derek will reach out to lock it in.</p>
-  <form id="cutsForm" novalidate>
-    <label class="cuts-lbl" for="cutsName">Your name</label>
-    <input id="cutsName" name="name" type="text" autocomplete="name" placeholder="e.g. Marcus" required>
-    <label class="cuts-lbl" for="cutsDay">Day you want</label>
-    <input id="cutsDay" name="day" type="date" required>
-    <label class="cuts-lbl" for="cutsPhone">Phone number</label>
-    <input id="cutsPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(315) 555-0123" required>
-    <label class="cuts-lbl" for="cutsNote">What are you thinking? <span class="cuts-opt">(optional)</span></label>
-    <input id="cutsNote" name="note" type="text" placeholder="e.g. mid fade, keep the top">
-    <button type="submit" class="cuts-send" id="cutsSend">Send request</button>
-    <p class="cuts-msg" id="cutsMsg" role="status" aria-live="polite"></p>
-  </form>
-  <button type="button" class="cuts-see" id="cutsSeeBtn">See requests</button>
-</section>
-<div class="cuts-sheet-wrap" id="cutsSheetWrap" hidden>
-  <div class="cuts-sheet" role="dialog" aria-label="Haircut requests">
-    <div class="cuts-sheet-head"><span>✂️ Haircut requests</span><button type="button" id="cutsSheetClose" aria-label="Close">✕</button></div>
-    <div class="cuts-list" id="cutsList"><p class="cuts-empty">Loading…</p></div>
-    <p class="cuts-note">Numbers stay private with Derek — this list shows names and days only.</p>
-  </div>
-</div>
-<section class="your-count yc-collapsed" id="ycSection" aria-label="Your countdown">
+  <section class="your-count yc-collapsed" id="ycSection" aria-label="Your countdown">
     <button type="button" class="yc-add" id="ycAddBtn">⏳ Add a countdown</button>
     <h2 id="ycTitle" hidden>⏳ Your Countdown</h2>
     <div id="ycShow" hidden>
@@ -1646,7 +1622,7 @@ body.on-weather #view-weather .wx-herolabel,body.on-weather #view-weather .wxsec
     <p class="wx-outlook-text" id="wxOutlookText">Checking the next few hours&hellip;</p>
     <div class="wx-outlook-toggle" role="tablist" aria-label="Outlook view">
       <button type="button" class="wx-ot-btn on" id="wxOtIntensity" role="tab" aria-selected="true">Intensity</button>
-      <button type="button" class="wx-ot-btn" id="wxOtRadar" role="tab" aria-selected="false" onclick="window.__wxRadarInit&&window.__wxRadarInit()">Radar</button>
+      <button type="button" class="wx-ot-btn" id="wxOtRadar" role="tab" aria-selected="false" >Radar</button>
       <button type="button" class="wx-ot-btn wx-ot-radio" id="wxOtRadio" aria-pressed="false" aria-label="Play NOAA Weather Radio">📻 Radio</button>
     </div>
     <div class="wx-ot-panel" id="wxOtPanelIntensity">
@@ -1654,52 +1630,13 @@ body.on-weather #view-weather .wx-herolabel,body.on-weather #view-weather .wxsec
     </div>
     <div class="wx-ot-panel" id="wxOtPanelRadar" hidden>
     <div class="radar seamless">
-    <div id="wxRadarMap" class="wx-radar-map" role="img" aria-label="Live precipitation radar map"></div>
-    <div class="wx-radar-bar"><button type="button" id="wxRadarPlay" class="wx-radar-play" aria-pressed="false">▶ Play loop</button><span id="wxRadarTime" class="wx-radar-time">Loading radar…</span></div>
-    <iframe id="wxRadar" title="Live weather map" src="about:blank" loading="lazy" hidden allowfullscreen></iframe>
+    <iframe id="wxRadar" title="Live weather map" src="about:blank" loading="lazy" allowfullscreen></iframe>
     <div class="radar-tint" aria-hidden="true"></div>
     <button type="button" class="radar-cover" id="radarCover" aria-label="Radar map — tap once to confirm, then tap again to move the map"></button>
     <span class="radar-confirm" id="radarConfirm" hidden>Tap again to move the map</span>
     </div>
     </div>
   </section>
-  <script>
-  // RainViewer animated radar (Dec 10, 2026): Leaflet + OSM base,
-  // RainViewer frames, lazy-loaded the first time the Radar panel
-  // opens; recentered on the site location at init.
-  window.__wxRadarInit=function(){
-    if(window.__wxRadarDone)return;window.__wxRadarDone=true;
-    var host=document.getElementById('wxRadarMap');if(!host)return;
-    function boot(){
-      var loc=(window.__wxLocRef&&window.__wxLocRef())||{lat:43.17,lon:-76.12};
-      var map=L.map('wxRadarMap',{zoomControl:true,attributionControl:true}).setView([loc.lat,loc.lon],7);
-      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap contributors'}).addTo(map);
-      L.circleMarker([loc.lat,loc.lon],{radius:6,color:'#fff',weight:2,fillColor:'#4ade80',fillOpacity:1}).addTo(map);
-      var frames=[],layers=[],idx=0,timer=null,playing=false;
-      var playBtn=document.getElementById('wxRadarPlay'),timeEl=document.getElementById('wxRadarTime');
-      function show(i){
-        layers.forEach(function(l,j){l.setOpacity(j===i?0.75:0);});
-        if(timeEl&&frames[i])timeEl.textContent=new Date(frames[i].time*1000).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
-      }
-      fetch('https://api.rainviewer.com/public/weather-maps.json').then(function(r){return r.json();}).then(function(j){
-        frames=(j.radar&&j.radar.past)||[];
-        if(j.radar&&j.radar.nowcast)frames=frames.concat(j.radar.nowcast.slice(0,2));
-        frames.forEach(function(f){
-          layers.push(L.tileLayer(j.host+f.path+'/256/{z}/{x}/{y}/2/1_1.png',{opacity:0,attribution:'Radar © RainViewer'}).addTo(map));
-        });
-        idx=Math.max(0,frames.length-3);show(idx);
-        if(timeEl&&frames.length)timeEl.textContent='Radar · '+new Date(frames[idx].time*1000).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
-      }).catch(function(){if(timeEl)timeEl.textContent='Radar unavailable right now';});
-      if(playBtn)playBtn.addEventListener('click',function(){
-        playing=!playing;playBtn.textContent=playing?'⏸ Pause':'▶ Play loop';playBtn.setAttribute('aria-pressed',playing?'true':'false');
-        if(playing){timer=setInterval(function(){idx=(idx+1)%Math.max(1,frames.length);show(idx);},650);}
-        else if(timer)clearInterval(timer);
-      });
-    }
-    var css=document.createElement('link');css.rel='stylesheet';css.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';document.head.appendChild(css);
-    var js=document.createElement('script');js.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';js.onload=boot;document.head.appendChild(js);
-  };
-  </script>
   <script>(function(){var c=document.getElementById('radarCover'),m=document.getElementById('radarConfirm');if(c){var armed=false,t=null;function disarm(){armed=false;if(m)m.hidden=true;c.setAttribute('aria-label','Radar map — tap once to confirm, then tap again to move the map');if(t){clearTimeout(t);t=null;}}c.addEventListener('click',function(){if(!armed){armed=true;if(m)m.hidden=false;c.setAttribute('aria-label','Tap again to move the map');t=setTimeout(disarm,4000);return;}disarm();c.hidden=true;});}var bi=document.getElementById('wxOtIntensity'),br=document.getElementById('wxOtRadar'),pi=document.getElementById('wxOtPanelIntensity'),pr=document.getElementById('wxOtPanelRadar');if(!bi||!br||!pi||!pr)return;function show(radar){bi.classList.toggle('on',!radar);br.classList.toggle('on',radar);bi.setAttribute('aria-selected',radar?'false':'true');br.setAttribute('aria-selected',radar?'true':'false');pi.hidden=radar;pr.hidden=!radar;}bi.addEventListener('click',function(){show(false);});br.addEventListener('click',function(){show(true);});})();</script>
   <section class="wx-band" id="wxBand" hidden aria-label="Lake-effect snow band watch">
     <div class="wx-band-head"><span>❄️ Lake-effect watch</span><span class="wx-band-badge" id="wxBandBadge">—</span></div>
@@ -3714,6 +3651,32 @@ body.on-christmas{color-scheme:light}
     </script>
   </section>
   </main>
+<main class="wrap cuts-bottom">
+<section class="hwidget cuts-card" id="cutsCard" aria-label="Request a haircut">
+  <h2>✂️ Request a haircut</h2>
+  <p class="cuts-sub">Drop your name, the day you want, and your number — Derek will reach out to lock it in.</p>
+  <form id="cutsForm" novalidate>
+    <label class="cuts-lbl" for="cutsName">Your name</label>
+    <input id="cutsName" name="name" type="text" autocomplete="name" placeholder="e.g. Marcus" required>
+    <label class="cuts-lbl" for="cutsDay">Day you want</label>
+    <input id="cutsDay" name="day" type="date" required>
+    <label class="cuts-lbl" for="cutsPhone">Phone number</label>
+    <input id="cutsPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(315) 555-0123" required>
+    <label class="cuts-lbl" for="cutsNote">What are you thinking? <span class="cuts-opt">(optional)</span></label>
+    <input id="cutsNote" name="note" type="text" placeholder="e.g. mid fade, keep the top">
+    <button type="submit" class="cuts-send" id="cutsSend">Send request</button>
+    <p class="cuts-msg" id="cutsMsg" role="status" aria-live="polite"></p>
+  </form>
+  <button type="button" class="cuts-see" id="cutsSeeBtn">See requests</button>
+</section>
+<div class="cuts-sheet-wrap" id="cutsSheetWrap" hidden>
+  <div class="cuts-sheet" role="dialog" aria-label="Haircut requests">
+    <div class="cuts-sheet-head"><span>✂️ Haircut requests</span><button type="button" id="cutsSheetClose" aria-label="Close">✕</button></div>
+    <div class="cuts-list" id="cutsList"><p class="cuts-empty">Loading…</p></div>
+    <p class="cuts-note">Numbers stay private with Derek — this list shows names and days only.</p>
+  </div>
+</div>
+</main>
 <main class="wrap view" id="view-coc" hidden>
 <style>
 body.on-coc{background:linear-gradient(180deg,#0a0f14 0,#0d1620 45%,#0a0f14 100%);color:#eef5f7}
