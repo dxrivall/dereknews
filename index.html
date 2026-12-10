@@ -176,6 +176,16 @@ body.dn-allpage #view-weather .garland,body.dn-allpage #view-news .garland,body.
 .dx-corner .dx-links{display:flex;flex-wrap:wrap;gap:8px}
 .dx-corner .dx-links a{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:999px;border:1px solid rgba(255,77,90,.6);background:rgba(255,77,90,.14);color:#fff;font-weight:700;font-size:13.5px;text-decoration:none}
 .dx-corner .dx-links a:active{background:rgba(255,77,90,.3)}
+.your-count{background:#fff;border:2px solid #14532d;border-radius:18px;padding:16px 18px;margin:14px 0;color:#0f2419}
+.your-count h2{margin:0 0 8px;color:#0b3d20}
+.your-count .yc-big{font-size:40px;font-weight:800;color:#b42318;line-height:1.05}
+.your-count .yc-sub{margin:2px 0 10px;color:#24382d;font-weight:600}
+.your-count .yc-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.your-count input[type="text"],.your-count input[type="date"]{padding:9px 11px;border-radius:10px;border:1.5px solid #14532d;font:inherit;font-size:14px;background:#fff;color:#0f2419}
+.your-count input[type="text"]{flex:1 1 140px;min-width:0}
+.your-count label.yc-year{display:inline-flex;gap:6px;align-items:center;font-size:13.5px;font-weight:600;color:#24382d}
+.your-count button{padding:9px 15px;border-radius:999px;border:1.5px solid #14532d;background:#14532d;color:#fff;font:inherit;font-weight:700;font-size:13.5px;cursor:pointer}
+.your-count button.yc-ghost{background:#fff;color:#0b3d20}
 body.dn-allpage #view-weather .day,body.dn-allpage #view-weather .hour,body.dn-allpage #view-weather .wdet{background:linear-gradient(180deg,rgba(11,46,26,.62),rgba(7,31,18,.50));border-color:rgba(74,222,128,.45)}
 body.dn-allpage #view-weather .wxtrend,body.dn-allpage #view-weather .outage,body.dn-allpage #view-weather .wxday-detail,body.dn-allpage #view-weather .snowday,body.dn-allpage #view-weather .wx-precip60{background:linear-gradient(180deg,rgba(11,46,26,.66),rgba(7,31,18,.55));border-color:rgba(74,222,128,.45)}
 body.dn-allpage #view-weather .wdd-tile,body.dn-allpage #view-weather .wdd-hour,body.dn-allpage #view-weather .wxtrend-stat{background:rgba(11,46,26,.55);border-color:rgba(74,222,128,.35)}
@@ -3381,6 +3391,25 @@ body.on-christmas{color-scheme:light}
     <button class="xmas-dot" type="button" data-i="2" aria-label="School days countdown"></button>
     <button class="xmas-dot" type="button" data-i="3" aria-label="Christmas Eve countdown"></button>
   </div><audio id="xmasRadioAudio" preload="none" src="https://stream.revma.ihrhls.com/zc4596"></audio></div>
+  <section class="your-count" aria-label="Your countdown">
+    <h2>⏳ Your Countdown</h2>
+    <div id="ycShow" hidden>
+      <div class="yc-big" id="ycBig">—</div>
+      <p class="yc-sub" id="ycSub"></p>
+      <div class="yc-row">
+        <button type="button" class="yc-ghost" id="ycEdit">Change</button>
+        <button type="button" class="yc-ghost" id="ycRemove">Remove</button>
+      </div>
+    </div>
+    <form id="ycForm">
+      <div class="yc-row">
+        <input type="text" id="ycName" maxlength="40" placeholder="Birthday, trip, game day…" aria-label="What are you counting down to">
+        <input type="date" id="ycDate" aria-label="Date">
+        <label class="yc-year"><input type="checkbox" id="ycYearly" checked> Every year</label>
+        <button type="submit">Start</button>
+      </div>
+    </form>
+  </section>
   <section class="xmas-panel" aria-label="Christmas">
     <div class="xp-row">
       <div class="xp-ic" aria-hidden="true">🎅</div>
@@ -8590,6 +8619,56 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
 </script>
 
 <script>
+/* Your Countdown — visitor's own date, saved per phone (Dec 10, 2026) */
+(function(){
+  var KEY='dn-yourcount';
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY)||'null');return (v&&v.name&&v.date)?v:null;}catch(e){return null;}}
+  function save(v){try{if(v)localStorage.setItem(KEY,JSON.stringify(v));else localStorage.removeItem(KEY);}catch(e){}}
+  function daysUntil(v){
+    var now=new Date();now.setHours(0,0,0,0);
+    var parts=String(v.date).split('-');if(parts.length!==3)return null;
+    var target=new Date(+parts[0],+parts[1]-1,+parts[2]);if(isNaN(target))return null;
+    if(v.yearly){target=new Date(now.getFullYear(),+parts[1]-1,+parts[2]);if(target<now)target=new Date(now.getFullYear()+1,+parts[1]-1,+parts[2]);}
+    return Math.round((target-now)/86400000);
+  }
+  function fmt(v){
+    var parts=String(v.date).split('-');
+    var d=new Date(+parts[0],+parts[1]-1,+parts[2]);
+    if(v.yearly){var now=new Date();now.setHours(0,0,0,0);d=new Date(now.getFullYear(),+parts[1]-1,+parts[2]);if(d<now)d=new Date(now.getFullYear()+1,+parts[1]-1,+parts[2]);}
+    return d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'});
+  }
+  function render(){
+    var show=document.getElementById('ycShow'),form=document.getElementById('ycForm');
+    if(!show||!form)return;
+    var v=load();
+    if(!v){show.hidden=true;form.hidden=false;return;}
+    var n=daysUntil(v);if(n===null){show.hidden=true;form.hidden=false;return;}
+    var big=document.getElementById('ycBig'),sub=document.getElementById('ycSub');
+    if(n===0){big.textContent='Today! 🎉';sub.textContent=v.name+' is today — '+fmt(v);}
+    else if(n>0){big.textContent=n+(n===1?' day':' days');sub.textContent='until '+v.name+' · '+fmt(v);}
+    else{big.textContent=Math.abs(n)+(Math.abs(n)===1?' day ago':' days ago');sub.textContent=v.name+' was '+fmt(v);}
+    show.hidden=false;form.hidden=true;
+  }
+  var form=document.getElementById('ycForm');
+  if(form)form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var name=(document.getElementById('ycName').value||'').trim();
+    var date=document.getElementById('ycDate').value;
+    if(!name||!date)return;
+    save({name:name,date:date,yearly:document.getElementById('ycYearly').checked});
+    render();
+  });
+  var ed=document.getElementById('ycEdit');
+  if(ed)ed.addEventListener('click',function(){
+    var v=load();
+    if(v){document.getElementById('ycName').value=v.name;document.getElementById('ycDate').value=v.date;document.getElementById('ycYearly').checked=!!v.yearly;}
+    document.getElementById('ycShow').hidden=true;document.getElementById('ycForm').hidden=false;
+  });
+  var rm=document.getElementById('ycRemove');
+  if(rm)rm.addEventListener('click',function(){save(null);render();});
+  render();
+})();
+
 /* White Christmas — ONE combined widget (Derek, Dec 8, 2026):
    Christmas Eve and Christmas Day share a single odds number (the
    two days land around the same chance). Percent + the words
