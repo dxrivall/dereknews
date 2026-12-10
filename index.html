@@ -186,6 +186,9 @@ body.dn-allpage #view-weather .garland,body.dn-allpage #view-news .garland,body.
 .your-count label.yc-year{display:inline-flex;gap:6px;align-items:center;font-size:13.5px;font-weight:600;color:#24382d}
 .your-count button{padding:9px 15px;border-radius:999px;border:1.5px solid #14532d;background:#14532d;color:#fff;font:inherit;font-weight:700;font-size:13.5px;cursor:pointer}
 .your-count button.yc-ghost{background:#fff;color:#0b3d20}
+.your-count .yc-add{display:block;width:100%;padding:13px 16px;border-radius:999px;border:1.5px solid rgba(74,222,128,.5);background:rgba(7,31,18,.55);color:#eafff0;font:inherit;font-weight:800;font-size:15px;cursor:pointer;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.your-count.yc-collapsed{background:transparent;border:0;padding:0;box-shadow:none}
+.your-count .yc-big{font-size:clamp(30px,8vw,40px)}
 .pool-bracket{background:#fff;border:2px solid #14532d;border-radius:18px;padding:16px 18px;margin:14px 0;color:#0f2419}
 .pool-bracket h2{margin:0 0 10px;color:#0b3d20}
 .pool-bracket .pb-champ{margin:0 0 12px;padding:10px 14px;border-radius:12px;background:#14532d;color:#fff;font-weight:800;font-size:17px;text-align:center}
@@ -193,7 +196,9 @@ body.dn-allpage #view-weather .garland,body.dn-allpage #view-news .garland,body.
 .pool-bracket .pb-rname{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#b42318;margin:0 0 6px}
 .pool-bracket .pb-match{display:grid;grid-template-columns:1fr auto 1fr;gap:6px;align-items:stretch;margin:0 0 6px}
 .pool-bracket .pb-vs{align-self:center;font-size:11px;font-weight:800;color:#7a8a80}
-.pool-bracket .pb-p{padding:10px 8px;border-radius:11px;border:1.5px solid #14532d;background:#f4faf5;color:#0f2419;font:inherit;font-size:14.5px;font-weight:700;cursor:pointer;text-align:center;min-height:44px}
+.pool-bracket .pb-p{padding:10px 8px;border-radius:11px;border:1.5px solid #14532d;background:#f4faf5;color:#0f2419;font:inherit;font-size:14.5px;font-weight:700;cursor:pointer;text-align:center;min-height:44px;display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap}
+.pool-bracket .pb-av{width:28px;height:28px;border-radius:50%;object-fit:cover;flex:none;border:1.5px solid rgba(255,255,255,.55)}
+.pool-bracket .pb-av-gen{display:inline-flex;align-items:center;justify-content:center;background:rgba(255,255,255,.22);color:#eafff0}
 .pool-bracket .pb-p .pb-seed{display:inline-block;min-width:18px;margin-right:5px;padding:1px 5px;border-radius:999px;background:#14532d;color:#fff;font-size:11px;font-weight:800}
 .pool-bracket .pb-p.pb-win{background:#14532d;color:#fff}
 .pool-bracket .pb-p.pb-win .pb-seed{background:#b42318}
@@ -1084,8 +1089,9 @@ img.nfeed-thumb[src=""],img.nfeed-thumb:not([src]){display:none}
        huge temp with condition word + H/L on the right, then ONE row of
        6 hours (hour / icon / temp). Nothing else. Whole card taps
        through to the Weather tab. Same live Open-Meteo data as before. -->
-  <section class="your-count" aria-label="Your countdown">
-    <h2>⏳ Your Countdown</h2>
+  <section class="your-count yc-collapsed" id="ycSection" aria-label="Your countdown">
+    <button type="button" class="yc-add" id="ycAddBtn">⏳ Add a countdown</button>
+    <h2 id="ycTitle" hidden>⏳ Your Countdown</h2>
     <div id="ycShow" hidden>
       <div class="yc-big" id="ycBig">—</div>
       <p class="yc-sub" id="ycSub"></p>
@@ -1094,7 +1100,7 @@ img.nfeed-thumb[src=""],img.nfeed-thumb:not([src]){display:none}
         <button type="button" class="yc-ghost" id="ycRemove">Remove</button>
       </div>
     </div>
-    <form id="ycForm">
+    <form id="ycForm" hidden>
       <div class="yc-row">
         <input type="text" id="ycName" maxlength="40" placeholder="Birthday, trip, game day…" aria-label="What are you counting down to">
         <input type="date" id="ycDate" aria-label="Date">
@@ -3381,6 +3387,34 @@ body.on-christmas .tab[aria-selected="true"]{background:#14532d!important;color:
 #view-christmas .card p,#view-christmas .card li,#view-christmas .check,#view-christmas .check li{color:#0f2419!important}
 body.on-christmas{color-scheme:light}
 #view-christmas .hero .dateline{color:#fff!important}
+/* iOS clear theme (Derek, Dec 10, 2026): frosted glass over the
+   red/green Christmas backdrop, replacing flat white cards. */
+#view-christmas .card,.xmas,.xmas-panel,.pool-bracket,.polar-post{
+  background:linear-gradient(160deg,rgba(255,255,255,.17),rgba(255,255,255,.07))!important;
+  -webkit-backdrop-filter:blur(16px) saturate(170%);backdrop-filter:blur(16px) saturate(170%);
+  border:1px solid rgba(255,255,255,.34)!important;border-radius:24px!important;
+  box-shadow:0 12px 32px rgba(0,0,0,.30),inset 0 1px 0 rgba(255,255,255,.38)!important;color:#fff!important}
+#view-christmas .card h2,.xmas .big,.xp-main h2,.xp-half h2,.pool-bracket h2,.polar-post h2{color:#fff!important;text-shadow:0 1px 8px rgba(0,0,0,.25)}
+#view-christmas .card p,#view-christmas .card li,#view-christmas .check,#view-christmas .check li,.xmas .xmas-sub,.xp-main p,.xp-half p,.xp-half .xp-date,.polar-post p{color:rgba(255,255,255,.92)!important}
+.xmas .xmas-count-label{color:rgba(255,255,255,.75)!important}
+.xp-row{border-bottom:1px solid rgba(255,255,255,.22)!important}
+.xp-half:first-child{border-right:1px solid rgba(255,255,255,.22)!important}
+.xp-btn{background:rgba(180,35,24,.55)!important;border:1px solid rgba(255,255,255,.4)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.35)!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.xp-wc{color:#fff!important}
+.xmas .xmas-dot{background:rgba(255,255,255,.35)!important}
+.xmas .xmas-dot.on{background:#fff!important}
+#view-christmas .dateline{background:rgba(255,255,255,.16)!important;border:1px solid rgba(255,255,255,.4)!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.famtree-wrap{border:1px solid rgba(255,255,255,.4)!important;box-shadow:0 12px 32px rgba(0,0,0,.30)!important}
+.pool-bracket .pb-rname{color:#ffb3ab!important}
+.pool-bracket .pb-p{background:rgba(0,0,0,.30)!important;border:1px solid rgba(255,255,255,.28)!important;color:#fff!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.pool-bracket .pb-p .pb-seed{background:rgba(255,255,255,.22)!important}
+.pool-bracket .pb-p.pb-win{background:rgba(74,222,128,.32)!important;border-color:#4ade80!important;color:#fff!important}
+.pool-bracket .pb-p.pb-win .pb-seed{background:#b42318!important}
+.pool-bracket .pb-p.pb-tbd{background:rgba(255,255,255,.08)!important;border-color:rgba(255,255,255,.25)!important;color:rgba(255,255,255,.55)!important}
+.pool-bracket .pb-champ{background:rgba(74,222,128,.30)!important;border:1px solid rgba(74,222,128,.65)}
+.pool-bracket .pb-reset{background:rgba(255,255,255,.14)!important;border:1px solid rgba(255,255,255,.4)!important;color:#fff!important}
+.pool-bracket .pb-vs{color:rgba(255,255,255,.65)}
+
 /* ---- Our Family Tree (Nov 28, 2026): the family Christmas tree photo
    starts dark (unlit); the slider wipes the dark layer away left-to-right
    to reveal the lit colour version, and the button animates the same
@@ -8646,6 +8680,11 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
 (function(){
   var KEY='dn-pool26';
   var SEEDS={Noah:1,Savanah:8,Dad:4,Sam:5,Derek:2,Mom:7,Nikki:3,Andrew:6};
+  var AVATARS={Noah:'avatars/noah.jpg',Derek:'avatars/derek.jpg',Andrew:'avatars/andrew.jpg'};
+  function avHtml(name){
+    if(AVATARS[name])return '<img class="pb-av" src="'+AVATARS[name]+'" alt="" loading="lazy">';
+    return '<span class="pb-av pb-av-gen" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.2-3.6 4.2-5 8-5s6.8 1.4 8 5z"/></svg></span>';
+  }
   var QF=[['Noah','Savanah'],['Dad','Sam'],['Derek','Mom'],['Nikki','Andrew']];
   function load(){try{var v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&v.qf&&v.sf)return v;}catch(e){}return {qf:[null,null,null,null],sf:[null,null],f:null};}
   function save(v){try{localStorage.setItem(KEY,JSON.stringify(v));}catch(e){}}
@@ -8659,7 +8698,7 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
   function pBtn(name,winner,round,idx){
     if(!name)return '<button type="button" class="pb-p pb-tbd" disabled>TBD</button>';
     var cls='pb-p'+(winner===name?' pb-win':(winner?' pb-out':''));
-    return '<button type="button" class="'+cls+'" data-round="'+round+'" data-idx="'+idx+'" data-name="'+name+'"><span class="pb-seed">'+SEEDS[name]+'</span>'+name+'</button>';
+    return '<button type="button" class="'+cls+'" data-round="'+round+'" data-idx="'+idx+'" data-name="'+name+'">'+avHtml(name)+'<span class="pb-seed">'+SEEDS[name]+'</span>'+name+'</button>';
   }
   function match(players,winner,round,idx){
     return '<div class="pb-match">'+pBtn(players[0],winner,round,idx)+'<span class="pb-vs">vs</span>'+pBtn(players[1],winner,round,idx)+'</div>';
@@ -8710,10 +8749,12 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
   }
   function render(){
     var show=document.getElementById('ycShow'),form=document.getElementById('ycForm');
+    var addBtn=document.getElementById('ycAddBtn'),title=document.getElementById('ycTitle'),sec=document.getElementById('ycSection');
     if(!show||!form)return;
     var v=load();
-    if(!v){show.hidden=true;form.hidden=false;return;}
-    var n=daysUntil(v);if(n===null){show.hidden=true;form.hidden=false;return;}
+    if(!v){show.hidden=true;form.hidden=true;if(addBtn)addBtn.hidden=false;if(title)title.hidden=true;if(sec)sec.classList.add('yc-collapsed');return;}
+    var n=daysUntil(v);if(n===null){show.hidden=true;form.hidden=true;if(addBtn)addBtn.hidden=false;if(title)title.hidden=true;if(sec)sec.classList.add('yc-collapsed');return;}
+    if(addBtn)addBtn.hidden=true;if(title)title.hidden=true;if(sec)sec.classList.remove('yc-collapsed');
     var big=document.getElementById('ycBig'),sub=document.getElementById('ycSub');
     if(n===0){big.textContent='Today! 🎉';sub.textContent=v.name+' is today — '+fmt(v);}
     else if(n>0){big.textContent=n+(n===1?' day':' days');sub.textContent='until '+v.name+' · '+fmt(v);}
@@ -8729,11 +8770,19 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
     save({name:name,date:date,yearly:document.getElementById('ycYearly').checked});
     render();
   });
+  var addBtn=document.getElementById('ycAddBtn');
+  if(addBtn)addBtn.addEventListener('click',function(){
+    addBtn.hidden=true;
+    var t=document.getElementById('ycTitle');if(t)t.hidden=false;
+    var sec=document.getElementById('ycSection');if(sec)sec.classList.remove('yc-collapsed');
+    document.getElementById('ycForm').hidden=false;
+  });
   var ed=document.getElementById('ycEdit');
   if(ed)ed.addEventListener('click',function(){
     var v=load();
     if(v){document.getElementById('ycName').value=v.name;document.getElementById('ycDate').value=v.date;document.getElementById('ycYearly').checked=!!v.yearly;}
     document.getElementById('ycShow').hidden=true;document.getElementById('ycForm').hidden=false;
+    var t=document.getElementById('ycTitle');if(t)t.hidden=false;
   });
   var rm=document.getElementById('ycRemove');
   if(rm)rm.addEventListener('click',function(){save(null);render();});
