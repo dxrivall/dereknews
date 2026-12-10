@@ -156,7 +156,7 @@ body.dn-allpage .dn-jump::-webkit-scrollbar{display:none}
 .dn-jump button{flex:none;appearance:none;border:1px solid rgba(74,222,128,.45);background:rgba(7,31,18,.72);color:#eafff0;font:inherit;font-weight:700;font-size:12.5px;border-radius:999px;padding:7px 11px;min-height:34px;cursor:pointer;white-space:nowrap;box-shadow:0 6px 18px rgba(2,10,5,.35);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);-webkit-tap-highlight-color:transparent}
 .dn-jump button.is-active{background:#eafff0;color:#0b2e1a;border-color:#eafff0}
 .dn-jump button:focus-visible{outline:2px solid #4ade80;outline-offset:2px}
-body.dn-allpage .dn-coc-block{scroll-margin-top:60px}
+body.dn-allpage .dn-coc-block{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 58px)}
 @media(max-width:380px){body.dn-allpage .dn-jump{right:98px}.dn-jump button{font-size:12px;padding:6px 9px}}
 body.dn-allpage .pager-viewport{overflow:visible;height:auto!important}
 body.dn-allpage .pager-track{flex-direction:column;transform:none!important}
@@ -181,7 +181,7 @@ body.dn-allpage #view-weather .garland,body.dn-allpage #view-news .garland,body.
 .your-count .yc-big{font-size:40px;font-weight:800;color:#b42318;line-height:1.05}
 .your-count .yc-sub{margin:2px 0 10px;color:#24382d;font-weight:600}
 .your-count .yc-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.your-count input[type="text"],.your-count input[type="date"]{padding:9px 11px;border-radius:10px;border:1.5px solid #14532d;font:inherit;font-size:14px;background:#fff;color:#0f2419}
+.your-count input[type="text"],.your-count input[type="date"]{padding:9px 11px;border-radius:10px;border:1.5px solid #14532d;font:inherit;font-size:16px;background:#fff;color:#0f2419}
 .your-count input[type="text"]{flex:1 1 140px;min-width:0}
 .your-count label.yc-year{display:inline-flex;gap:6px;align-items:center;font-size:13.5px;font-weight:600;color:#24382d}
 .your-count button{padding:9px 15px;border-radius:999px;border:1.5px solid #14532d;background:#14532d;color:#fff;font:inherit;font-weight:700;font-size:13.5px;cursor:pointer}
@@ -1385,7 +1385,7 @@ button.wxalerts-head{width:100%;border:0;cursor:pointer;text-align:left;font:inh
 .wx-locpop .wxloc-status{text-align:left}
 .wx-locmanual{display:flex;gap:6px;margin-top:10px}
 .wx-locpop .wxloc-status{font-size:12.5px;line-height:1.45;margin-top:8px}
-.wx-locmanual input{flex:1;min-width:0;border:1px solid rgba(255,255,255,.6);background:rgba(255,255,255,.14);color:#fff;font:inherit;font-size:13.5px;border-radius:999px;padding:8px 12px;min-height:38px}
+.wx-locmanual input{flex:1;min-width:0;border:1px solid rgba(255,255,255,.6);background:rgba(255,255,255,.14);color:#fff;font:inherit;font-size:16px;border-radius:999px;padding:8px 12px;min-height:38px}
 .wx-locmanual input::placeholder{color:rgba(255,255,255,.75)}
 .wx-locmanual button{flex:none;border:1.5px solid rgba(255,255,255,.85);background:#b42318;color:#fff;font:inherit;font-size:13.5px;font-weight:700;border-radius:999px;padding:8px 14px;cursor:pointer;min-height:38px}
 #homeWxWidget .wx-locmanual{margin-top:8px}
@@ -2580,7 +2580,7 @@ body.on-sports footer{color:#d8b8b2!important}
 .props-body{margin-top:12px}
 .props-filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}
 .props-filters label{font-size:12.5px;font-weight:700;color:#9fb2bd;display:flex;flex-direction:column;gap:4px;flex:1;min-width:120px}
-.props-filters select{font:inherit;font-size:14px;color:#fff;background:#1c2733;border:1px solid rgba(255,255,255,.2);border-radius:8px;padding:8px 6px}
+.props-filters select{font:inherit;font-size:16px;color:#fff;background:#1c2733;border:1px solid rgba(255,255,255,.2);border-radius:8px;padding:8px 6px}
 .acard h2{color:#fff;text-align:center;font-size:20px;margin:0 0 10px}
 .ahead{display:flex;align-items:center;gap:10px;margin-bottom:18px}
 .ahead h2{margin:0;text-align:left;font-size:24px}
