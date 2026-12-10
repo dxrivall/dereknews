@@ -136,7 +136,8 @@ html,body{overflow-x:hidden}
 .dn-ap-btn{display:block;width:100%;max-width:520px;margin:16px auto 2px;appearance:none;border:2px solid #14532d;background:#b42318;color:#fff;font:inherit;font-weight:800;font-size:16.5px;border-radius:999px;padding:15px 18px;min-height:54px;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.22)}
 .dn-ap-btn:active{transform:scale(.985)}
 .dn-allpage-bar{display:none}
-body.dn-allpage .dn-allpage-bar{display:flex;position:sticky;top:calc(env(safe-area-inset-top,0px) + 8px);z-index:70;align-items:center;gap:10px;max-width:760px;margin:8px auto 0;padding:10px 12px;border-radius:999px;background:rgba(7,31,18,.80);border:1px solid rgba(74,222,128,.45);box-shadow:0 10px 28px rgba(2,10,5,.45);color:#eafff0;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+body.dn-allpage .dn-allpage-bar{display:flex;position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);left:50%;transform:translateX(-50%);width:min(744px,calc(100% - 16px));z-index:70;align-items:center;gap:10px;padding:10px 12px;border-radius:999px;background:rgba(7,31,18,.80);border:1px solid rgba(74,222,128,.45);box-shadow:0 10px 28px rgba(2,10,5,.45);color:#eafff0;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+body.dn-allpage .pager-viewport{margin-top:66px}
 .dn-allpage-bar .ap-title{font-weight:700;font-size:14.5px;white-space:nowrap}
 .dn-allpage-bar .ap-beta{font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:#b42318;color:#fff;border-radius:999px;padding:3px 8px}
 .dn-allpage-bar .ap-exit{margin-left:auto;appearance:none;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.12);color:#fff;font:inherit;font-weight:700;font-size:13.5px;border-radius:999px;padding:8px 14px;min-height:38px;cursor:pointer;white-space:nowrap}
@@ -175,7 +176,19 @@ body.dn-allpage #view-sports .acard{background:linear-gradient(180deg,rgba(11,46
 body.dn-allpage #view-sports .props-count,body.dn-allpage #view-sports .props-chev,body.dn-allpage #view-sports .props-filters label{color:#c8e6d4}
 body.dn-allpage #view-sports .props-filters select{background:rgba(7,31,18,.8);border-color:rgba(74,222,128,.45)}
 body.dn-allpage #view-sports .daytabs button{color:#c8e6d4}
-body.dn-allpage #view-faith{background:radial-gradient(ellipse 95% 22% at 50% -2%,rgba(255,198,92,.45),transparent 62%),linear-gradient(180deg,#40220f 0%,#5f2f16 26%,#38202a 58%,#1e130e 100%);border-radius:26px;color:#fff7e8}
+body.dn-allpage #view-faith{background:radial-gradient(ellipse 110% 26% at 50% -4%,rgba(180,35,24,.45),transparent 60%),linear-gradient(180deg,#0b2e1a 0%,#14532d 30%,#0d3b22 62%,#071f12 100%);border-radius:26px;color:#fff;--ink:#eafff0;--soft:#c8e6d4;--link:#4ade80;--panel:rgba(11,46,26,.62);--border:rgba(74,222,128,.45);--shadow:0 16px 38px rgba(2,10,5,.5)}
+body.dn-allpage #view-faith .hero::after{background:linear-gradient(90deg,#4ade80,#14532d 55%,#b42318)}
+body.dn-allpage #view-faith .fe-event{background:rgba(74,222,128,.12)}
+body.dn-allpage #view-sports .league-pill{background:#14532d}
+body.dn-allpage #view-sports .tlogo-fb{background:#14532d}
+body.dn-allpage #view-sports .stable tr.hl td{background:rgba(74,222,128,.14)}
+body.dn-allpage #view-sports .brk-bye2{background:rgba(74,222,128,.08);border-color:rgba(74,222,128,.4)}
+body.dn-allpage #view-sports .brk-champ{background:rgba(74,222,128,.12);border-color:rgba(74,222,128,.65)}
+body.dn-allpage #view-sports .parlay-hit .hit-best{background:#14532d;color:#fff}
+body.dn-allpage #view-sports .parlay-dot.is-active{background:#4ade80}
+body.dn-allpage #view-sports .pl-badge.live{background:rgba(74,222,128,.18);color:#4ade80}
+body.dn-allpage #view-sports:has(>#sportsHome:not([hidden])) .sette-btn{background:rgba(74,222,128,.14);border-color:rgba(74,222,128,.55);color:#4ade80}
+body.dn-allpage #sportsHome .stoday .league-pill{background:rgba(74,222,128,.15);border-color:rgba(74,222,128,.55);color:#4ade80}
 body.dn-allpage #view-christmas{background:linear-gradient(165deg,#7a1710 0%,#b42318 28%,#14532d 68%,#0b3d20 100%);border-radius:26px}
 
 .hero{text-align:center;padding:42px 8px 6px}.hero h1{font-size:clamp(28px,5vw,36px);font-weight:400;margin:0 0 10px}
@@ -5521,7 +5534,7 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
     var home=document.getElementById('sportsHome');
     if(home) home.hidden=!!name;
     document.querySelectorAll('#view-sports .sport-panel').forEach(function(p){p.hidden=p.id!=='sport-'+name;});
-    window.scrollTo(0,0);
+    if(document.body.classList.contains('dn-allpage')){var sv=document.getElementById('view-sports');if(sv){try{sv.scrollIntoView({behavior:'smooth',block:'start'});}catch(e){window.scrollTo(0,sv.offsetTop||0);}}}else window.scrollTo(0,0);
   }
   document.querySelectorAll('#view-sports [data-sport]').forEach(function(b){b.addEventListener('click',function(){openSport(b.getAttribute('data-sport'));});});
   document.querySelectorAll('#view-sports [data-sport-back]').forEach(function(b){b.addEventListener('click',function(){openSport('');});});
