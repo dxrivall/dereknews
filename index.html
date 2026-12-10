@@ -151,17 +151,25 @@ body.dn-allpage .pager-viewport{margin-top:50px}
    to scroll the whole page to reach Christmas; the active chip
    follows the scroll. Tab mode never shows it. */
 .dn-jump{display:none}
-body.dn-allpage .dn-jump{display:flex;position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);left:10px;right:104px;z-index:69;gap:6px;overflow-x:auto;padding:2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+body.dn-allpage .dn-jump{display:flex;flex-direction:column;position:fixed;top:50%;right:10px;transform:translateY(-50%);z-index:69;gap:6px;padding:6px;border-radius:999px;background:rgba(7,31,18,.55);border:1px solid rgba(74,222,128,.35);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);max-height:72vh;overflow-y:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;transition:max-height .25s ease}
+body.dn-allpage .dn-jump button{display:none}
+body.dn-allpage .dn-jump button.is-active{display:flex}
+body.dn-allpage .dn-jump.open button{display:flex}
+body.dn-allpage .dn-allpage-bar{display:none}
 body.dn-allpage .dn-jump::-webkit-scrollbar{display:none}
-.dn-jump button{flex:none;appearance:none;border:1px solid rgba(74,222,128,.45);background:rgba(7,31,18,.72);color:#eafff0;font:inherit;font-weight:700;font-size:12.5px;border-radius:999px;padding:7px 11px;min-height:34px;cursor:pointer;white-space:nowrap;box-shadow:0 6px 18px rgba(2,10,5,.35);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);-webkit-tap-highlight-color:transparent}
+.dn-jump button{flex:none;appearance:none;border:1px solid rgba(74,222,128,.45);background:rgba(7,31,18,.72);color:#eafff0;font:inherit;font-weight:700;font-size:0;border-radius:50%;width:44px;height:44px;padding:0;cursor:pointer;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(2,10,5,.35);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);-webkit-tap-highlight-color:transparent}
+.dn-jump button span{font-size:19px;line-height:1}
 .dn-jump button.is-active{background:#eafff0;color:#0b2e1a;border-color:#eafff0}
 .dn-jump button:focus-visible{outline:2px solid #4ade80;outline-offset:2px}
-body.dn-allpage .dn-coc-block{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 58px)}
-@media(max-width:380px){body.dn-allpage .dn-jump{right:98px}.dn-jump button{font-size:12px;padding:6px 9px}}
+body.dn-allpage .dn-coc-block{scroll-margin-top:14px}
+@media(max-width:380px){body.dn-allpage .dn-jump{right:8px}.dn-jump button{width:42px;height:42px}}
 body.dn-allpage .pager-viewport{overflow:visible;height:auto!important}
 body.dn-allpage .pager-track{flex-direction:column;transform:none!important}
-body.dn-allpage .pager-track>.view{visibility:visible!important;flex:none;width:100%;padding-bottom:30px;scroll-margin-top:60px}
-body.dn-allpage .pager-track>.view+.view{margin-top:26px}
+body.dn-allpage .pager-track>.view{visibility:visible!important;flex:none;width:100%;padding-bottom:14px;scroll-margin-top:14px}
+body.dn-allpage .pager-track>.view+.view{margin-top:8px}
+body.dn-allpage #view-home{padding-top:calc(env(safe-area-inset-top,0px) + 10px)}
+body.dn-allpage #view-weather .wxhero{padding-top:6px}
+body.dn-allpage #view-weather .wxhero-main{margin-top:8px}
 body.dn-allpage #view-home{background:radial-gradient(ellipse 110% 36% at 50% -6%,rgba(180,35,24,.45),transparent 62%),linear-gradient(180deg,#0b2e1a 0%,#0d3520 100%);border-radius:26px 26px 0 0;padding-bottom:16px}
 body.dn-allpage #view-weather{background:linear-gradient(180deg,#0d3520 0%,#14532d 26%,#0d3b22 62%,#0a2c1a 100%);color:#fff;border-radius:0 0 26px 26px;margin-top:0;padding-bottom:16px}
 body.dn-allpage #view-weather .wxdetails-toggle{margin:16px 0 6px}
@@ -214,7 +222,7 @@ body.dn-allpage #view-weather .garland,body.dn-allpage #view-news .garland,body.
 .pool-bracket .pb-reset{padding:8px 14px;border-radius:999px;border:1.5px solid #14532d;background:#fff;color:#0b3d20;font:inherit;font-weight:700;font-size:13px;cursor:pointer}
 body.dn-allpage{background:#0b2e1a}
 html:has(body.dn-allpage){background:#0b2e1a}
-body.dn-allpage::before{content:"";position:fixed;top:0;left:0;right:0;height:calc(env(safe-area-inset-top,0px) + 150px);z-index:68;pointer-events:none;background:linear-gradient(180deg,#07200f 0%,#0b2e1a 62%,rgba(11,46,26,.55) 84%,rgba(11,46,26,0) 100%)}
+body.dn-allpage::before{content:"";position:fixed;top:0;left:0;right:0;height:calc(env(safe-area-inset-top,0px) + 64px);z-index:68;pointer-events:none;background:linear-gradient(180deg,#07200f 0%,#0b2e1a 55%,rgba(11,46,26,.5) 82%,rgba(11,46,26,0) 100%)}
 body.dn-allpage .wxbg-sun{opacity:.3!important;width:90px;height:90px}
 body.dn-allpage #view-weather .day,body.dn-allpage #view-weather .hour,body.dn-allpage #view-weather .wdet{background:linear-gradient(180deg,rgba(11,46,26,.62),rgba(7,31,18,.50));border-color:rgba(74,222,128,.45)}
 body.dn-allpage #view-weather .wxtrend,body.dn-allpage #view-weather .outage,body.dn-allpage #view-weather .wxday-detail,body.dn-allpage #view-weather .snowday,body.dn-allpage #view-weather .wx-precip60{background:linear-gradient(180deg,rgba(11,46,26,.66),rgba(7,31,18,.55));border-color:rgba(74,222,128,.45)}
@@ -978,6 +986,7 @@ img.nfeed-thumb[src=""],img.nfeed-thumb:not([src]){display:none}
   <button type="button" data-jump="sports"><span aria-hidden="true">🏈</span> Sports</button>
   <button type="button" data-jump="faith"><span aria-hidden="true">🙏</span> Faith</button>
   <button type="button" data-jump="christmas"><span aria-hidden="true">🎄</span> Christmas</button>
+  <button type="button" data-jump="tabs" aria-label="Back to Tabs"><span aria-hidden="true">✕</span> Tabs</button>
 </nav>
 <div class="dn-allpage-bar" id="dnAllPageBar">
   <button type="button" class="ap-exit" id="dnAllPageExit" aria-label="Back to Tabs">✕ Tabs</button>
@@ -4387,7 +4396,7 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
       if(on)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');
     });
     var rail=document.getElementById('dnJump'),act=rail?rail.querySelector('button.is-active'):null;
-    if(rail&&act){try{rail.scrollTo({left:Math.max(0,act.offsetLeft-(rail.clientWidth-act.offsetWidth)/2),behavior:reduceMotion?'auto':'smooth'});}catch(e){rail.scrollLeft=Math.max(0,act.offsetLeft-20);}}
+    if(rail&&act&&rail.classList.contains('open')){try{rail.scrollTo({top:Math.max(0,act.offsetTop-(rail.clientHeight-act.offsetHeight)/2),behavior:reduceMotion?'auto':'smooth'});}catch(e){rail.scrollTop=Math.max(0,act.offsetTop-20);}}
   }
   function jumpToSection(key){
     if(!allPage)return;
@@ -4398,7 +4407,17 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
     try{el.scrollIntoView({behavior:reduceMotion?'auto':'smooth',block:'start'});}catch(e){window.scrollTo(0,el.offsetTop||0);}
     if(key!=='coc'){var ji=tabOrder.indexOf(key);if(ji>=0)syncChrome(ji);setJumpActive(key);}
   }
-  jumpButtons().forEach(function(b){b.addEventListener('click',function(){jumpToSection(b.getAttribute('data-jump'));});});
+  var jumpRail=document.getElementById('dnJump');
+  jumpButtons().forEach(function(b){b.addEventListener('click',function(){
+    if(jumpRail&&!jumpRail.classList.contains('open')){jumpRail.classList.add('open');setJumpActive(lastJumpKey);return;}
+    var k=b.getAttribute('data-jump');
+    if(jumpRail)jumpRail.classList.remove('open');
+    if(k==='tabs'){setAllPage(false);return;}
+    jumpToSection(k);
+  });});
+  document.addEventListener('click',function(e){
+    if(jumpRail&&jumpRail.classList.contains('open')&&!jumpRail.contains(e.target))jumpRail.classList.remove('open');
+  });
   var spyRaf=0;
   window.addEventListener('scroll',function(){
     if(!allPage||spyRaf)return;
