@@ -267,7 +267,7 @@ body.dn-allpage #view-sports .parlay-dot.is-active{background:#4ade80}
 body.dn-allpage #view-sports .pl-badge.live{background:rgba(74,222,128,.18);color:#4ade80}
 body.dn-allpage #view-sports:has(>#sportsHome:not([hidden])) .sette-btn{background:rgba(74,222,128,.14);border-color:rgba(74,222,128,.55);color:#4ade80}
 body.dn-allpage #sportsHome .stoday .league-pill{background:rgba(74,222,128,.15);border-color:rgba(74,222,128,.55);color:#4ade80}
-body.dn-allpage #view-christmas{background:linear-gradient(165deg,#7a1710 0%,#b42318 28%,#14532d 68%,#0b3d20 100%);border-radius:26px}
+body.dn-allpage #view-christmas{background:linear-gradient(160deg,#14532d 0%,#0f4a28 46%,#7c241a 80%,#5e1a12 100%);border-radius:26px}
 
 .hero{text-align:center;padding:42px 8px 6px}.hero h1{font-size:clamp(28px,5vw,36px);font-weight:400;margin:0 0 10px}
 #view-home .hero h1{font-family:"Archivo Black","Arial Black",Roboto,Arial,sans-serif;font-size:clamp(44px,10vw,68px);font-weight:400;line-height:.95;letter-spacing:-.03em;text-transform:uppercase;margin:0 0 8px;text-shadow:0 2px 0 rgba(255,255,255,.65),0 6px 18px rgba(20,50,35,.20)}
@@ -1333,6 +1333,24 @@ button.wxalerts-head{width:100%;border:0;cursor:pointer;text-align:left;font:inh
 .wxhero .current .hl{font-size:15px;font-weight:600;margin-top:8px;opacity:.95;text-shadow:0 1px 4px rgba(0,0,0,.6)}
 .wxhero .current .hl:empty{display:none}
 .wx-herolabel{font-size:19px;text-align:left;margin:38px 0 16px;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.6);font-weight:400}
+.wx-band{background:rgba(6,18,26,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.22);border-radius:18px;padding:14px 16px;margin:16px 0 4px;color:#fff}
+.wx-band-head{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:15px}
+.wx-band-badge{font-size:10.5px;font-weight:800;letter-spacing:.06em;padding:4px 10px;border-radius:99px;border:1px solid rgba(255,255,255,.4)}
+.wx-band-badge.low{background:rgba(74,222,128,.2);border-color:rgba(74,222,128,.6)}
+.wx-band-badge.mod{background:rgba(250,204,21,.22);border-color:rgba(250,204,21,.65)}
+.wx-band-badge.hi{background:rgba(248,113,113,.25);border-color:rgba(248,113,113,.7)}
+.wx-band-body{display:flex;gap:12px;align-items:center;margin-top:8px}
+.wx-band-compass{width:54px;height:54px;flex:none}
+.wx-band-text{margin:0;font-size:13.5px;line-height:1.5}
+.wx-band-meter{height:9px;border-radius:99px;background:rgba(255,255,255,.16);margin:10px 0 5px;overflow:hidden}
+.wx-band-meter span{display:block;height:100%;width:6%;background:linear-gradient(90deg,#4ade80,#facc15,#f87171);border-radius:99px;transition:width .4s ease}
+.wx-band-scale{display:flex;justify-content:space-between;font-size:9.5px;opacity:.75}
+.wx-uvbar{position:relative;height:6px;border-radius:99px;background:linear-gradient(90deg,#4ade80,#facc15,#f87171,#c084fc);margin:7px 0 2px}
+.wx-uvbar span{position:absolute;top:-2px;width:3px;height:10px;background:#fff;border-radius:2px;transform:translateX(-50%)}
+.wx-radar-map{width:100%;height:320px;border-radius:14px;overflow:hidden;background:#0e2417;z-index:0}
+.wx-radar-bar{display:flex;align-items:center;gap:10px;margin-top:8px}
+.wx-radar-play{appearance:none;border:0;background:#eafff0;color:#0b2e1a;font:inherit;font-weight:800;font-size:12.5px;padding:7px 13px;border-radius:99px;cursor:pointer}
+.wx-radar-time{font-size:12px;opacity:.85}
 .wxtrend{background:rgba(0,0,0,.30);border:1px solid rgba(255,255,255,.22);border-radius:18px;padding:18px 16px 14px;color:#fff;text-align:left;max-width:680px;margin:6px auto 0;box-sizing:border-box}
 .wxtrend-summary{font-size:15.5px;line-height:1.55;margin:0}
 .wxtrend-sub{font-size:13.5px;line-height:1.5;opacity:.92;margin:8px 0 0}
@@ -1581,7 +1599,7 @@ body.on-weather #view-weather .wx-herolabel,body.on-weather #view-weather .wxsec
     <p class="wx-outlook-text" id="wxOutlookText">Checking the next few hours&hellip;</p>
     <div class="wx-outlook-toggle" role="tablist" aria-label="Outlook view">
       <button type="button" class="wx-ot-btn on" id="wxOtIntensity" role="tab" aria-selected="true">Intensity</button>
-      <button type="button" class="wx-ot-btn" id="wxOtRadar" role="tab" aria-selected="false">Radar</button>
+      <button type="button" class="wx-ot-btn" id="wxOtRadar" role="tab" aria-selected="false" onclick="window.__wxRadarInit&&window.__wxRadarInit()">Radar</button>
       <button type="button" class="wx-ot-btn wx-ot-radio" id="wxOtRadio" aria-pressed="false" aria-label="Play NOAA Weather Radio">📻 Radio</button>
     </div>
     <div class="wx-ot-panel" id="wxOtPanelIntensity">
@@ -1589,14 +1607,62 @@ body.on-weather #view-weather .wx-herolabel,body.on-weather #view-weather .wxsec
     </div>
     <div class="wx-ot-panel" id="wxOtPanelRadar" hidden>
     <div class="radar seamless">
-    <iframe id="wxRadar" title="Live weather map" src="https://embed.windy.com/embed2.html?lat=43.17&amp;lon=-76.12&amp;zoom=7&amp;level=surface&amp;overlay=radar&amp;product=ecmwf" loading="lazy" allowfullscreen></iframe>
+    <div id="wxRadarMap" class="wx-radar-map" role="img" aria-label="Live precipitation radar map"></div>
+    <div class="wx-radar-bar"><button type="button" id="wxRadarPlay" class="wx-radar-play" aria-pressed="false">▶ Play loop</button><span id="wxRadarTime" class="wx-radar-time">Loading radar…</span></div>
+    <iframe id="wxRadar" title="Live weather map" src="about:blank" loading="lazy" hidden allowfullscreen></iframe>
     <div class="radar-tint" aria-hidden="true"></div>
     <button type="button" class="radar-cover" id="radarCover" aria-label="Radar map — tap once to confirm, then tap again to move the map"></button>
     <span class="radar-confirm" id="radarConfirm" hidden>Tap again to move the map</span>
     </div>
     </div>
   </section>
+  <script>
+  // RainViewer animated radar (Dec 10, 2026): Leaflet + OSM base,
+  // RainViewer frames, lazy-loaded the first time the Radar panel
+  // opens; recentered on the site location at init.
+  window.__wxRadarInit=function(){
+    if(window.__wxRadarDone)return;window.__wxRadarDone=true;
+    var host=document.getElementById('wxRadarMap');if(!host)return;
+    function boot(){
+      var loc=(window.__wxLocRef&&window.__wxLocRef())||{lat:43.17,lon:-76.12};
+      var map=L.map('wxRadarMap',{zoomControl:true,attributionControl:true}).setView([loc.lat,loc.lon],7);
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap contributors'}).addTo(map);
+      L.circleMarker([loc.lat,loc.lon],{radius:6,color:'#fff',weight:2,fillColor:'#4ade80',fillOpacity:1}).addTo(map);
+      var frames=[],layers=[],idx=0,timer=null,playing=false;
+      var playBtn=document.getElementById('wxRadarPlay'),timeEl=document.getElementById('wxRadarTime');
+      function show(i){
+        layers.forEach(function(l,j){l.setOpacity(j===i?0.75:0);});
+        if(timeEl&&frames[i])timeEl.textContent=new Date(frames[i].time*1000).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
+      }
+      fetch('https://api.rainviewer.com/public/weather-maps.json').then(function(r){return r.json();}).then(function(j){
+        frames=(j.radar&&j.radar.past)||[];
+        if(j.radar&&j.radar.nowcast)frames=frames.concat(j.radar.nowcast.slice(0,2));
+        frames.forEach(function(f){
+          layers.push(L.tileLayer(j.host+f.path+'/256/{z}/{x}/{y}/2/1_1.png',{opacity:0,attribution:'Radar © RainViewer'}).addTo(map));
+        });
+        idx=Math.max(0,frames.length-3);show(idx);
+        if(timeEl&&frames.length)timeEl.textContent='Radar · '+new Date(frames[idx].time*1000).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
+      }).catch(function(){if(timeEl)timeEl.textContent='Radar unavailable right now';});
+      if(playBtn)playBtn.addEventListener('click',function(){
+        playing=!playing;playBtn.textContent=playing?'⏸ Pause':'▶ Play loop';playBtn.setAttribute('aria-pressed',playing?'true':'false');
+        if(playing){timer=setInterval(function(){idx=(idx+1)%Math.max(1,frames.length);show(idx);},650);}
+        else if(timer)clearInterval(timer);
+      });
+    }
+    var css=document.createElement('link');css.rel='stylesheet';css.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';document.head.appendChild(css);
+    var js=document.createElement('script');js.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';js.onload=boot;document.head.appendChild(js);
+  };
+  </script>
   <script>(function(){var c=document.getElementById('radarCover'),m=document.getElementById('radarConfirm');if(c){var armed=false,t=null;function disarm(){armed=false;if(m)m.hidden=true;c.setAttribute('aria-label','Radar map — tap once to confirm, then tap again to move the map');if(t){clearTimeout(t);t=null;}}c.addEventListener('click',function(){if(!armed){armed=true;if(m)m.hidden=false;c.setAttribute('aria-label','Tap again to move the map');t=setTimeout(disarm,4000);return;}disarm();c.hidden=true;});}var bi=document.getElementById('wxOtIntensity'),br=document.getElementById('wxOtRadar'),pi=document.getElementById('wxOtPanelIntensity'),pr=document.getElementById('wxOtPanelRadar');if(!bi||!br||!pi||!pr)return;function show(radar){bi.classList.toggle('on',!radar);br.classList.toggle('on',radar);bi.setAttribute('aria-selected',radar?'false':'true');br.setAttribute('aria-selected',radar?'true':'false');pi.hidden=radar;pr.hidden=!radar;}bi.addEventListener('click',function(){show(false);});br.addEventListener('click',function(){show(true);});})();</script>
+  <section class="wx-band" id="wxBand" hidden aria-label="Lake-effect snow band watch">
+    <div class="wx-band-head"><span>❄️ Lake-effect watch</span><span class="wx-band-badge" id="wxBandBadge">—</span></div>
+    <div class="wx-band-body">
+      <svg class="wx-band-compass" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="27" fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.3)"/><text x="27" y="13" fill="#fff" font-size="9">N</text><g id="wxBandArrow"><path d="M30 46 L30 18 M30 18 l-5 7 M30 18 l5 7" stroke="#4ade80" stroke-width="3" fill="none" stroke-linecap="round"/></g></svg>
+      <p class="wx-band-text" id="wxBandText"></p>
+    </div>
+    <div class="wx-band-meter"><span id="wxBandFill"></span></div>
+    <div class="wx-band-scale"><span>Low</span><span>Moderate</span><span>High</span></div>
+  </section>
   <h3 class="wx-herolabel">Next 24 hours</h3>
   <div class="wx-hero-hourly" id="wxHeroHourly" aria-label="Hourly forecast for the next 24 hours"><p style="margin:2px;font-size:14px;opacity:.9">Loading hourly…</p></div>
   <div class="wxmore-open">
@@ -3372,7 +3438,7 @@ body.on-faith footer{color:#e8cf9f!important}
 <!-- CHRISTMAS -->
 <main class="wrap view" id="view-christmas">
 <style>
-body.on-christmas{background:linear-gradient(165deg,#7a1710 0%,#b42318 28%,#14532d 68%,#0b3d20 100%)}
+body.on-christmas{background:linear-gradient(160deg,#14532d 0%,#0f4a28 46%,#7c241a 80%,#5e1a12 100%)}
 body.on-christmas::before{background:radial-gradient(circle at 12% 18%,rgba(255,255,255,.9) 0 2px,transparent 3px),radial-gradient(circle at 82% 12%,rgba(255,255,255,.85) 0 2px,transparent 3px),radial-gradient(circle at 22% 55%,rgba(255,255,255,.7) 0 2px,transparent 3px),radial-gradient(circle at 90% 48%,rgba(255,255,255,.7) 0 2px,transparent 3px);background-size:180px 180px,220px 220px,160px 160px,200px 200px}
 #view-christmas .hero h1{color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.35)}
 #view-christmas .dateline{color:#fff;background:#14532d;display:inline-block;padding:6px 14px;border-radius:999px;border:2px solid #fff;font-weight:700}
@@ -5242,7 +5308,8 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
     return '<div class="wdet"><div class="wl">Moon Phase</div><div class="wdet-ic" aria-hidden="true"><span class="moon-glyph">'+wxMoon.icon+'</span></div><div class="wv">'+wxMoon.name+'</div><div class="ws">'+wxMoon.illum+'% lit \u00B7 Moon age about '+wxMoon.age+' days</div></div>';
   }
   var __wxLoc=(window.__dnLoc?window.__dnLoc.get():{lat:43.1713,lon:-76.1250,label:'Cicero, NY',live:false});
-  var url='https://api.open-meteo.com/v1/forecast?latitude='+__wxLoc.lat+'&longitude='+__wxLoc.lon+'&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,pressure_msl,wind_speed_10m,wind_direction_10m,wind_gusts_10m,is_day&hourly=temperature_2m,precipitation_probability,weather_code,is_day,snowfall,relative_humidity_2m,apparent_temperature,precipitation,rain,wind_speed_10m,wind_gusts_10m,wind_direction_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,precipitation_probability_max,wind_speed_10m_max,snowfall_sum,wind_gusts_10m_max,precipitation_sum,rain_sum,apparent_temperature_max,apparent_temperature_min,wind_direction_10m_dominant&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone='+(__wxLoc.live?'auto':'America%2FNew_York')+'&forecast_days=7';
+  window.__wxLocRef=function(){return __wxLoc;};
+  var url='https://api.open-meteo.com/v1/forecast?latitude='+__wxLoc.lat+'&longitude='+__wxLoc.lon+'&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,pressure_msl,wind_speed_10m,wind_direction_10m,wind_gusts_10m,is_day&hourly=temperature_2m,precipitation_probability,weather_code,is_day,snowfall,relative_humidity_2m,apparent_temperature,precipitation,rain,uv_index,wind_speed_10m,wind_gusts_10m,wind_direction_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,uv_index_max,precipitation_probability_max,wind_speed_10m_max,snowfall_sum,wind_gusts_10m_max,precipitation_sum,rain_sum,apparent_temperature_max,apparent_temperature_min,wind_direction_10m_dominant&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone='+(__wxLoc.live?'auto':'America%2FNew_York')+'&forecast_days=7';
   /* Snow Day Calculator visibility — decided fresh on every load from the
      LIVE extended (16-day) Open-Meteo forecast for the visitor's actual
      location. No city list, no manual switch:
@@ -5318,11 +5385,11 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
     var pts=[],i;
     for(i=0;i<cards.length;i++){if(!cards[i].sun&&typeof cards[i].temp==='number')pts.push({x:45+i*100,t:cards[i].temp});}
     if(pts.length<2)return '';
-    var W=2+cards.length*86+(cards.length-1)*14+2,H=52;
+    var W=2+cards.length*86+(cards.length-1)*14+2,H=86;
     var mn=pts[0].t,mx=pts[0].t;
     for(i=1;i<pts.length;i++){if(pts[i].t<mn)mn=pts[i].t;if(pts[i].t>mx)mx=pts[i].t;}
     var rg=(mx-mn)||1;
-    function Y(v){return 8+(mx-v)/rg*(H-16);}
+    function Y(v){return 16+(mx-v)/rg*38;}
     var d='M '+pts[0].x.toFixed(1)+' '+Y(pts[0].t).toFixed(1);
     for(i=0;i<pts.length-1;i++){
       var p0=pts[Math.max(0,i-1)],p1=pts[i],p2=pts[i+1],p3=pts[Math.min(pts.length-1,i+2)];
@@ -5331,7 +5398,19 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
       d+=' C '+c1x.toFixed(1)+' '+c1y.toFixed(1)+', '+c2x.toFixed(1)+' '+c2y.toFixed(1)+', '+p2.x.toFixed(1)+' '+Y(p2.t).toFixed(1);
     }
     var s='<svg class="wx-hour-curve" viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" aria-hidden="true" focusable="false"><path d="'+d+'" fill="none" stroke="rgba(255,255,255,.92)" stroke-width="2" stroke-linecap="round"/>';
-    for(i=0;i<pts.length;i++){s+='<circle cx="'+pts[i].x.toFixed(1)+'" cy="'+Y(pts[i].t).toFixed(1)+'" r="3.2" fill="#fff"/>';}
+    for(i=0;i<pts.length;i++){
+      s+='<circle cx="'+pts[i].x.toFixed(1)+'" cy="'+Y(pts[i].t).toFixed(1)+'" r="3.2" fill="#fff"/>';
+      if(i%3===0||pts[i].t===mx||pts[i].t===mn)s+='<text x="'+pts[i].x.toFixed(1)+'" y="'+(Y(pts[i].t)-8).toFixed(1)+'" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">'+pts[i].t+'°</text>';
+    }
+    for(i=0;i<cards.length;i++){
+      var ppv=cards[i].pp;
+      if(typeof ppv==='number'&&ppv>0){
+        var bh=Math.max(3,ppv/100*22);
+        s+='<rect x="'+(45+i*100-7).toFixed(1)+'" y="'+(82-bh).toFixed(1)+'" width="14" height="'+bh.toFixed(1)+'" rx="3" fill="rgba(96,165,250,.85)"/>';
+        if(ppv>=20)s+='<text x="'+(45+i*100).toFixed(1)+'" y="79" text-anchor="middle" font-size="8.5" fill="#bfdbfe">'+ppv+'%</text>';
+      }
+    }
+    s+='<text x="6" y="79" font-size="8.5" fill="rgba(255,255,255,.65)">💧 chance</text>';
     return s+'</svg>';
   }
   function renderWxTrend(d){
@@ -5384,13 +5463,26 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
     var det='';
     function tile(l,v,s){det+='<div class="wdet"><div class="wl">'+l+'</div><div class="wv">'+v+'</div>'+(s?'<div class="ws">'+s+'</div>':'')+'</div>';}
     function tileIc(l,ic,v,s){det+='<div class="wdet"><div class="wl">'+l+'</div><div class="wdet-ic" aria-hidden="true">'+ic+'</div><div class="wv">'+v+'</div>'+(s?'<div class="ws">'+s+'</div>':'')+'</div>';}
-    tile('Feels Like',Math.round(cur.apparent_temperature)+'°F','Actual '+Math.round(cur.temperature_2m)+'°F');
+    var __fd=Math.round(cur.apparent_temperature)-Math.round(cur.temperature_2m);
+    tile('Feels Like',Math.round(cur.apparent_temperature)+'°F',__fd===0?'Same as actual':(__fd<0?'Feels '+Math.abs(__fd)+'° colder':'Feels '+__fd+'° warmer'));
     tile('Humidity',Math.round(cur.relative_humidity_2m)+'%','');
     det+='<div class="wdet"><div class="wl">Wind</div><div class="wdet-ic" aria-hidden="true">'+wxCompassSvg(cur.wind_direction_10m)+'</div><div class="wv">'+Math.round(cur.wind_speed_10m)+' mph</div><div class="ws">'+compass(cur.wind_direction_10m)+' · '+Math.round(cur.wind_direction_10m)+'°</div></div>';
     tile('Gusts',Math.round(cur.wind_gusts_10m)+' mph','');
     tile('Pressure',(cur.pressure_msl*0.02953).toFixed(2)+' inHg',Math.round(cur.pressure_msl)+' hPa');
     if(d.daily&&d.daily.sunrise&&d.daily.sunrise[0])tileIc('Sunrise',wxSunArcSvg('rise'),fmtClock(d.daily.sunrise[0]),'');
-    if(d.daily&&d.daily.sunset&&d.daily.sunset[0])tileIc('Sunset',wxSunArcSvg('set'),fmtClock(d.daily.sunset[0]),'');
+    if(d.daily&&d.daily.sunset&&d.daily.sunset[0]){
+      var __dl='';
+      if(d.daily.sunrise&&d.daily.sunrise[0]){var __ms=new Date(d.daily.sunset[0])-new Date(d.daily.sunrise[0]);if(__ms>0)__dl='Day '+Math.floor(__ms/3600000)+'h '+Math.round(__ms%3600000/60000)+'m';}
+      tileIc('Sunset',wxSunArcSvg('set'),fmtClock(d.daily.sunset[0]),__dl);
+    }
+    if(d.hourly&&d.hourly.uv_index){
+      var __uvi=0;for(var __k=0;__k<d.hourly.time.length;__k++){if(d.hourly.time[__k]<=cur.time)__uvi=__k;else break;}
+      var __uv=d.hourly.uv_index[__uvi],__uvMax=(d.daily&&d.daily.uv_index_max)?d.daily.uv_index_max[0]:null;
+      if(__uv!=null){
+        var __uvLbl=__uv<3?'Low':(__uv<6?'Moderate':(__uv<8?'High':(__uv<11?'Very high':'Extreme')));
+        det+='<div class="wdet"><div class="wl">UV Index</div><div class="wv">'+(Math.round(__uv*10)/10)+' · '+__uvLbl+'</div><div class="wx-uvbar"><span style="left:'+Math.min(100,__uv/11*100)+'%"></span></div>'+(__uvMax!=null?'<div class="ws">Peak '+(Math.round(__uvMax*10)/10)+' today</div>':'')+'</div>';
+      }
+    }
     det+=wxMoonTileHtml();
     document.getElementById('wxDetails').innerHTML=det;
     // Hourly — next 24 hours starting at the current hour
@@ -5404,7 +5496,7 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
         var pp=d.hourly.precipitation_probability?d.hourly.precipitation_probability[j]:null;
         var strip='<div class="wxd-h"><div class="t">'+lbl+'</div><div class="i">'+wxHomeIcon(d.hourly.weather_code[j],isDayAt(d,j))+'</div><div class="tp">'+Math.round(d.hourly.temperature_2m[j])+'°</div></div>';
         if(j<hi+6)hs+=strip; /* Home widget: 6 hours only (simple Apple-style, Nov 16) */
-        heroCards.push({t:new Date(d.hourly.time[j]).getTime(),temp:Math.round(d.hourly.temperature_2m[j]),sun:false,html:'<div class="hour'+(j===hi?' now':'')+'"><div class="hh">'+lbl+'</div><div class="ic">'+hii[0]+'</div><div class="ht">'+Math.round(d.hourly.temperature_2m[j])+'°F</div><div class="hp">💧 '+(pp==null?'—':Math.round(pp)+'%')+'</div></div>'});
+        heroCards.push({t:new Date(d.hourly.time[j]).getTime(),temp:Math.round(d.hourly.temperature_2m[j]),pp:(pp==null?null:Math.round(pp)),sun:false,html:'<div class="hour'+(j===hi?' now':'')+'"><div class="hh">'+lbl+'</div><div class="ic">'+hii[0]+'</div><div class="ht">'+Math.round(d.hourly.temperature_2m[j])+'°F</div><div class="hp">💧 '+(pp==null?'—':Math.round(pp)+'%')+'</div></div>'});
       }
       var hHour=document.getElementById('homeHourly');if(hHour)hHour.innerHTML=hs;
       var wHour=document.getElementById('wxHeroHourly');
@@ -5427,6 +5519,36 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
     if(typeof hi==='number'&&d.hourly&&d.hourly.precipitation_probability&&d.hourly.time){var __ni=Math.min(hi+1,d.hourly.time.length-1);var __pp=d.hourly.precipitation_probability[__ni];var __nc=d.hourly.weather_code?d.hourly.weather_code[__ni]:0;var __kind=(__nc===71||__nc===73||__nc===75||__nc===77||__nc===85||__nc===86)?'snow':(__nc===95||__nc===96||__nc===99)?'storm':((__nc>=51&&__nc<=67)||(__nc>=80&&__nc<=82))?'rain':'precip';/* Home widget: the next-hour chance rides on the Feels like | H | L line
    (homeWxFeelsLine, set above) instead of floating on its own under
    the condition icon. */if(__pp!=null){var __hf3=document.getElementById('homeWxFeelsLine');if(__hf3&&__hf3.textContent&&__hf3.textContent.indexOf('Next hour')<0)__hf3.textContent+=' \u00b7 Next hour '+__kind+' chance '+Math.round(__pp)+'%';var __nh=document.getElementById('wxNextHour');if(__nh){var __amt=(d.hourly.precipitation&&d.hourly.precipitation[__ni]!=null)?(d.hourly.precipitation[__ni]/25.4):null;__nh.textContent='Next hour '+__kind+' chance '+Math.round(__pp)+'%'+(__amt!=null&&__amt>0?' | '+__amt.toFixed(2)+' in':'');}}}
+    // Lake-effect band watch (Dec 10, 2026): south/east Lake Ontario
+    // & Erie shore zone only. Favorable = wind off the lake
+    // (WSW-WNW, 230-340 deg) at 9+ mph with cold air (<=36F).
+    (function(){
+      var el=document.getElementById('wxBand');if(!el)return;
+      var lat=__wxLoc.lat,lon=__wxLoc.lon;
+      var inZone=(lat>=42.2&&lat<=44.6&&lon>=-80.6&&lon<=-75.2);
+      if(!inZone||!d.hourly||!d.hourly.wind_direction_10m){el.hidden=true;return;}
+      var hi2=0;for(var k2=0;k2<d.hourly.time.length;k2++){if(d.hourly.time[k2]<=cur.time)hi2=k2;else break;}
+      var fav=0,firstFav=-1,maxT=-99;
+      for(var j2=hi2;j2<Math.min(hi2+12,d.hourly.time.length);j2++){
+        var wd=d.hourly.wind_direction_10m[j2],ws=d.hourly.wind_speed_10m[j2],tt=d.hourly.temperature_2m[j2];
+        if(tt>maxT)maxT=tt;
+        if(wd>=230&&wd<=340&&ws>=9&&tt<=36){fav++;if(firstFav<0)firstFav=j2;}
+      }
+      if(maxT>42){el.hidden=true;return;}
+      var score=fav/12;
+      var lvl=score>=0.55?'HIGH':(score>=0.25?'MODERATE':'LOW');
+      var badge=document.getElementById('wxBandBadge'),txt=document.getElementById('wxBandText'),fill=document.getElementById('wxBandFill'),arr=document.getElementById('wxBandArrow');
+      if(badge){badge.textContent=lvl;badge.className='wx-band-badge '+(lvl==='HIGH'?'hi':(lvl==='MODERATE'?'mod':'low'));}
+      if(fill)fill.style.width=Math.round(Math.max(6,score*100))+'%';
+      if(arr)arr.setAttribute('transform','rotate('+Math.round(cur.wind_direction_10m+180)+' 30 30)');
+      var dirTxt=compass(cur.wind_direction_10m)+' '+Math.round(cur.wind_speed_10m)+' mph';
+      var msg;
+      if(lvl==='HIGH')msg='Wind <b>'+dirTxt+'</b> off the lake with cold air — prime band setup. A snow band could lock in over the next 12 hours; sharp cutoffs mean one town gets buried while the next stays dry.';
+      else if(lvl==='MODERATE')msg='Wind <b>'+dirTxt+'</b> off the lake. Band ingredients are coming together'+(firstFav>=0?' around <b>'+new Date(d.hourly.time[firstFav]).toLocaleTimeString('en-US',{hour:'numeric'})+'</b>':'')+' — watch for bursts of snow with quick accumulations.';
+      else msg='Wind <b>'+dirTxt+'</b>. Lake-effect ingredients are weak right now — no organized band expected in the next 12 hours.';
+      if(txt)txt.innerHTML=msg;
+      el.hidden=false;
+    })();
     applyWxBg(cur.weather_code,dayNow,ci[1],cur.time);
     document.getElementById('stripIcon').innerHTML=wxHomeIcon(cur.weather_code,dayNow);
     document.getElementById('stripTemp').textContent=Math.round(cur.temperature_2m)+'°';
