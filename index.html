@@ -186,6 +186,23 @@ body.dn-allpage #view-weather .garland,body.dn-allpage #view-news .garland,body.
 .your-count label.yc-year{display:inline-flex;gap:6px;align-items:center;font-size:13.5px;font-weight:600;color:#24382d}
 .your-count button{padding:9px 15px;border-radius:999px;border:1.5px solid #14532d;background:#14532d;color:#fff;font:inherit;font-weight:700;font-size:13.5px;cursor:pointer}
 .your-count button.yc-ghost{background:#fff;color:#0b3d20}
+.pool-bracket{background:#fff;border:2px solid #14532d;border-radius:18px;padding:16px 18px;margin:14px 0;color:#0f2419}
+.pool-bracket h2{margin:0 0 10px;color:#0b3d20}
+.pool-bracket .pb-champ{margin:0 0 12px;padding:10px 14px;border-radius:12px;background:#14532d;color:#fff;font-weight:800;font-size:17px;text-align:center}
+.pool-bracket .pb-round{margin:0 0 12px}
+.pool-bracket .pb-rname{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#b42318;margin:0 0 6px}
+.pool-bracket .pb-match{display:grid;grid-template-columns:1fr auto 1fr;gap:6px;align-items:stretch;margin:0 0 6px}
+.pool-bracket .pb-vs{align-self:center;font-size:11px;font-weight:800;color:#7a8a80}
+.pool-bracket .pb-p{padding:10px 8px;border-radius:11px;border:1.5px solid #14532d;background:#f4faf5;color:#0f2419;font:inherit;font-size:14.5px;font-weight:700;cursor:pointer;text-align:center;min-height:44px}
+.pool-bracket .pb-p .pb-seed{display:inline-block;min-width:18px;margin-right:5px;padding:1px 5px;border-radius:999px;background:#14532d;color:#fff;font-size:11px;font-weight:800}
+.pool-bracket .pb-p.pb-win{background:#14532d;color:#fff}
+.pool-bracket .pb-p.pb-win .pb-seed{background:#b42318}
+.pool-bracket .pb-p.pb-out{opacity:.45;text-decoration:line-through}
+.pool-bracket .pb-p.pb-tbd{border-style:dashed;border-color:#9db3a6;background:#eef3ef;color:#7a8a80;cursor:default}
+.pool-bracket .pb-foot{text-align:right}
+.pool-bracket .pb-reset{padding:8px 14px;border-radius:999px;border:1.5px solid #14532d;background:#fff;color:#0b3d20;font:inherit;font-weight:700;font-size:13px;cursor:pointer}
+body.dn-allpage::before{content:"";position:fixed;top:0;left:0;right:0;height:calc(env(safe-area-inset-top,0px) + 104px);z-index:68;pointer-events:none;background:linear-gradient(180deg,rgba(7,31,18,.94) 0%,rgba(7,31,18,.72) 55%,rgba(7,31,18,0) 100%)}
+body.dn-allpage .wxbg-sun{opacity:.3!important;width:90px;height:90px}
 body.dn-allpage #view-weather .day,body.dn-allpage #view-weather .hour,body.dn-allpage #view-weather .wdet{background:linear-gradient(180deg,rgba(11,46,26,.62),rgba(7,31,18,.50));border-color:rgba(74,222,128,.45)}
 body.dn-allpage #view-weather .wxtrend,body.dn-allpage #view-weather .outage,body.dn-allpage #view-weather .wxday-detail,body.dn-allpage #view-weather .snowday,body.dn-allpage #view-weather .wx-precip60{background:linear-gradient(180deg,rgba(11,46,26,.66),rgba(7,31,18,.55));border-color:rgba(74,222,128,.45)}
 body.dn-allpage #view-weather .wdd-tile,body.dn-allpage #view-weather .wdd-hour,body.dn-allpage #view-weather .wxtrend-stat{background:rgba(11,46,26,.55);border-color:rgba(74,222,128,.35)}
@@ -931,13 +948,13 @@ img.nfeed-thumb[src=""],img.nfeed-thumb:not([src]){display:none}
 <nav class="bottomnav" aria-label="Derek News sections"><div class="nav-garland" aria-hidden="true"><svg viewBox="0 0 600 34" role="presentation" focusable="false"><defs><g id="ptn"><path d="M0 0 L-10 11 M0 0 L-3 14 M0 0 L4 14 M0 0 L11 10" stroke="#1e6b3d" stroke-width="3" stroke-linecap="round" fill="none"/><circle r="6.5" fill="#175233"/><circle cx="-4" cy="-3" r="4.5" fill="#1d6540"/><circle cx="5" cy="-2" r="4" fill="#123f27"/></g><g id="brn"><circle r="3.4" fill="#c1271d"/><circle cx="7.5" cy="2" r="3" fill="#d92f24"/><circle cx="3" cy="6.5" r="2.8" fill="#a91e15"/><circle cx="-1" cy="-1" r="1" fill="#fff" opacity=".55"/></g><g id="ltn"><circle r="7.5" fill="#ffd98a" opacity=".38"/><circle r="3.2" fill="#fff3b0" stroke="#ffb454" stroke-width=".8"/><circle cx="-1" cy="-1" r="1" fill="#fff"/></g><g id="ornn"><path d="M0 0 V7" stroke="#3a3a3a" stroke-width="1.4"/><circle cy="14" r="6.8" fill="#b91f16" stroke="#7f130e"/><circle cx="-2.2" cy="11" r="2" fill="#fff" opacity=".65"/></g><g id="nflake"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none"/><circle cx="12" cy="12" r="2.4" fill="#fff"/></g></defs><path d="M10 6 Q300 30 590 6" fill="none" stroke="#123b24" stroke-width="7" stroke-linecap="round"/><path d="M10 5 Q300 29 590 5" fill="none" stroke="#1c5a35" stroke-width="4" stroke-linecap="round" opacity=".9"/><use href="#ptn" transform="translate(10 7)"/><use href="#ptn" transform="translate(60 10)"/><use href="#ptn" transform="translate(120 14)"/><use href="#ptn" transform="translate(180 17)"/><use href="#ptn" transform="translate(240 17)"/><use href="#ptn" transform="translate(300 18)"/><use href="#ptn" transform="translate(360 17)"/><use href="#ptn" transform="translate(420 17)"/><use href="#ptn" transform="translate(480 14)"/><use href="#ptn" transform="translate(540 10)"/><use href="#ptn" transform="translate(590 7)"/><use href="#ornn" transform="translate(150 14)"/><use href="#ornn" transform="translate(450 14)"/><use href="#brn" transform="translate(90 12)"/><use href="#brn" transform="translate(300 18)"/><use href="#brn" transform="translate(510 12)"/><use href="#ltn" class="tw" transform="translate(210 17)"/><use href="#ltn" class="tw d1" transform="translate(390 17)"/></svg></div><div class="nav-snow" aria-hidden="true"><span class="nav-flake nf1"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#nflake"/></svg></span><span class="nav-flake nf2"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#nflake"/></svg></span><span class="nav-flake nf3"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#nflake"/></svg></span><span class="nav-flake nf4"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#nflake"/></svg></span></div><div class="tabs" role="tablist"><span class="tab-pill" id="tabPill" aria-hidden="true"></span><button class="tab" role="tab" data-go="home" aria-label="Home" title="Home" aria-selected="true"><span class="tab-ic" aria-hidden="true">🏠</span><span class="dn-dot" data-navdot="home" aria-hidden="true"></span></button><button class="tab" role="tab" data-go="weather" aria-label="Weather" title="Weather" aria-selected="false"><span class="tab-ic" aria-hidden="true">🌦️</span><span class="dn-dot" data-navdot="weather" aria-hidden="true"></span></button><button class="tab" role="tab" data-go="news" aria-label="News" title="News" aria-selected="false"><span class="tab-ic" aria-hidden="true">📰</span><span class="dn-dot" data-navdot="news" aria-hidden="true"></span></button><button class="tab" role="tab" data-go="sports" aria-label="Sports" title="Sports" aria-selected="false"><span class="tab-ic" aria-hidden="true">🏟️</span><span class="dn-dot" data-navdot="sports" aria-hidden="true"></span></button><button class="tab" role="tab" data-go="faith" aria-label="Faith" title="Faith" aria-selected="false"><span class="tab-ic" aria-hidden="true">🙏</span><span class="dn-dot" data-navdot="faith" aria-hidden="true"></span></button><button class="tab" role="tab" data-go="christmas" aria-label="Christmas" title="Christmas" aria-selected="false"><span class="tab-ic" aria-hidden="true">🎄</span><span class="dn-dot" data-navdot="christmas" aria-hidden="true"></span></button></div></nav>
 <!-- HOME -->
 <nav class="dn-jump" id="dnJump" aria-label="Jump to section">
-  <button type="button" data-jump="home" class="is-active" aria-current="true">Top</button>
-  <button type="button" data-jump="weather">Weather</button>
-  <button type="button" data-jump="coc">CoC</button>
-  <button type="button" data-jump="news">News</button>
-  <button type="button" data-jump="sports">Sports</button>
-  <button type="button" data-jump="faith">Faith</button>
-  <button type="button" data-jump="christmas">Christmas</button>
+  <button type="button" data-jump="home" class="is-active" aria-current="true"><span aria-hidden="true">⬆️</span> Top</button>
+  <button type="button" data-jump="weather"><span aria-hidden="true">🌤️</span> Weather</button>
+  <button type="button" data-jump="coc"><span aria-hidden="true">⚔️</span> CoC</button>
+  <button type="button" data-jump="news"><span aria-hidden="true">📰</span> News</button>
+  <button type="button" data-jump="sports"><span aria-hidden="true">🏈</span> Sports</button>
+  <button type="button" data-jump="faith"><span aria-hidden="true">🙏</span> Faith</button>
+  <button type="button" data-jump="christmas"><span aria-hidden="true">🎄</span> Christmas</button>
 </nav>
 <div class="dn-allpage-bar" id="dnAllPageBar">
   <button type="button" class="ap-exit" id="dnAllPageExit" aria-label="Back to Tabs">✕ Tabs</button>
@@ -1067,6 +1084,25 @@ img.nfeed-thumb[src=""],img.nfeed-thumb:not([src]){display:none}
        huge temp with condition word + H/L on the right, then ONE row of
        6 hours (hour / icon / temp). Nothing else. Whole card taps
        through to the Weather tab. Same live Open-Meteo data as before. -->
+  <section class="your-count" aria-label="Your countdown">
+    <h2>⏳ Your Countdown</h2>
+    <div id="ycShow" hidden>
+      <div class="yc-big" id="ycBig">—</div>
+      <p class="yc-sub" id="ycSub"></p>
+      <div class="yc-row">
+        <button type="button" class="yc-ghost" id="ycEdit">Change</button>
+        <button type="button" class="yc-ghost" id="ycRemove">Remove</button>
+      </div>
+    </div>
+    <form id="ycForm">
+      <div class="yc-row">
+        <input type="text" id="ycName" maxlength="40" placeholder="Birthday, trip, game day…" aria-label="What are you counting down to">
+        <input type="date" id="ycDate" aria-label="Date">
+        <label class="yc-year"><input type="checkbox" id="ycYearly" checked> Every year</label>
+        <button type="submit">Start</button>
+      </div>
+    </form>
+  </section>
   <section class="hwidget wx-dn wxth-cloudy-day" id="homeWxWidget" aria-label="Weather widget — tap for the full forecast" data-go="weather" role="link" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}">
     <div class="wxd-toprow"><button type="button" class="wxd-loc home-locpill" id="homeLocBar" aria-label="Location — tap to change it" aria-expanded="false" aria-controls="homeLocPop" title="Location — tap to change it"><span id="homeLocLabel">Cicero, NY</span><svg class="dn-loc-ic" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true" focusable="false"><g transform="rotate(45 12 12)"><path d="M12 3l5 18-5-4-5 4 5-18z"/></g></svg><span class="home-locchev" aria-hidden="true">▾</span></button><div class="wxd-topicon" id="stripIcon" aria-hidden="true">🌡️</div></div>
     <div class="home-locpop" id="homeLocPop" hidden>
@@ -3391,24 +3427,11 @@ body.on-christmas{color-scheme:light}
     <button class="xmas-dot" type="button" data-i="2" aria-label="School days countdown"></button>
     <button class="xmas-dot" type="button" data-i="3" aria-label="Christmas Eve countdown"></button>
   </div><audio id="xmasRadioAudio" preload="none" src="https://stream.revma.ihrhls.com/zc4596"></audio></div>
-  <section class="your-count" aria-label="Your countdown">
-    <h2>⏳ Your Countdown</h2>
-    <div id="ycShow" hidden>
-      <div class="yc-big" id="ycBig">—</div>
-      <p class="yc-sub" id="ycSub"></p>
-      <div class="yc-row">
-        <button type="button" class="yc-ghost" id="ycEdit">Change</button>
-        <button type="button" class="yc-ghost" id="ycRemove">Remove</button>
-      </div>
-    </div>
-    <form id="ycForm">
-      <div class="yc-row">
-        <input type="text" id="ycName" maxlength="40" placeholder="Birthday, trip, game day…" aria-label="What are you counting down to">
-        <input type="date" id="ycDate" aria-label="Date">
-        <label class="yc-year"><input type="checkbox" id="ycYearly" checked> Every year</label>
-        <button type="submit">Start</button>
-      </div>
-    </form>
+  <section class="pool-bracket" aria-label="Christmas Eve pool championship tournament">
+    <h2>🎱 Christmas Eve Pool Championship</h2>
+    <p class="pb-champ" id="pbChamp" hidden></p>
+    <div id="pbRounds"></div>
+    <div class="pb-foot"><button type="button" class="pb-reset" id="pbReset">Reset bracket</button></div>
   </section>
   <section class="xmas-panel" aria-label="Christmas">
     <div class="xp-row">
@@ -8619,6 +8642,54 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
 </script>
 
 <script>
+/* Christmas Eve Pool Championship bracket (Derek, Dec 10, 2026) */
+(function(){
+  var KEY='dn-pool26';
+  var SEEDS={Noah:1,Savanah:8,Dad:4,Sam:5,Derek:2,Mom:7,Nikki:3,Andrew:6};
+  var QF=[['Noah','Savanah'],['Dad','Sam'],['Derek','Mom'],['Nikki','Andrew']];
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&v.qf&&v.sf)return v;}catch(e){}return {qf:[null,null,null,null],sf:[null,null],f:null};}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v));}catch(e){}}
+  var st=load();
+  function sfPlayers(i){return [st.qf[i*2],st.qf[i*2+1]];}
+  function fPlayers(){return [st.sf[0],st.sf[1]];}
+  function prune(){
+    for(var i=0;i<2;i++){var p=sfPlayers(i);if(st.sf[i]&&p.indexOf(st.sf[i])<0)st.sf[i]=null;}
+    var fp=fPlayers();if(st.f&&fp.indexOf(st.f)<0)st.f=null;
+  }
+  function pBtn(name,winner,round,idx){
+    if(!name)return '<button type="button" class="pb-p pb-tbd" disabled>TBD</button>';
+    var cls='pb-p'+(winner===name?' pb-win':(winner?' pb-out':''));
+    return '<button type="button" class="'+cls+'" data-round="'+round+'" data-idx="'+idx+'" data-name="'+name+'"><span class="pb-seed">'+SEEDS[name]+'</span>'+name+'</button>';
+  }
+  function match(players,winner,round,idx){
+    return '<div class="pb-match">'+pBtn(players[0],winner,round,idx)+'<span class="pb-vs">vs</span>'+pBtn(players[1],winner,round,idx)+'</div>';
+  }
+  function render(){
+    prune();
+    var el=document.getElementById('pbRounds');if(!el)return;
+    var h='<div class="pb-round"><p class="pb-rname">Quarterfinals</p>';
+    for(var i=0;i<4;i++)h+=match(QF[i],st.qf[i],'qf',i);
+    h+='</div><div class="pb-round"><p class="pb-rname">Semifinals</p>';
+    for(var j=0;j<2;j++)h+=match(sfPlayers(j),st.sf[j],'sf',j);
+    h+='</div><div class="pb-round"><p class="pb-rname">Final</p>'+match(fPlayers(),st.f,'f',0)+'</div>';
+    el.innerHTML=h;
+    var champ=document.getElementById('pbChamp');
+    if(champ){if(st.f){champ.textContent='🏆 Champion: '+st.f;champ.hidden=false;}else champ.hidden=true;}
+    el.querySelectorAll('.pb-p[data-name]').forEach(function(b){
+      b.addEventListener('click',function(){
+        var r=b.getAttribute('data-round'),i=+b.getAttribute('data-idx'),n=b.getAttribute('data-name');
+        if(r==='qf')st.qf[i]=(st.qf[i]===n?null:n);
+        else if(r==='sf')st.sf[i]=(st.sf[i]===n?null:n);
+        else st.f=(st.f===n?null:n);
+        save(st);render();
+      });
+    });
+  }
+  var rs=document.getElementById('pbReset');
+  if(rs)rs.addEventListener('click',function(){st={qf:[null,null,null,null],sf:[null,null],f:null};save(st);render();});
+  render();
+})();
+
 /* Your Countdown — visitor's own date, saved per phone (Dec 10, 2026) */
 (function(){
   var KEY='dn-yourcount';
