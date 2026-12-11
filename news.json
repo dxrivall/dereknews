@@ -1,7 +1,14 @@
 {
-  "updated_at": "2026-12-11T22:43:33.251010Z",
+  "updated_at": "2026-12-11T22:48:36.535276Z",
   "sections": {
     "topnews": [
+      {
+        "title": "LIVE: ABC News Live",
+        "source": "ABC News",
+        "link": "https://abcnews.com/video/41463246/",
+        "published": "2026-12-11T22:41:22Z",
+        "thumb": "https://s.abcnews.com/images/Live/abc_news_live-abc-ml-250210_1739199021469_hpMain_4x3t_384.jpg"
+      },
       {
         "title": "Troops will see lower increase in housing benefits in 2027",
         "source": "ABC News",
@@ -99,13 +106,6 @@
         "link": "https://www.pbs.org/newshour/nation/maryland-is-1st-state-to-declare-emergency-over-cyberattacks-targeting-government-agencies",
         "published": "2026-12-11T21:34:25Z",
         "thumb": "https://d3i6fh83elv35t.cloudfront.net/static/2026/12/2026-09-23T023709Z_709766586_RC2PONAZENAZ_RTRMADP_3_USA-POLITICS-1024x683.jpg"
-      },
-      {
-        "title": "Supreme Court agrees to look at Trump's acting U.S. attorney moves",
-        "source": "CBS News",
-        "link": "https://www.cbsnews.com/news/supreme-court-trump-acting-us-attorney-appointments/",
-        "published": "2026-12-11T21:29:51Z",
-        "thumb": ""
       }
     ],
     "local": [
@@ -282,6 +282,20 @@
     ],
     "entertainment": [
       {
+        "title": "Jesse Eisenberg on Writing Musical Theater Songs for Years Before ‘The Debut,’ and How He Created Julianne Moore’s Big Musical Moment",
+        "source": "Variety",
+        "link": "https://variety.com/2026/film/features/jesse-eisenberg-the-debut-songs-julianne-moore-1236972911/",
+        "published": "2026-12-11T22:45:58Z",
+        "thumb": "https://variety.com/wp-content/uploads/2026/11/The-Debut.jpg"
+      },
+      {
+        "title": "‘Percy Jackson’ Season 3 Finale: Ming-Na Wen’s Hera Plays Politics on Olympus",
+        "source": "Hollywood Reporter",
+        "link": "https://www.hollywoodreporter.com/tv/tv-features/percy-jackson-season-3-finale-ming-na-wen-hera-1236775097/",
+        "published": "2026-12-11T22:44:38Z",
+        "thumb": ""
+      },
+      {
         "title": "“Much Ado About Lobster Salad”: Bethenny Frankel Serves Up Her Take on Nicky Hilton’s Nanny Drama",
         "source": "Hollywood Reporter",
         "link": "https://www.hollywoodreporter.com/lifestyle/lifestyle-news/bethenny-frankel-nicky-hilton-lobster-salad-1236775191/",
@@ -350,28 +364,21 @@
         "link": "https://www.hollywoodreporter.com/movies/movie-news/patrick-wilson-keanu-reeves-james-wan-1236775024/",
         "published": "2026-12-11T21:38:36Z",
         "thumb": ""
-      },
-      {
-        "title": "Jastin Martin on Leaving Def Jam, Embracing Independence and Finding Her Voice on ‘7 Months Later…’: ‘It’s Okay to Really Love and Love Hard’",
-        "source": "Billboard",
-        "link": "https://www.billboard.com/music/rb-hip-hop/jastin-martin-new-album-7-months-later-leaving-def-jam-1236404005/",
-        "published": "2026-12-11T21:35:47Z",
-        "thumb": ""
-      },
-      {
-        "title": "Haley Stevens Keeps Findings New Ways to Humiliate Herself",
-        "source": "Rolling Stone",
-        "link": "https://www.rollingstone.com/politics/political-commentary/haley-stevens-fox-news-interview-1235674806/",
-        "published": "2026-12-11T21:28:57Z",
-        "thumb": ""
       }
     ],
     "weather": [
       {
+        "title": "Rain, graupel and snow likely Friday night. Find out how much will stick and what's next!",
+        "source": "WSTM",
+        "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNV0p6Mks5eTJhb0Z0Q2JDdjJ0YmdxSHlRX2FPVGpqRWt1WnhUaS1KbUhNWElSZFFzNXAtU0E1WjQycUREaDk4bWR4aGI4VjYzWGJUeGdWbzJZQ2Z0YW5PNmRTWC0wZy03TzN5NkMwSVVpWUExVTQwdVlMYTZuVmJUV0FaLTBvZWViV0xfWldEN3ppbUIyd1ZzOHlsX0hpWEJxWE9PUGNwVWx4cTRmT1NyMnUyb0FudzYzQ2tr?oc=5",
+        "published": "2026-12-11T22:43:10Z",
+        "thumb": ""
+      },
+      {
         "title": "Mt. Hood Meadows, Timberline opening ski season Saturday after winter storm brings snow",
         "source": "KATU",
         "link": "https://news.google.com/rss/articles/CBMijgJBVV95cUxPMk0tTDg4aHVaVHo2X1JycWRYa2FxaEszcmRFd2Q3dHRBWkY4ZS1jangxb1BjNmU0cVd3QzZVci1zajEzWGhUb1Z6N3FOZmFHQlNONGJSNjZOSVd0NnhfU2hKcm0yYnE2UURuOUJIUHE3akFzTlRmWE9NaGRVUHZIUDBnS1l1OFg0TU1zNWxEZ0FxWHdfaWpCTjAwcXp5NVVWYkQ0Ujl0Mk80M3pkT3hLWVczbUZzUlZrZEhYLU9HMWprVzlvZmJVZ2ZLSjNqTl9EdFA0UjNRMFp5Z1B6RXNoU0dnTV9tRzhnb3paLTY3eFlfRndNbVdYem83UDJCRDg4dElxZjNvSUdsdWdQUnc?oc=5",
-        "published": "2026-12-11T21:18:48Z",
+        "published": "2026-12-11T21:23:54Z",
         "thumb": ""
       },
       {
@@ -442,13 +449,6 @@
         "source": "Facebook",
         "link": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxQekY0X2Q2NXRDVzhxbFVHNXByMmlfeXZ4UXoxUXhlM0lyUkNHRUcyMEJLenJkUnlaOGZTVlVoU0lwMEcydjNYMGRmMUFXYU9xMkxWYUlYZ3ZCZTJmRnBJc2JKdEZyemRfbG9TalRWTGhSNVY3T2pIMVFFR01aUXJkV2FGVUR1Wk9oc3Y5WklMbG16Y05pSlZZeHdSS2V1blBXY2o4NWhXdzMtNVVWbE1wNFEzOFAtSnlFano0S0lSdFVPUVZNeUhBcW50ZFZGYjNJLTdRRGU1d2xxRnZfUUFZ?oc=5",
         "published": "2026-12-11T19:30:11Z",
-        "thumb": ""
-      },
-      {
-        "title": "First Bend snowfall: Winter storm brings nearly a foot to mountains, more expected",
-        "source": "Bend Bulletin",
-        "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPQ1hXVHJjVjBSY1hENW40TDZEOU04VlM2ZUlBdTJRR1JwVkl3SHk5QnFRM3lTTnpISml5Q1hBUXp0S2w5UWtKUk9Wcmc2eUY0YUtHd3E0WXVaMkxWZzFFd3FfbzhJazR5ZkdldEZVUEpsWWhpbW9iUGliblVpLVBqcGtUNWRJSWx1a1BhcjFwSFFVbEQ1dXFOaDVVQmdQUUwtZ2EzT2lpeUxIZGlWSzQ4akYyVWFPU2dz?oc=5",
-        "published": "2026-12-11T19:19:58Z",
         "thumb": ""
       }
     ]
