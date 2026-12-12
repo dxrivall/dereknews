@@ -1,41 +1,47 @@
 {
- "updated_at": "2026-12-12T15:48:08.869988+00:00",
+ "updated_at": "2026-12-12T16:45:35.624112+00:00",
  "source": "PowerOutage (poweroutage.com), fetched server-side",
  "state": {
   "tracked": 8379882,
-  "out": 441,
+  "out": 472,
   "pct": 0.01,
-  "source_updated": "2026-12-12T15:36:16+00:00",
+  "source_updated": "2026-12-12T16:37:53+00:00",
   "name": "New York",
   "utilities": [
    {
     "name": "Con Edison",
     "tracked": 3626606,
-    "out": 277,
+    "out": 191,
     "pct": 0.01
    },
    {
-    "name": "Central Hudson Gas & Electric Corp",
-    "tracked": 316496,
-    "out": 85,
-    "pct": 0.03
-   },
-   {
-    "name": "PSEG Long Island",
-    "tracked": 1159639,
-    "out": 46,
-    "pct": 0.0
+    "name": "Orange & Rockland Utilities Inc",
+    "tracked": 242447,
+    "out": 146,
+    "pct": 0.06
    },
    {
     "name": "National Grid",
     "tracked": 1701424,
-    "out": 17,
+    "out": 73,
+    "pct": 0.0
+   },
+   {
+    "name": "Central Hudson Gas & Electric Corp",
+    "tracked": 316496,
+    "out": 54,
+    "pct": 0.02
+   },
+   {
+    "name": "PSEG Long Island",
+    "tracked": 1159639,
+    "out": 4,
     "pct": 0.0
    },
    {
     "name": "New York State Electric & Gas",
     "tracked": 919461,
-    "out": 15,
+    "out": 3,
     "pct": 0.0
    },
    {
@@ -53,12 +59,6 @@
    {
     "name": "FirstEnergy",
     "tracked": 3819,
-    "out": 0,
-    "pct": 0.0
-   },
-   {
-    "name": "Orange & Rockland Utilities Inc",
-    "tracked": 242447,
     "out": 0,
     "pct": 0.0
    },
@@ -90,16 +90,16 @@
  },
  "county": {
   "tracked": 213220,
-  "out": 0,
-  "source_updated": "2026-12-12T15:36:15+00:00",
-  "pct": 0.0,
+  "out": 11,
+  "source_updated": "2026-12-12T16:37:51+00:00",
+  "pct": 0.01,
   "name": "Onondaga County",
   "utilities": [
    {
     "name": "National Grid",
     "tracked": 205065,
-    "out": 0,
-    "pct": 0.0
+    "out": 11,
+    "pct": 0.01
    },
    {
     "name": "New York State Electric & Gas",
