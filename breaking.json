@@ -1,22 +1,10 @@
 {
  "active": false,
- "expired": true,
- "severity": "significant",
- "updated_at": "2026-12-12T11:31:30.608402+00:00",
- "first_seen": "2026-12-12T02:51:43.013376+00:00",
- "expires_at": "2026-12-12T07:23:48.835801+00:00",
- "expired_at": "2026-12-12T05:59:36.424858+00:00",
- "grace_until": "2026-12-12T11:59:36.424858+00:00",
- "item": {
-  "id": "mass-casualty-2026-12-12",
-  "severity": "significant",
-  "title": "Police: Gunman in Deadly Mosque Shooting Was Waring a Swastika",
-  "what": "Police: Gunman in Deadly Mosque Shooting Was Waring a Swastika &nbsp;&nbsp; CNN",
-  "means": "This is a major national story confirmed by multiple major outlets at the same time \u2014 details are still coming in.",
-  "do": "Follow the linked source for live updates, and rely on official announcements for anything that affects you directly.",
-  "source": "CNN, Reuters (all reporting this now)",
-  "source_url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPc2lXcnFQM2tBbUlGbi1ZbFg5MXktNU5KRUV0UU9aYzhZVy1wSWtZQjJpVEViSmNMcmk0THYxdVJYdDJ2OFM1aTRNU3NkdE9zZUVsTjlUT3VWTU5nMHo2VGduelh1X3hMb21sWWFTdkxraE5IdWE1aXJDaGk2bWNxamdjZExXa1R4RG9mN0cyWUpRZ0UxN01fbXhiSzBfYWRKazVJVmJWVmJiUQ?oc=5"
- },
+ "severity": null,
+ "updated_at": "2026-12-12T12:32:37.729157+00:00",
+ "first_seen": null,
+ "expires_at": null,
+ "item": null,
  "cooldowns": {
   "mass-casualty": "2026-12-12T02:51:43.013376+00:00"
  }
