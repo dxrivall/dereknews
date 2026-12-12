@@ -1,9 +1,18 @@
 {
- "active": false,
- "severity": null,
- "updated_at": "2026-12-12T00:59:18.164895+00:00",
- "first_seen": null,
- "expires_at": null,
- "item": null,
+ "active": true,
+ "severity": "significant",
+ "updated_at": "2026-12-12T02:51:43.013376+00:00",
+ "first_seen": "2026-12-12T02:51:43.013376+00:00",
+ "expires_at": "2026-12-12T05:51:43.013376+00:00",
+ "item": {
+  "id": "mass-casualty-2026-12-12",
+  "severity": "significant",
+  "title": "Police: Gunman in deadly mosque shooting was wearing a swastika",
+  "what": "Police: Gunman in deadly mosque shooting was wearing a swastika &nbsp;&nbsp; CNN",
+  "means": "This is a major national story confirmed by multiple major outlets at the same time \u2014 details are still coming in.",
+  "do": "Follow the linked source for live updates, and rely on official announcements for anything that affects you directly.",
+  "source": "CNN, Reuters (all reporting this now)",
+  "source_url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxObFNzZG5rQXRuUFNYYkRzTDhmaWlsZlFydDRFVzA0dXQ5OVlWQkhramFBbzlOLW5RRDBRUHl3TWNhNUpwTWMtUGtmaUczaWNRRmkxYTZZbFlJVVFiNy1mUUVic3BiX3V2V2xZcUJodV8tdTdCdWJ5bWczbU5tc09KYnF4ZzJGMHdscnNqTXZfRmpQSzNGc1E?oc=5"
+ },
  "cooldowns": {}
 }
