@@ -1,53 +1,53 @@
 {
- "updated_at": "2026-12-12T18:35:48.870179+00:00",
+ "updated_at": "2026-12-12T19:52:07.898844+00:00",
  "source": "PowerOutage (poweroutage.com), fetched server-side",
  "state": {
   "tracked": 8379882,
-  "out": 402,
-  "pct": 0.0,
-  "source_updated": "2026-12-12T18:28:51+00:00",
+  "out": 1384,
+  "pct": 0.02,
+  "source_updated": "2026-12-12T19:37:42+00:00",
   "name": "New York",
   "utilities": [
    {
+    "name": "National Grid",
+    "tracked": 1701424,
+    "out": 970,
+    "pct": 0.06
+   },
+   {
+    "name": "Rochester Gas & Electric Corp",
+    "tracked": 392497,
+    "out": 214,
+    "pct": 0.05
+   },
+   {
     "name": "Con Edison",
     "tracked": 3626606,
-    "out": 165,
+    "out": 158,
     "pct": 0.0
    },
    {
     "name": "Orange & Rockland Utilities Inc",
     "tracked": 242447,
-    "out": 107,
-    "pct": 0.04
+    "out": 33,
+    "pct": 0.01
    },
    {
     "name": "PSEG Long Island",
     "tracked": 1159639,
-    "out": 73,
-    "pct": 0.01
-   },
-   {
-    "name": "National Grid",
-    "tracked": 1701424,
-    "out": 54,
-    "pct": 0.0
-   },
-   {
-    "name": "Central Hudson Gas & Electric Corp",
-    "tracked": 316496,
-    "out": 1,
+    "out": 7,
     "pct": 0.0
    },
    {
     "name": "New York State Electric & Gas",
     "tracked": 919461,
-    "out": 1,
+    "out": 2,
     "pct": 0.0
    },
    {
-    "name": "Rochester Gas & Electric Corp",
-    "tracked": 392497,
-    "out": 1,
+    "name": "Central Hudson Gas & Electric Corp",
+    "tracked": 316496,
+    "out": 0,
     "pct": 0.0
    },
    {
@@ -90,16 +90,16 @@
  },
  "county": {
   "tracked": 213220,
-  "out": 11,
-  "source_updated": "2026-12-12T18:28:50+00:00",
-  "pct": 0.01,
+  "out": 879,
+  "source_updated": "2026-12-12T19:37:41+00:00",
+  "pct": 0.41,
   "name": "Onondaga County",
   "utilities": [
    {
     "name": "National Grid",
     "tracked": 205065,
-    "out": 11,
-    "pct": 0.01
+    "out": 879,
+    "pct": 0.43
    },
    {
     "name": "New York State Electric & Gas",
