@@ -1,9 +1,12 @@
 {
- "active": true,
+ "active": false,
+ "expired": true,
  "severity": "significant",
- "updated_at": "2026-12-12T04:23:48.835801+00:00",
+ "updated_at": "2026-12-12T05:59:36.424858+00:00",
  "first_seen": "2026-12-12T02:51:43.013376+00:00",
  "expires_at": "2026-12-12T07:23:48.835801+00:00",
+ "expired_at": "2026-12-12T05:59:36.424858+00:00",
+ "grace_until": "2026-12-12T11:59:36.424858+00:00",
  "item": {
   "id": "mass-casualty-2026-12-12",
   "severity": "significant",
@@ -14,5 +17,7 @@
   "source": "CNN, Reuters (all reporting this now)",
   "source_url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPc2lXcnFQM2tBbUlGbi1ZbFg5MXktNU5KRUV0UU9aYzhZVy1wSWtZQjJpVEViSmNMcmk0THYxdVJYdDJ2OFM1aTRNU3NkdE9zZUVsTjlUT3VWTU5nMHo2VGduelh1X3hMb21sWWFTdkxraE5IdWE1aXJDaGk2bWNxamdjZExXa1R4RG9mN0cyWUpRZ0UxN01fbXhiSzBfYWRKazVJVmJWVmJiUQ?oc=5"
  },
- "cooldowns": {}
+ "cooldowns": {
+  "mass-casualty": "2026-12-12T02:51:43.013376+00:00"
+ }
 }
