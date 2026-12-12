@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-12T05:56:25Z",
-  "fetched_at": "2026-12-12T05:56:25.480Z",
+  "updated_at": "2026-12-12T07:26:19Z",
+  "fetched_at": "2026-12-12T07:26:19.127Z",
   "source": "clashboard.gg/clan/2JQVGQRC9",
   "clan": {
     "name": "WAR II",
@@ -3267,14 +3267,14 @@
   },
   "capital": {
     "participationAvailable": true,
-    "startTime": "20261204T070000.000Z",
-    "endTime": "20261207T070000.000Z",
-    "state": "ended",
-    "capitalTotalLoot": 6094,
+    "startTime": "20261211T070000.000Z",
+    "endTime": "20261214T070000.000Z",
+    "state": "ongoing",
+    "capitalTotalLoot": 4382,
     "raidsCompleted": 0,
     "totalAttacks": 6,
     "enemyDistrictsDestroyed": 2,
-    "offensiveReward": 60,
+    "offensiveReward": 0,
     "defensiveReward": 0,
     "members": [
       {
@@ -3283,7 +3283,7 @@
         "attacks": 6,
         "attackLimit": 5,
         "bonusAttackLimit": 1,
-        "capitalResourcesLooted": 6094
+        "capitalResourcesLooted": 4382
       }
     ],
     "skipped": [
