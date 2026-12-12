@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-12T16:14:01Z",
-  "fetched_at": "2026-12-12T16:14:01.902Z",
+  "updated_at": "2026-12-12T17:28:06Z",
+  "fetched_at": "2026-12-12T17:28:06.222Z",
   "source": "clashboard.gg/clan/2JQVGQRC9",
   "clan": {
     "name": "WAR II",
@@ -3270,13 +3270,21 @@
     "startTime": "20261211T070000.000Z",
     "endTime": "20261214T070000.000Z",
     "state": "ongoing",
-    "capitalTotalLoot": 4382,
-    "raidsCompleted": 0,
-    "totalAttacks": 6,
-    "enemyDistrictsDestroyed": 2,
+    "capitalTotalLoot": 9555,
+    "raidsCompleted": 1,
+    "totalAttacks": 12,
+    "enemyDistrictsDestroyed": 3,
     "offensiveReward": 0,
     "defensiveReward": 0,
     "members": [
+      {
+        "tag": "#Q828YPY8J",
+        "name": "Albert",
+        "attacks": 6,
+        "attackLimit": 5,
+        "bonusAttackLimit": 1,
+        "capitalResourcesLooted": 5173
+      },
       {
         "tag": "#GUVC2U9Q",
         "name": "Nastypu",
@@ -3287,12 +3295,6 @@
       }
     ],
     "skipped": [
-      {
-        "tag": "#Q828YPY8J",
-        "name": "Albert",
-        "role": "coLeader",
-        "townHallLevel": 14
-      },
       {
         "tag": "#QUYPQCCJC",
         "name": "Andrew the best",
@@ -3392,7 +3394,7 @@
     ],
     "partial": [],
     "rosterSize": 18,
-    "rosterAttacked": 1,
+    "rosterAttacked": 2,
     "rosterCaveat": true
   }
 }
