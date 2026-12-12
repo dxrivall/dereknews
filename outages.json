@@ -1,47 +1,47 @@
 {
- "updated_at": "2026-12-12T14:56:05.420256+00:00",
+ "updated_at": "2026-12-12T15:48:08.869988+00:00",
  "source": "PowerOutage (poweroutage.com), fetched server-side",
  "state": {
   "tracked": 8379882,
-  "out": 320,
-  "pct": 0.0,
-  "source_updated": "2026-12-12T14:44:44+00:00",
+  "out": 441,
+  "pct": 0.01,
+  "source_updated": "2026-12-12T15:36:16+00:00",
   "name": "New York",
   "utilities": [
    {
     "name": "Con Edison",
     "tracked": 3626606,
-    "out": 245,
+    "out": 277,
     "pct": 0.01
    },
    {
-    "name": "New York State Electric & Gas",
-    "tracked": 919461,
-    "out": 29,
-    "pct": 0.0
+    "name": "Central Hudson Gas & Electric Corp",
+    "tracked": 316496,
+    "out": 85,
+    "pct": 0.03
    },
    {
     "name": "PSEG Long Island",
     "tracked": 1159639,
-    "out": 27,
+    "out": 46,
     "pct": 0.0
    },
    {
     "name": "National Grid",
     "tracked": 1701424,
-    "out": 18,
+    "out": 17,
+    "pct": 0.0
+   },
+   {
+    "name": "New York State Electric & Gas",
+    "tracked": 919461,
+    "out": 15,
     "pct": 0.0
    },
    {
     "name": "Rochester Gas & Electric Corp",
     "tracked": 392497,
     "out": 1,
-    "pct": 0.0
-   },
-   {
-    "name": "Central Hudson Gas & Electric Corp",
-    "tracked": 316496,
-    "out": 0,
     "pct": 0.0
    },
    {
@@ -91,7 +91,7 @@
  "county": {
   "tracked": 213220,
   "out": 0,
-  "source_updated": "2026-12-12T14:44:43+00:00",
+  "source_updated": "2026-12-12T15:36:15+00:00",
   "pct": 0.0,
   "name": "Onondaga County",
   "utilities": [
