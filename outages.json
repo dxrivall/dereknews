@@ -1,54 +1,48 @@
 {
- "updated_at": "2026-12-12T23:43:31.799209+00:00",
+ "updated_at": "2026-12-13T00:52:56.683943+00:00",
  "source": "PowerOutage (poweroutage.com), fetched server-side",
  "state": {
-  "tracked": 8379882,
-  "out": 148,
+  "tracked": 8379867,
+  "out": 41,
   "pct": 0.0,
-  "source_updated": "2026-12-12T23:38:29+00:00",
+  "source_updated": "2026-12-13T00:37:57+00:00",
   "name": "New York",
   "utilities": [
    {
-    "name": "Central Hudson Gas & Electric Corp",
-    "tracked": 316496,
-    "out": 46,
-    "pct": 0.01
-   },
-   {
-    "name": "Orange & Rockland Utilities Inc",
-    "tracked": 242447,
-    "out": 35,
-    "pct": 0.01
+    "name": "Con Edison",
+    "tracked": 3626606,
+    "out": 19,
+    "pct": 0.0
    },
    {
     "name": "National Grid",
     "tracked": 1701424,
-    "out": 23,
+    "out": 7,
     "pct": 0.0
    },
    {
-    "name": "Con Edison",
-    "tracked": 3626606,
-    "out": 18,
-    "pct": 0.0
-   },
-   {
-    "name": "New York State Electric & Gas",
-    "tracked": 919461,
-    "out": 15,
+    "name": "Orange & Rockland Utilities Inc",
+    "tracked": 242447,
+    "out": 7,
     "pct": 0.0
    },
    {
     "name": "PSEG Long Island",
     "tracked": 1159639,
-    "out": 10,
+    "out": 4,
     "pct": 0.0
    },
    {
-    "name": "Otsego Electric Coop",
-    "tracked": 5169,
+    "name": "New York State Electric & Gas",
+    "tracked": 919446,
+    "out": 3,
+    "pct": 0.0
+   },
+   {
+    "name": "Central Hudson Gas & Electric Corp",
+    "tracked": 316496,
     "out": 1,
-    "pct": 0.02
+    "pct": 0.0
    },
    {
     "name": "Delaware County Electric Coop",
@@ -59,6 +53,12 @@
    {
     "name": "FirstEnergy",
     "tracked": 3819,
+    "out": 0,
+    "pct": 0.0
+   },
+   {
+    "name": "Otsego Electric Coop",
+    "tracked": 5169,
     "out": 0,
     "pct": 0.0
    },
@@ -91,7 +91,7 @@
  "county": {
   "tracked": 213220,
   "out": 0,
-  "source_updated": "2026-12-12T23:38:27+00:00",
+  "source_updated": "2026-12-13T00:37:56+00:00",
   "pct": 0.0,
   "name": "Onondaga County",
   "utilities": [
