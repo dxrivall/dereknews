@@ -1670,7 +1670,7 @@ body.on-weather #view-weather .wx-herolabel,body.on-weather #view-weather .wxsec
     <p class="wx-storm-light" id="wxStormLight">Checking for lightning near you&hellip;</p>
     <p class="wx-storm-nearest" id="wxStormNearest"></p>
     <ul class="wx-storm-rows" id="wxStormRows"></ul>
-    <p class="wx-storm-src">Storm distances: National Weather Service active alerts (nearest alert area). Lightning outlook: NWS thunderstorm alerts + Open-Meteo forecast.</p>
+    <p class="wx-storm-src">Only storms within 100 mi, or expected to approach (NHC forecast cone). Sources: National Weather Service alerts, NHC, Open-Meteo.</p>
   </section>
 <script>
 (function(){
@@ -1721,28 +1721,49 @@ body.on-weather #view-weather .wx-herolabel,body.on-weather #view-weather .wxsec
     zoneCache[url]=fetchT(url,9000).then(function(d){return d&&d.geometry;}).catch(function(){return null;});
     return zoneCache[url];
   }
-  function render(best,lightningNote){
+  function render(best,lightningNote,cone){
     var badge=document.getElementById('wxStormBadge'),light=document.getElementById('wxStormLight'),
         near=document.getElementById('wxStormNearest'),rows=document.getElementById('wxStormRows');
     if(!badge)return;
     var svr=best['Severe thunderstorm'],tor=best['Tornado'];
     var danger=(tor&&tor.mi<=25)||(svr&&svr.mi<=10);
-    var nearAny=CATS.map(function(c){return best[c.name];}).filter(Boolean).sort(function(a,b){return a.mi-b.mi;})[0];
+    // Relevant only: within 100 mi now, or NHC forecast cone within
+    // 100 mi (expected to approach, e.g. a hurricane days out).
+    var coneNear=cone&&cone.mi<=100;
+    var relevant=CATS.map(function(c){return{name:c.name,b:best[c.name]};}).filter(function(x){return x.b&&x.b.mi<=100;});
+    var nearAny=relevant.map(function(x){return x.b;}).sort(function(a,b){return a.mi-b.mi;})[0];
     if(danger){badge.textContent='Storm close';badge.className='wx-storm-badge here';}
-    else if(nearAny&&nearAny.mi<=100){badge.textContent='Storm within 100 mi';badge.className='wx-storm-badge near';}
+    else if(nearAny){badge.textContent='Storm within 100 mi';badge.className='wx-storm-badge near';}
+    else if(coneNear){badge.textContent='Storm expected';badge.className='wx-storm-badge near';}
     else{badge.textContent='All clear nearby';badge.className='wx-storm-badge';}
     var L=loc();
     if(svr&&svr.mi===0)light.innerHTML='<strong>Lightning likely over you</strong> — '+esc(svr.event)+' covering your area. Stay inside until it passes.';
     else if(svr&&svr.mi<=25)light.innerHTML='<strong>Lightning close</strong> — nearest '+esc(svr.event.toLowerCase())+' is <strong>'+fmtMi(svr.mi)+' '+compass(svr.bearing)+'</strong> of '+esc(L.label||'you')+'.';
-    else if(svr)light.innerHTML='No lightning near you — nearest thunderstorm alert is '+fmtMi(svr.mi)+' '+compass(svr.bearing)+' away.'+(lightningNote?' '+esc(lightningNote):'');
-    else light.innerHTML='No lightning near you — no severe thunderstorm alerts active in the US right now.'+(lightningNote?' '+esc(lightningNote):'');
-    if(nearAny)near.innerHTML='Nearest storm of any kind: <strong>'+esc(nearAny.event)+'</strong> — '+(nearAny.mi===0?'over you now':fmtMi(nearAny.mi)+' '+compass(nearAny.bearing))+(nearAny.area?' · '+esc(shortArea(nearAny.area)):'')+(nearAny.expires?' · '+esc(fmtUntil(nearAny.expires)):'');
-    else near.textContent='No major storm alerts active anywhere in the US right now.';
-    rows.innerHTML=CATS.map(function(c){
-      var b=best[c.name];
-      if(!b)return '<li><span class="cat">'+esc(c.name)+'</span><span class="val none">None active in the US</span></li>';
-      return '<li><span class="cat">'+esc(c.name)+'</span><span class="val"><strong>'+(b.mi===0?'Over you':fmtMi(b.mi)+' '+compass(b.bearing))+'</strong> · '+esc(b.event.replace(/ (Warning|Watch)$/,' $1'))+(b.area?'<br>'+esc(shortArea(b.area)):'')+(b.expires?' · '+esc(fmtUntil(b.expires)):'')+'</span></li>';
+    else light.innerHTML='No lightning near you.'+(lightningNote?' '+esc(lightningNote):'');
+    if(nearAny)near.innerHTML='Nearest storm: <strong>'+esc(nearAny.event)+'</strong> — '+(nearAny.mi===0?'over you now':fmtMi(nearAny.mi)+' '+compass(nearAny.bearing))+(nearAny.area?' · '+esc(shortArea(nearAny.area)):'')+(nearAny.expires?' · '+esc(fmtUntil(nearAny.expires)):'');
+    else if(coneNear)near.innerHTML='No storm within 100 mi right now, but a tropical system is <strong>expected to approach</strong> — its forecast cone comes within '+fmtMi(cone.mi)+' of you.';
+    else near.textContent='No storms within 100 mi of you, and none expected to approach.';
+    var html=relevant.map(function(x){
+      var b=x.b;
+      return '<li><span class="cat">'+esc(x.name)+'</span><span class="val"><strong>'+(b.mi===0?'Over you':fmtMi(b.mi)+' '+compass(b.bearing))+'</strong> · '+esc(b.event)+(b.area?'<br>'+esc(shortArea(b.area)):'')+(b.expires?' · '+esc(fmtUntil(b.expires)):'')+'</span></li>';
     }).join('');
+    if(coneNear&&!relevant.some(function(x){return x.name==='Hurricane / tropical';})){
+      html+='<li><span class="cat">Hurricane / tropical</span><span class="val"><strong>Expected to approach</strong> · forecast cone within '+fmtMi(cone.mi)+(cone.name?' · '+esc(cone.name):'')+'</span></li>';
+    }
+    rows.innerHTML=html;
+    rows.style.display=html?'':'none';
+  }
+  function coneDist(){
+    var L=loc();
+    var url='https://mapservices.weather.noaa.gov/tropical/rest/services/tropical/NHC_tropical_weather_summary/MapServer/7/query?where=1%3D1&outFields=*&f=geojson';
+    return fetchT(url,9000).then(function(d){
+      var best=null;
+      ((d&&d.features)||[]).forEach(function(f){
+        var dist=geomDist(L.lat,L.lon,f.geometry);
+        if(dist&&(!best||dist.mi<best.mi))best={mi:dist.mi,name:(f.properties&&(f.properties.STORMNAME||f.properties.stormname||f.properties.NAME))||''};
+      });
+      return best;
+    }).catch(function(){return null;});
   }
   function thunderNote(){
     var L=loc();
@@ -1762,7 +1783,7 @@ body.on-weather #view-weather .wx-herolabel,body.on-weather #view-weather .wxsec
   function load(){
     var L=loc();
     var url='https://api.weather.gov/alerts/active?status=actual&event='+EVENTS.map(encodeURIComponent).join(',');
-    Promise.all([fetchT(url,12000),thunderNote()]).then(function(res){
+    Promise.all([fetchT(url,12000),thunderNote(),coneDist()]).then(function(res){
       var feats=((res[0]&&res[0].features)||[]).slice(0,80);
       return Promise.all(feats.map(function(f){
         var p=f.properties||{};
@@ -1779,7 +1800,7 @@ body.on-weather #view-weather .wx-herolabel,body.on-weather #view-weather .wxsec
             if(c.events.indexOf(a.event)>-1&&(!best[c.name]||a.mi<best[c.name].mi))best[c.name]=a;
           });
         });
-        render(best,res[1]);
+        render(best,res[1],res[2]);
       });
     }).catch(function(){
       var light=document.getElementById('wxStormLight'),badge=document.getElementById('wxStormBadge');
@@ -9842,7 +9863,7 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
     return fetch(furl,{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('bad news.json');return r.json();}).then(function(d){
       if(!d||!d.sections)throw new Error('bad news.json');
       var upd=Date.parse(d.updated_at||'');
-      if(isNaN(upd)||now-upd>2*60*60*1000)throw new Error('stale news.json');
+      if(isNaN(upd)||now-upd>72*60*60*1000)throw new Error('stale news.json');
       newsFileCache={sections:d.sections,fetchedAt:now,upd:upd};
       return d.sections;
     });
