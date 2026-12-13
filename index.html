@@ -1665,7 +1665,7 @@ body.on-weather #view-weather .wx-herolabel,body.on-weather #view-weather .wxsec
     <div class="wx-band-scale"><span>Low</span><span>Moderate</span><span>High</span></div>
   </section>
 
-  <section class="wx-storm" id="wxStormTracker" aria-label="Lightning and nearest storm tracker">
+  <section class="wx-storm" id="wxStormTracker" aria-label="Lightning and nearest storm tracker" style="display:none">
     <div class="wx-storm-head"><span class="wx-storm-title"><svg class="wx-storm-bolt" viewBox="0 0 16 22" aria-hidden="true"><path d="M9.5 1 2 12.5h4.6L5 21l8-11.5H8.2L9.5 1z" fill="#facc15" stroke="#a16207" stroke-width=".8" stroke-linejoin="round"/></svg>Lightning &amp; nearest storms</span><span class="wx-storm-badge" id="wxStormBadge">Checking</span></div>
     <p class="wx-storm-light" id="wxStormLight">Checking for lightning near you&hellip;</p>
     <p class="wx-storm-nearest" id="wxStormNearest"></p>
@@ -1730,6 +1730,10 @@ body.on-weather #view-weather .wx-herolabel,body.on-weather #view-weather .wxsec
     // Relevant only: within 100 mi now, or NHC forecast cone within
     // 100 mi (expected to approach, e.g. a hurricane days out).
     var coneNear=cone&&cone.mi<=100;
+    var card=document.getElementById('wxStormTracker');
+    var showCard=!!(coneNear||CATS.some(function(c){return best[c.name]&&best[c.name].mi<=100;}));
+    if(card)card.style.display=showCard?'':'none';
+    if(!showCard)return;
     var relevant=CATS.map(function(c){return{name:c.name,b:best[c.name]};}).filter(function(x){return x.b&&x.b.mi<=100;});
     var nearAny=relevant.map(function(x){return x.b;}).sort(function(a,b){return a.mi-b.mi;})[0];
     if(danger){badge.textContent='Storm close';badge.className='wx-storm-badge here';}
