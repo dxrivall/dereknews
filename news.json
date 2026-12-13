@@ -1,7 +1,14 @@
 {
-  "updated_at": "2026-12-13T00:12:27.103046Z",
+  "updated_at": "2026-12-13T00:17:29.886281Z",
   "sections": {
     "topnews": [
+      {
+        "title": "Christmas rail travel and last day for post: Your essential guide to the festive period",
+        "source": "BBC News",
+        "link": "https://www.bbc.co.uk/news/articles/c6n839e57d0no?at_medium=RSS&at_campaign=rss",
+        "published": "2026-12-13T00:10:35Z",
+        "thumb": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/1c66/live/1c555c60-f485-11f1-aca7-67635249aad1.jpg"
+      },
       {
         "title": "11 dead, over 1,700 injured in blast at Serbian explosives factory",
         "source": "ABC News",
@@ -22,6 +29,20 @@
         "link": "https://www.bbc.co.uk/news/articles/cw80820g2ppko?at_medium=RSS&at_campaign=rss",
         "published": "2026-12-13T00:03:30Z",
         "thumb": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/aeed/live/d527a440-f580-11f1-a11e-7d1d67700488.jpg"
+      },
+      {
+        "title": "Iran war live: Tehran says air defences rebuilt; Israel kills 9 in Gaza",
+        "source": "Al Jazeera",
+        "link": "https://www.aljazeera.com/news/liveblog/2026/12/13/iran-war-live-tehran-says-air-defences-rebuilt-israel-kills-9-in-gaza?traffic_source=rss",
+        "published": "2026-12-13T00:00:00Z",
+        "thumb": ""
+      },
+      {
+        "title": "Ben-Gvir sprayed by water cannon during anti-Eisenkot protest",
+        "source": "Al Jazeera",
+        "link": "https://www.aljazeera.com/video/newsfeed/2026/12/12/ben-gvir-sprayed-by-water-cannon-during-anti-eisenkot-protest?traffic_source=rss",
+        "published": "2026-12-12T23:54:21Z",
+        "thumb": ""
       },
       {
         "title": "L.A. home of The Killers guitarist hit by burglars while wife, baby were inside",
@@ -85,27 +106,6 @@
         "link": "https://www.theguardian.com/politics/2026/dec/12/burnham-pledges-youth-clubs-libraries-and-green-spaces-for-deprived-english-towns",
         "published": "2026-12-12T22:30:46Z",
         "thumb": "https://i.guim.co.uk/img/media/1af99028027c11918e5e55c443acd02f43e28b82/465_0_4200_3361/master/4200.jpg?width=140&quality=85&auto=format&fit=max&s=31bf6f4b0c1b5cfb94ca63a72aef86d9"
-      },
-      {
-        "title": "Belgrade rallies to help victims of deadly factory explosions",
-        "source": "Al Jazeera",
-        "link": "https://www.aljazeera.com/video/newsfeed/2026/12/12/belgrade-rallies-to-help-victims-of-deadly-factory-explosions?traffic_source=rss",
-        "published": "2026-12-12T21:38:38Z",
-        "thumb": ""
-      },
-      {
-        "title": "‘Our victory and their defeat,’ Catalan separatist leader upon return",
-        "source": "Al Jazeera",
-        "link": "https://www.aljazeera.com/video/newsfeed/2026/12/12/our-victory-and-their-defeat-catalan-separatist-leader-upon-return?traffic_source=rss",
-        "published": "2026-12-12T21:24:37Z",
-        "thumb": ""
-      },
-      {
-        "title": "Social Security Administration cuts off some computer connections from states amid cyberattacks",
-        "source": "PBS NewsHour",
-        "link": "https://www.pbs.org/newshour/nation/social-security-administration-cuts-off-some-computer-connections-from-states-amid-cyberattacks",
-        "published": "2026-12-12T21:20:19Z",
-        "thumb": "https://d3i6fh83elv35t.cloudfront.net/static/2026/12/2013-03-27T120000Z_1588199028_LR2E93R0NU0PA_RTRMADP_3_POLAND-1024x670.jpg"
       }
     ],
     "local": [
@@ -368,13 +368,6 @@
     ],
     "weather": [
       {
-        "title": "Cold front brings a rain-to-snow chance to eastern Oklahoma Sunday night",
-        "source": "News On 6",
-        "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9SamYzblJ2SXRTNVlzc0JtR0FxNVRMd0V1ZnpKSHdBeXJJSURzYWtMUW0yOVNzM1Y1RkVscEctSGVYZ3d1RXZ1UTdOb0J3UGVzVmxXT2tCYVRIUHZrM0tJbzRyQnI?oc=5",
-        "published": "2026-12-12T22:25:48Z",
-        "thumb": ""
-      },
-      {
         "title": "Winter weather advisories issued across US as winter storm threatens travel",
         "source": "Beinsure",
         "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQN3RYMHVPY05JN3JieXNoWkhJV1JjUEpNQUhTak8tMHBZMHR1a2t0S0JFY0Z5RlBLU1VFWEV6bEhUUC0yaHMtbUpZaUladUFEYzVhUzBVTm5wLVE3eXpUa1c1YnNjbjdIdVFPbVg5VkItQTlVS1dod05CMjJtVzZJczI1d014bEx2ZE1GMUl2WmRNUURTLTJNTm1R?oc=5",
@@ -386,6 +379,13 @@
         "source": "Spectrum News",
         "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPSXlDSXVwUUxWdUdtMFR2XzNhU2hYV3hQekNFR1gxbkhXVGlpclFONDZTSG56QVFBb2ZOREpralRIRnJYbzRXNjZiekZIQVFGdkZSQVlUb3NuSGxnZXpSMVhVY0wxZVYySExnd2RGbEU4Z1ktWU1EcFNfUzVfdUlha3c1d045ODRkOWNlZ3R6TWphWUlNNlBzS3JKTUxPcTJyOS03QV9mbHZqZWRmLTlYbFJfdDhfZFY1?oc=5",
         "published": "2026-12-12T21:00:00Z",
+        "thumb": ""
+      },
+      {
+        "title": "NYC to get battered with heavy rains, high wind gusts as flash floods threaten area",
+        "source": "New York Post",
+        "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNMjdmcTZtNWt0V0psSno5eENHLVJmdkNuYWFHYkhjZVFnRkVsNlRVdW5SMFNmcDk5SGFXSTFDb3JLVER0bFh0VFRmcWt6cGdkMG96LXRNbkpDbXZQMFJhcnY2VGlQQ1BhWTF1SUJuOHZFM0pXdVFDaFRDTDdERUlPZElhZk9QZjlLWUs2NWtwRUoxd29tU2plUmt1aUg?oc=5",
+        "published": "2026-12-12T20:36:00Z",
         "thumb": ""
       },
       {
@@ -445,10 +445,10 @@
         "thumb": ""
       },
       {
-        "title": "Winter storm envelops Saskatchewan",
-        "source": "Country 600 CJWW",
-        "link": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE91UXhkSEpDX0Z4bHdtQnlUVUZhUWxoMjZrV1pXaUMySklvSzRmOExjakpWQjFMcEFIVkFrbmtDZnpfRmE5eXk2VndzS2pXLUZnU0IzaURfRQ?oc=5",
-        "published": "2026-12-12T16:01:02Z",
+        "title": "Cold front brings a rain-to-snow chance to eastern Oklahoma Sunday night",
+        "source": "News On 6",
+        "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9SamYzblJ2SXRTNVlzc0JtR0FxNVRMd0V1ZnpKSHdBeXJJSURzYWtMUW0yOVNzM1Y1RkVscEctSGVYZ3d1RXZ1UTdOb0J3UGVzVmxXT2tCYVRIUHZrM0tJbzRyQnI?oc=5",
+        "published": "2026-12-12T16:51:35Z",
         "thumb": ""
       }
     ]
