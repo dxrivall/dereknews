@@ -930,7 +930,7 @@ img.nfeed-thumb[src=""],img.nfeed-thumb:not([src]){display:none}
 <style>/* Dec 10 polish: Coming Up card tightened; dateline readable on green */ .coc-upcoming{padding:14px 18px} .coc-upcoming .hwidget-head{margin-bottom:6px} .coc-upcoming .cw-next{margin-top:4px} body.dn-allpage .dateline,body.on-home .dateline{color:#eafff1;font-weight:600}</style>
 
 <style>
-/* == Dec 13, 2026 (Derek): Weather live conditions on the LIVE
+/* == Dec 14, 2026 (Derek): live sky THROUGHOUT Weather (supersedes Dec 13 blend-to-green). Dec 13: Weather live conditions on the LIVE
    condition-matched sky, properly blended into the Christmas green.
    Reimplemented after Derek's "properly blend it" note: the sky now
    covers the Weather title + location + live conditions (through the
@@ -942,7 +942,7 @@ img.nfeed-thumb[src=""],img.nfeed-thumb:not([src]){display:none}
    ResizeObserver when alerts/cards expand. Gradients are the original
    pre-Christmas #wxBg live-sky values. */
 #view-weather{position:relative}
-#wxLiveSky{position:absolute;top:0;left:0;right:0;height:760px;overflow:hidden;pointer-events:none;z-index:0;background:linear-gradient(180deg,#3d5266 0%,#5d7387 55%,#7d93a7 100%);transition:background .8s ease;-webkit-mask-image:linear-gradient(180deg,#000 0,#000 calc(100% - 320px),rgba(0,0,0,.82) calc(100% - 240px),rgba(0,0,0,.52) calc(100% - 160px),rgba(0,0,0,.24) calc(100% - 80px),transparent 100%);mask-image:linear-gradient(180deg,#000 0,#000 calc(100% - 320px),rgba(0,0,0,.82) calc(100% - 240px),rgba(0,0,0,.52) calc(100% - 160px),rgba(0,0,0,.24) calc(100% - 80px),transparent 100%)}
+#wxLiveSky{position:absolute;top:0;left:0;right:0;bottom:0;height:100%;overflow:hidden;pointer-events:none;z-index:0;border-radius:0 0 26px 26px;background:linear-gradient(180deg,#3d5266 0%,#5d7387 55%,#7d93a7 100%);transition:background .8s ease;-webkit-mask-image:linear-gradient(180deg,#000 0,#000 calc(100% - 180px),rgba(0,0,0,.55) calc(100% - 90px),transparent 100%);mask-image:linear-gradient(180deg,#000 0,#000 calc(100% - 180px),rgba(0,0,0,.55) calc(100% - 90px),transparent 100%)}
 #wxLiveSky::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,rgba(8,20,28,.20) 0,rgba(8,20,28,.06) 30%,rgba(8,20,28,0) 55%);pointer-events:none}
 #wxLiveSkyCanvas{position:absolute;inset:0;z-index:3;width:100%;height:100%;display:block}
 #wxLiveSky[data-mode="clear-day"]{background:linear-gradient(180deg,#2b5ea6 0%,#5b9bd9 55%,#93c2ef 100%)}
@@ -965,6 +965,10 @@ img.nfeed-thumb[src=""],img.nfeed-thumb:not([src]){display:none}
 #wxLiveSky[data-phase="dusk"]{background:linear-gradient(180deg,#27355e 0%,#74597c 52%,#d98a5a 100%)}
 #wxLiveSky[data-phase="dawn"] .wxbg-sun,#wxLiveSky[data-phase="dusk"] .wxbg-sun{opacity:.9;top:auto;bottom:42%}
 #view-weather>.dn-sec-title,#view-weather>.wxhero{position:relative;z-index:1}
+/* Dec 14, 2026 (Derek): live sky THROUGHOUT Weather — sun/clouds pinned to the top so they do not drift mid-section on the tall sky. */
+#wxLiveSky .wxbg-sun{top:70px}
+#wxLiveSky[data-phase="dawn"] .wxbg-sun,#wxLiveSky[data-phase="dusk"] .wxbg-sun{top:150px;bottom:auto}
+#wxLiveSky .wxbg-clouds{inset:-60px -25% auto -25%;height:900px}
 body.dn-allpage #wxLiveSky .wxbg-sun{opacity:0!important;width:130px;height:130px}
 body.dn-allpage #wxLiveSky[data-mode="clear-day"] .wxbg-sun{opacity:1!important}
 body.dn-allpage #wxLiveSky[data-mode="clear-night"] .wxbg-sun{opacity:.85!important}
@@ -5183,6 +5187,7 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
   }
   function wxDrops(cx,cy,n,heavy){
     var s='';var len=heavy?9:7.5;
+    n=Math.round(n*Math.min(4,Math.max(1,H/900)));
     for(var i=0;i<n;i++){
       var dx=cx+(i-(n-1)/2)*8.5;
       s+='<line x1="'+dx+'" y1="'+cy+'" x2="'+(dx-2.6)+'" y2="'+(cy+len)+'" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"/>';
@@ -5345,18 +5350,11 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
   function wxLiveSkyFit(){
     var sky=document.getElementById('wxLiveSky');if(!sky)return;
     var sec=document.getElementById('view-weather');if(!sec)return;
-    /* Anchor: bottom of the live-conditions block (temp/condition/
-       feels/H-L/next-hour). Sky extends 320px past it as the mask
-       blend zone; fully transparent (section green) by its end. */
-    var anchor=sec.querySelector('.wxhero-top');
-    if(!anchor){
-      var labels=sec.querySelectorAll('.wx-herolabel');
-      for(var i=0;i<labels.length;i++){if(/Next 24 hours/.test(labels[i].textContent||'')){anchor=labels[i];break;}}
-    }
-    if(anchor){
-      var bottom=anchor.getBoundingClientRect().bottom-sec.getBoundingClientRect().top;
-      if(bottom>120)sky.style.height=Math.round(bottom+320)+'px';
-    }
+    /* Dec 14, 2026 (Derek): live sky throughout the whole Weather
+       section, title to bottom. CSS inset:0 sizes it; refit only
+       rebuilds precip when the section height changes a lot. */
+    var h=sec.clientHeight;
+    if(h>200&&Math.abs(h-(wxLive.fitH||0))>240){wxLive.fitH=h;wxLiveSize();wxLiveBuild();}
   }
   /* Refit when alerts/outlook/storm cards expand or collapse so the
      blend never lands mid-card or leaves sky short. Sky is absolute,
@@ -5364,7 +5362,7 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
   try{
     var wxSkyRO=new ResizeObserver(function(){wxLiveSkyFit();});
     var wxHeroEl=document.getElementById('wxHero');
-    if(wxHeroEl)wxSkyRO.observe(wxHeroEl);
+    if(wxHeroEl)wxSkyRO.observe(wxHeroEl);var wxSecEl=document.getElementById('view-weather');if(wxSecEl)wxSkyRO.observe(wxSecEl);
   }catch(e){}
   window.addEventListener('resize',function(){wxLiveSkyFit();wxLiveSize();wxLiveBuild();});
   window.addEventListener('load',function(){wxLiveSkyFit();});

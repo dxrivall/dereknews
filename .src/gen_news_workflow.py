@@ -42,7 +42,7 @@ text = f"""{HEADER}name: News feed
 
 "on":
   schedule:
-    - cron: "2 * * * *"
+    - cron: "7,22,37,52 * * * *"
   workflow_dispatch:
 
 permissions:
