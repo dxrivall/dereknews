@@ -930,15 +930,20 @@ img.nfeed-thumb[src=""],img.nfeed-thumb:not([src]){display:none}
 <style>/* Dec 10 polish: Coming Up card tightened; dateline readable on green */ .coc-upcoming{padding:14px 18px} .coc-upcoming .hwidget-head{margin-bottom:6px} .coc-upcoming .cw-next{margin-top:4px} body.dn-allpage .dateline,body.on-home .dateline{color:#eafff1;font-weight:600}</style>
 
 <style>
-/* == Dec 13, 2026 (Derek): Weather live conditions back on the LIVE
-   condition-matched sky; Christmas green theme starts at Next 24 hours.
-   The sky layer covers the Weather title + live conditions + outlook/
-   band/storm cards above the Next 24 label (height set in JS to that
-   label); everything from Next 24 down keeps the green theme as-is.
-   Gradients are the original pre-Christmas #wxBg live-sky values. */
+/* == Dec 13, 2026 (Derek): Weather live conditions on the LIVE
+   condition-matched sky, properly blended into the Christmas green.
+   Reimplemented after Derek's "properly blend it" note: the sky now
+   covers the Weather title + location + live conditions (through the
+   next-hour line), then extends 320px past them as a pure blend zone
+   behind the outlook card, fading out with a long multi-stop mask so
+   there is no seam, stripe, or hard precip cut-off — the section green
+   simply takes over, fully green well before Next 24 hours. Height is
+   anchored in JS to the live-conditions block and refit by
+   ResizeObserver when alerts/cards expand. Gradients are the original
+   pre-Christmas #wxBg live-sky values. */
 #view-weather{position:relative}
-#wxLiveSky{position:absolute;top:0;left:0;right:0;height:560px;overflow:hidden;pointer-events:none;z-index:0;background:linear-gradient(180deg,#3d5266 0%,#5d7387 55%,#7d93a7 100%)}
-#wxLiveSky::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(rgba(8,20,28,.20),rgba(8,20,28,.34) 78%,rgba(13,53,32,.92) 100%);pointer-events:none}
+#wxLiveSky{position:absolute;top:0;left:0;right:0;height:760px;overflow:hidden;pointer-events:none;z-index:0;background:linear-gradient(180deg,#3d5266 0%,#5d7387 55%,#7d93a7 100%);transition:background .8s ease;-webkit-mask-image:linear-gradient(180deg,#000 0,#000 calc(100% - 320px),rgba(0,0,0,.82) calc(100% - 240px),rgba(0,0,0,.52) calc(100% - 160px),rgba(0,0,0,.24) calc(100% - 80px),transparent 100%);mask-image:linear-gradient(180deg,#000 0,#000 calc(100% - 320px),rgba(0,0,0,.82) calc(100% - 240px),rgba(0,0,0,.52) calc(100% - 160px),rgba(0,0,0,.24) calc(100% - 80px),transparent 100%)}
+#wxLiveSky::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,rgba(8,20,28,.20) 0,rgba(8,20,28,.06) 30%,rgba(8,20,28,0) 55%);pointer-events:none}
 #wxLiveSkyCanvas{position:absolute;inset:0;z-index:3;width:100%;height:100%;display:block}
 #wxLiveSky[data-mode="clear-day"]{background:linear-gradient(180deg,#2b5ea6 0%,#5b9bd9 55%,#93c2ef 100%)}
 #wxLiveSky[data-mode="clear-day"] .wxbg-sun{opacity:1}
@@ -958,7 +963,7 @@ img.nfeed-thumb[src=""],img.nfeed-thumb:not([src]){display:none}
 #wxLiveSky[data-mode="storm"]{background:linear-gradient(180deg,#171430 0%,#332e5c 55%,#544e85 100%)}
 #wxLiveSky[data-phase="dawn"]{background:linear-gradient(180deg,#2e4470 0%,#7d6483 52%,#e09a63 100%)}
 #wxLiveSky[data-phase="dusk"]{background:linear-gradient(180deg,#27355e 0%,#74597c 52%,#d98a5a 100%)}
-#wxLiveSky[data-phase="dawn"] .wxbg-sun,#wxLiveSky[data-phase="dusk"] .wxbg-sun{opacity:.9;top:auto;bottom:16%}
+#wxLiveSky[data-phase="dawn"] .wxbg-sun,#wxLiveSky[data-phase="dusk"] .wxbg-sun{opacity:.9;top:auto;bottom:42%}
 #view-weather>.dn-sec-title,#view-weather>.wxhero{position:relative;z-index:1}
 body.dn-allpage #wxLiveSky .wxbg-sun{opacity:0!important;width:130px;height:130px}
 body.dn-allpage #wxLiveSky[data-mode="clear-day"] .wxbg-sun{opacity:1!important}
@@ -5339,14 +5344,28 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
   window.addEventListener('resize',function(){wxLiveSize();});
   function wxLiveSkyFit(){
     var sky=document.getElementById('wxLiveSky');if(!sky)return;
-    var sec=document.getElementById('view-weather');
-    var label=null,labels=sec?sec.querySelectorAll('.wx-herolabel'):[];
-    for(var i=0;i<labels.length;i++){if(/Next 24 hours/.test(labels[i].textContent||'')){label=labels[i];break;}}
-    if(sec&&label){
-      var top=label.getBoundingClientRect().top-sec.getBoundingClientRect().top;
-      if(top>120)sky.style.height=Math.round(top)+'px';
+    var sec=document.getElementById('view-weather');if(!sec)return;
+    /* Anchor: bottom of the live-conditions block (temp/condition/
+       feels/H-L/next-hour). Sky extends 320px past it as the mask
+       blend zone; fully transparent (section green) by its end. */
+    var anchor=sec.querySelector('.wxhero-top');
+    if(!anchor){
+      var labels=sec.querySelectorAll('.wx-herolabel');
+      for(var i=0;i<labels.length;i++){if(/Next 24 hours/.test(labels[i].textContent||'')){anchor=labels[i];break;}}
+    }
+    if(anchor){
+      var bottom=anchor.getBoundingClientRect().bottom-sec.getBoundingClientRect().top;
+      if(bottom>120)sky.style.height=Math.round(bottom+320)+'px';
     }
   }
+  /* Refit when alerts/outlook/storm cards expand or collapse so the
+     blend never lands mid-card or leaves sky short. Sky is absolute,
+     so resizing it cannot retrigger the observer. */
+  try{
+    var wxSkyRO=new ResizeObserver(function(){wxLiveSkyFit();});
+    var wxHeroEl=document.getElementById('wxHero');
+    if(wxHeroEl)wxSkyRO.observe(wxHeroEl);
+  }catch(e){}
   window.addEventListener('resize',function(){wxLiveSkyFit();wxLiveSize();wxLiveBuild();});
   window.addEventListener('load',function(){wxLiveSkyFit();});
   if(document.readyState!=='loading')wxLiveSkyFit();else document.addEventListener('DOMContentLoaded',wxLiveSkyFit);
