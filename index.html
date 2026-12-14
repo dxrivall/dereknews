@@ -975,6 +975,25 @@ body.dn-allpage #wxLiveSky[data-mode="clear-day"] .wxbg-sun{opacity:1!important}
 body.dn-allpage #wxLiveSky[data-mode="clear-night"] .wxbg-sun{opacity:.85!important}
 body.dn-allpage #wxLiveSky[data-mode="partly-day"] .wxbg-sun{opacity:.75!important}
 body.dn-allpage #wxLiveSky[data-phase="dawn"] .wxbg-sun,body.dn-allpage #wxLiveSky[data-phase="dusk"] .wxbg-sun{opacity:.9!important}
+/* Dec 14, 2026 (Derek): hourly + daily rows sit directly on the live
+   sky — no rectangle panel behind them, and the separate cards blend
+   like the Faith card (same family as the background, soft gradient,
+   thin soft border) instead of opaque green slabs. Backdrop blur is
+   off on these cards: on iOS it composited as a visible gray box
+   behind the whole scroll row. */
+#view-weather .wx-hero-hourly,#view-weather .days{background:transparent!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;scrollbar-width:none;scroll-snap-type:x proximity}
+#view-weather .wx-hero-hourly::-webkit-scrollbar,#view-weather .days::-webkit-scrollbar{display:none}
+/* End spacer so the last card scrolls fully into view (iOS drops
+   right padding on flex scroll rows; mandatory snap also held the
+   final card half-clipped, hence proximity above). */
+#view-weather .wx-hero-hourly::after{content:"";flex:0 0 16px;width:16px}
+#view-weather .days::after{flex:0 0 16px;width:16px}
+body.dn-allpage #view-weather .wx-hero-hourly .hour,body.dn-allpage #view-weather .days .day,body.on-weather #view-weather .wx-hero-hourly .hour,body.on-weather #view-weather .days .day,#view-weather .wx-hero-hourly .hour,#view-weather .days .day{background:linear-gradient(180deg,rgba(34,50,64,.42),rgba(20,33,45,.34));border:1px solid rgba(255,255,255,.20);box-shadow:0 6px 18px rgba(0,0,0,.14);-webkit-backdrop-filter:none;backdrop-filter:none}
+body:has(#wxLiveSky[data-mode="clear-day"]) #view-weather .wx-hero-hourly .hour,body:has(#wxLiveSky[data-mode="clear-day"]) #view-weather .days .day,body:has(#wxLiveSky[data-mode="partly-day"]) #view-weather .wx-hero-hourly .hour,body:has(#wxLiveSky[data-mode="partly-day"]) #view-weather .days .day{background:linear-gradient(180deg,rgba(24,58,98,.40),rgba(16,42,74,.32))}
+body:has(#wxLiveSky[data-mode="snow"]) #view-weather .wx-hero-hourly .hour,body:has(#wxLiveSky[data-mode="snow"]) #view-weather .days .day,body:has(#wxLiveSky[data-mode="fog"]) #view-weather .wx-hero-hourly .hour,body:has(#wxLiveSky[data-mode="fog"]) #view-weather .days .day{background:linear-gradient(180deg,rgba(40,60,80,.44),rgba(28,44,60,.36))}
+body:has(#wxLiveSky[data-phase="dawn"]) #view-weather .wx-hero-hourly .hour,body:has(#wxLiveSky[data-phase="dawn"]) #view-weather .days .day,body:has(#wxLiveSky[data-phase="dusk"]) #view-weather .wx-hero-hourly .hour,body:has(#wxLiveSky[data-phase="dusk"]) #view-weather .days .day{background:linear-gradient(180deg,rgba(66,44,58,.42),rgba(44,32,48,.34))}
+body.dn-allpage #view-weather .wx-hero-hourly .hour.sun,body.on-weather #view-weather .wx-hero-hourly .hour.sun,#view-weather .wx-hero-hourly .hour.sun{background:linear-gradient(180deg,rgba(190,96,42,.34),rgba(150,66,30,.28));border-color:rgba(255,205,110,.45)}
+#view-weather .days .day.selected{background:linear-gradient(180deg,rgba(24,38,52,.58),rgba(14,26,38,.50))}
 </style>
 </head>
 <body>
