@@ -928,6 +928,44 @@ img.nfeed-thumb[src=""],img.nfeed-thumb:not([src]){display:none}
 #view-news .nfeed-more{position:relative;z-index:2}
 </style>
 <style>/* Dec 10 polish: Coming Up card tightened; dateline readable on green */ .coc-upcoming{padding:14px 18px} .coc-upcoming .hwidget-head{margin-bottom:6px} .coc-upcoming .cw-next{margin-top:4px} body.dn-allpage .dateline,body.on-home .dateline{color:#eafff1;font-weight:600}</style>
+
+<style>
+/* == Dec 13, 2026 (Derek): Weather live conditions back on the LIVE
+   condition-matched sky; Christmas green theme starts at Next 24 hours.
+   The sky layer covers the Weather title + live conditions + outlook/
+   band/storm cards above the Next 24 label (height set in JS to that
+   label); everything from Next 24 down keeps the green theme as-is.
+   Gradients are the original pre-Christmas #wxBg live-sky values. */
+#view-weather{position:relative}
+#wxLiveSky{position:absolute;top:0;left:0;right:0;height:560px;overflow:hidden;pointer-events:none;z-index:0;background:linear-gradient(180deg,#3d5266 0%,#5d7387 55%,#7d93a7 100%)}
+#wxLiveSky::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(rgba(8,20,28,.20),rgba(8,20,28,.34) 78%,rgba(13,53,32,.92) 100%);pointer-events:none}
+#wxLiveSkyCanvas{position:absolute;inset:0;z-index:3;width:100%;height:100%;display:block}
+#wxLiveSky[data-mode="clear-day"]{background:linear-gradient(180deg,#2b5ea6 0%,#5b9bd9 55%,#93c2ef 100%)}
+#wxLiveSky[data-mode="clear-day"] .wxbg-sun{opacity:1}
+#wxLiveSky[data-mode="clear-day"] .wxbg-clouds{opacity:.45}
+#wxLiveSky[data-mode="clear-night"]{background:linear-gradient(180deg,#05091a 0%,#14264c 55%,#2c4470 100%)}
+#wxLiveSky[data-mode="clear-night"] .wxbg-sun{opacity:.85;background:radial-gradient(circle,rgba(235,242,255,.95) 0%,rgba(190,205,235,.45) 52%,rgba(190,205,235,0) 72%)}
+#wxLiveSky[data-mode="clear-night"] .wxbg-clouds{opacity:.25}
+#wxLiveSky[data-mode="partly-day"]{background:linear-gradient(180deg,#38679f 0%,#6393c6 55%,#93b6dd 100%)}
+#wxLiveSky[data-mode="partly-day"] .wxbg-sun{opacity:.75}
+#wxLiveSky[data-mode="partly-night"]{background:linear-gradient(180deg,#0a1428 0%,#22365c 55%,#3c547e 100%)}
+#wxLiveSky[data-mode="partly-night"] .wxbg-clouds{opacity:.4}
+#wxLiveSky[data-mode="cloudy"]{background:linear-gradient(180deg,#33424f 0%,#526678 55%,#71879a 100%)}
+#wxLiveSky[data-mode="fog"]{background:linear-gradient(180deg,#55606a 0%,#76838e 55%,#99a6b0 100%)}
+#wxLiveSky[data-mode="fog"] .wxbg-clouds{opacity:1;filter:blur(6px)}
+#wxLiveSky[data-mode="drizzle"],#wxLiveSky[data-mode="rain"]{background:linear-gradient(180deg,#20303f 0%,#38546d 55%,#55748f 100%)}
+#wxLiveSky[data-mode="snow"]{background:linear-gradient(180deg,#42688f 0%,#6d97bb 55%,#97b9d6 100%)}
+#wxLiveSky[data-mode="storm"]{background:linear-gradient(180deg,#171430 0%,#332e5c 55%,#544e85 100%)}
+#wxLiveSky[data-phase="dawn"]{background:linear-gradient(180deg,#2e4470 0%,#7d6483 52%,#e09a63 100%)}
+#wxLiveSky[data-phase="dusk"]{background:linear-gradient(180deg,#27355e 0%,#74597c 52%,#d98a5a 100%)}
+#wxLiveSky[data-phase="dawn"] .wxbg-sun,#wxLiveSky[data-phase="dusk"] .wxbg-sun{opacity:.9;top:auto;bottom:16%}
+#view-weather>.dn-sec-title,#view-weather>.wxhero{position:relative;z-index:1}
+body.dn-allpage #wxLiveSky .wxbg-sun{opacity:0!important;width:130px;height:130px}
+body.dn-allpage #wxLiveSky[data-mode="clear-day"] .wxbg-sun{opacity:1!important}
+body.dn-allpage #wxLiveSky[data-mode="clear-night"] .wxbg-sun{opacity:.85!important}
+body.dn-allpage #wxLiveSky[data-mode="partly-day"] .wxbg-sun{opacity:.75!important}
+body.dn-allpage #wxLiveSky[data-phase="dawn"] .wxbg-sun,body.dn-allpage #wxLiveSky[data-phase="dusk"] .wxbg-sun{opacity:.9!important}
+</style>
 </head>
 <body>
 <script>window.__dnTest=(function(){try{return new URLSearchParams(location.search).get('test')||'';}catch(e){return '';}})();</script>
@@ -982,7 +1020,7 @@ img.nfeed-thumb[src=""],img.nfeed-thumb:not([src]){display:none}
   </div>
 </div>
 
-<div id="wxBg" aria-hidden="true" data-mode="cloudy"><div class="wxbg-sun"></div><div class="wxbg-clouds"></div><canvas id="wxBgCanvas"></canvas></div>
+<div id="wxBg" aria-hidden="true" data-mode="cloudy"><div class="wxbg-sun"></div><div class="wxbg-clouds"></div></div>
 <nav class="bottomnav" aria-label="Derek News sections"><div class="nav-garland" aria-hidden="true"><svg viewBox="0 0 600 34" role="presentation" focusable="false"><defs><g id="ptn"><path d="M0 0 L-10 11 M0 0 L-3 14 M0 0 L4 14 M0 0 L11 10" stroke="#1e6b3d" stroke-width="3" stroke-linecap="round" fill="none"/><circle r="6.5" fill="#175233"/><circle cx="-4" cy="-3" r="4.5" fill="#1d6540"/><circle cx="5" cy="-2" r="4" fill="#123f27"/></g><g id="brn"><circle r="3.4" fill="#c1271d"/><circle cx="7.5" cy="2" r="3" fill="#d92f24"/><circle cx="3" cy="6.5" r="2.8" fill="#a91e15"/><circle cx="-1" cy="-1" r="1" fill="#fff" opacity=".55"/></g><g id="ltn"><circle r="7.5" fill="#ffd98a" opacity=".38"/><circle r="3.2" fill="#fff3b0" stroke="#ffb454" stroke-width=".8"/><circle cx="-1" cy="-1" r="1" fill="#fff"/></g><g id="ornn"><path d="M0 0 V7" stroke="#3a3a3a" stroke-width="1.4"/><circle cy="14" r="6.8" fill="#b91f16" stroke="#7f130e"/><circle cx="-2.2" cy="11" r="2" fill="#fff" opacity=".65"/></g><g id="nflake"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none"/><circle cx="12" cy="12" r="2.4" fill="#fff"/></g></defs><path d="M10 6 Q300 30 590 6" fill="none" stroke="#123b24" stroke-width="7" stroke-linecap="round"/><path d="M10 5 Q300 29 590 5" fill="none" stroke="#1c5a35" stroke-width="4" stroke-linecap="round" opacity=".9"/><use href="#ptn" transform="translate(10 7)"/><use href="#ptn" transform="translate(60 10)"/><use href="#ptn" transform="translate(120 14)"/><use href="#ptn" transform="translate(180 17)"/><use href="#ptn" transform="translate(240 17)"/><use href="#ptn" transform="translate(300 18)"/><use href="#ptn" transform="translate(360 17)"/><use href="#ptn" transform="translate(420 17)"/><use href="#ptn" transform="translate(480 14)"/><use href="#ptn" transform="translate(540 10)"/><use href="#ptn" transform="translate(590 7)"/><use href="#ornn" transform="translate(150 14)"/><use href="#ornn" transform="translate(450 14)"/><use href="#brn" transform="translate(90 12)"/><use href="#brn" transform="translate(300 18)"/><use href="#brn" transform="translate(510 12)"/><use href="#ltn" class="tw" transform="translate(210 17)"/><use href="#ltn" class="tw d1" transform="translate(390 17)"/></svg></div><div class="nav-snow" aria-hidden="true"><span class="nav-flake nf1"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#nflake"/></svg></span><span class="nav-flake nf2"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#nflake"/></svg></span><span class="nav-flake nf3"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#nflake"/></svg></span><span class="nav-flake nf4"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#nflake"/></svg></span></div><div class="tabs" role="tablist"><span class="tab-pill" id="tabPill" aria-hidden="true"></span><button class="tab" role="tab" data-go="home" aria-label="Home" title="Home" aria-selected="true"><span class="tab-ic" aria-hidden="true">🏠</span><span class="dn-dot" data-navdot="home" aria-hidden="true"></span></button><button class="tab" role="tab" data-go="weather" aria-label="Weather" title="Weather" aria-selected="false"><span class="tab-ic" aria-hidden="true">🌦️</span><span class="dn-dot" data-navdot="weather" aria-hidden="true"></span></button><button class="tab" role="tab" data-go="news" aria-label="News" title="News" aria-selected="false"><span class="tab-ic" aria-hidden="true">📰</span><span class="dn-dot" data-navdot="news" aria-hidden="true"></span></button><button class="tab" role="tab" data-go="sports" aria-label="Sports" title="Sports" aria-selected="false"><span class="tab-ic" aria-hidden="true">🏟️</span><span class="dn-dot" data-navdot="sports" aria-hidden="true"></span></button><button class="tab" role="tab" data-go="faith" aria-label="Faith" title="Faith" aria-selected="false"><span class="tab-ic" aria-hidden="true">🙏</span><span class="dn-dot" data-navdot="faith" aria-hidden="true"></span></button><button class="tab" role="tab" data-go="christmas" aria-label="Christmas" title="Christmas" aria-selected="false"><span class="tab-ic" aria-hidden="true">🎄</span><span class="dn-dot" data-navdot="christmas" aria-hidden="true"></span></button></div></nav>
 <!-- HOME -->
 <nav class="dn-jump" id="dnJump" aria-label="Jump to section">
@@ -1250,6 +1288,7 @@ img.nfeed-thumb[src=""],img.nfeed-thumb:not([src]){display:none}
 </main>
 <!-- WEATHER -->
 <main class="wrap view" id="view-weather">
+<div id="wxLiveSky" aria-hidden="true" data-mode="cloudy"><div class="wxbg-sun"></div><div class="wxbg-clouds"></div><canvas id="wxLiveSkyCanvas"></canvas></div>
 <style>
 #wxBg{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity .6s ease;background-size:cover;background-position:center;background-repeat:no-repeat}
 body.on-weather #wxBg{opacity:1}
@@ -5252,10 +5291,10 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
   }
   var wxLive={mode:'cloudy',day:1,parts:[],flash:0,nextFlash:3000,started:false,reduced:false};
   try{wxLive.reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){}
-  function wxLiveCanvas(){return document.getElementById('wxBgCanvas');}
-  function wxLiveSize(){var c=wxLiveCanvas();if(!c)return null;var d=Math.min(1.5,window.devicePixelRatio||1);c.width=Math.round(window.innerWidth*d);c.height=Math.round(window.innerHeight*d);return c;}
+  function wxLiveCanvas(){return document.getElementById('wxLiveSkyCanvas');}
+  function wxLiveSize(){var c=wxLiveCanvas();if(!c)return null;var sky=document.getElementById('wxLiveSky');var d=Math.min(1.5,window.devicePixelRatio||1);var w=sky?sky.clientWidth:window.innerWidth,h=sky?sky.clientHeight:window.innerHeight;c.width=Math.round(w*d);c.height=Math.round(h*d);return c;}
   function wxLiveBuild(){
-    wxLive.parts=[];var W=window.innerWidth||360,H=window.innerHeight||640;
+    wxLive.parts=[];var skyEl=document.getElementById('wxLiveSky');var W=(skyEl&&skyEl.clientWidth)||window.innerWidth||360,H=(skyEl&&skyEl.clientHeight)||window.innerHeight||640;
     var n=0,kind='';
     if(wxLive.mode==='snow'){n=120;kind='snow';}
     else if(wxLive.mode==='rain'){n=130;kind='rain';}
@@ -5293,11 +5332,25 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
   }
   function wxLiveTick(ts){
     requestAnimationFrame(wxLiveTick);
-    if(document.hidden||!document.body.classList.contains('on-weather'))return;
+    if(document.hidden)return;var skyT=document.getElementById('wxLiveSky');if(skyT){var r=skyT.getBoundingClientRect();if(r.bottom<0||r.top>window.innerHeight)return;}
     wxLiveDraw(ts||0);
   }
   function wxLiveStart(){if(wxLive.started)return;wxLive.started=true;wxLiveSize();wxLiveBuild();if(wxLive.reduced){wxLiveDraw(600);return;}requestAnimationFrame(wxLiveTick);}
   window.addEventListener('resize',function(){wxLiveSize();});
+  function wxLiveSkyFit(){
+    var sky=document.getElementById('wxLiveSky');if(!sky)return;
+    var sec=document.getElementById('view-weather');
+    var label=null,labels=sec?sec.querySelectorAll('.wx-herolabel'):[];
+    for(var i=0;i<labels.length;i++){if(/Next 24 hours/.test(labels[i].textContent||'')){label=labels[i];break;}}
+    if(sec&&label){
+      var top=label.getBoundingClientRect().top-sec.getBoundingClientRect().top;
+      if(top>120)sky.style.height=Math.round(top)+'px';
+    }
+  }
+  window.addEventListener('resize',function(){wxLiveSkyFit();wxLiveSize();wxLiveBuild();});
+  window.addEventListener('load',function(){wxLiveSkyFit();});
+  if(document.readyState!=='loading')wxLiveSkyFit();else document.addEventListener('DOMContentLoaded',wxLiveSkyFit);
+  setTimeout(wxLiveSkyFit,600);setTimeout(wxLiveSkyFit,2500);
   function applyWxBg(code,isDay,condText,timeIso){
     var bg=document.getElementById('wxBg');
     var base=wxModeFor(code);
@@ -5308,6 +5361,7 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
     var phase='';
     if(isDay&&(base==='clear'||base==='partly')){if(hr>=6&&hr<9)phase='dawn';else if(hr>=16&&hr<19)phase='dusk';}
     if(bg){bg.style.backgroundImage='';bg.style.background='';bg.setAttribute('data-mode',full);if(phase)bg.setAttribute('data-phase',phase);else bg.removeAttribute('data-phase');}
+    var heroSky=document.getElementById('wxLiveSky');if(heroSky){heroSky.setAttribute('data-mode',full);if(phase)heroSky.setAttribute('data-phase',phase);else heroSky.removeAttribute('data-phase');wxLiveSkyFit();}
     wxLive.mode=base;wxLive.day=isDay?1:0;wxLiveSize();wxLiveBuild();wxLiveStart();
     var th=wxThemeClass(code,isDay);
     var hw=document.getElementById('homeWxWidget');if(hw){hw.classList.remove('wxth-clear-day','wxth-clear-night','wxth-partly-day','wxth-partly-night','wxth-cloudy-day','wxth-cloudy-night','wxth-fog-day','wxth-fog-night','wxth-rain-day','wxth-rain-night','wxth-snow-day','wxth-snow-night','wxth-storm-day','wxth-storm-night','wxth-cloudy','wxth-fog','wxth-rain','wxth-snow','wxth-storm');hw.classList.add(th);}
