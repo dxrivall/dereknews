@@ -174,7 +174,8 @@ body.dn-allpage .pager-viewport{overflow:visible;height:auto!important}
 body.dn-allpage .pager-track{flex-direction:column;transform:none!important}
 body.dn-allpage .pager-track>.view{visibility:visible!important;flex:none;width:100%;padding-bottom:14px;scroll-margin-top:14px}
 body.dn-allpage .pager-track>.view+.view{margin-top:8px}
-body.dn-allpage #view-home{padding-top:calc(env(safe-area-inset-top,0px) + 10px)}
+body.dn-allpage #view-home{padding-top:calc(env(safe-area-inset-top,0px) + 2px)}
+body.dn-allpage #view-home .hero{padding-top:2px}
 body.dn-allpage #view-weather .wxhero{padding-top:0}
 body.dn-allpage #view-weather .wxhero-main{margin-top:8px}
 body.dn-allpage #view-home{background:radial-gradient(ellipse 110% 36% at 50% -6%,rgba(180,35,24,.45),transparent 62%),linear-gradient(180deg,#0b2e1a 0%,#0d3520 100%);border-radius:26px 26px 0 0;padding-bottom:2px}
@@ -942,7 +943,7 @@ img.nfeed-thumb[src=""],img.nfeed-thumb:not([src]){display:none}
    ResizeObserver when alerts/cards expand. Gradients are the original
    pre-Christmas #wxBg live-sky values. */
 #view-weather{position:relative}
-#wxLiveSky{position:absolute;top:0;left:0;right:0;bottom:0;height:100%;overflow:hidden;pointer-events:none;z-index:0;border-radius:0 0 26px 26px;background:linear-gradient(180deg,#3d5266 0%,#5d7387 55%,#7d93a7 100%);transition:background .8s ease;-webkit-mask-image:linear-gradient(180deg,#000 0,#000 calc(100% - 180px),rgba(0,0,0,.55) calc(100% - 90px),transparent 100%);mask-image:linear-gradient(180deg,#000 0,#000 calc(100% - 180px),rgba(0,0,0,.55) calc(100% - 90px),transparent 100%)}
+#wxLiveSky{position:absolute;top:0;left:0;right:0;bottom:0;height:100%;overflow:hidden;pointer-events:none;z-index:0;border-radius:0 0 26px 26px;background:linear-gradient(180deg,#3d5266 0%,#5d7387 55%,#7d93a7 100%);transition:background .8s ease;-webkit-mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.45) 80px,rgba(0,0,0,.85) 160px,#000 240px,#000 calc(100% - 180px),rgba(0,0,0,.55) calc(100% - 90px),transparent 100%);mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.45) 80px,rgba(0,0,0,.85) 160px,#000 240px,#000 calc(100% - 180px),rgba(0,0,0,.55) calc(100% - 90px),transparent 100%)}
 #wxLiveSky::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,rgba(8,20,28,.20) 0,rgba(8,20,28,.06) 30%,rgba(8,20,28,0) 55%);pointer-events:none}
 #wxLiveSkyCanvas{position:absolute;inset:0;z-index:3;width:100%;height:100%;display:block}
 #wxLiveSky[data-mode="clear-day"]{background:linear-gradient(180deg,#2b5ea6 0%,#5b9bd9 55%,#93c2ef 100%)}
@@ -9572,10 +9573,10 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
     (function(){
       var ac=('AbortController' in window)?new AbortController():null;
       var to=ac?setTimeout(function(){ac.abort();},4000):null;
-      fetch('news.json',{cache:'no-store',signal:ac?ac.signal:undefined}).then(function(r){if(to)clearTimeout(to);if(!r.ok)throw new Error(r.status);return r.json();}).then(function(d){
+      fetch('news.json?t='+Date.now(),{cache:'no-store',signal:ac?ac.signal:undefined}).then(function(r){if(to)clearTimeout(to);if(!r.ok)throw new Error(r.status);return r.json();}).then(function(d){
         if(!d||!d.sections)return;
         var upd=Date.parse(d.updated_at||'');
-        if(isNaN(upd)||Date.now()-upd>2*60*60*1000)return;
+        if(isNaN(upd)||Date.now()-upd>72*60*60*1000)return;
         function mapSrv(list){
           return (list||[]).map(function(it){
             if(!it||!it.title||!it.link)return null;
@@ -9934,7 +9935,7 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
   function fetchNewsFile(){
     var now=Date.now(),force=newsForceBust;newsForceBust=false;
     if(!force&&newsFileCache&&now-newsFileCache.fetchedAt<REFRESH_MS)return Promise.resolve(newsFileCache.sections);
-    var furl=force?('news.json?t='+now):'news.json';
+    var furl='news.json?t='+now;
     return fetch(furl,{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('bad news.json');return r.json();}).then(function(d){
       if(!d||!d.sections)throw new Error('bad news.json');
       var upd=Date.parse(d.updated_at||'');
@@ -10098,7 +10099,8 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
     function serverTry(n){
     fetchNewsFile().then(function(sections){
       var items=newsItems(sections[key],key);
-      if(items.length&&(!cache[key]||!cache[key].items||!cache[key].items.length)){
+      var upd=(newsFileCache&&newsFileCache.upd)||0;
+      if(items.length&&(!cache[key]||!cache[key].items||!cache[key].items.length||upd>(cache[key].fetchedAt||0))){
         cache[key]={items:items,fetchedAt:(newsFileCache&&newsFileCache.upd)||Date.now(),error:false,server:true};
         serverDone=true;
         if(active===key)renderFeed();
