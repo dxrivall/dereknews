@@ -1,7 +1,14 @@
 {
-  "updated_at": "2026-12-14T06:21:34.614476Z",
+  "updated_at": "2026-12-14T06:26:38.188875Z",
   "sections": {
     "topnews": [
+      {
+        "title": "Is Meta down? Instagram, Facebook, WhatsApp outage reported by users in US and Australia",
+        "source": "The Guardian",
+        "link": "https://www.theguardian.com/technology/2026/dec/14/meta-down-instagram-facebook-whatsapp-outage-reported-us-australia",
+        "published": "2026-12-14T06:19:29Z",
+        "thumb": "https://i.guim.co.uk/img/media/f463058e6fd08ecf6986dcc75c6472a801d1ef60/402_0_3333_2667/master/3333.jpg?width=140&quality=85&auto=format&fit=max&s=55bea5eda800d792f0c2e7f816d97d32"
+      },
       {
         "title": "Watch Joanne Young in BBC interview: 'I could have died'",
         "source": "BBC News",
@@ -99,13 +106,6 @@
         "link": "https://www.theguardian.com/australia-news/2026/dec/14/kgari-fraser-island-name-change-traditional-owners-queensland-tourism-ntwnfb",
         "published": "2026-12-14T04:27:28Z",
         "thumb": "https://i.guim.co.uk/img/media/1626faaa3a925c5e149c71e0fc14a7d40e865542/457_0_4551_3640/master/4551.jpg?width=140&quality=85&auto=format&fit=max&s=af24f2c012c27e5264b2571a1580de07"
-      },
-      {
-        "title": "Woman, 32, allegedly linked to Islamic State granted bail in Sydney",
-        "source": "The Guardian",
-        "link": "https://www.theguardian.com/australia-news/2026/dec/14/janai-samarra-safar-granted-bail-australia-alleged-isis-links-syria-ntwnfb",
-        "published": "2026-12-14T04:22:26Z",
-        "thumb": "https://i.guim.co.uk/img/media/ff0a6c40a3fbb6c82f4f9d15557cfc7afcdac182/204_0_3099_2480/master/3099.jpg?width=140&quality=85&auto=format&fit=max&s=1171fb227e0d74b84385775e779911ae"
       }
     ],
     "local": [
@@ -368,6 +368,13 @@
     ],
     "weather": [
       {
+        "title": "Major winter storm hits central and eastern China",
+        "source": "chinadailyhk",
+        "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5HTnlsSWRGOGJVYUwtZk1aLWN1WU9CQzgwakVXT195TkRqeDR0T0IzczUtNTBoU2FsRS10V0JlTEk5bmx1OWxIUW1sQW9PLWlYaTdDUS1URW8?oc=5",
+        "published": "2026-12-14T06:25:32Z",
+        "thumb": ""
+      },
+      {
         "title": "Is it all one storm? How Florida tornadoes, Midwest snow and Northeast wind come from the same system",
         "source": "Nacionale",
         "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQTXVYYkgyZl9qZ0FUV0JvZ3ZNbEgzNlBPSGZNeS1KM1hRUjB3RWV2ZXRjbHdzeG9YdTlVME1MOHpGbW9wdURUWFY2RVBST09VT3BheEU2VDJYNUl0WEJTX2RGUlMxU1JIZF80a0s2d3VRV3ByNFJtcEk3a0I2RWF2T2oyWmt6XzB0WE1vUzRFdk1jRm5hTUg3M2xOVlFnck1pc3ltYUdhRVBITjRRRWNWdkxITWVpWVNCTW50RTNn?oc=5",
@@ -421,13 +428,6 @@
         "source": "Idaho State Journal",
         "link": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxPX0NsOVpBYU9rcHVlZmRueTMtZzNZazVmdXNNQ2hYNm9QZ09mNUZBN0ZOTHk3dENtQ3A3N0N3NjhpN2RmZEpaWkpBcmVKU25sUC0zcHhfR1M4cS1ndGxzTlBKRlNuY0EyMVdrNHZ6eDBDMFRYY2FtVHczUU1ZUDZxUXpKTFVCY3BveE1VN09VUWtpSDE5MWYyamFaSTJpWjFlVnR2Y0JpbWFKNThwMVRKOFZ1Q3JxclQwRnc2V2plRWVMY3kxQXd6cl9KaHpjaGgtazZrT2tCTUw2T21zUkFnVndCUjV3SVZ5bmdnWmRMeG4?oc=5",
         "published": "2026-12-13T23:41:00Z",
-        "thumb": ""
-      },
-      {
-        "title": "Winter weather preps begin on and off roadways as snowstorm approaches",
-        "source": "FOX 2",
-        "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNOE1fNERabjFFTFhYU3BRaWQwMUU0VkstVTZHT2ZTOGVlcHNYNFlPLThBbDYzbHY5SWNPTUZmdVBUS3hnVGV4WjZta09iQkxLYzE2UG1takpsUHdURmpURVRkVndod0Q1VGlVbzNfb1JheC12NThRa3g5ZUUzeW5yQlpfaVhEWWJQNkswNWljMkxhNE10TkNUMmhRMmlqQWVON2pBUzVSYUEwOTJURWfSAa4BQVVfeXFMTThNXzREWm4xRUxYWFNwUWlkMDFFNFZLLVU2R09mUzhlZXBzWDRZTy04QWw2M2x2OUljT01GZnVQVEt4Z1RleFo2bWtPYkJMS2MxNlBtbWpKbFB3VEZqVEVUZFZ3aHdENVRpVW8zX29SYXgtdjU4UWt4OWVFM3luckJaX2lYRFliUDZLMDVpYzJMYTRNdE5DVDJoUTJpakFlTjdqQVM1UmFBMDkyVEVn?oc=5",
-        "published": "2026-12-13T21:52:04Z",
         "thumb": ""
       },
       {
