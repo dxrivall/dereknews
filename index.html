@@ -1056,8 +1056,8 @@ body.dn-allpage #view-weather .wx-hero-hourly .hour.sun,body.on-weather #view-we
   <button type="button" data-jump="home" class="is-active" aria-current="true"><img class="dn-mini" src="icon-192.png" alt="" aria-hidden="true"> Top</button>
   <button type="button" data-jump="weather"><span aria-hidden="true">🌤️</span> Weather</button>
   <button type="button" data-jump="coc"><span aria-hidden="true">⚔️</span> CoC</button>
-  <button type="button" data-jump="news"><span aria-hidden="true">📰</span> News</button>
   <button type="button" data-jump="sports"><span aria-hidden="true">🏈</span> Sports</button>
+  <button type="button" data-jump="news"><span aria-hidden="true">📰</span> News</button>
   <button type="button" data-jump="faith"><span aria-hidden="true">🙏</span> Faith</button>
   <button type="button" data-jump="cuts" aria-label="Haircut requests"><span aria-hidden="true">✂️</span> Cuts</button>
   <button type="button" data-jump="christmas"><span aria-hidden="true">🎄</span> Christmas</button>
@@ -2392,9 +2392,10 @@ body.on-weather #view-weather .wx-herolabel,body.on-weather #view-weather .wxsec
       <button type="button" class="nchip" data-nfeed="politics" role="tab" aria-selected="false">Politics</button>
       <button type="button" class="nchip" data-nfeed="entertainment" role="tab" aria-selected="false">Entertainment</button>
       <button type="button" class="nchip" data-nfeed="weather" role="tab" aria-selected="false">Weather</button>
+      <button type="button" class="nchip" data-nfeed="sports" role="tab" aria-selected="false">Sports</button>
     </div>
     <div class="nfeed-refresh-row"><button type="button" class="nfeed-refresh" id="newsFeedRefresh" aria-label="Refresh feed">↻</button></div>
-    <p class="nnote nfeed-note" id="newsFeedNote">Top stories from Google News with the outlet credited. Local is CNY Central &amp; LocalSYR. Sports news lives on the Sports tab. Weather is storm coverage from Google News + local outlets. Updates automatically.</p>
+    <p class="nnote nfeed-note" id="newsFeedNote">Top stories from Google News with the outlet credited. Local is CNY Central &amp; LocalSYR. Sports is ESPN headlines. Weather is storm coverage from Google News + local outlets. Updates automatically.</p>
     <p class="lstatus" id="newsFeedStatus">Loading top news…</p>
     <div class="nfeed" id="newsFeedList"></div>
     <button type="button" class="nfeed-more" id="newsFeedMore" hidden>Show more</button>
@@ -4518,7 +4519,7 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
      bottom-bar buttons (filtered + sorted by this same list) and the
      selection pill are all derived from tabOrder, so pager and pill
      stay in sync. */
-  var tabOrder=['home','weather','news','sports','faith','christmas'];
+  var tabOrder=['home','weather','sports','news','faith','christmas'];
   var currentTab='home';
   var currentIdx=0;
   var allPage=true;
@@ -4656,13 +4657,13 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
     var el=slides[idx];if(!el)return;
     try{el.scrollIntoView({behavior:(instant||reduceMotion)?'auto':'smooth',block:'start'});}catch(e){window.scrollTo(0,el.offsetTop||0);}
   }
-  // Clash of Clans sits directly above News in stacked mode
+  // Clash of Clans sits directly above Sports in stacked mode
   // (Derek, Dec 10, 2026); in tab mode the widgets live on Home,
   // above the News widget.
   var cocBlock=null;
   function cocToStack(){
     if(cocBlock)return;
-    var war=document.getElementById('homeWarWidget'),up=document.getElementById('homeCocUpcoming'),news=document.getElementById('view-news');
+    var war=document.getElementById('homeWarWidget'),up=document.getElementById('homeCocUpcoming'),news=document.getElementById('view-sports');
     if(!war||!up||!news)return;
     cocBlock=document.createElement('div');cocBlock.className='dn-coc-block';
     cocBlock.innerHTML='<h2 class="dn-coc-title">Clash of Clans</h2>';
@@ -4701,10 +4702,10 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
   // Section jump chips (Dec 10, 2026): tap a chip to jump straight
   // to that section in one-page mode; the active chip follows the
   // scroll (see the scrollspy below). CoC is the stacked block
-  // above News, not a slide, so it is handled by name.
+  // above Sports, not a slide, so it is handled by name.
   var lastJumpKey='home';
   function jumpButtons(){return Array.prototype.slice.call(document.querySelectorAll('#dnJump button[data-jump]'));}
-  var jumpOrder=['home','weather','coc','news','sports','faith','christmas'];
+  var jumpOrder=['home','weather','coc','sports','news','faith','christmas'];
   function setJumpActive(key){
     lastJumpKey=key;
     var ki=jumpOrder.indexOf(key);
@@ -4806,7 +4807,7 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
       for(var i=0;i<slides.length;i++){if(slides[i].getBoundingClientRect().top<=mid)idx=i;}
       if(idx!==currentIdx)syncChrome(idx);else setPill(idx);
       var jk=tabOrder[idx];
-      if(cocBlock){var nb=document.getElementById('view-news');if(cocBlock.getBoundingClientRect().top<=mid&&nb&&nb.getBoundingClientRect().top>mid)jk='coc';}
+      if(cocBlock){var nb=document.getElementById('view-sports');if(cocBlock.getBoundingClientRect().top<=mid&&nb&&nb.getBoundingClientRect().top>mid)jk='coc';}
       if(jk!==lastJumpKey)setJumpActive(jk);
     });
   },{passive:true});
@@ -9918,7 +9919,7 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
         ((d&&d.articles)||[]).forEach(function(a){
           var title=a.headline||'';
           if(!title||seen[title])return;
-          if(!isFresh(a.published))return;
+          if(!isFresh(a.published,72*3600*1000))return;
           if(!okStory(title,a.description))return;
           var link=(a.links&&a.links.web&&a.links.web.href)||'';
           if(!link)return;
@@ -9983,7 +9984,8 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
     local:{label:'Local News',note:true,empty:'No local stories right now.',err:'Couldn\u2019t load local news right now.',load:'Loading local news\u2026',fetch:function(){return fetchLocal();}},
     politics:{label:'Politics',note:true,empty:'No politics stories right now.',err:'Couldn\u2019t load politics right now.',load:'Loading politics\u2026',fetch:function(){return fetchPolitics();}},
     entertainment:{label:'Entertainment',note:true,empty:'No entertainment stories right now.',err:'Couldn\u2019t load entertainment right now.',load:'Loading entertainment\u2026',fetch:function(){return fetchEntertainment();}},
-    weather:{label:'Weather',note:true,empty:'No weather stories right now.',err:'Couldn\u2019t load weather stories right now.',load:'Loading weather stories\u2026',fetch:function(){return fetchWeatherNews();}}
+    weather:{label:'Weather',note:true,empty:'No weather stories right now.',err:'Couldn\u2019t load weather stories right now.',load:'Loading weather stories\u2026',fetch:function(){return fetchWeatherNews();}},
+    sports:{label:'Sports',note:true,empty:'No sports stories right now.',err:'Couldn\u2019t load sports stories right now.',load:'Loading sports stories\u2026',fetch:function(){return fetchSports();}}
   };
   var REFRESH_MS=240000;
   var cache={},inFlight={},active='topnews',expanded=false,prefetched=false;
@@ -10199,7 +10201,7 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
   /* Auto-refresh: every 4 minutes, the ACTIVE section — plus one
      background section in rotation, so a section you haven't tapped
      (like Local) still stays fresh instead of freezing at page load. */
-  var bgOrder=['local','weather','politics','entertainment','topnews'],bgIdx=0;
+  var bgOrder=['local','weather','politics','entertainment','sports','topnews'],bgIdx=0;
   setInterval(function(){
     fetchSection(active);
     var k=bgOrder[bgIdx%bgOrder.length];bgIdx++;
