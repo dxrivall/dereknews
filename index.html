@@ -137,18 +137,6 @@ html,body{overflow-x:hidden}
 body.dn-allpage .dn-allpage-bar{display:block;position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);right:10px;z-index:70}
 body.dn-allpage .bottomnav{display:none!important}
 body.dn-allpage #homeWxWidget,body.dn-allpage #homeNewsWidget,body.dn-allpage #homeSportsWidget,body.dn-allpage .faith-widget,body.dn-allpage #homeAlerts,body.dn-allpage #homeAlertsErr{display:none!important}
-/* Home primary cards (Derek, Dec 15): quick-glance Weather / Top Story /
-   Sports at the top of Home in one-page mode, where the full teaser
-   widgets are hidden. Tab mode keeps the shortened widgets + More, so
-   primary cards show only stacked — never double cards. */
-.home-primary{display:none}
-body.dn-allpage .home-primary{display:flex;flex-direction:column;gap:10px}
-.hp-card{display:block;width:100%;box-sizing:border-box;text-align:left;font:inherit;color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:12px 14px;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.hp-card:active{background:rgba(255,255,255,.14)}
-.hp-label{display:block;font-size:12px;opacity:.75;margin-bottom:2px}
-.hp-line{display:block;font-size:15px;font-weight:600;line-height:1.35}
-.hp-line .hp-big{font-size:22px;font-weight:700}
-.hp-line .hp-sub{font-size:13px;font-weight:400;opacity:.8}
 .dn-coc-block{width:100%;max-width:780px;margin:0 auto;padding:0 14px 30px;box-sizing:border-box}
 .dn-coc-title{text-align:center;font-size:clamp(30px,7.5vw,40px);font-weight:800;letter-spacing:.01em;color:#fff;margin:30px 0 8px;text-shadow:0 2px 10px rgba(0,0,0,.35)}
 .dn-sec-title{text-align:center;font-size:clamp(30px,7.5vw,40px);font-weight:800;letter-spacing:.01em;color:#fff;margin:2px 0 0;line-height:1.1;text-shadow:0 2px 10px rgba(0,0,0,.35)}
@@ -876,7 +864,7 @@ img.nfeed-thumb[src=""],img.nfeed-thumb:not([src]){display:none}
 #view-news .nfeed-chips{display:flex;gap:8px;overflow-x:auto;padding:6px 0 10px;-webkit-overflow-scrolling:touch}
 #view-news .nchip{flex:none;background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:999px;padding:8px 16px;font-size:15px;font-weight:650;cursor:pointer}
 #view-news .nchip.is-active{background:#e5484d;color:#fff}
-#view-news #newsFeedTitle{color:#ff5a5f;font-size:28px;font-weight:900;letter-spacing:-.01em;margin:6px 0 10px}
+#view-news #newsFeedTitle{color:#ff5a5f;font-size:22px;font-weight:900;letter-spacing:-.01em;margin:6px 0 10px}
 .an-local-banner{background:linear-gradient(90deg,#1c6dd9,#2f8cff);color:#fff;font-weight:800;font-size:15px;border-radius:10px;padding:8px 12px;margin:0 0 10px}
 .an-local-banner span{font-weight:600;opacity:.85}
 .an-hero{display:block;background:rgba(28,28,30,.92);border-radius:18px;overflow:hidden;margin:0 0 14px;color:#fff;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.35)}
@@ -936,13 +924,15 @@ img.nfeed-thumb[src=""],img.nfeed-thumb:not([src]){display:none}
 #view-weather .wx-locpop{left:0;transform:none}
 #homeWxWidget .wxd-loc.home-locpill{background:transparent!important;border:0!important;box-shadow:none!important;font-size:13px!important;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:6px 2px;min-height:38px;border-radius:8px}
 #homeWxWidget .wxd-loc.home-locpill .dn-loc-ic{width:13px;height:13px;opacity:.85}
-#view-news .ncard{padding:14px 12px;border-radius:20px}
+#view-news .ncard{padding:12px 10px;border-radius:18px;margin-top:10px}
 #view-news .an-title{font-size:22px}
-#view-news .an-hero{padding:12px}
-#view-news .an-hero-t{font-size:19px;line-height:1.25}
-#view-news .an-card{padding:10px 12px;gap:10px}
-#view-news .an-card-t{font-size:15px;line-height:1.3}
-#view-news .an-card img{width:64px;height:64px}
+#view-news .an-hero{padding:10px;margin:0 0 8px}
+#view-news .an-hero img{height:128px;border-radius:10px}
+#view-news .an-hero-body{padding:9px 4px 2px}
+#view-news .an-hero-t{font-size:17px;line-height:1.25}
+#view-news .an-card{padding:8px 10px;gap:9px;margin:0 0 7px}
+#view-news .an-card-t{font-size:14px;line-height:1.28}
+#view-news .an-card img{width:52px;height:52px}
 #view-news .an-src{font-size:11.5px}
 #view-news .an-when{font-size:11.5px}
 #view-news .nchip{font-size:13px;padding:7px 12px;min-height:34px}
@@ -950,7 +940,7 @@ img.nfeed-thumb[src=""],img.nfeed-thumb:not([src]){display:none}
 #view-news #newsFeedNote{display:none!important}
 #view-news .nfeed-refresh-row{margin:4px 0 0}
 #view-news .nfeed-more[hidden]{display:none!important}
-#view-news .ncard{padding-bottom:96px}
+#view-news .ncard{padding-bottom:14px}
 #view-news .nfeed-more{position:relative;z-index:2}
 </style>
 <style>/* Dec 10 polish: Coming Up card tightened; dateline readable on green */ .coc-upcoming{padding:14px 18px} .coc-upcoming .hwidget-head{margin-bottom:6px} .coc-upcoming .cw-next{margin-top:4px} body.dn-allpage .dateline,body.on-home .dateline{color:#eafff1;font-weight:600}</style>
@@ -1275,76 +1265,6 @@ body.dn-allpage #view-weather .wx-hero-hourly .hour.sun,body.on-weather #view-we
       </div>
     </form>
   </section>
-  <!-- Home primary cards (Derek, Dec 15): Weather / Top Story / Sports
-       quick-glance cards for one-page mode. Values mirror the existing
-       home widgets' live data (no extra fetches); tap jumps to section. -->
-  <div class="home-primary" id="homePrimary" aria-label="At a glance">
-    <button type="button" class="hp-card" data-go="weather" aria-label="Weather — tap for the full forecast">
-      <span class="hp-label" id="hpWxLabel">🌦️ Weather</span>
-      <span class="hp-line" id="hpWxLine">Loading weather…</span>
-    </button>
-    <button type="button" class="hp-card" data-go="news" aria-label="Top story — tap for News">
-      <span class="hp-label">📰 Top Story</span>
-      <span class="hp-line" id="hpNewsLine">Loading headlines…</span>
-    </button>
-    <button type="button" class="hp-card" data-go="sports" aria-label="Sports — tap for Sports">
-      <span class="hp-label">🏆 Sports</span>
-      <span class="hp-line" id="hpSportsLine">Checking games…</span>
-    </button>
-  </div>
-  <script>(function(){
-    /* Mirror the home widgets' already-loaded live data into the
-       primary cards. The widgets keep loading in stacked mode even
-       though they're display:none, so this adds zero fetches. */
-    function txt(id){var e=document.getElementById(id);return e?e.textContent.trim():'';}
-    function syncWx(){
-      var line=document.getElementById('hpWxLine'),label=document.getElementById('hpWxLabel');
-      if(!line)return;
-      var loc=txt('homeLocLabel'),temp=txt('stripTemp'),cond=txt('stripCond'),hl=txt('homeWxHL');
-      if(label&&loc)label.textContent='🌦️ Weather · '+loc;
-      if(temp&&temp!=='—°'&&cond&&cond.indexOf('Loading')!==0){
-        line.innerHTML='';
-        var big=document.createElement('span');big.className='hp-big';big.textContent=temp+' ';
-        var rest=document.createElement('span');rest.textContent=cond+(hl?'  ':'');
-        line.appendChild(big);line.appendChild(rest);
-        if(hl){var sub=document.createElement('span');sub.className='hp-sub';sub.textContent=hl;line.appendChild(sub);}
-      }
-    }
-    function syncNews(){
-      var line=document.getElementById('hpNewsLine');if(!line)return;
-      var br=document.querySelector('#homeNewsBreaking .hn-t');
-      var top=br||document.querySelector('#homeNewsList .hn-row .hn-t');
-      if(top&&top.textContent.trim())line.textContent=top.textContent.trim();
-    }
-    function syncSports(){
-      var line=document.getElementById('hpSportsLine');if(!line)return;
-      var secs=['homeSecNfl','homeSecNba','homeSecYankees'],game=null;
-      for(var i=0;i<secs.length&&!game;i++){
-        var sec=document.getElementById(secs[i]);
-        if(sec&&!sec.hidden)game=sec.querySelector('.hwg');
-      }
-      if(!game){
-        var empty=document.getElementById('homeSportsEmpty');
-        if(empty&&!empty.hidden)line.textContent=empty.textContent.trim();
-        return;
-      }
-      var names=game.querySelectorAll('.t .n'),scores=game.querySelectorAll('.side.score'),ctr=game.querySelector('.ctr .at');
-      var a=names[0]?names[0].textContent.trim():'',h=names[1]?names[1].textContent.trim():'';
-      if(!a||!h)return;
-      if(scores.length===2){
-        line.textContent=a+' '+scores[0].textContent.trim()+' · '+h+' '+scores[1].textContent.trim()+(ctr&&ctr.textContent.trim()?' · '+ctr.textContent.trim():'');
-      }else{
-        line.textContent=a+' at '+h+(ctr&&ctr.textContent.trim()?' · '+ctr.textContent.trim():'');
-      }
-    }
-    function sync(){syncWx();syncNews();syncSports();}
-    sync();
-    ['homeWxWidget','homeNewsWidget','homeSportsWidget'].forEach(function(id){
-      var el=document.getElementById(id);
-      if(el&&window.MutationObserver)new MutationObserver(sync).observe(el,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['hidden']});
-    });
-    setInterval(sync,15000);
-  })();</script>
   <section class="hwidget wx-dn wxth-cloudy-day" id="homeWxWidget" aria-label="Weather widget — tap for the full forecast" data-go="weather" role="link" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}">
     <div class="wxd-toprow"><button type="button" class="wxd-loc home-locpill" id="homeLocBar" aria-label="Location — tap to change it" aria-expanded="false" aria-controls="homeLocPop" title="Location — tap to change it"><span id="homeLocLabel">Cicero, NY</span><svg class="dn-loc-ic" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true" focusable="false"><g transform="rotate(45 12 12)"><path d="M12 3l5 18-5-4-5 4 5-18z"/></g></svg><span class="home-locchev" aria-hidden="true">▾</span></button><div class="wxd-topicon" id="stripIcon" aria-hidden="true">🌡️</div></div>
     <div class="home-locpop" id="homeLocPop" hidden>
@@ -10522,14 +10442,14 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
     }
     var items=c.items||[];
     if(statusEl)statusEl.textContent=items.length?(c.error?'Couldn\u2019t refresh right now \u2014 showing the last stories.':''):sec.empty;
-    var vis=expanded?items.length:Math.min(4,items.length);
+    var vis=expanded?items.length:Math.min(3,items.length);
     var shown=dropBadThumbs(items).slice(0,vis);
     listEl.innerHTML=(shown.length?feedHero(shown[0]):'')+shown.slice(1).map(feedRow).join('');
     var lbEl=document.getElementById('anLocalBanner');
     if(lbEl){lbEl.hidden=active!=='local';var __bp=localPlace();lbEl.innerHTML='Local News <span>| '+esc((__bp&&!__bp.cny)?__bp.label:'Central New York')+'</span>';}
     updateGasCard();
     sweepThumbs(listEl);
-    if(moreBtn&&items.length>4){
+    if(moreBtn&&items.length>3){
       moreBtn.hidden=false;
       var mw=moreBtn.querySelector('.nfeed-word');if(mw)mw.textContent=expanded?'Less':'More';
       moreBtn.setAttribute('aria-expanded',expanded?'true':'false');
