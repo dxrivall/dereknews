@@ -411,7 +411,20 @@ body.severe-locked{overflow:hidden}
 window.__dnLoc=(function(){
   var DEF={lat:43.1713,lon:-76.1250,label:'Cicero, NY',live:false};
   function get(){try{var s=JSON.parse(localStorage.getItem('dn-location-v1')||'null');if(s&&isFinite(s.lat)&&isFinite(s.lon))return{lat:+s.lat,lon:+s.lon,label:s.label||'Your location',live:true};}catch(e){}return DEF;}
-  return{def:DEF,get:get,
+  /* Local-news place (Dec 14, 2026): null = no saved place (default
+     Cicero -> CNY news as before); {cny:true} = saved place inside
+     the Central New York box (keep LocalSYR/CNY Central path);
+     otherwise {city,state,label} parsed from the saved label
+     ("Rochester, NY" / "Rochester, New York") for a live local
+     headlines query. Unparseable label ("Your location") -> null. */
+  function place(){
+    var l=get();if(!l.live)return null;
+    if(Math.abs(l.lat-43.05)<0.75&&Math.abs(l.lon+76.15)<0.95)return{cny:true,label:l.label};
+    var m=String(l.label||'').match(/^([^,]+),\s*(.+)$/);
+    if(!m||/your location/i.test(l.label))return null;
+    return{cny:false,city:m[1].trim(),state:m[2].trim(),label:l.label};
+  }
+  return{def:DEF,get:get,place:place,
     save:function(o){try{localStorage.setItem('dn-location-v1',JSON.stringify(o));}catch(e){}},
     clear:function(){try{localStorage.removeItem('dn-location-v1');}catch(e){}}};
 })();
@@ -9626,11 +9639,20 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
   function load(){
     loadBreaking();
     function localFeed(){
-      var qs=['Syracuse news site:localsyr.com when:3d','Syracuse news site:cnycentral.com when:3d','Central New York news when:3d'];
+      /* Local follows the Weather location (Dec 14, 2026), same
+         rule as the News Local chip. */
+      var p=null;try{p=(window.__dnLoc&&window.__dnLoc.place)?window.__dnLoc.place():null;}catch(e){}
+      var qs,keep=localKeep;
+      if(p&&!p.cny){
+        qs=['"'+p.city+'" '+p.state+' news when:3d',p.city+' '+p.state+' local news when:3d'];
+        keep=function(sp,it){var src=String(sp.source||''),link=String((it&&it.link)||'');return !/facebook|instagram|tiktok|youtube|twitter|x\.com/i.test(src+' '+link);};
+      }else{
+        qs=['Syracuse news site:localsyr.com when:3d','Syracuse news site:cnycentral.com when:3d','Central New York news when:3d'];
+      }
       return Promise.all(qs.map(function(q){return rss('https://news.google.com/rss/search?q='+encodeURIComponent(q)+'&hl=en-US&gl=US&ceid=US:en').catch(function(){return[];});})).then(function(lists){
         var all=[];lists.forEach(function(items){(items||[]).forEach(function(it){all.push(it);});});
-        var f=pick(all,localKeep,4,null,72*3600*1000);
-        return f.length?f:pick(all,localKeep,4,null,7*24*3600*1000);
+        var f=pick(all,keep,4,null,72*3600*1000);
+        return f.length?f:pick(all,keep,4,null,7*24*3600*1000);
       });
     }
     var localP=null;
@@ -9887,7 +9909,29 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
   /* Apple News-style sections (Derek, Dec 8, 2026): Top Stories,
      Local, Politics (wires only, no he-said pieces), Entertainment.
      Sports news lives on the Sports tab now. */
+  /* Local follows the Weather location (Dec 14, 2026): saved place
+     outside CNY -> live Google News headlines for that city/state;
+     default or CNY place -> LocalSYR/CNY Central path unchanged.
+     Location changes reload the page, so Local re-fetches then. */
+  function placeKeep(sp,it){
+    var src=String(sp.source||''),link=String((it&&it.link)||'');
+    if(/facebook|instagram|tiktok|youtube|twitter|x\.com/i.test(src+' '+link))return false;
+    if(/[\u0400-\u04FF]/.test(String(sp.title||'')+' '+src))return false;
+    return true;
+  }
+  function localPlace(){
+    try{return (window.__dnLoc&&window.__dnLoc.place)?window.__dnLoc.place():null;}catch(e){return null;}
+  }
   function fetchLocal(){
+    var p=localPlace();
+    if(p&&!p.cny){
+      var q=['"'+p.city+'" '+p.state+' news when:3d',p.city+' '+p.state+' local news when:3d'];
+      return rssCollect(q,placeKeep,12,72*3600*1000).then(function(items){
+        return items.length?items:rssCollect(q,placeKeep,12,7*24*3600*1000);
+      }).catch(function(){
+        return rssCollect(q,placeKeep,12,7*24*3600*1000);
+      });
+    }
     return rssCollect(LOCAL_Q,localKeep,12,72*3600*1000).catch(function(){
       return rssCollect(LOCAL_Q,localKeep,12,7*24*3600*1000);
     });
@@ -10160,7 +10204,8 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
     var vis=expanded?items.length:Math.min(4,items.length);
     var shown=dropBadThumbs(items).slice(0,vis);
     listEl.innerHTML=(shown.length?feedHero(shown[0]):'')+shown.slice(1).map(feedRow).join('');
-    var lbEl=document.getElementById('anLocalBanner');if(lbEl)lbEl.hidden=active!=='local';
+    var lbEl=document.getElementById('anLocalBanner');
+    if(lbEl){lbEl.hidden=active!=='local';var __bp=localPlace();lbEl.innerHTML='Local News <span>| '+esc((__bp&&!__bp.cny)?__bp.label:'Central New York')+'</span>';}
     sweepThumbs(listEl);
     if(moreBtn&&items.length>4){
       moreBtn.hidden=false;
@@ -10189,7 +10234,12 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
        in fresher stories when it succeeds; a live failure keeps
        the server copy on screen instead of erroring. */
     var serverDone=false;
+    /* Non-CNY Local: server news.json local is CNY-only, so don't
+       paint it for another place — live place headlines only. */
+    var skipServer=false;
+    if(key==='local'){var __lp=localPlace();if(__lp&&!__lp.cny)skipServer=true;}
     function serverTry(n){
+    if(skipServer)return;
     fetchNewsFile().then(function(sections){
       var items=newsItems(sections[key],key);
       var upd=(newsFileCache&&newsFileCache.upd)||0;
