@@ -3485,15 +3485,13 @@ body.on-faith footer{color:#e8cf9f!important}
 </style>
   <div class="hero"><div class="garland" aria-hidden="true"><svg viewBox="0 0 600 78" role="presentation" focusable="false"><path d="M12 12 Q300 74 588 12" fill="none" stroke="#123b24" stroke-width="11" stroke-linecap="round"/><path d="M12 9 Q300 71 588 9" fill="none" stroke="#1c5a35" stroke-width="6" stroke-linecap="round" opacity=".9"/><use href="#ptn" transform="translate(12 10)"/><use href="#ptn" transform="translate(70 21)"/><use href="#ptn" transform="translate(128 29)"/><use href="#ptn" transform="translate(186 35)"/><use href="#ptn" transform="translate(244 39)"/><use href="#ptn" transform="translate(300 40)"/><use href="#ptn" transform="translate(356 39)"/><use href="#ptn" transform="translate(414 35)"/><use href="#ptn" transform="translate(472 29)"/><use href="#ptn" transform="translate(530 21)"/><use href="#ptn" transform="translate(588 10)"/><use href="#ornn" transform="translate(180 33)"/><use href="#ornn" transform="translate(420 33)"/><use href="#brn" transform="translate(100 25)"/><use href="#brn" transform="translate(300 40)"/><use href="#brn" transform="translate(500 22)"/><use href="#ltn" class="tw" transform="translate(50 15)"/><use href="#ltn" class="tw d1" transform="translate(240 38)"/><use href="#ltn" class="tw d2" transform="translate(460 28)"/></svg></div><h1>🙏 Faith</h1></div>
 <section class="votd" aria-label="Daily Bible verse from YouVersion">
-    <div style="font-size:46px;line-height:1" aria-hidden="true">📖</div>
+    <a class="votd-open" href="https://www.bible.com/verse-of-the-day" target="_blank" rel="noopener" aria-label="Open in the YouVersion App" style="display:inline-block;font-size:46px;line-height:1;text-decoration:none;cursor:pointer">📖</a>
     <h2>Daily Bible Verse</h2>
     <p class="votd-status" id="votdStatus" role="status">Loading today&rsquo;s verse&hellip;</p>
     <figure id="votdFig" hidden style="margin:0">
-      <img id="votdImg" alt="YouVersion Verse of the Day image" loading="eager" style="display:block;width:100%;max-width:520px;margin:14px auto 0;border-radius:14px">
-      <figcaption id="votdRef" style="margin-top:12px;font-weight:700;font-size:16px"></figcaption>
+      <a class="votd-open" id="votdAppBtn" href="https://www.bible.com/verse-of-the-day" target="_blank" rel="noopener" aria-label="Open in the YouVersion App" style="display:block;cursor:pointer"><img id="votdImg" alt="YouVersion Verse of the Day image" loading="eager" style="display:block;width:100%;max-width:520px;margin:14px auto 0;border-radius:14px"></a>
     </figure>
     <p id="votdText" style="line-height:1.65;color:var(--soft);max-width:600px;margin:12px auto 0"></p>
-    <a class="votd-btn" id="votdAppBtn" href="https://www.bible.com/verse-of-the-day" target="_blank" rel="noopener">📖 Open in the YouVersion App</a>
     <p class="faith-note">Verse of the Day image: YouVersion &middot; Updates daily at 12:00 AM Eastern</p>
     </section>
     <script>
@@ -3517,7 +3515,7 @@ body.on-faith footer{color:#e8cf9f!important}
       var fmt=new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'});
       function etToday(){return fmt.format(new Date());}
       var curDay='';
-      function failMsg(){if(st)st.textContent="Today's verse image couldn't load — tap below to open it in the YouVersion App.";}
+      function failMsg(){if(st)st.textContent="Today's verse image couldn't load — tap the Bible to open it in the YouVersion App.";}
       function showVerse(v){
         // v = {img?, ref, text}. The YouVersion image only exists on the
         // verse.json path; the labs.bible.org path is text-only, but it is
@@ -3531,8 +3529,8 @@ body.on-faith footer{color:#e8cf9f!important}
           if(fig)fig.hidden=true;
           if(st)st.textContent='';
         }
-        if(refEl)refEl.textContent=v.ref||'';
-        if(txt)txt.textContent=v.text||'';
+        if(refEl)refEl.textContent='';
+        if(txt)txt.textContent=v.img?'':((v.ref?v.ref+' \u2014 ':'')+(v.text||''));
       }
       function fetchJson(u){return fetch(u,{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();});}
       function loadFromLabs(){
@@ -3559,7 +3557,7 @@ body.on-faith footer{color:#e8cf9f!important}
       }
       setInterval(function(){if(etToday()!==curDay)load();},30000);
       document.addEventListener('visibilitychange',function(){if(!document.hidden&&etToday()!==curDay)load();});
-      if(btn)btn.addEventListener('click',function(e){
+      document.querySelectorAll('.votd-open').forEach(function(btn){btn.addEventListener('click',function(e){
         e.preventDefault();
         var web='https://www.bible.com/verse-of-the-day';
         var done=false;
@@ -3568,7 +3566,7 @@ body.on-faith footer{color:#e8cf9f!important}
           if(document.hidden){done=true;clearTimeout(t);document.removeEventListener('visibilitychange',h);}
         });
         location.href='youversion://';
-      });
+      });});
       load();
     })();
     </script>
