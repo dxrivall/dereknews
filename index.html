@@ -185,6 +185,18 @@ body.dn-allpage #view-weather #outageHeading{margin-top:16px}
 body.dn-allpage #view-weather .nws-line{margin-top:12px}
 body.dn-allpage #view-weather .wxstamp{margin-top:12px;margin-bottom:0}
 body.dn-allpage #view-weather .garland,body.dn-allpage #view-news .garland,body.dn-allpage #view-sports .garland,body.dn-allpage #view-faith .garland,body.dn-allpage #view-christmas .garland{display:none}
+/* Stacked top spacing (Dec 15, 2026): tab-mode safe-area padding on
+   every .view compounded with 38-46px hero padding in one-page mode,
+   leaving a giant gap above Faith/News/Sports/Christmas headings.
+   Only Home (first section) keeps safe-area; the rest start tight. */
+body.dn-allpage .pager-track>.view{padding-top:10px}
+body.dn-allpage #view-home{padding-top:calc(env(safe-area-inset-top,0px) + 2px)}
+body.dn-allpage #view-weather{padding-top:0}
+body.dn-allpage #view-news .nhero{padding-top:12px}
+body.dn-allpage #view-sports .hero,body.dn-allpage #view-sports:has(>#sportsHome:not([hidden])) .hero{padding-top:12px}
+body.dn-allpage #view-faith .hero{padding-top:12px}
+body.dn-allpage #view-christmas .hero{padding-top:12px}
+body.dn-allpage #view-coc .hero{padding-top:12px}
 .hwidget.dx-corner{background:linear-gradient(155deg,#16090b 0%,#2a0d12 55%,#16090b 100%)!important;border-color:rgba(255,77,90,.45)!important;color:#ffe9eb;display:none!important}
 .dx-corner .dx-word{font-family:Anton,Arial Black,sans-serif;font-size:34px;letter-spacing:1px;color:#fff;line-height:1}
 .dx-corner .dx-word .dx-x{color:#ff4d5a}
@@ -226,6 +238,7 @@ body.dn-allpage #view-weather .garland,body.dn-allpage #view-news .garland,body.
 .pool-bracket .pb-p.pb-win .pb-seed{background:#b42318}
 .pool-bracket .pb-p.pb-out{opacity:.45;text-decoration:line-through}
 .pool-bracket .pb-p.pb-tbd{border-style:dashed;border-color:#9db3a6;background:#eef3ef;color:#7a8a80;cursor:default}
+.pool-bracket .pb-locked{margin:0;padding:10px 12px;border:1px dashed rgba(255,255,255,.35);border-radius:11px;text-align:center;font-size:13px;font-weight:700;color:rgba(255,255,255,.75)}
 .pool-bracket .pb-foot{text-align:right}
 .pool-bracket .pb-reset{padding:8px 14px;border-radius:999px;border:1.5px solid #14532d;background:#fff;color:#0b3d20;font:inherit;font-weight:700;font-size:13px;cursor:pointer}
 body.dn-allpage{background:#0b2e1a}
@@ -9445,6 +9458,10 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
   function load(){try{var v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&v.qf&&v.sf)return v;}catch(e){}return {qf:[null,null,null,null],sf:[null,null],f:null};}
   function save(v){try{localStorage.setItem(KEY,JSON.stringify(v));}catch(e){}}
   var st=load();
+  function unlocked(){ /* semis/final unlock Dec 24, 2026 ET (Derek Dec 15) */
+    try{var p=new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());return p>='2026-12-24';}
+    catch(e){var n=new Date();return n>=new Date(2026,11,24);}
+  }
   function sfPlayers(i){return [st.qf[i*2],st.qf[i*2+1]];}
   function fPlayers(){return [st.sf[0],st.sf[1]];}
   function prune(){
@@ -9464,12 +9481,17 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
     var el=document.getElementById('pbRounds');if(!el)return;
     var h='<div class="pb-round"><p class="pb-rname">Quarterfinals</p>';
     for(var i=0;i<4;i++)h+=match(QF[i],st.qf[i],'qf',i);
-    h+='</div><div class="pb-round"><p class="pb-rname">Semifinals</p>';
-    for(var j=0;j<2;j++)h+=match(sfPlayers(j),st.sf[j],'sf',j);
-    h+='</div><div class="pb-round"><p class="pb-rname">Final</p>'+match(fPlayers(),st.f,'f',0)+'</div>';
+    h+='</div>';
+    if(unlocked()){
+      h+='<div class="pb-round"><p class="pb-rname">Semifinals</p>';
+      for(var j=0;j<2;j++)h+=match(sfPlayers(j),st.sf[j],'sf',j);
+      h+='</div><div class="pb-round"><p class="pb-rname">Final</p>'+match(fPlayers(),st.f,'f',0)+'</div>';
+    }else{
+      h+='<p class="pb-locked">🔒 Semifinals &amp; Final · Dec 24</p>';
+    }
     el.innerHTML=h;
     var champ=document.getElementById('pbChamp');
-    if(champ){if(st.f){champ.textContent='🏆 Champion: '+st.f;champ.hidden=false;}else champ.hidden=true;}
+    if(champ){if(st.f&&unlocked()){champ.textContent='🏆 Champion: '+st.f;champ.hidden=false;}else champ.hidden=true;}
     el.querySelectorAll('.pb-p[data-name]').forEach(function(b){
       b.addEventListener('click',function(){
         var r=b.getAttribute('data-round'),i=+b.getAttribute('data-idx'),n=b.getAttribute('data-name');
