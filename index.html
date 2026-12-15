@@ -2253,6 +2253,10 @@ body.on-weather #view-weather .wx-herolabel,body.on-weather #view-weather .wxsec
 #view-news .nfeed-refresh.spin{animation:nfeedSpin .8s linear infinite}
 @keyframes nfeedSpin{to{transform:rotate(360deg)}}
 #view-news .nfeed-more:active{opacity:.7}
+#view-news .ngas{display:flex;align-items:center;gap:8px;padding:11px 14px;margin:2px 0 6px;border:1px solid var(--border);border-radius:14px;background:var(--panel);color:var(--ink);text-decoration:none;font-size:15px;font-weight:650}
+#view-news .ngas[hidden]{display:none!important}
+#view-news .ngas:active{opacity:.7}
+#view-news .ngas .ngas-src{margin-left:auto;font-size:12px;font-weight:600;color:var(--soft)}
 #view-news .nfeed-updated,#view-sports .nfeed-updated,#view-weather .nfeed-updated{font-size:12.5px;color:var(--soft);margin:10px 0 0}
 #view-news .nfeed-updated:empty,#view-sports .nfeed-updated:empty,#view-weather .nfeed-updated:empty{display:none}
 /* ===== Apple News look for the News tab feed (Nov 27, 2026) — system
@@ -2473,6 +2477,7 @@ body.on-weather #view-weather .wx-herolabel,body.on-weather #view-weather .wxsec
       <button type="button" class="nchip" data-nfeed="entertainment" role="tab" aria-selected="false">Entertainment</button>
     </div>
     <p class="lstatus" id="newsFeedStatus">Loading top news…</p>
+    <a class="ngas" id="newsGasCard" hidden target="_blank" rel="noopener"></a>
     <div class="nfeed" id="newsFeedList"></div>
     <button type="button" class="nfeed-more" id="newsFeedMore" aria-expanded="false" hidden><span class="nfeed-line" aria-hidden="true"></span><span class="nfeed-mid"><span class="nfeed-word">More</span><svg class="nfeed-chev" width="14" height="8" viewBox="0 0 14 8" aria-hidden="true" focusable="false"><polyline points="1,1 7,7 13,1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="nfeed-line" aria-hidden="true"></span></button>
     <p class="nfeed-updated" id="newsFeedUpdated"></p>
@@ -9922,6 +9927,74 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
   function localPlace(){
     try{return (window.__dnLoc&&window.__dnLoc.place)?window.__dnLoc.place():null;}catch(e){return null;}
   }
+  /* AAA metro average gas card (Derek, Dec 14, 2026): top of Local.
+     GasBuddy blocks cross-origin fetches, so this is AAA's daily
+     metro/state average for Regular. AAA sends no CORS headers, so
+     the page is read through the r.jina.ai reader proxy (verified
+     Dec 14: 200 + CORS + Syracuse table). Follows the Weather/Local
+     place: CNY/default -> Syracuse metro; elsewhere the AAA metro
+     matching the saved city, else that state's average. Cached per
+     calendar day on-device; any failure hides the card — never a
+     guessed or stale price. */
+  var GAS_STATES={alabama:'AL',alaska:'AK',arizona:'AZ',arkansas:'AR',california:'CA',colorado:'CO',connecticut:'CT',delaware:'DE',florida:'FL',georgia:'GA',hawaii:'HI',idaho:'ID',illinois:'IL',indiana:'IN',iowa:'IA',kansas:'KS',kentucky:'KY',louisiana:'LA',maine:'ME',maryland:'MD',massachusetts:'MA',michigan:'MI',minnesota:'MN',mississippi:'MS',missouri:'MO',montana:'MT',nebraska:'NE',nevada:'NV','new hampshire':'NH','new jersey':'NJ','new mexico':'NM','new york':'NY','north carolina':'NC','north dakota':'ND',ohio:'OH',oklahoma:'OK',oregon:'OR',pennsylvania:'PA','rhode island':'RI','south carolina':'SC','south dakota':'SD',tennessee:'TN',texas:'TX',utah:'UT',vermont:'VT',virginia:'VA',washington:'WA','west virginia':'WV',wisconsin:'WI',wyoming:'WY','district of columbia':'DC'};
+  var gasState={key:'',done:false};
+  function gasTarget(){
+    var p=localPlace();
+    if(!p||p.cny)return{st:'NY',city:'Syracuse'};
+    var s=String(p.state||'').trim();
+    var st=/^[A-Za-z]{2}$/.test(s)?s.toUpperCase():(GAS_STATES[s.toLowerCase()]||'');
+    if(!st)return null;
+    return{st:st,city:String(p.city||'').trim()};
+  }
+  function gasParse(txt,city){
+    var metros=[],m,re=/^###\s+(.+)$/gm;
+    while((m=re.exec(txt))!==null){
+      var rest=txt.slice(m.index,m.index+600);
+      var pm=rest.match(/Current Avg\.\s*\|\s*\$([0-9]+\.[0-9]+)/);
+      if(pm)metros.push({name:m[1].trim(),price:parseFloat(pm[1])});
+    }
+    var c=String(city||'').toLowerCase();
+    for(var i=0;i<metros.length;i++){
+      var parts=metros[i].name.toLowerCase().split(/[-/]/);
+      for(var j=0;j<parts.length;j++){if(parts[j].trim()===c)return metros[i];}
+    }
+    var sm=txt.match(/average gas prices[\s\S]{0,400}?Current Avg\.\s*\|\s*\$([0-9]+\.[0-9]+)/i);
+    if(sm)return{name:'',price:parseFloat(sm[1])};
+    return null;
+  }
+  function gasShow(t,d){
+    var el=document.getElementById('newsGasCard');if(!el)return;
+    if(!d||!isFinite(d.price)||d.price<=0){el.hidden=true;return;}
+    var place=d.name||t.st;
+    el.href='https://gasprices.aaa.com/?state='+t.st;
+    el.innerHTML='\u26FD '+esc(place)+' avg $'+d.price.toFixed(2)+'/gal<span class="ngas-src">AAA</span>';
+    el.hidden=false;
+  }
+  function updateGasCard(){
+    var el=document.getElementById('newsGasCard');if(!el)return;
+    if(active!=='local'){el.hidden=true;return;}
+    var t=gasTarget();
+    if(!t){el.hidden=true;return;}
+    var key=t.st+'|'+t.city.toLowerCase();
+    var today=new Date().toDateString();
+    if(gasState.key===key&&gasState.done)return;
+    gasState={key:key,done:true};
+    try{
+      var c=JSON.parse(localStorage.getItem('dn-gas-v1')||'null');
+      if(c&&c.k===key&&c.day===today){gasShow(t,c);return;}
+    }catch(e){}
+    var ac=('AbortController' in window)?new AbortController():null;
+    var to=ac?setTimeout(function(){ac.abort();},15000):null;
+    fetch('https://r.jina.ai/https://gasprices.aaa.com/?state='+t.st,ac?{signal:ac.signal}:undefined)
+      .then(function(r){if(to)clearTimeout(to);if(!r.ok)throw new Error(r.status);return r.text();})
+      .then(function(txt){
+        var d=gasParse(txt,t.city);
+        if(!d)throw new Error('no price');
+        try{localStorage.setItem('dn-gas-v1',JSON.stringify({k:key,day:today,price:d.price,name:d.name}));}catch(e){}
+        if(active==='local')gasShow(t,d);
+      })
+      .catch(function(){gasState.done=false;el.hidden=true;});
+  }
   function fetchLocal(){
     var p=localPlace();
     if(p&&!p.cny){
@@ -10206,6 +10279,7 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
     listEl.innerHTML=(shown.length?feedHero(shown[0]):'')+shown.slice(1).map(feedRow).join('');
     var lbEl=document.getElementById('anLocalBanner');
     if(lbEl){lbEl.hidden=active!=='local';var __bp=localPlace();lbEl.innerHTML='Local News <span>| '+esc((__bp&&!__bp.cny)?__bp.label:'Central New York')+'</span>';}
+    updateGasCard();
     sweepThumbs(listEl);
     if(moreBtn&&items.length>4){
       moreBtn.hidden=false;
