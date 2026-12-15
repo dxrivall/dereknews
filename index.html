@@ -1003,6 +1003,14 @@ body.dn-allpage #view-weather .wx-hero-hourly .hour.sun,body.on-weather #view-we
 #view-weather .wx-hero-hourly .hour,#view-weather .days .day{box-shadow:0 3px 10px rgba(0,0,0,.10)}
 #view-weather .wx-ot-panel .wx-precip60{background:transparent!important;border:0!important;box-shadow:none!important;padding:2px 0 0}
 .wx-precip-chart{height:54px}
+/* Weather heading nudged up; balanced gap to location pill */
+#view-weather .dn-sec-title{margin-top:-6px;margin-bottom:12px}
+/* Weather small/expanded (Derek, Dec 14, 2026) */
+.wxmore{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .45s ease,visibility 0s linear .45s}
+.wxmore.open{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .45s ease,visibility 0s}
+.wxmore-inner{min-height:0;overflow:hidden}
+.wxmore-btn{display:block;margin:14px auto 2px;padding:8px 22px;border-radius:999px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.12);color:#fff;font:inherit;font-size:14px;font-weight:700;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.wxmore-btn:active{transform:scale(.97)}
 </style>
 </head>
 <body>
@@ -1894,7 +1902,8 @@ body.on-weather #view-weather .wx-herolabel,body.on-weather #view-weather .wxsec
 </script>
   <h3 class="wx-herolabel">Next 24 hours</h3>
   <div class="wx-hero-hourly" id="wxHeroHourly" aria-label="Hourly forecast for the next 24 hours"><p style="margin:2px;font-size:14px;opacity:.9">Loading hourly…</p></div>
-  <div class="wxmore-open">
+  <button type="button" class="wxmore-btn" id="wxMoreBtn" aria-expanded="false" aria-controls="wxMore">More ⌄</button>
+  <div class="wxmore" id="wxMore"><div class="wxmore-inner">
 <h3 class="wx-herolabel">7-day outlook</h3>
   <div class="days" id="wxDays" aria-label="7-day forecast"></div>
   <div class="wxday-detail" id="wxDayDetail" hidden role="region" aria-label="Day detail" aria-live="polite"></div>
@@ -1922,21 +1931,10 @@ body.on-weather #view-weather .wx-herolabel,body.on-weather #view-weather .wxsec
     <div class="wxtrend-legend" aria-hidden="true"><span><span class="wxtrend-dot" style="background:#ff7a70"></span>High</span><span><span class="wxtrend-dot" style="background:#3ce882"></span>Low</span><span><span class="wxtrend-barswatch"></span>Precip chance</span></div>
     <div class="wxtrend-stats" id="wxTrendStats"></div>
   </section>
-  <button type="button" class="wxdetails-toggle" id="wxDetailsToggle" aria-expanded="false" aria-controls="wxDetailsPanel"><span class="wxsec">📋 Today&rsquo;s Details</span><span class="wxdetails-chev" aria-hidden="true">▾</span></button>
-  <div class="wxdetails-panel" id="wxDetailsPanel" hidden>
+  <h3 class="wxsec">📋 Today&rsquo;s Details</h3>
+  <div class="wxdetails-panel" id="wxDetailsPanel">
   <div class="wdetails" id="wxDetails" aria-label="Today's weather details"></div>
   </div>
-  <script>
-  (function(){
-    var b=document.getElementById('wxDetailsToggle'),p=document.getElementById('wxDetailsPanel');
-    if(!b||!p)return;
-    b.addEventListener('click',function(){
-      var open=b.getAttribute('aria-expanded')==='true';
-      b.setAttribute('aria-expanded',open?'false':'true');
-      if(open){p.setAttribute('hidden','');}else{p.removeAttribute('hidden');}
-    });
-  })();
-  </script>
 
 
   <section class="snowday slim" id="snowDayWidget" aria-label="Snow day calculator">
@@ -2148,8 +2146,24 @@ body.on-weather #view-weather .wx-herolabel,body.on-weather #view-weather .wxsec
   <p class="wxstamp" id="wxStamp">Forecast &amp; alerts: <a href="https://www.weather.gov/" target="_blank" rel="noopener">NWS</a> · Data: Open-Meteo · Cicero, NY</p>
   </div>
   </div>
+  </div>
 
 </main>
+<script>
+(function(){
+  var btn=document.getElementById('wxMoreBtn'),wrap=document.getElementById('wxMore');
+  if(!btn||!wrap)return;
+  /* Lake-effect + storm cards live above hourly in the DOM; gate
+     them behind More too, at the top of the expanded area. */
+  var inner=wrap.querySelector('.wxmore-inner');
+  ['wxStormTracker','wxBand'].forEach(function(id){var el=document.getElementById(id);if(el&&inner)inner.insertBefore(el,inner.firstChild);});
+  btn.addEventListener('click',function(){
+    var open=wrap.classList.toggle('open');
+    btn.setAttribute('aria-expanded',open?'true':'false');
+    btn.textContent=open?'Less \u2303':'More \u2304';
+  });
+})();
+</script>
 <!-- NEWS -->
 <main class="wrap view" id="view-news">
 <style>
