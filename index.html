@@ -2554,6 +2554,28 @@ body.on-weather #view-weather .wx-herolabel,body.on-weather #view-weather .wxsec
     </div>
     <a class="isw" href="https://www.isidewith.com/" target="_blank" rel="noopener">iSideWith →</a>
   </section>
+  <script>
+  /* Election countdown fail-safe (Dec 15, 2026): ticks independently
+     of the News script so a news error can never leave dashes. */
+  (function(){
+    var dEl=document.getElementById('ecdDays'),hEl=document.getElementById('ecdHrs'),
+        mEl=document.getElementById('ecdMin'),sEl=document.getElementById('ecdSec'),
+        nyEl=document.getElementById('ecdNy27');
+    if(!dEl)return;
+    var target=new Date('2028-11-07T00:00:00-05:00').getTime();
+    var ny27=new Date('2027-11-02T00:00:00-05:00').getTime();
+    function pad(n){return (n<10?'0':'')+n;}
+    function tick(){
+      var now=Date.now(),diff=Math.max(0,target-now);
+      dEl.textContent=Math.floor(diff/86400000);
+      hEl.textContent=pad(Math.floor(diff%86400000/3600000));
+      mEl.textContent=pad(Math.floor(diff%3600000/60000));
+      sEl.textContent=pad(Math.floor(diff%60000/1000));
+      if(nyEl){var nd=Math.ceil((ny27-now)/86400000);nyEl.textContent=nd>0?('in '+nd+' days'):'today';}
+    }
+    tick();setInterval(tick,1000);
+  })();
+  </script>
 </main>
 <script>
 /* War & Cyber Tracker — market percent line, kept alongside the
@@ -9826,14 +9848,37 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
       });
     }
     var localP=null;
+    /* Direct publisher feeds for Home (Dec 15, 2026 fix): local helper —
+       the News tab's directCollect is in another IIFE scope, and calling
+       it here threw a ReferenceError that killed News + countdown init. */
+    function directHome(feeds,cap,maxAge){
+      return Promise.all(feeds.map(function(f){
+        var ac=('AbortController' in window)?new AbortController():null;
+        var to=ac?setTimeout(function(){ac.abort();},10000):null;
+        return fetch(f[0],{cache:'no-store',signal:ac?ac.signal:undefined}).then(function(r){
+          if(to)clearTimeout(to);if(!r.ok)throw new Error(r.status);return r.text();
+        }).then(function(xml){
+          var doc=new DOMParser().parseFromString(xml,'text/xml');
+          var out=[];
+          doc.querySelectorAll('item').forEach(function(n){
+            function tx(sel){var e=n.querySelector(sel);return e?window.__dnDecodeEnt(e.textContent):'';}
+            out.push({title:tx('title')+' - '+f[1],link:tx('link'),pubDate:tx('pubDate')});
+          });
+          return out;
+        }).catch(function(){if(to)clearTimeout(to);return [];});
+      })).then(function(lists){
+        var all=[];lists.forEach(function(x){(x||[]).forEach(function(it){all.push(it);});});
+        return pick(all,null,cap,null,maxAge);
+      }).catch(function(){return [];});
+    }
     var TOP_OK_H=/associated press|ap news|reuters|cnn|cbs news|nbc news|abc news|fox news|new york times|washington post|politico|bloomberg|wall street journal|npr|bbc|the hill|axios|usa today|cnbc|the guardian|time magazine|newsweek|huffpost|vox|the atlantic|forbes|business insider|weather channel|accuweather|syracuse\.com|localsyr|cny central|(abc|cbs|nbc|fox)\s?\d|kark|wsyr|wstm|wtvh/i;
     function topFeed(){
       var topP=rss('https://news.google.com/rss?hl=en-US&gl=US&ceid=US:en').catch(function(){return[];});
       var srchP=rss('https://news.google.com/rss/search?q='+encodeURIComponent('breaking news when:12h')+'&hl=en-US&gl=US&ceid=US:en').catch(function(){return[];});
-      var directP=directCollect([
+      var directP=directHome([
       ['https://rss.nytimes.com/services/xml/rss/nyt/HomePage.xml','New York Times'],
       ['https://moxie.foxnews.com/google-publisher/latest.xml','Fox News']
-    ],null,20,36*3600*1000).catch(function(){return [];});
+    ],20,36*3600*1000).catch(function(){return [];});
     return Promise.all([topP,srchP,directP]).then(function(res){
         var main=pick(res[0],null,6,null,36*3600*1000);
         var fill=pick(res[1],function(sp){return TOP_OK_H.test(String(sp.source||''));},6,null,12*3600*1000).filter(function(a){
@@ -9845,7 +9890,7 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
           if(seen[k])return;
           seen[k]=1;out.push(a);
         });}
-        add(main);add(fill);
+        add(main);add(fill);add(res[2]||[]);
         if(out.length<4)add(pick(res[0],null,6,null,72*3600*1000));
         out.sort(function(a,b){return b.ts-a.ts;});
         return out.slice(0,6);
@@ -9897,8 +9942,8 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
       }
     },12000);
   }
-  load();
-  setInterval(load,5*60*1000);
+  try{load();}catch(e){}
+  setInterval(function(){try{load();}catch(e){}},5*60*1000);
 })();
 
 /* News tab — ONE Apple News-style feed (Derek, Nov 17): a single
@@ -10126,7 +10171,11 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
       rssItems('breaking news when:12h').catch(function(){return null;}),
       rssItems('United States when:12h').catch(function(){return null;})
     ]);
-    return Promise.all([topP,srchP]).then(function(res){
+    var directP=directCollect([
+      ['https://rss.nytimes.com/services/xml/rss/nyt/HomePage.xml','New York Times'],
+      ['https://moxie.foxnews.com/google-publisher/latest.xml','Fox News']
+    ],null,20,36*3600*1000).catch(function(){return [];});
+    return Promise.all([topP,srchP,directP]).then(function(res){
       var top=res[0],srch=res[1];
       if(!top&&srch.every(function(x){return !x;})&&!(res[2]&&res[2].length))throw new Error('rss');
       var main=collectItems(top||[],null,20,null,36*3600*1000);
@@ -10639,7 +10688,7 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
        actually brought something at least as new as what was
        showing — a stale proxy copy (rss2json runs hours behind)
        fills in below without faking freshness. */
-    var p=SECTIONS[key].fetch().then(function(items){
+    var p=Promise.resolve().then(function(){return SECTIONS[key].fetch();}).then(function(items){
       if(items&&items.length){
         var prev=(cache[key]&&cache[key].items)||[];
         var prevNewest=prev.reduce(function(m,a){return Math.max(m,a.ts||0);},0);
