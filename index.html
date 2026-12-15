@@ -995,6 +995,15 @@ body:has(#wxLiveSky[data-phase="dawn"]) #view-weather .wx-hero-hourly .hour,body
 body.dn-allpage #view-weather .wx-hero-hourly .hour.sun,body.on-weather #view-weather .wx-hero-hourly .hour.sun,#view-weather .wx-hero-hourly .hour.sun{background:linear-gradient(180deg,rgba(190,96,42,.34),rgba(150,66,30,.28));border-color:rgba(255,205,110,.45)}
 #view-weather .days .day.selected{background:linear-gradient(180deg,rgba(24,38,52,.58),rgba(14,26,38,.50))}
 </style>
+<style>
+/* Dec 14, 2026 (Derek) weather visual-bug fixes: content above sky
+   particles, no row shadow rectangle, compact Intensity box. */
+#view-weather>*:not(#wxLiveSky){position:relative;z-index:1}
+#view-weather .wx-hero-hourly,#view-weather .days{padding-bottom:8px}
+#view-weather .wx-hero-hourly .hour,#view-weather .days .day{box-shadow:0 3px 10px rgba(0,0,0,.10)}
+#view-weather .wx-ot-panel .wx-precip60{background:transparent!important;border:0!important;box-shadow:none!important;padding:2px 0 0}
+.wx-precip-chart{height:54px}
+</style>
 </head>
 <body>
 <script>window.__dnTest=(function(){try{return new URLSearchParams(location.search).get('test')||'';}catch(e){return '';}})();</script>
@@ -5670,13 +5679,13 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
      sunset marker cards carry no temperature and are skipped. */
   function wxHourCurveSvg(cards){
     var pts=[],i;
-    for(i=0;i<cards.length;i++){if(!cards[i].sun&&typeof cards[i].temp==='number')pts.push({x:45+i*100,t:cards[i].temp});}
+    for(i=0;i<cards.length;i++){if(!cards[i].sun&&typeof cards[i].temp==='number')pts.push({x:40+i*90,t:cards[i].temp});}
     if(pts.length<2)return '';
-    var W=2+cards.length*86+(cards.length-1)*14+2,H=86;
+    var W=4+cards.length*76+(cards.length-1)*14,H=44;
     var mn=pts[0].t,mx=pts[0].t;
     for(i=1;i<pts.length;i++){if(pts[i].t<mn)mn=pts[i].t;if(pts[i].t>mx)mx=pts[i].t;}
     var rg=(mx-mn)||1;
-    function Y(v){return 16+(mx-v)/rg*38;}
+    function Y(v){return 18+(mx-v)/rg*20;}
     var d='M '+pts[0].x.toFixed(1)+' '+Y(pts[0].t).toFixed(1);
     for(i=0;i<pts.length-1;i++){
       var p0=pts[Math.max(0,i-1)],p1=pts[i],p2=pts[i+1],p3=pts[Math.min(pts.length-1,i+2)];
@@ -5689,15 +5698,6 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
       s+='<circle cx="'+pts[i].x.toFixed(1)+'" cy="'+Y(pts[i].t).toFixed(1)+'" r="3.2" fill="#fff"/>';
       if(i%3===0||pts[i].t===mx||pts[i].t===mn)s+='<text x="'+pts[i].x.toFixed(1)+'" y="'+(Y(pts[i].t)-8).toFixed(1)+'" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">'+pts[i].t+'°</text>';
     }
-    for(i=0;i<cards.length;i++){
-      var ppv=cards[i].pp;
-      if(typeof ppv==='number'&&ppv>0){
-        var bh=Math.max(3,ppv/100*22);
-        s+='<rect x="'+(45+i*100-7).toFixed(1)+'" y="'+(82-bh).toFixed(1)+'" width="14" height="'+bh.toFixed(1)+'" rx="3" fill="rgba(96,165,250,.85)"/>';
-        if(ppv>=20)s+='<text x="'+(45+i*100).toFixed(1)+'" y="79" text-anchor="middle" font-size="8.5" fill="#bfdbfe">'+ppv+'%</text>';
-      }
-    }
-    s+='<text x="6" y="79" font-size="8.5" fill="rgba(255,255,255,.65)">💧 chance</text>';
     return s+'</svg>';
   }
   function renderWxTrend(d){
@@ -10298,7 +10298,7 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
       for(var b=0;b<idx.length;b++){
         var x=idx[b],rate=amt(x)*4;
         var pct=rate>0?Math.max(10,Math.min(100,rate/7.6*100)):3;
-        var px=Math.round(pct/100*52);
+        var px=Math.max(6,Math.round(pct/100*36));
         var t=m15.time[x]||'';
         var lab='Now';
         if(b>0){var dt=new Date(t);lab=isNaN(dt)?'':dt.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});}
