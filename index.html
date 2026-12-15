@@ -1102,6 +1102,15 @@ body.dn-allpage #view-weather .wx-hero-hourly .hour.sun,body.on-weather #view-we
 #view-home .wxalerts-err a{color:#0b46d6;text-decoration:underline}
 .widget-stack{display:flex;flex-direction:column;gap:18px;margin-top:26px}
 .hwidget{background:var(--panel);border:1px solid var(--border);border-radius:20px;box-shadow:0 2px 10px rgba(20,40,50,.10);padding:20px 18px;text-align:left}
+/* CoC one swipeable card (Derek, Dec 14): Clan War <-> Coming Up */
+.coc-swipe-wrap{min-width:0}
+.coc-swipe{display:flex;gap:12px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scrollbar-width:none;padding:2px}
+.coc-swipe::-webkit-scrollbar{display:none}
+.coc-swipe>.hwidget{flex:0 0 calc(100% - 4px);scroll-snap-align:start;margin:0}
+.coc-dots{display:flex;justify-content:center;gap:7px;margin-top:9px}
+.coc-dots[hidden]{display:none}
+.coc-dot{appearance:none;width:8px;height:8px;border-radius:50%;border:0;padding:0;background:rgba(255,255,255,.35);cursor:pointer}
+.coc-dot.on{background:#2ecc71;transform:scale(1.25)}
 .hwidget-head{display:flex;align-items:center;gap:8px;margin-bottom:12px}
 .hwidget-head h2{font-size:18px;margin:0;text-align:left}
 .hw-go{margin-left:auto;background:#005dab;color:#fff;border:0;cursor:pointer;font:inherit;font-weight:600;font-size:13px;padding:9px 13px;border-radius:999px;min-height:40px;white-space:nowrap}
@@ -1246,6 +1255,7 @@ body.dn-allpage #view-weather .wx-hero-hourly .hour.sun,body.on-weather #view-we
   <!-- Clan War widget: the CoC tab's live war scoreboard, on Home
        (Derek, Nov 24, 2026) — matches #cocFeaturedWar; the CoC tab
        is deactivated, so this is where the live war lives now. -->
+  <div class="coc-swipe-wrap" id="cocSwipeWrap"><div class="coc-swipe" id="cocSwipe" aria-label="Clash of Clans cards — swipe for Coming Up">
   <section class="hwidget coc-war-widget" id="homeWarWidget" aria-label="Clan War widget" hidden>
     <div class="hwidget-head"><h2>⚔️ Clan War</h2></div>
     <div class="cw-score">
@@ -1280,6 +1290,29 @@ body.dn-allpage #view-weather .wx-hero-hourly .hour.sun,body.on-weather #view-we
     <div class="cw-next" id="homeTHLine">New Town Hall in <b id="homeTHCount">—</b></div>
     <div class="cw-next" id="homeNextWar">Next war: ~Dec 2 (War League) · predicted</div>
   </section>
+  </div><div class="coc-dots" id="cocDots"><button type="button" class="coc-dot on" aria-label="Clan War card"></button><button type="button" class="coc-dot" aria-label="Coming Up card"></button></div></div>
+  <script>(function(){
+    var sw=document.getElementById('cocSwipe'),dots=document.getElementById('cocDots');
+    if(!sw||!dots)return;
+    var cards=[document.getElementById('homeWarWidget'),document.getElementById('homeCocUpcoming')];
+    var btns=dots.querySelectorAll('.coc-dot');
+    function visible(){return cards.filter(function(c){return c&&!c.hidden;});}
+    function sync(){
+      var vis=visible();
+      dots.hidden=vis.length<2;
+      btns.forEach(function(b,i){b.style.display=cards[i]&&!cards[i].hidden?'':'none';});
+      var w=sw.clientWidth||1,idx=Math.round(sw.scrollLeft/w);
+      var seen=-1;
+      cards.forEach(function(c,i){if(c&&!c.hidden){seen++;btns[i].classList.toggle('on',seen===idx);}});
+    }
+    sw.addEventListener('scroll',function(){requestAnimationFrame(sync);},{passive:true});
+    btns.forEach(function(b,i){b.addEventListener('click',function(){
+      var vis=visible(),pos=vis.indexOf(cards[i]);if(pos<0)return;
+      sw.scrollTo({left:pos*(sw.clientWidth+12),behavior:'smooth'});
+    });});
+    try{new MutationObserver(sync).observe(cards[0],{attributes:true,attributeFilter:['hidden']});}catch(e){}
+    sync();
+  })();</script>
   <!-- News widget (Derek, Dec 8, 2026): breaking + local + top headlines
        filtered onto Home; the full Apple-style feed lives on the News tab. -->
   <section class="hwidget" id="homeNewsWidget" aria-label="News widget">
@@ -4671,17 +4704,17 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
   var cocBlock=null;
   function cocToStack(){
     if(cocBlock)return;
-    var war=document.getElementById('homeWarWidget'),up=document.getElementById('homeCocUpcoming'),news=document.getElementById('view-sports');
-    if(!war||!up||!news)return;
+    var wrap=document.getElementById('cocSwipeWrap'),news=document.getElementById('view-sports');
+    if(!wrap||!news)return;
     cocBlock=document.createElement('div');cocBlock.className='dn-coc-block';
     cocBlock.innerHTML='<h2 class="dn-coc-title">Clash of Clans</h2>';
     news.parentNode.insertBefore(cocBlock,news);
-    cocBlock.appendChild(war);cocBlock.appendChild(up);
+    cocBlock.appendChild(wrap);
   }
   function cocToHome(){
     if(!cocBlock)return;
-    var war=document.getElementById('homeWarWidget'),up=document.getElementById('homeCocUpcoming'),nw=document.getElementById('homeNewsWidget');
-    if(nw&&war&&up){nw.parentNode.insertBefore(war,nw);nw.parentNode.insertBefore(up,nw);}
+    var wrap=document.getElementById('cocSwipeWrap'),nw=document.getElementById('homeNewsWidget');
+    if(nw&&wrap){nw.parentNode.insertBefore(wrap,nw);}
     cocBlock.remove();cocBlock=null;
   }
   function setAllPage(on){
