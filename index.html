@@ -1009,8 +1009,13 @@ body.dn-allpage #view-weather .wx-hero-hourly .hour.sun,body.on-weather #view-we
 .wxmore{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .45s ease,visibility 0s linear .45s}
 .wxmore.open{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .45s ease,visibility 0s}
 .wxmore-inner{min-height:0;overflow:hidden}
-.wxmore-btn{display:block;margin:14px auto 2px;padding:8px 22px;border-radius:999px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.12);color:#fff;font:inherit;font-size:14px;font-weight:700;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.wxmore-btn:active{transform:scale(.97)}
+.wxmore-btn{display:flex;align-items:center;gap:14px;width:100%;margin:16px 0 4px;padding:10px 2px;background:none;border:0;color:rgba(255,255,255,.72);font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.wxmore-btn:active{opacity:.65}
+.wxmore-btn .wxmore-line{flex:1 1 auto;height:1px;background:rgba(255,255,255,.25)}
+.wxmore-btn .wxmore-mid{display:flex;flex-direction:column;align-items:center;gap:2px}
+.wxmore-btn .wxmore-word{font-size:13.5px;font-weight:600;letter-spacing:.02em;line-height:1.15}
+.wxmore-btn .wxmore-chev{display:block;transition:transform .35s ease}
+.wxmore-btn[aria-expanded="true"] .wxmore-chev{transform:rotate(180deg)}
 </style>
 </head>
 <body>
@@ -1902,7 +1907,7 @@ body.on-weather #view-weather .wx-herolabel,body.on-weather #view-weather .wxsec
 </script>
   <h3 class="wx-herolabel">Next 24 hours</h3>
   <div class="wx-hero-hourly" id="wxHeroHourly" aria-label="Hourly forecast for the next 24 hours"><p style="margin:2px;font-size:14px;opacity:.9">Loading hourly…</p></div>
-  <button type="button" class="wxmore-btn" id="wxMoreBtn" aria-expanded="false" aria-controls="wxMore">More ⌄</button>
+  <button type="button" class="wxmore-btn" id="wxMoreBtn" aria-expanded="false" aria-controls="wxMore"><span class="wxmore-line" aria-hidden="true"></span><span class="wxmore-mid"><span class="wxmore-word">More</span><svg class="wxmore-chev" width="14" height="8" viewBox="0 0 14 8" aria-hidden="true" focusable="false"><polyline points="1,1 7,7 13,1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="wxmore-line" aria-hidden="true"></span></button>
   <div class="wxmore" id="wxMore"><div class="wxmore-inner">
 <h3 class="wx-herolabel">7-day outlook</h3>
   <div class="days" id="wxDays" aria-label="7-day forecast"></div>
@@ -2160,7 +2165,7 @@ body.on-weather #view-weather .wx-herolabel,body.on-weather #view-weather .wxsec
   btn.addEventListener('click',function(){
     var open=wrap.classList.toggle('open');
     btn.setAttribute('aria-expanded',open?'true':'false');
-    btn.textContent=open?'Less \u2303':'More \u2304';
+    var w=btn.querySelector('.wxmore-word');if(w)w.textContent=open?'Less':'More';
   });
 })();
 </script>
