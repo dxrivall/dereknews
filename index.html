@@ -2191,7 +2191,15 @@ body.on-weather #view-weather .wx-herolabel,body.on-weather #view-weather .wxsec
 #view-news .nfeed-t,#view-sports .nfeed-t,#view-weather .nfeed-t{display:block;font-size:15.5px;font-weight:650;line-height:1.4}
 #view-news .nfeed-m,#view-sports .nfeed-m,#view-weather .nfeed-m{display:block;font-size:12.5px;color:var(--soft);margin-top:3px}
 #view-news .nfeed-thumb,#view-sports .nfeed-thumb,#view-weather .nfeed-thumb{flex:0 0 auto;width:72px;height:72px;object-fit:cover;border-radius:12px}
-#view-news .nfeed-more{appearance:none;display:block;width:100%;background:none;border:0;border-top:1px solid var(--border);color:#b42318;font:inherit;font-size:14px;font-weight:700;text-align:left;padding:13px 2px 4px;cursor:pointer;min-height:44px}
+#view-news .nfeed-title-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 4px}
+#view-news .nfeed-title-row #newsFeedTitle{margin:6px 0}
+#view-news .nfeed-title-row .nfeed-refresh{flex:0 0 auto;margin-left:auto}
+#view-news .nfeed-more{appearance:none;display:flex;align-items:center;gap:14px;width:100%;background:none;border:0;border-radius:0;color:var(--soft);font:inherit;margin:8px 0 2px;padding:10px 2px;cursor:pointer;min-height:44px;-webkit-tap-highlight-color:transparent}
+#view-news .nfeed-more .nfeed-line{flex:1 1 auto;height:1px;background:var(--border)}
+#view-news .nfeed-more .nfeed-mid{display:flex;flex-direction:column;align-items:center;gap:2px}
+#view-news .nfeed-more .nfeed-word{font-size:13.5px;font-weight:600;letter-spacing:.02em;line-height:1.15}
+#view-news .nfeed-more .nfeed-chev{display:block;transition:transform .35s ease}
+#view-news .nfeed-more[aria-expanded="true"] .nfeed-chev{transform:rotate(180deg)}
 #view-news .nfeed-refresh-row{display:flex;align-items:center;gap:10px;margin:10px 0 0}
 #view-news .nfeed-refresh{appearance:none;border:1.5px solid var(--border);background:var(--panel);color:var(--ink);font:inherit;font-size:18px;font-weight:700;border-radius:50%;width:36px;height:36px;min-height:36px;padding:0;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;line-height:1}
 #view-news .nfeed-refresh:active{opacity:.7}
@@ -2409,7 +2417,7 @@ body.on-weather #view-weather .wx-herolabel,body.on-weather #view-weather .wxsec
   })();
   </script>
   <section class="ncard" id="newsFeedCard" aria-label="News feed">
-    <h2 id="newsFeedTitle">Top Stories</h2><div class="an-local-banner" id="anLocalBanner" hidden>Local News <span>| Central New York</span></div>
+    <div class="nfeed-title-row"><h2 id="newsFeedTitle">Top Stories</h2><button type="button" class="nfeed-refresh" id="newsFeedRefresh" aria-label="Refresh feed">↻</button></div><div class="an-local-banner" id="anLocalBanner" hidden>Local News <span>| Central New York</span></div>
     <div class="nfeed-chips" role="tablist" aria-label="News sections">
       <button type="button" class="nchip is-active" data-nfeed="topnews" role="tab" aria-selected="true">Top Stories</button>
       <button type="button" class="nchip" data-nfeed="local" role="tab" aria-selected="false">Local</button>
@@ -2418,10 +2426,9 @@ body.on-weather #view-weather .wx-herolabel,body.on-weather #view-weather .wxsec
       <button type="button" class="nchip" data-nfeed="politics" role="tab" aria-selected="false">Politics</button>
       <button type="button" class="nchip" data-nfeed="entertainment" role="tab" aria-selected="false">Entertainment</button>
     </div>
-    <div class="nfeed-refresh-row"><button type="button" class="nfeed-refresh" id="newsFeedRefresh" aria-label="Refresh feed">↻</button></div>
     <p class="lstatus" id="newsFeedStatus">Loading top news…</p>
     <div class="nfeed" id="newsFeedList"></div>
-    <button type="button" class="nfeed-more" id="newsFeedMore" hidden>Show more</button>
+    <button type="button" class="nfeed-more" id="newsFeedMore" aria-expanded="false" hidden><span class="nfeed-line" aria-hidden="true"></span><span class="nfeed-mid"><span class="nfeed-word">More</span><svg class="nfeed-chev" width="14" height="8" viewBox="0 0 14 8" aria-hidden="true" focusable="false"><polyline points="1,1 7,7 13,1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="nfeed-line" aria-hidden="true"></span></button>
     <p class="nfeed-updated" id="newsFeedUpdated"></p>
   </section>
   <section class="ncard" aria-label="Election countdown">
@@ -10079,14 +10086,14 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
     }
     var items=c.items||[];
     if(statusEl)statusEl.textContent=items.length?(c.error?'Couldn\u2019t refresh right now \u2014 showing the last stories.':''):sec.empty;
-    var vis=expanded?items.length:Math.min(10,items.length);
+    var vis=expanded?items.length:Math.min(4,items.length);
     var shown=dropBadThumbs(items).slice(0,vis);
     listEl.innerHTML=(shown.length?feedHero(shown[0]):'')+shown.slice(1).map(feedRow).join('');
     var lbEl=document.getElementById('anLocalBanner');if(lbEl)lbEl.hidden=active!=='local';
     sweepThumbs(listEl);
-    if(moreBtn&&items.length>10){
+    if(moreBtn&&items.length>4){
       moreBtn.hidden=false;
-      moreBtn.textContent=expanded?'Show fewer':'Show more';
+      var mw=moreBtn.querySelector('.nfeed-word');if(mw)mw.textContent=expanded?'Less':'More';
       moreBtn.setAttribute('aria-expanded',expanded?'true':'false');
     }
     if(updEl)updEl.textContent=c.fetchedAt?fmtUpdated(c.fetchedAt):'';
