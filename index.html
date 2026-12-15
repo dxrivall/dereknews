@@ -3066,25 +3066,17 @@ body.on-sports footer{color:#d8b8b2!important}
 .ts-game:last-child{border-bottom:0}
 .team-sheet-propsbtn{display:block;width:100%;box-sizing:border-box;text-align:center;background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:13px 16px;margin:2px 0 0;font:inherit;font-size:16px;font-weight:700;cursor:pointer}
 .team-sheet-propsbtn[aria-expanded="true"]{background:rgba(255,255,255,.16)}
-#sportsHome .sport-list{display:flex;flex-direction:column;margin-top:38px}
-#sportsHome .sport-list::before{content:"Browse Sports";font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#ff6b61;margin-bottom:10px}
-#sportsHome .sport-row{position:relative;display:flex;align-items:center;gap:13px;width:100%;box-sizing:border-box;text-align:left;min-height:66px;padding:11px 14px;background:rgba(38,34,36,.78);border:1px solid rgba(255,255,255,.13);border-radius:18px;color:#fff;box-shadow:0 8px 24px rgba(0,0,0,.25);cursor:pointer;font:inherit;transition:transform .12s ease}
-#sportsHome .sport-row+.sport-row{margin-top:10px}
-#sportsHome .sport-row:active{transform:scale(.98)}
-#sportsHome .sport-row .emoji{flex:none;font-size:24px;width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:14px;line-height:1}
-#sportsHome .sport-row .sport-main{flex:1 1 auto;min-width:0}
-#sportsHome .sport-row b{display:block;font-size:17px;font-weight:800;letter-spacing:-.01em;line-height:1.25}
-#sportsHome .sport-row .sport-sub{display:block;font-size:12.5px;color:#c9cdd6;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#sportsHome .sport-row .sport-live{flex:none;font-size:12.5px;font-weight:800;color:#c9cdd6}
-#sportsHome .sport-row .sport-live.is-live{color:#7ee2a8}
-#sportsHome .sport-row::after{content:"\203A";flex:none;font-size:24px;font-weight:700;line-height:1;color:rgba(255,255,255,.5)}
-#sportsHome .sport-row:nth-child(1) .emoji{background:rgba(255,122,110,.2);border-color:rgba(255,122,110,.4)}
-#sportsHome .sport-row:nth-child(2) .emoji{background:rgba(245,154,0,.22);border-color:rgba(245,154,0,.45)}
-#sportsHome .sport-row:nth-child(3) .emoji{background:rgba(126,226,168,.18);border-color:rgba(126,226,168,.4)}
-#sportsHome .sport-row:nth-child(4) .emoji{background:rgba(125,211,252,.2);border-color:rgba(125,211,252,.42)}
-#sportsHome .sport-row:nth-child(5) .emoji{background:rgba(255,100,100,.2);border-color:rgba(255,100,100,.42)}
-#sportsHome .sport-row:nth-child(6) .emoji{background:rgba(196,141,255,.2);border-color:rgba(196,141,255,.42)}
-#sportsHome .sport-row:nth-child(7) .emoji{background:rgba(255,211,77,.22);border-color:rgba(255,211,77,.45)}
+#sportsHome .sport-list{position:relative;display:flex;flex-direction:row;flex-wrap:nowrap;justify-content:space-between;gap:4px;margin-top:26px;padding-top:28px}
+#sportsHome .sport-list::before{content:"Browse Sports";position:absolute;top:0;left:0;font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#ff6b61}
+#sportsHome .sport-row{position:relative;flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:6px;box-sizing:border-box;text-align:center;min-height:76px;padding:2px 0;background:none;border:0;color:#fff;cursor:pointer;font:inherit;-webkit-tap-highlight-color:transparent}
+#sportsHome .sport-row:active .emoji{transform:scale(.94)}
+#sportsHome .sport-row .emoji{flex:none;font-size:24px;width:min(52px,13.5vw);height:min(52px,13.5vw);display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.25);border-radius:50%;line-height:1;transition:transform .12s ease,background .15s ease,box-shadow .15s ease}
+#sportsHome .sport-row b{display:block;font-size:11px;font-weight:500;line-height:1.2;opacity:.85;white-space:nowrap}
+#sportsHome .sport-row .sport-sub,#sportsHome .sport-row .sport-live{display:none}
+#sportsHome .sport-row[aria-pressed="true"] .emoji{background:rgba(255,255,255,.92);border-color:transparent;box-shadow:0 0 0 2px #35d07f}
+#sportsHome .sport-row[aria-pressed="true"] b{font-weight:700;opacity:1}
+#sportsHome .sport-row:focus-visible{outline:2px solid #35d07f;outline-offset:2px;border-radius:14px}
+#sportsHome .sport-row .dn-dot{top:0;right:calc(50% - min(26px,6.75vw) - 2px)}
 </style>
   <div class="hero"><div class="garland" aria-hidden="true"><svg viewBox="0 0 600 78" role="presentation" focusable="false"><path d="M12 12 Q300 74 588 12" fill="none" stroke="#123b24" stroke-width="11" stroke-linecap="round"/><path d="M12 9 Q300 71 588 9" fill="none" stroke="#1c5a35" stroke-width="6" stroke-linecap="round" opacity=".9"/><use href="#ptn" transform="translate(12 10)"/><use href="#ptn" transform="translate(70 21)"/><use href="#ptn" transform="translate(128 29)"/><use href="#ptn" transform="translate(186 35)"/><use href="#ptn" transform="translate(244 39)"/><use href="#ptn" transform="translate(300 40)"/><use href="#ptn" transform="translate(356 39)"/><use href="#ptn" transform="translate(414 35)"/><use href="#ptn" transform="translate(472 29)"/><use href="#ptn" transform="translate(530 21)"/><use href="#ptn" transform="translate(588 10)"/><use href="#ornn" transform="translate(180 33)"/><use href="#ornn" transform="translate(420 33)"/><use href="#brn" transform="translate(100 25)"/><use href="#brn" transform="translate(300 40)"/><use href="#brn" transform="translate(500 22)"/><use href="#ltn" class="tw" transform="translate(50 15)"/><use href="#ltn" class="tw d1" transform="translate(240 38)"/><use href="#ltn" class="tw d2" transform="translate(460 28)"/></svg></div><h1>🏟️ Sports</h1></div>
   <div class="teams-overlay" id="teamsPicker" hidden role="dialog" aria-modal="true" aria-label="Choose your favorite teams">
@@ -3104,13 +3096,13 @@ body.on-sports footer{color:#d8b8b2!important}
     <div id="sportsTodayGames"></div>
     <p class="odds-credit">Odds: ESPN</p>
   </section>
-  <div class="sport-list">
-    <button type="button" class="sport-row" data-sport="baseball"><span class="emoji">⚾</span><span class="sport-main"><b>Baseball</b><span class="sport-sub">Yankees · Season done</span></span><span class="sport-live" data-live="mlb"></span><span class="dn-dot" data-sportdot="baseball" aria-hidden="true"></span></button>
-    <button type="button" class="sport-row" data-sport="basketball"><span class="emoji">🏀</span><span class="sport-main"><b>Basketball</b><span class="sport-sub">Lakers · Suns</span></span><span class="sport-live" data-live="nba"></span><span class="dn-dot" data-sportdot="basketball" aria-hidden="true"></span></button>
-    <button type="button" class="sport-row" data-sport="football"><span class="emoji">🏈</span><span class="sport-main"><b>Football</b><span class="sport-sub">Jaguars · Patriots · Saints · Eagles</span></span><span class="sport-live" data-live="nfl"></span><span class="dn-dot" data-sportdot="football" aria-hidden="true"></span></button>
-    <button type="button" class="sport-row" data-sport="hockey"><span class="emoji">🏒</span><span class="sport-main"><b>Hockey</b><span class="sport-sub">All NHL teams</span></span><span class="sport-live" data-live="nhl"></span><span class="dn-dot" data-sportdot="hockey" aria-hidden="true"></span></button>
-    <button type="button" class="sport-row" data-sport="ufc"><span class="emoji">👊</span><span class="sport-main"><b>UFC</b><span class="sport-sub">Weekend fights</span></span><span class="dn-dot" data-sportdot="ufc" aria-hidden="true"></span></button>
-    <button type="button" class="sport-row" data-sport="boxing"><span class="emoji">🥊</span><span class="sport-main"><b>Boxing</b><span class="sport-sub">Weekend fights</span></span><span class="dn-dot" data-sportdot="boxing" aria-hidden="true"></span></button>
+  <div class="sport-list" role="group" aria-label="Browse sports">
+    <button type="button" class="sport-row" data-sport="football" aria-pressed="false" aria-label="NFL football — Jaguars, Patriots, Saints, Eagles"><span class="emoji" aria-hidden="true">🏈</span><b>NFL</b><span class="sport-live" data-live="nfl"></span><span class="dn-dot" data-sportdot="football" aria-hidden="true"></span></button>
+    <button type="button" class="sport-row" data-sport="basketball" aria-pressed="false" aria-label="NBA basketball — Lakers, Suns"><span class="emoji" aria-hidden="true">🏀</span><b>NBA</b><span class="sport-live" data-live="nba"></span><span class="dn-dot" data-sportdot="basketball" aria-hidden="true"></span></button>
+    <button type="button" class="sport-row" data-sport="hockey" aria-pressed="false" aria-label="NHL hockey — all NHL teams"><span class="emoji" aria-hidden="true">🏒</span><b>NHL</b><span class="sport-live" data-live="nhl"></span><span class="dn-dot" data-sportdot="hockey" aria-hidden="true"></span></button>
+    <button type="button" class="sport-row" data-sport="baseball" aria-pressed="false" aria-label="MLB baseball — Yankees"><span class="emoji" aria-hidden="true">⚾</span><b>MLB</b><span class="sport-live" data-live="mlb"></span><span class="dn-dot" data-sportdot="baseball" aria-hidden="true"></span></button>
+    <button type="button" class="sport-row" data-sport="ufc" aria-pressed="false" aria-label="UFC — weekend fights"><span class="emoji" aria-hidden="true">👊</span><b>UFC</b><span class="dn-dot" data-sportdot="ufc" aria-hidden="true"></span></button>
+    <button type="button" class="sport-row" data-sport="boxing" aria-pressed="false" aria-label="Boxing — weekend fights"><span class="emoji" aria-hidden="true">🥊</span><b>Boxing</b><span class="dn-dot" data-sportdot="boxing" aria-hidden="true"></span></button>
   </div>
   <section class="acard" aria-label="Sports news">
   <div class="ahead"><h2>📰 Sports News</h2></div>
@@ -6233,7 +6225,9 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
     document.querySelectorAll('#view-sports .sport-panel').forEach(function(p){p.hidden=p.id!=='sport-'+name;});
     if(document.body.classList.contains('dn-allpage')){var sv=document.getElementById('view-sports');if(sv){try{sv.scrollIntoView({behavior:'smooth',block:'start'});}catch(e){window.scrollTo(0,sv.offsetTop||0);}}}else window.scrollTo(0,0);
   }
-  document.querySelectorAll('#view-sports [data-sport]').forEach(function(b){b.addEventListener('click',function(){openSport(b.getAttribute('data-sport'));});});
+  function markSport(name){document.querySelectorAll('#sportsHome .sport-row').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-sport')===name?'true':'false');});try{if(name)localStorage.setItem('dn-sport-pick',name);}catch(e){}}
+  try{markSport(localStorage.getItem('dn-sport-pick')||'');}catch(e){}
+  document.querySelectorAll('#view-sports [data-sport]').forEach(function(b){b.addEventListener('click',function(){markSport(b.getAttribute('data-sport'));openSport(b.getAttribute('data-sport'));});});
   document.querySelectorAll('#view-sports [data-sport-back]').forEach(function(b){b.addEventListener('click',function(){openSport('');});});
   document.querySelectorAll('[data-go="sports"]').forEach(function(el){el.addEventListener('click',function(){openSport('');});});
 })();
