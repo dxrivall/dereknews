@@ -6076,7 +6076,9 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
     // Hourly — next 24 hours starting at the current hour
     if(d.hourly&&d.hourly.time){
       var hi=0;
-      for(var k=0;k<d.hourly.time.length;k++){if(d.hourly.time[k]<=cur.time)hi=k;else break;}
+      var __nowLoc=new Date(Date.now()+((d.utc_offset_seconds||0)*1000)).toISOString().slice(0,16);
+      var __anchor=(cur.time&&cur.time>__nowLoc)?cur.time:__nowLoc;
+      for(var k=0;k<d.hourly.time.length;k++){if(d.hourly.time[k]<=__anchor)hi=k;else break;}
       var hs='',heroCards=[];
       for(var j=hi;j<Math.min(hi+24,d.hourly.time.length);j++){
         var ht=new Date(d.hourly.time[j]), hii=infoAt(d.hourly.weather_code[j],isDayAt(d,j));
@@ -6158,11 +6160,13 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
   }
   function loadWxTab(){
     if(!__wxCacheShown){__wxCacheShown=true;var c0=__wxCacheLoad();if(c0){__wxRender(c0.d);var st0=document.getElementById('wxStamp');if(st0)st0.textContent='Showing weather loaded '+new Date(c0.t).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})+' · updating live…';}}
-    fetch(url).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(d){__wxCacheSave(d);__wxRender(d);}).catch(function(){__wxTry++;var delay=__wxTry<=3?[4000,10000,20000][__wxTry-1]:60000;setTimeout(loadWxTab,delay);if(__wxTry<=3)return;var c1=__wxCacheLoad();if(c1)return;snowWxFailed=true;updateSnowDay();renderWxTrend(null);document.getElementById('wxError').style.display='block';document.getElementById('wxDesc').textContent='Live weather unavailable';document.getElementById('stripCond').textContent='Live weather unavailable';var hx=document.getElementById('wxHeroHourly');if(hx)hx.innerHTML='<p style="margin:6px 2px;font-size:14px;opacity:.9">Hourly forecast unavailable right now — retrying automatically.</p>';var md=document.getElementById('wxDetails');if(md&&!md.innerHTML)md.innerHTML=wxMoonTileHtml();});
+    (function(){var ac=('AbortController' in window)?new AbortController():null;var to=ac?setTimeout(function(){ac.abort();},10000):null;return fetch(url+'&_='+Date.now(),{cache:'no-store',signal:ac?ac.signal:undefined}).then(function(r){if(to)clearTimeout(to);if(!r.ok)throw new Error(r.status);return r.json();},function(e){if(to)clearTimeout(to);throw e;});})().then(function(d){__wxCacheSave(d);__wxRender(d);}).catch(function(){__wxTry++;var delay=__wxTry<=3?[4000,10000,20000][__wxTry-1]:60000;setTimeout(loadWxTab,delay);if(__wxTry<=3)return;var c1=__wxCacheLoad();if(c1)return;snowWxFailed=true;updateSnowDay();renderWxTrend(null);document.getElementById('wxError').style.display='block';document.getElementById('wxDesc').textContent='Live weather unavailable';document.getElementById('stripCond').textContent='Live weather unavailable';var hx=document.getElementById('wxHeroHourly');if(hx)hx.innerHTML='<p style="margin:6px 2px;font-size:14px;opacity:.9">Hourly forecast unavailable right now — retrying automatically.</p>';var md=document.getElementById('wxDetails');if(md&&!md.innerHTML)md.innerHTML=wxMoonTileHtml();});
   }
   loadWxTab();
   /* Refresh the Weather tab every 10 minutes so it never goes days-old on a page left open. */
-  setInterval(function(){__wxTry=0;loadWxTab();},10*60*1000);
+  setInterval(function(){__wxTry=0;loadWxTab();},5*60*1000);
+  document.addEventListener('visibilitychange',function(){if(!document.hidden){__wxTry=0;loadWxTab();}});
+  window.addEventListener('pageshow',function(){__wxTry=0;loadWxTab();});
   // Live weather alerts — National Weather Service (api.weather.gov), Cicero point. Shown only when active.
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
   function fmtT(iso){if(!iso)return'';var d=new Date(iso);if(isNaN(d))return'';return d.toLocaleString('en-US',{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZone:'America/New_York'});}
@@ -10503,14 +10507,26 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
   var newsFileCache=null;
   function fetchNewsFile(){
     var now=Date.now(),force=newsForceBust;newsForceBust=false;
-    if(!force&&newsFileCache&&now-newsFileCache.fetchedAt<REFRESH_MS)return Promise.resolve(newsFileCache.sections);
-    var furl='news.json?t='+now;
-    return fetch(furl,{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('bad news.json');return r.json();}).then(function(d){
-      if(!d||!d.sections)throw new Error('bad news.json');
-      var upd=Date.parse(d.updated_at||'');
-      if(isNaN(upd)||now-upd>72*60*60*1000)throw new Error('stale news.json');
-      newsFileCache={sections:d.sections,fetchedAt:now,upd:upd};
-      return d.sections;
+    if(!force&&newsFileCache&&now-newsFileCache.fetchedAt<60000)return Promise.resolve(newsFileCache.sections);
+    function grab(u){
+      var ac=('AbortController' in window)?new AbortController():null;
+      var to=ac?setTimeout(function(){ac.abort();},8000):null;
+      return fetch(u,{cache:'no-store',signal:ac?ac.signal:undefined}).then(function(r){if(to)clearTimeout(to);if(!r.ok)throw new Error(r.status);return r.json();},function(e){if(to)clearTimeout(to);throw e;});
+    }
+    return Promise.all([
+      grab('news.json?t='+now).catch(function(){return null;}),
+      grab('https://raw.githubusercontent.com/dxrivall/dereknews/main/news.json?t='+now).catch(function(){return null;})
+    ]).then(function(ds){
+      var best=null,bestUpd=0;
+      ds.forEach(function(d){
+        if(!d||!d.sections)return;
+        var upd=Date.parse(d.updated_at||'');
+        if(isNaN(upd)||now-upd>72*60*60*1000)return;
+        if(upd>bestUpd){bestUpd=upd;best=d;}
+      });
+      if(!best)throw new Error('bad news.json');
+      newsFileCache={sections:best.sections,fetchedAt:now,upd:bestUpd};
+      return best.sections;
     });
   }
   var WX_NONUS=/\b(romania|ukraine|poltava|kyiv|kiev|moscow|russia|london|britain|europe|canada|toronto|ontario|mexico|india|australia|germany|france|spain|italy|poland|turkey|japan|china|philippines|pakistan|bangladesh|nigeria|kenya|south africa)\b/i;
@@ -10529,6 +10545,7 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
       return {title:window.__dnDecodeEnt(it.title),source:it.source||'',when:ago(new Date(ts).toISOString()),ts:ts,link:it.link,thumb:it.thumb||''};
     }).filter(Boolean);
     if(key==='weather')items=items.filter(wxItemOk);
+    items.sort(function(a,b){return (b.ts||0)-(a.ts||0);});
     return items;
   }
   function newsSection(key,fallback){
@@ -10632,7 +10649,11 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
         return;
       }
     }
-    var items=c.items||[];
+    var items=(c.items||[]).slice().sort(function(a,b){return (b.ts||0)-(a.ts||0);});
+    items.forEach(function(a){if(a.ts)a.when=ago(new Date(a.ts).toISOString());});
+    var __cap={topnews:12,politics:24,sports:24,local:48,entertainment:48,weather:48}[active]||48;
+    var __fresh=items.filter(function(a){return a.ts&&(Date.now()-a.ts)<=__cap*3600000;});
+    if(__fresh.length>=3)items=__fresh;
     if(statusEl)statusEl.textContent=items.length?(c.error?'Couldn\u2019t refresh right now \u2014 showing the last stories.':''):sec.empty;
     var vis=expanded?items.length:Math.min(3,items.length);
     var shown=dropBadThumbs(items).slice(0,vis);
@@ -10646,7 +10667,7 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
       var mw=moreBtn.querySelector('.nfeed-word');if(mw)mw.textContent=expanded?'Less':'More';
       moreBtn.setAttribute('aria-expanded',expanded?'true':'false');
     }
-    if(updEl)updEl.textContent=c.fetchedAt?fmtUpdated(c.fetchedAt):'';
+    if(updEl)updEl.textContent=items.length&&items[0].ts?('Newest story '+new Date(items[0].ts).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',timeZone:'America/New_York'})+' ET'):'';
   }
   function schedulePrefetch(){
     if(prefetched)return;
@@ -10681,8 +10702,14 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
       var upd=(newsFileCache&&newsFileCache.upd)||0;
       var srvNewest=items.reduce(function(m,a){return Math.max(m,a.ts||0);},0);
       var curNewest=((cache[key]&&cache[key].items)||[]).reduce(function(m,a){return Math.max(m,a.ts||0);},0);
-      if(items.length&&(!cache[key]||!cache[key].items||!cache[key].items.length||srvNewest>curNewest)){
-        cache[key]={items:items,fetchedAt:(newsFileCache&&newsFileCache.upd)||Date.now(),error:false,server:true};
+      if(items.length){
+        var __prev=(cache[key]&&cache[key].items)||[];
+        var __seen={},__merged=[];
+        items.concat(__prev).sort(function(a,b){return (b.ts||0)-(a.ts||0);}).forEach(function(a){
+          var kk=String(a.title||'').toLowerCase()+'|'+String(a.link||'');
+          if(__seen[kk])return;__seen[kk]=1;__merged.push(a);
+        });
+        cache[key]={items:__merged.slice(0,20),fetchedAt:(newsFileCache&&newsFileCache.upd)||Date.now(),error:false,server:true};
         serverDone=true;
         if(active===key)renderFeed();
         if(key==='topnews')schedulePrefetch();
