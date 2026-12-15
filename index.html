@@ -1029,6 +1029,15 @@ body.dn-allpage #view-weather .wx-hero-hourly .hour.sun,body.on-weather #view-we
 .wxmore-btn .wxmore-word{font-size:13.5px;font-weight:600;letter-spacing:.02em;line-height:1.15}
 .wxmore-btn .wxmore-chev{display:block;transition:transform .35s ease}
 .wxmore-btn[aria-expanded="true"] .wxmore-chev{transform:rotate(180deg)}
+/* Home widgets shortened (Derek, Dec 15, 2026): top item/essential
+   visible, full widget behind the same quiet More/Less extender.
+   Colors inherit each widget's own text color. */
+.hmore-btn{color:inherit;opacity:.78;margin:8px 0 0;min-height:44px}
+.hmore-btn .wxmore-line{background:currentColor;opacity:.28}
+/* Home News: top 2 headlines until expanded */
+#homeNewsWidget:not(.hmore-open) .hn-list>.hn-row:nth-child(n+3){display:none}
+/* Home Sports: first visible team section until expanded */
+#homeSportsWidget:not(.hmore-open) div[id^="homeSec"]:not([hidden])~div[id^="homeSec"]:not([hidden]){display:none}
 </style>
 </head>
 <body>
@@ -1262,7 +1271,7 @@ body.dn-allpage #view-weather .wx-hero-hourly .hour.sun,body.on-weather #view-we
     <div class="wx-locmanual"><input type="text" id="homeLocInput" placeholder="Type a city or ZIP" aria-label="Type a city or ZIP code" autocomplete="off"><button type="button" id="homeLocGo">Set</button></div>
     </div>
     <div class="wxd-heromain"><div class="wxd-temp" id="stripTemp">&mdash;&deg;</div><div class="wxd-heroright"><div class="wxd-cond" id="stripCond">Loading live weather&hellip;</div><span class="wxd-hl" id="homeWxHL"></span></div></div>
-    <div class="wxd-hourly" id="homeHourly" aria-label="Hourly forecast for the next 6 hours"><p class="wxd-status">Loading hourly…</p></div>
+    <button type="button" class="wxmore-btn hmore-btn" data-hmore="homeWxMore" aria-expanded="false"><span class="wxmore-line" aria-hidden="true"></span><span class="wxmore-mid"><span class="wxmore-word">More</span><svg class="wxmore-chev" width="14" height="8" viewBox="0 0 14 8" aria-hidden="true" focusable="false"><polyline points="1,1 7,7 13,1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="wxmore-line" aria-hidden="true"></span></button><div class="wxmore" id="homeWxMore"><div class="wxmore-inner"><div class="wxd-hourly" id="homeHourly" aria-label="Hourly forecast for the next 6 hours"><p class="wxd-status">Loading hourly…</p></div></div></div>
   </section>
   <script>(function(){var p=document.getElementById('homeLocBar'),pop=document.getElementById('homeLocPop');if(!p||!pop)return;function close(){pop.hidden=true;p.setAttribute('aria-expanded','false');}p.addEventListener('click',function(e){e.stopPropagation();if(pop.hidden){pop.hidden=false;p.setAttribute('aria-expanded','true');}else{close();}});p.addEventListener('keydown',function(e){e.stopPropagation();});pop.addEventListener('click',function(e){e.stopPropagation();});pop.addEventListener('keydown',function(e){e.stopPropagation();});document.addEventListener('click',function(){if(!pop.hidden)close();});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!pop.hidden)close();});})();</script>
   <!-- Clan War widget: the CoC tab's live war scoreboard, on Home
@@ -1292,8 +1301,10 @@ body.dn-allpage #view-weather .wx-hero-hourly .hour.sun,body.on-weather #view-we
         <div class="cw-att"><span id="homeFeatThemAtt">0/10</span> attacks</div>
       </div>
     </div>
+    <button type="button" class="wxmore-btn hmore-btn" data-hmore="homeWarMore" aria-expanded="false"><span class="wxmore-line" aria-hidden="true"></span><span class="wxmore-mid"><span class="wxmore-word">More</span><svg class="wxmore-chev" width="14" height="8" viewBox="0 0 14 8" aria-hidden="true" focusable="false"><polyline points="1,1 7,7 13,1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="wxmore-line" aria-hidden="true"></span></button><div class="wxmore" id="homeWarMore"><div class="wxmore-inner">
     <div class="cw-remain">⚔️ Attacks remaining: <b id="homeFeatRemain">10</b></div>
     <div class="cw-odds" id="homeFeatOdds" hidden><span id="homeFeatOddsName">WAR II</span> — <b id="homeFeatOddsPct">–</b> to win</div>
+    </div></div>
   </section>
   <!-- CoC coming up (Derek, Nov 30, 2026): Town Hall upgrade countdown +
        predicted next war. Always visible — the war scoreboard above hides
@@ -1301,7 +1312,7 @@ body.dn-allpage #view-weather .wx-hero-hourly .hour.sun,body.on-weather #view-we
   <section class="hwidget coc-upcoming" id="homeCocUpcoming" aria-label="Clash of Clans — coming up">
     <div class="hwidget-head"><h2>🏰 Coming Up</h2></div>
     <div class="cw-next" id="homeTHLine">New Town Hall in <b id="homeTHCount">—</b></div>
-    <div class="cw-next" id="homeNextWar">Next war: ~Dec 2 (War League) · predicted</div>
+    <button type="button" class="wxmore-btn hmore-btn" data-hmore="homeCocMore" aria-expanded="false"><span class="wxmore-line" aria-hidden="true"></span><span class="wxmore-mid"><span class="wxmore-word">More</span><svg class="wxmore-chev" width="14" height="8" viewBox="0 0 14 8" aria-hidden="true" focusable="false"><polyline points="1,1 7,7 13,1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="wxmore-line" aria-hidden="true"></span></button><div class="wxmore" id="homeCocMore"><div class="wxmore-inner"><div class="cw-next" id="homeNextWar">Next war: ~Dec 2 (War League) · predicted</div></div></div>
   </section>
   </div><div class="coc-dots" id="cocDots"><button type="button" class="coc-dot on" aria-label="Clan War card"></button><button type="button" class="coc-dot" aria-label="Coming Up card"></button></div></div>
   <script>(function(){
@@ -1326,13 +1337,30 @@ body.dn-allpage #view-weather .wx-hero-hourly .hour.sun,body.on-weather #view-we
     try{new MutationObserver(sync).observe(cards[0],{attributes:true,attributeFilter:['hidden']});}catch(e){}
     sync();
   })();</script>
+  <script>(function(){
+    /* Home More/Less (Derek, Dec 15): quiet extender per widget.
+       data-hmore="wrapId" expands a .wxmore wrap; data-hmore-class
+       toggles .hmore-open on the widget (News/Sports list trim). */
+    document.querySelectorAll('.hmore-btn').forEach(function(b){
+      b.addEventListener('click',function(e){
+        e.stopPropagation();e.preventDefault();
+        var open=b.getAttribute('aria-expanded')==='true';
+        var t=b.getAttribute('data-hmore');
+        if(t){var w=document.getElementById(t);if(w)w.classList.toggle('open',!open);}
+        else{var sec=b.closest('section');if(sec)sec.classList.toggle('hmore-open',!open);}
+        b.setAttribute('aria-expanded',String(!open));
+        var word=b.querySelector('.wxmore-word');if(word)word.textContent=open?'More':'Less';
+      });
+      b.addEventListener('keydown',function(e){e.stopPropagation();});
+    });
+  })();</script>
   <!-- News widget (Derek, Dec 8, 2026): breaking + local + top headlines
        filtered onto Home; the full Apple-style feed lives on the News tab. -->
   <section class="hwidget" id="homeNewsWidget" aria-label="News widget">
     <div class="hwidget-head"><h2>📰 News</h2></div>
     <div id="homeNewsBreaking" hidden></div>
     <div class="hn-list" id="homeNewsList"><p class="hn-status">Loading headlines…</p></div>
-    <p class="hn-updated" id="homeNewsUpdated"></p>
+    <button type="button" class="wxmore-btn hmore-btn" data-hmore-class="1" aria-expanded="false"><span class="wxmore-line" aria-hidden="true"></span><span class="wxmore-mid"><span class="wxmore-word">More</span><svg class="wxmore-chev" width="14" height="8" viewBox="0 0 14 8" aria-hidden="true" focusable="false"><polyline points="1,1 7,7 13,1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="wxmore-line" aria-hidden="true"></span></button><p class="hn-updated" id="homeNewsUpdated"></p>
   </section>
   <section class="hwidget" id="homeSportsWidget" aria-label="Sports widget">
     <div class="hwidget-head"><h2>🏟️ Sports</h2></div>
@@ -1349,6 +1377,7 @@ body.dn-allpage #view-weather .wx-hero-hourly .hour.sun,body.on-weather #view-we
     <div class="hw-sec">🏈 Football</div>
     <div id="homeNflGames"><p class="hw-status">Loading Football games…</p></div>
     </div>
+    <button type="button" class="wxmore-btn hmore-btn" data-hmore-class="1" aria-expanded="false"><span class="wxmore-line" aria-hidden="true"></span><span class="wxmore-mid"><span class="wxmore-word">More</span><svg class="wxmore-chev" width="14" height="8" viewBox="0 0 14 8" aria-hidden="true" focusable="false"><polyline points="1,1 7,7 13,1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="wxmore-line" aria-hidden="true"></span></button>
   </section>
   <!-- Faith widget: today's verse + this week's Mass — timely every day, always shown -->
   <section class="hwidget faith-widget" aria-label="Faith widget">
@@ -1357,10 +1386,12 @@ body.dn-allpage #view-weather .wx-hero-hourly .hour.sun,body.on-weather #view-we
     <div class="faith-scene-mini" aria-hidden="true"><svg viewBox="0 0 600 60" preserveAspectRatio="xMidYMax slice" role="presentation" focusable="false"><path d="M0 44 Q140 22 300 36 T600 34 V60 H0 Z" fill="rgba(124,45,18,.20)"/><path d="M0 52 Q180 36 360 46 T600 48 V60 H0 Z" fill="rgba(124,45,18,.28)"/><g fill="rgba(124,45,18,.55)"><rect x="290" y="18" width="20" height="42"/><path d="M287 20 L300 8 L313 20 Z"/><rect x="298" y="2" width="4" height="8"/></g></svg></div>
     <button type="button" class="faith-prayer-toggle" id="homePrayerToggle" aria-expanded="false" aria-controls="homePrayer">🙏 Daily Prayer</button>
     <div class="faith-prayer" id="homePrayer" hidden><p>God, protect my family, bless our health, help the poor, help the sick, grant rest for those who passed, and help everyone else in need.</p></div>
+    <button type="button" class="wxmore-btn hmore-btn" data-hmore="homeFaithMore" aria-expanded="false"><span class="wxmore-line" aria-hidden="true"></span><span class="wxmore-mid"><span class="wxmore-word">More</span><svg class="wxmore-chev" width="14" height="8" viewBox="0 0 14 8" aria-hidden="true" focusable="false"><polyline points="1,1 7,7 13,1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="wxmore-line" aria-hidden="true"></span></button><div class="wxmore" id="homeFaithMore"><div class="wxmore-inner">
     <div class="faith-links">
       <a class="faith-mass" href="https://www.youtube.com/channel/UCv0TUu1tuIdVqRLFwGlos4A" target="_blank" rel="noopener">▶ Weekly Mass</a>
       <a class="faith-votd" href="https://www.bible.com/verse-of-the-day" target="_blank" rel="noopener">📖 Today&rsquo;s Verse</a>
     </div>
+    </div></div>
   </section>
   <section class="hwidget dx-corner" aria-label="dxrival music">
     <div class="dx-word">d<span class="dx-x">x</span>rival</div>
@@ -1377,8 +1408,10 @@ body.dn-allpage #view-weather .wx-hero-hourly .hour.sun,body.on-weather #view-we
     <div class="hwidget-head"><h2>⚠️ Iran War Risk</h2></div>
     <div class="hw-risk-num" id="homeWarRiskNum">—</div>
     <div class="hw-risk-level" id="homeWarRiskLevel">—</div>
+    <button type="button" class="wxmore-btn hmore-btn" data-hmore="homeRiskMore" aria-expanded="false"><span class="wxmore-line" aria-hidden="true"></span><span class="wxmore-mid"><span class="wxmore-word">More</span><svg class="wxmore-chev" width="14" height="8" viewBox="0 0 14 8" aria-hidden="true" focusable="false"><polyline points="1,1 7,7 13,1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="wxmore-line" aria-hidden="true"></span></button><div class="wxmore" id="homeRiskMore"><div class="wxmore-inner">
     <p class="hw-risk-market" id="homeWarRiskMarket">Polymarket: —</p>
     <p class="hw-risk-updated" id="homeWarRiskUpdated"></p>
+    </div></div>
   </section>
   </div>
 </main>
