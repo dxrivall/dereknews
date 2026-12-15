@@ -1219,7 +1219,6 @@ body.dn-allpage #view-weather .wx-hero-hourly .hour.sun,body.on-weather #view-we
     </div>
     <div class="wxd-heromain"><div class="wxd-temp" id="stripTemp">&mdash;&deg;</div><div class="wxd-heroright"><div class="wxd-cond" id="stripCond">Loading live weather&hellip;</div><span class="wxd-hl" id="homeWxHL"></span></div></div>
     <div class="wxd-hourly" id="homeHourly" aria-label="Hourly forecast for the next 6 hours"><p class="wxd-status">Loading hourly…</p></div>
-    <button type="button" class="wxd-fullbtn" data-go="weather">Full forecast →</button>
   </section>
   <script>(function(){var p=document.getElementById('homeLocBar'),pop=document.getElementById('homeLocPop');if(!p||!pop)return;function close(){pop.hidden=true;p.setAttribute('aria-expanded','false');}p.addEventListener('click',function(e){e.stopPropagation();if(pop.hidden){pop.hidden=false;p.setAttribute('aria-expanded','true');}else{close();}});p.addEventListener('keydown',function(e){e.stopPropagation();});pop.addEventListener('click',function(e){e.stopPropagation();});pop.addEventListener('keydown',function(e){e.stopPropagation();});document.addEventListener('click',function(){if(!pop.hidden)close();});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!pop.hidden)close();});})();</script>
   <!-- Clan War widget: the CoC tab's live war scoreboard, on Home
@@ -1249,7 +1248,7 @@ body.dn-allpage #view-weather .wx-hero-hourly .hour.sun,body.on-weather #view-we
       </div>
     </div>
     <div class="cw-remain">⚔️ Attacks remaining: <b id="homeFeatRemain">10</b></div>
-    <div class="cw-odds" id="homeFeatOdds" hidden><span id="homeFeatOddsName">WAR II</span> — <b id="homeFeatOddsPct">–</b> to win <span class="cw-odds-note">· model estimate</span></div>
+    <div class="cw-odds" id="homeFeatOdds" hidden><span id="homeFeatOddsName">WAR II</span> — <b id="homeFeatOddsPct">–</b> to win</div>
   </section>
   <!-- CoC coming up (Derek, Nov 30, 2026): Town Hall upgrade countdown +
        predicted next war. Always visible — the war scoreboard above hides
@@ -1262,13 +1261,13 @@ body.dn-allpage #view-weather .wx-hero-hourly .hour.sun,body.on-weather #view-we
   <!-- News widget (Derek, Dec 8, 2026): breaking + local + top headlines
        filtered onto Home; the full Apple-style feed lives on the News tab. -->
   <section class="hwidget" id="homeNewsWidget" aria-label="News widget">
-    <div class="hwidget-head"><h2>📰 News</h2><button class="hw-go" data-go="news">See News →</button></div>
+    <div class="hwidget-head"><h2>📰 News</h2></div>
     <div id="homeNewsBreaking" hidden></div>
     <div class="hn-list" id="homeNewsList"><p class="hn-status">Loading headlines…</p></div>
     <p class="hn-updated" id="homeNewsUpdated"></p>
   </section>
   <section class="hwidget" id="homeSportsWidget" aria-label="Sports widget">
-    <div class="hwidget-head"><h2>🏟️ Sports — Live &amp; Next</h2><button class="hw-go" data-go="sports">See Sports →</button></div>
+    <div class="hwidget-head"><h2>🏟️ Sports</h2></div>
     <p class="hw-status" id="homeSportsEmpty" hidden>No games coming up for your teams.</p>
     <div id="homeSecYankees" hidden>
     <div class="hw-sec">⚾ Baseball</div>
@@ -1285,10 +1284,10 @@ body.dn-allpage #view-weather .wx-hero-hourly .hour.sun,body.on-weather #view-we
   </section>
   <!-- Faith widget: today's verse + this week's Mass — timely every day, always shown -->
   <section class="hwidget faith-widget" aria-label="Faith widget">
-    <div class="hwidget-head"><h2>🙏 Faith — Time With God</h2><button class="hw-go" data-go="faith">Go to Faith →</button></div>
-    <div class="faith-hero"><div class="faith-sun" aria-hidden="true"><svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="#7c2d12" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="14" r="4.5" fill="#fff7e0"/><path d="M12 3v3M4.9 7.9l2.1 2.1M19.1 7.9L17 10M3 14h3M18 14h3M5 20h14"/></svg></div><p class="faith-verse-line">Start the day with God — today&rsquo;s verse, this week&rsquo;s Mass, and a quiet minute of prayer.</p></div>
+    <div class="hwidget-head"><h2>🙏 Faith</h2></div>
+    <div class="faith-hero"><div class="faith-sun" aria-hidden="true"><svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="#7c2d12" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="14" r="4.5" fill="#fff7e0"/><path d="M12 3v3M4.9 7.9l2.1 2.1M19.1 7.9L17 10M3 14h3M18 14h3M5 20h14"/></svg></div></div>
     <div class="faith-scene-mini" aria-hidden="true"><svg viewBox="0 0 600 60" preserveAspectRatio="xMidYMax slice" role="presentation" focusable="false"><path d="M0 44 Q140 22 300 36 T600 34 V60 H0 Z" fill="rgba(124,45,18,.20)"/><path d="M0 52 Q180 36 360 46 T600 48 V60 H0 Z" fill="rgba(124,45,18,.28)"/><g fill="rgba(124,45,18,.55)"><rect x="290" y="18" width="20" height="42"/><path d="M287 20 L300 8 L313 20 Z"/><rect x="298" y="2" width="4" height="8"/></g></svg></div>
-    <button type="button" class="faith-prayer-toggle" id="homePrayerToggle" aria-expanded="false" aria-controls="homePrayer">🙏 Daily Prayer — tap to read</button>
+    <button type="button" class="faith-prayer-toggle" id="homePrayerToggle" aria-expanded="false" aria-controls="homePrayer">🙏 Daily Prayer</button>
     <div class="faith-prayer" id="homePrayer" hidden><p>God, protect my family, bless our health, help the poor, help the sick, grant rest for those who passed, and help everyone else in need.</p></div>
     <div class="faith-links">
       <a class="faith-mass" href="https://www.youtube.com/channel/UCv0TUu1tuIdVqRLFwGlos4A" target="_blank" rel="noopener">▶ Weekly Mass</a>
@@ -1738,7 +1737,7 @@ body.on-weather #view-weather .wx-herolabel,body.on-weather #view-weather .wxsec
     <p class="wx-storm-light" id="wxStormLight">Checking for lightning near you&hellip;</p>
     <p class="wx-storm-nearest" id="wxStormNearest"></p>
     <ul class="wx-storm-rows" id="wxStormRows"></ul>
-    <p class="wx-storm-src">Only storms within 100 mi, or expected to approach (NHC forecast cone). Sources: National Weather Service alerts, NHC, Open-Meteo.</p>
+    <p class="wx-storm-src">National Weather Service · NHC · Open-Meteo</p>
   </section>
 <script>
 (function(){
@@ -1896,7 +1895,6 @@ body.on-weather #view-weather .wx-herolabel,body.on-weather #view-weather .wxsec
   </div>
   <section class="leo-card" id="leoForecast" aria-label="Leonida forecast — GTA VI">
     <div class="leo-head"><h3>🌴 Leonida Forecast</h3><span class="leo-tag">GTA VI · Vice City</span></div>
-    <p class="leo-sub">The Weather Channel × Rockstar — a real forecast for a fictional state. The same team that forecasts your weather just forecasted Leonida.</p>
     <ul class="leo-list">
       <li><img class="leo-img" src="images/leonida/south-ocean-beach.jpg" alt="Sea fog over South Ocean Beach, Vice City" loading="lazy"><div class="leo-tx"><strong>South Ocean Beach, Vice City</strong><span>Sea fog rolling in off the beach — coastal fog, clear inland.</span></div></li>
       <li><img class="leo-img" src="images/leonida/key-lento.jpg" alt="Rain over Key Lento" loading="lazy"><div class="leo-tx"><strong>Key Lento</strong><span>Steady rain over moving traffic — slick roads, low visibility.</span></div></li>
@@ -1905,9 +1903,7 @@ body.on-weather #view-weather .wx-herolabel,body.on-weather #view-weather .wxsec
       <li><img class="leo-img" src="images/leonida/pelican-valley.jpg" alt="Storm over the Pelican Valley swamp" loading="lazy"><div class="leo-tx"><strong>Pelican Valley</strong><span>Swamp after a recent storm — murky water, fishing&rsquo;s tough.</span></div></li>
       <li><img class="leo-img" src="images/leonida/gambit-bay.jpg" alt="Mist over Gambit Bay" loading="lazy"><div class="leo-tx"><strong>Gambit Bay</strong><span>Mist over the treetops in early sun — prime hunting weather.</span></div></li>
     </ul>
-    <p class="leo-quote">&ldquo;We completely reimagined the weather — localized, persistent, and above all dynamic.&rdquo; — Owen Shepherd, Rockstar VP of Art</p>
     <p class="leo-launch">🎮 GTA VI launches Thu Nov 19, 2026</p>
-    <p class="leo-src">Forecast: The Weather Channel × Rockstar Games, Nov 16, 2026.</p>
   </section>
 <h3 class="wx-herolabel">Weather trend for the week</h3>
   <section class="wxtrend" id="wxTrend" aria-label="Weather trend for the week">
@@ -1949,7 +1945,7 @@ body.on-weather #view-weather .wx-herolabel,body.on-weather #view-weather .wxsec
     <p class="outage-status" id="outageStatus">Loading live outage data…</p>
     <div id="outageBody"></div>
     <a class="outage-link" href="https://poweroutage.us/area/state/new%20york?mod=article_inline" target="_blank" rel="noopener">Full map on poweroutage.us →</a>
-    <p class="outage-src">Outage data: PowerOutage (poweroutage.us) · Homemade widget — no embed, no ads.</p>
+    <p class="outage-src">PowerOutage.us</p>
   </section>
 <script>
   (function(){
@@ -2395,7 +2391,6 @@ body.on-weather #view-weather .wx-herolabel,body.on-weather #view-weather .wxsec
       <button type="button" class="nchip" data-nfeed="entertainment" role="tab" aria-selected="false">Entertainment</button>
     </div>
     <div class="nfeed-refresh-row"><button type="button" class="nfeed-refresh" id="newsFeedRefresh" aria-label="Refresh feed">↻</button></div>
-    <p class="nnote nfeed-note" id="newsFeedNote">Top stories from Google News with the outlet credited. Local is CNY Central &amp; LocalSYR. Sports is ESPN headlines. Weather is storm coverage from Google News + local outlets. Updates automatically.</p>
     <p class="lstatus" id="newsFeedStatus">Loading top news…</p>
     <div class="nfeed" id="newsFeedList"></div>
     <button type="button" class="nfeed-more" id="newsFeedMore" hidden>Show more</button>
@@ -2413,7 +2408,6 @@ body.on-weather #view-weather .wx-herolabel,body.on-weather #view-weather .wxsec
       </div>
       <div class="ecd-row"><span>NY General Election</span><span class="ecd-when">Tue Nov 2, 2027 · <b id="ecdNy27">—</b></span></div>
       <div class="ecd-row"><span>2028 Presidential Primaries</span><span class="ecd-when">Early 2028</span></div>
-      <p class="ecd-note">No polls, no odds — just the dates. Make your own call.</p>
     </div>
     <a class="isw" href="https://www.isidewith.com/" target="_blank" rel="noopener"><span class="isw-kick">Politics · Your Alignment</span><b>iSideWith →</b><span>Answer the issues quiz and see how you align with the candidates.</span></a>
   </section>
@@ -3083,10 +3077,8 @@ body.on-sports footer{color:#d8b8b2!important}
   <div class="teams-overlay" id="teamsPicker" hidden role="dialog" aria-modal="true" aria-label="Choose your favorite teams">
     <div class="teams-sheet">
       <h3>⭐ My Teams</h3>
-      <p class="teams-prompt">Choose your favorite teams for each league. Nothing changes until you tap Save — your picks are saved on this device only, and Sports will show just your teams.</p>
       <div id="teamsLeagues"></div>
       <div class="teams-actions"><button type="button" id="teamsCancel">Cancel</button><button type="button" id="teamsReset" hidden>Reset to defaults</button><button type="button" id="teamsSave">Save my teams</button></div>
-      <p class="teams-note">No picks for a league means no teams from that league are shown. You can change your picks here any time.</p>
     </div>
   </div>
   <div id="sportsHome">
@@ -3095,7 +3087,6 @@ body.on-sports footer{color:#d8b8b2!important}
     <div id="sportsTodayFeatured"></div>
     <p class="astatus" id="sportsTodayStatus">Loading today&rsquo;s games…</p>
     <div id="sportsTodayGames"></div>
-    <p class="odds-credit">Odds: ESPN</p>
   </section>
   <div class="sport-list" role="group" aria-label="Browse sports">
     <button type="button" class="sport-row" data-sport="football" aria-pressed="false" aria-label="NFL football — Jaguars, Patriots, Saints, Eagles"><span class="emoji" aria-hidden="true">🏈</span><b>NFL</b><span class="sport-live" data-live="nfl"></span><span class="dn-dot" data-sportdot="football" aria-hidden="true"></span></button>
@@ -3118,7 +3109,6 @@ body.on-sports footer{color:#d8b8b2!important}
   <section class="acard" id="springTrainingCard" aria-label="Countdown to Spring Training">
   <div class="ahead"><h2>🌱 Spring Training</h2><span class="league-pill">2027</span></div>
   <div class="st-count"><span id="stDays">—</span><span class="st-count-label">days until first games · Fri, Feb 19, 2027</span></div>
-  <p class="asrc">All 30 clubs open spring games Feb 19, 2027 · Yankees open at the Blue Jays in Dunedin</p>
   </section>
   <script>(function(){var el=document.getElementById('stDays');if(!el)return;var t=new Date(2027,1,19);var now=new Date();var d=Math.ceil((new Date(t.getFullYear(),t.getMonth(),t.getDate())-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/86400000);el.textContent=d>0?String(d):(d===0?'Today':'Underway');})();</script>
   <section class="card"><h2>📰 Yankees Latest</h2>
@@ -3161,7 +3151,6 @@ body.on-sports footer{color:#d8b8b2!important}
   </div>
   <p class="astatus" id="mlbLiveStatus">Loading games…</p>
   <div id="mlbGames"></div>
-  <p class="odds-credit">Odds: ESPN</p>
   <div class="aerr" id="mlbLiveErr" hidden>Couldn&rsquo;t load games right now — check <a href="https://www.mlb.com/" target="_blank" rel="noopener">MLB.com</a> and reload.</div>
   <p class="asrc" id="mlbLiveStamp">Live data: ESPN · All MLB teams · Your favorites first · Times in Eastern · Auto-refreshes every 60 seconds</p>
   </section>
@@ -3207,7 +3196,6 @@ body.on-sports footer{color:#d8b8b2!important}
   </div>
   <p class="astatus" id="nbaLiveStatus">Loading games…</p>
   <div id="appleGames"></div>
-  <p class="odds-credit">Odds: ESPN</p>
   <div class="aerr" id="nbaLiveErr" hidden>Couldn&rsquo;t load games right now — check the <a href="https://www.nba.com/lakers" target="_blank" rel="noopener">Lakers</a> or <a href="https://www.nba.com/suns" target="_blank" rel="noopener">Suns</a> on NBA.com and reload.</div>
   <p class="asrc" id="nbaLiveStamp">Live data: ESPN · All NBA teams · Your favorites first · Times in Eastern · Auto-refreshes every 60 seconds</p>
   </section>
@@ -3255,7 +3243,6 @@ body.on-sports footer{color:#d8b8b2!important}
   </div>
   <p class="astatus" id="nflLiveStatus">Loading games…</p>
   <div id="nflGames"></div>
-  <p class="odds-credit">Odds: ESPN</p>
   <div class="aerr" id="nflLiveErr" hidden>Couldn&rsquo;t load games right now — check your teams on <a href="https://www.nfl.com/" target="_blank" rel="noopener">NFL.com</a> and reload.</div>
   <p class="asrc" id="nflLiveStamp">Live data: ESPN &middot; All NFL teams &middot; Your favorites first &middot; Times in Eastern &middot; Auto-refreshes every 60 seconds</p>
   </section>
@@ -3308,7 +3295,6 @@ body.on-sports footer{color:#d8b8b2!important}
   </div>
   <p class="astatus" id="nhlLiveStatus">Loading games…</p>
   <div id="nhlGames"></div>
-  <p class="odds-credit">Odds: ESPN</p>
   <div class="aerr" id="nhlLiveErr" hidden>Couldn&rsquo;t load games right now — check <a href="https://www.nhl.com/" target="_blank" rel="noopener">NHL.com</a> and reload.</div>
   <p class="asrc" id="nhlLiveStamp">Live data: ESPN &middot; All NHL teams &middot; Your favorites first &middot; Times in Eastern &middot; Auto-refreshes every 60 seconds</p>
   </section>
@@ -3492,7 +3478,6 @@ body.on-faith footer{color:#e8cf9f!important}
       <a class="votd-open" id="votdAppBtn" href="https://www.bible.com/verse-of-the-day" target="_blank" rel="noopener" aria-label="Open in the YouVersion App" style="display:block;cursor:pointer"><img id="votdImg" alt="YouVersion Verse of the Day image" loading="eager" style="display:block;width:100%;max-width:520px;margin:14px auto 0;border-radius:14px"></a>
     </figure>
     <p id="votdText" style="line-height:1.65;color:var(--soft);max-width:600px;margin:12px auto 0"></p>
-    <p class="faith-note">Verse of the Day image: YouVersion &middot; Updates daily at 12:00 AM Eastern</p>
     </section>
     <script>
     /* Daily Bible Verse — served from verse.json, built server-side every
@@ -3572,17 +3557,14 @@ body.on-faith footer{color:#e8cf9f!important}
     </script>
     <section class="mass" aria-label="Heart of the Nation weekly Mass on YouTube">
     <div style="font-size:46px;line-height:1" aria-hidden="true">⛪</div>
-    <h2>Weekly Mass — Heart of the Nation</h2>
-    <p>This week&rsquo;s Mass from Heart of the Nation posts Saturday night for Sunday &mdash; watch it right here.</p>
+    <h2>Weekly Mass</h2>
     <div class="mass-embed"><iframe src="https://www.youtube.com/embed/videoseries?list=UUv0TUu1tuIdVqRLFwGlos4A&rel=0" title="Heart of the Nation — Weekly Mass" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
-    <a class="mass-btn" href="https://www.youtube.com/channel/UCv0TUu1tuIdVqRLFwGlos4A" target="_blank" rel="noopener">Open Heart of the Nation on YouTube &rarr;</a>
     </section>
   <div class="faith-scene" aria-hidden="true"><svg viewBox="0 0 600 90" preserveAspectRatio="xMidYMax slice" role="presentation" focusable="false"><path d="M0 78 Q120 46 240 66 T480 58 T600 70 V90 H0 Z" fill="rgba(0,0,0,.28)"/><path d="M0 86 Q160 62 320 76 T600 80 V90 H0 Z" fill="rgba(0,0,0,.34)"/><g fill="rgba(0,0,0,.45)"><rect x="286" y="34" width="28" height="56"/><path d="M282 36 L300 20 L318 36 Z"/><rect x="297" y="8" width="6" height="16"/><rect x="292" y="2" width="16" height="4"/></g></svg></div>
   <script>(function(){function ph(){var h=new Date().getHours();return (h>=5&&h<8)?'dawn':(h>=8&&h<16)?'day':(h>=16&&h<19)?'dusk':'night';}function set(){document.body.setAttribute('data-faith-phase',ph());}set();setInterval(set,60*60*1000);})();</script>
   <section class="faith-events" aria-label="Upcoming religious events">
     <div style="font-size:46px;line-height:1" aria-hidden="true">🗓️</div>
     <h2>Upcoming Religious Events</h2>
-    <p>Major Catholic holy days and feasts coming up, soonest first. Dates checked against the USCCB Liturgical Calendar for the Dioceses of the United States of America.</p>
     <div id="faithEventsList"><p class="faith-note">Loading upcoming events&hellip;</p></div>
   </section>
   <script>
@@ -3634,7 +3616,7 @@ body.on-faith footer{color:#e8cf9f!important}
       var today=fmtET.format(new Date());
       var tNum=dayNum(today);
       var up=EV.map(function(e){return{e:e,days:dayNum(e.d)-tNum};}).filter(function(x){return x.days>=0;}).sort(function(a,b){return a.days-b.days;}).slice(0,6);
-      if(!up.length){box.innerHTML='<p class="faith-note">No upcoming events are listed right now \u2014 check back soon.</p>';return;}
+      if(!up.length){box.innerHTML='<p class="faith-note">No upcoming events.</p>';return;}
       box.innerHTML=up.map(function(x){
         var e=x.e;
         var when=x.days===0?'Today':(x.days===1?'Tomorrow':('in '+x.days+' days'));
@@ -3752,7 +3734,7 @@ body.on-christmas{color-scheme:light}
     <div class="xmas-count-slide">
       <p class="xmas-count-label">Countdown to Christmas</p>
       <div class="xmas-count-row"><div class="big" id="xBig"><span id="xDays">—</span><span id="xSuffix"> days</span></div><button class="xmas-radio-btn" id="xmasRadioBtn" type="button" aria-pressed="false" aria-label="Play Christmas Radio"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" focusable="false"><path d="M7.5 7v10l9-5z"/></svg></button></div>
-      <p class="xmas-sub" id="xLine">Counting down to December 25…</p>
+      <p class="xmas-sub" id="xLine"></p>
       <p class="xmas-sub xmas-radio-status" id="xmasRadioStatus" role="status"></p>
     </div>
     <div class="xmas-count-slide">
@@ -3785,7 +3767,7 @@ body.on-christmas{color-scheme:light}
   <section class="xmas-panel" aria-label="Christmas">
     <div class="xp-row">
       <div class="xp-ic" aria-hidden="true">🎅</div>
-      <div class="xp-main"><h2>Google Santa Tracker</h2><p>Track Santa on Christmas Eve with Google.</p></div>
+      <div class="xp-main"><h2>Google Santa Tracker</h2></div>
       <a class="xp-btn" href="https://santatracker.google.com/" target="_blank" rel="noopener">Track Santa &rarr;</a>
     </div>
   <section class="polar-post" aria-label="Polar Post — Santa's daily December update">
@@ -3824,14 +3806,13 @@ body.on-christmas{color-scheme:light}
     </div>
     <div class="xp-row xp-tree" id="famTreeRow">
       <div class="xp-main"><h2>Our Family Tree 🎄</h2>
-      <p class="famtree-cap">Our family tree — drag to light it, or tap the button and watch it glow.</p>
       <div class="famtree-wrap">
         <img class="famtree-img" src="images/family-tree.jpg" alt="Our family Christmas tree lit up with colourful lights" loading="lazy" decoding="async">
         <img class="famtree-img famtree-dark" id="famTreeDark" src="images/family-tree.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
       </div>
       <input type="range" class="famtree-slider" id="famTreeSlider" min="0" max="100" value="0" step="1" aria-label="Light the tree — drag to reveal the lights">
       <button class="xp-btn famtree-btn" id="famTreeBtn" type="button">✨ Light the tree</button>
-      <p class="famtree-hint">Our tree, at home — lights on every night 5:00–9:00 PM.</p></div>
+</div>
     </div>
     <script>
     /* Our Family Tree — light-the-tree reveal (Nov 28, 2026). The photo
@@ -3882,7 +3863,6 @@ body.on-christmas{color-scheme:light}
 <main class="wrap cuts-bottom">
 <section class="hwidget cuts-card" id="cutsCard" aria-label="Request a haircut">
   <h2>✂️ Request a haircut</h2>
-  <p class="cuts-sub">Drop your name, the day you want, and your number — Derek will reach out to lock it in.</p>
   <form id="cutsForm" novalidate>
     <label class="cuts-lbl" for="cutsName">Your name</label>
     <input id="cutsName" name="name" type="text" autocomplete="name" placeholder="e.g. Marcus" required>
@@ -3901,7 +3881,7 @@ body.on-christmas{color-scheme:light}
   <div class="cuts-sheet" role="dialog" aria-label="Haircut requests">
     <div class="cuts-sheet-head"><span>✂️ Haircut requests</span><button type="button" id="cutsSheetClose" aria-label="Close">✕</button></div>
     <div class="cuts-list" id="cutsList"><p class="cuts-empty">Loading…</p></div>
-    <p class="cuts-note">Numbers stay private with Derek — this list shows names and days only.</p>
+    <p class="cuts-note">Numbers stay private.</p>
   </div>
 </div>
 </main>
@@ -4085,7 +4065,7 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
       </div>
     </div>
     <div class="cw-remain">⚔️ Attacks remaining: <b id="cocFeatRemain">10</b></div>
-    <div class="cw-odds" id="cocFeatOdds" hidden><span id="cocFeatOddsName">WAR II</span> — <b id="cocFeatOddsPct">–</b> to win <span class="cw-odds-note">· model estimate</span></div>
+    <div class="cw-odds" id="cocFeatOdds" hidden><span id="cocFeatOddsName">WAR II</span> — <b id="cocFeatOddsPct">–</b> to win</div>
   </section>
   <section class="cs-clan" aria-label="WAR II clan info">
     <div class="cs-head">
@@ -4193,9 +4173,9 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
         <li>September, Gold League III — 136 stars · 3 wins, 4 losses</li>
         <li>August, Gold League II — 125 stars · 3 wins, 4 losses</li>
       </ul>
-      <p class="cs-p">Not in Clan War League right now. CWL runs for about a week at the start of each month.</p>
+      <p class="cs-p">Not in Clan War League right now.</p>
     </div>
-    <p class="cs-updated" id="cocClanUpdated">Clan data checked Nov 18, 2026 · ClashSpot blocks live lookups, so this is a snapshot.</p>
+    <p class="cs-updated" id="cocClanUpdated">Checked Nov 18, 2026</p>
   </section>
   <script>
 /* WAR II clan card — ClashSpot-style tabs + live clan.json.
@@ -10627,7 +10607,7 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
    re-applies whenever the renderers replace the content. */
 (function(){
   var pt=document.getElementById('homePrayerToggle'),pp=document.getElementById('homePrayer');
-  if(pt&&pp)pt.addEventListener('click',function(){var open=pp.hidden;pp.hidden=!open;pt.setAttribute('aria-expanded',open?'true':'false');pt.textContent=open?'🙏 Daily Prayer — tap to close':'🙏 Daily Prayer — tap to read';});
+  if(pt&&pp)pt.addEventListener('click',function(){var open=pp.hidden;pp.hidden=!open;pt.setAttribute('aria-expanded',open?'true':'false');pt.textContent='🙏 Daily Prayer';});
   var panel=document.getElementById('sport-betsim'); if(!panel)return;
   var prompt=document.getElementById('betSportPrompt');
   function leagueOf(txt){txt=String(txt||'').toUpperCase();if(txt.indexOf('NBA')>-1)return 'nba';if(txt.indexOf('NFL')>-1)return 'nfl';if(txt.indexOf('NHL')>-1)return 'nhl';return null;}
@@ -11319,7 +11299,6 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
       <h2>📁 Design Archives</h2>
       <button type="button" id="dnArchClose" aria-label="Close archives">✕</button>
     </div>
-    <p class="dn-arch-note">Saved home page designs. This page isn't linked anywhere on the site — you found it because you typed the exact address.</p>
     <div id="dnArchList"><p class="dn-arch-status">Loading archives…</p></div>
     <p class="dn-arch-note">To bring one back, tell Muse its name and I'll put that design back on the home page.</p>
   </div>
