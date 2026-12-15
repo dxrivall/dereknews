@@ -1743,7 +1743,7 @@ body.on-weather #view-weather .wx-herolabel,body.on-weather #view-weather .wxsec
     </div>
     </div>
   </section>
-  <script>(function(){var c=document.getElementById('radarCover'),m=document.getElementById('radarConfirm');if(c){var armed=false,t=null;function disarm(){armed=false;if(m)m.hidden=true;c.setAttribute('aria-label','Radar map — tap once to confirm, then tap again to move the map');if(t){clearTimeout(t);t=null;}}c.addEventListener('click',function(){if(!armed){armed=true;if(m)m.hidden=false;c.setAttribute('aria-label','Tap again to move the map');t=setTimeout(disarm,4000);return;}disarm();c.hidden=true;});}var bi=document.getElementById('wxOtIntensity'),br=document.getElementById('wxOtRadar'),pi=document.getElementById('wxOtPanelIntensity'),pr=document.getElementById('wxOtPanelRadar');if(!bi||!br||!pi||!pr)return;function show(radar){bi.classList.toggle('on',!radar);br.classList.toggle('on',radar);bi.setAttribute('aria-selected',radar?'false':'true');br.setAttribute('aria-selected',radar?'true':'false');pi.hidden=radar;pr.hidden=!radar;}bi.addEventListener('click',function(){show(false);});br.addEventListener('click',function(){show(true);});})();</script>
+  <script>(function(){var c=document.getElementById('radarCover'),m=document.getElementById('radarConfirm');if(c){var armed=false,t=null;function disarm(){armed=false;if(m)m.hidden=true;c.setAttribute('aria-label','Radar map — tap once to confirm, then tap again to move the map');if(t){clearTimeout(t);t=null;}}c.addEventListener('click',function(){if(!armed){armed=true;if(m)m.hidden=false;c.setAttribute('aria-label','Tap again to move the map');t=setTimeout(disarm,4000);return;}disarm();c.hidden=true;});}var bi=document.getElementById('wxOtIntensity'),br=document.getElementById('wxOtRadar'),pi=document.getElementById('wxOtPanelIntensity'),pr=document.getElementById('wxOtPanelRadar');if(!bi||!br||!pi||!pr)return;function show(radar){bi.classList.toggle('on',!radar);br.classList.toggle('on',radar);bi.setAttribute('aria-selected',radar?'false':'true');br.setAttribute('aria-selected',radar?'true':'false');pi.hidden=radar;pr.hidden=!radar;}bi.addEventListener('click',function(){show(false);});br.addEventListener('click',function(){show(true);var f=document.getElementById('wxRadar');if(f&&(!f.getAttribute('src')||f.getAttribute('src')==='about:blank')){var L=(window.__dnLoc?window.__dnLoc.get():{lat:43.1713,lon:-76.1250});f.src='https://embed.windy.com/embed2.html?lat='+L.lat+'&lon='+L.lon+'&zoom=7&level=surface&overlay=radar&product=ecmwf';}});})();</script>
   <section class="wx-band" id="wxBand" hidden aria-label="Lake-effect snow band watch">
     <div class="wx-band-head"><span>❄️ Lake-effect watch</span><span class="wx-band-badge" id="wxBandBadge">—</span></div>
     <div class="wx-band-body">
@@ -5320,7 +5320,7 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
     if((code>=51&&code<=67)||(code>=80&&code<=82)) return 'wxth-rain-'+dn;
     return 'wxth-cloudy-'+dn;
   }
-  var wxLive={mode:'cloudy',day:1,parts:[],flash:0,nextFlash:3000,started:false,reduced:false};
+  var wxLive={mode:'cloudy',day:1,parts:[],flash:0,nextFlash:3000,started:false,reduced:false,introStart:0,introDone:false,introParts:[]};
   try{wxLive.reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){}
   function wxLiveCanvas(){return document.getElementById('wxLiveSkyCanvas');}
   function wxLiveSize(){var c=wxLiveCanvas();if(!c)return null;var sky=document.getElementById('wxLiveSky');var d=Math.min(1.5,window.devicePixelRatio||1);var w=sky?sky.clientWidth:window.innerWidth,h=sky?sky.clientHeight:window.innerHeight;c.width=Math.round(w*d);c.height=Math.round(h*d);return c;}
@@ -5345,6 +5345,22 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
     var d=Math.min(1.5,window.devicePixelRatio||1),W=c.width,H=c.height;
     ctx.clearRect(0,0,W,H);
     var tsec=ts/1000,i,p;
+    /* Snow intro (Derek, Dec 14): decorative snow for ~3s when
+       Weather first appears, fading into the live-condition
+       animation. Hero temp/condition/icon always show the true
+       live condition; this is particles only. Skipped entirely
+       when it is actually snowing (live snow just continues). */
+    var introA=0,liveA=1;
+    if(wxLive.introStart&&!wxLive.introDone){
+      if(wxLive.mode==='snow'){wxLive.introDone=true;}
+      else{
+        var ie=(ts-wxLive.introStart)/1000;
+        if(ie>=3){wxLive.introDone=true;}
+        else if(ie>2){introA=3-ie;liveA=ie-2;}
+        else{introA=1;liveA=0;}
+      }
+    }
+    ctx.globalAlpha=liveA;
     if(wxLive.kind==='snow'){
       ctx.fillStyle='rgba(255,255,255,.92)';
       for(i=0;i<wxLive.parts.length;i++){p=wxLive.parts[i];p.y+=p.v*d;p.x+=Math.sin(tsec*1.2+p.ph)*p.sw*.4*d;if(p.y>H+6){p.y=-6;p.x=Math.random()*W;}ctx.beginPath();ctx.arc(p.x,p.y,p.r*d,0,6.283);ctx.fill();}
@@ -5360,6 +5376,12 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
     }else if(wxLive.kind==='star'){
       for(i=0;i<wxLive.parts.length;i++){p=wxLive.parts[i];var a=.35+.65*Math.abs(Math.sin(tsec*.8+p.ph));ctx.fillStyle='rgba(255,255,255,'+a.toFixed(2)+')';ctx.beginPath();ctx.arc(p.x,p.y,p.r*d,0,6.283);ctx.fill();}
     }
+    if(introA>0){
+      ctx.globalAlpha=introA;
+      ctx.fillStyle='rgba(255,255,255,.92)';
+      for(i=0;i<wxLive.introParts.length;i++){p=wxLive.introParts[i];p.y+=p.v*d;p.x+=Math.sin(tsec*1.2+p.ph)*p.sw*.4*d;if(p.y>H+6){p.y=-6;p.x=Math.random()*W;}ctx.beginPath();ctx.arc(p.x,p.y,p.r*d,0,6.283);ctx.fill();}
+    }
+    ctx.globalAlpha=1;
   }
   function wxLiveTick(ts){
     requestAnimationFrame(wxLiveTick);
@@ -5367,6 +5389,22 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
     wxLiveDraw(ts||0);
   }
   function wxLiveStart(){if(wxLive.started)return;wxLive.started=true;wxLiveSize();wxLiveBuild();if(wxLive.reduced){wxLiveDraw(600);return;}requestAnimationFrame(wxLiveTick);}
+  function wxSnowIntro(){
+    if(wxLive.introStart||wxLive.introDone||wxLive.reduced)return;
+    var skyEl=document.getElementById('wxLiveSky');
+    var W=(skyEl&&skyEl.clientWidth)||window.innerWidth||360,H=(skyEl&&skyEl.clientHeight)||window.innerHeight||640;
+    wxLive.introParts=[];
+    for(var i=0;i<120;i++)wxLive.introParts.push({x:Math.random()*W,y:Math.random()*H,r:.8+Math.random()*2.2,v:.35+Math.random()*.85,ph:Math.random()*6.28,sw:.3+Math.random()*.9});
+    wxLive.introStart=performance.now();
+    wxLiveStart();
+  }
+  try{
+    var wxIntroIO=new IntersectionObserver(function(es){
+      for(var i=0;i<es.length;i++){if(es[i].isIntersecting){wxSnowIntro();wxIntroIO.disconnect();break;}}
+    },{threshold:.05});
+    var wxSecIO=document.getElementById('view-weather');
+    if(wxSecIO)wxIntroIO.observe(wxSecIO);
+  }catch(e){wxSnowIntro();}
   window.addEventListener('resize',function(){wxLiveSize();});
   function wxLiveSkyFit(){
     var sky=document.getElementById('wxLiveSky');if(!sky)return;
@@ -10520,7 +10558,7 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
   setHidden('wxUseLoc',L.live); setHidden('wxUseCicero',!isOtherPlace);
   setHidden('homeUseLoc',L.live); setHidden('homeUseCicero',!isOtherPlace);
   var radar=document.getElementById('wxRadar');
-  if(radar&&L.live)radar.src='https://embed.windy.com/embed2.html?lat='+L.lat+'&lon='+L.lon+'&zoom=7&level=surface&overlay=radar&product=ecmwf';
+  if(radar&&isFinite(L.lat)&&isFinite(L.lon))radar.src='https://embed.windy.com/embed2.html?lat='+L.lat+'&lon='+L.lon+'&zoom=7&level=surface&overlay=radar&product=ecmwf';
   function status(msg){setTxt('wxLocStatus',msg);setTxt('homeLocStatus',msg);}
   if(L.live)status('Showing your location — saved on this device only.');
   var ALLOW_HELP='Location is blocked for this site. To allow it on iPhone: Settings \u2192 Privacy & Security \u2192 Location Services \u2192 Safari Websites \u2192 While Using the App \u2014 then reopen Derek News and tap Use my location again. Or skip GPS: type your city or ZIP in the box here and tap Set.';
