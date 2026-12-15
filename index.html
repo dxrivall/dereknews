@@ -9830,7 +9830,11 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
     function topFeed(){
       var topP=rss('https://news.google.com/rss?hl=en-US&gl=US&ceid=US:en').catch(function(){return[];});
       var srchP=rss('https://news.google.com/rss/search?q='+encodeURIComponent('breaking news when:12h')+'&hl=en-US&gl=US&ceid=US:en').catch(function(){return[];});
-      return Promise.all([topP,srchP]).then(function(res){
+      var directP=directCollect([
+      ['https://rss.nytimes.com/services/xml/rss/nyt/HomePage.xml','New York Times'],
+      ['https://moxie.foxnews.com/google-publisher/latest.xml','Fox News']
+    ],null,20,36*3600*1000).catch(function(){return [];});
+    return Promise.all([topP,srchP,directP]).then(function(res){
         var main=pick(res[0],null,6,null,36*3600*1000);
         var fill=pick(res[1],function(sp){return TOP_OK_H.test(String(sp.source||''));},6,null,12*3600*1000).filter(function(a){
           return a.title.length>=30&&!/^(breaking news|live updates?)$/i.test(a.title.trim());
@@ -9985,7 +9989,28 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
          25s fetch race and the live result was discarded — News
          froze at the server copy while Sports (direct ESPN, no
          proxy) stayed fresh. */ 
+      /* Dec 15, 2026 (2nd fix): allorigins 500 / codetabs 521 /
+         rss2json hours-stale verified live; r.jina.ai added as a
+         racer (CORS-echoing reader proxy, markdown output parsed
+         below). It rate/abuse-blocks domains at times, so it is
+         one racer among several, never the only path. Direct
+         publisher feeds (below) are the primary live source. */
+      function grabJina(){
+        return qf('https://r.jina.ai/'+feed).then(function(r){
+          if(!r.ok)throw new Error(r.status);
+          return r.text();
+        }).then(function(md){
+          var out=[],re=/### \[([^\]]+)\]\((https?:\/\/[^)\s]+)\)([\s\S]*?)(?=\n### |\s*$)/g,m;
+          while((m=re.exec(md))!==null){
+            var dm=m[3].match(/(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun),? \d{1,2} (?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \d{4} \d{2}:\d{2}(?::\d{2})?[^\n]*/);
+            out.push({title:m[1],link:m[2],pubDate:dm?dm[0]:'',description:m[3].slice(0,300),thumbnail:''});
+          }
+          if(!out.length)throw new Error('empty');
+          return out;
+        });
+      }
       return firstOk([
+        grabJina(),
         grab('https://api.allorigins.win/raw?url='+encodeURIComponent(feed)),
         grab('https://api.codetabs.com/v1/proxy?quest='+encodeURIComponent(feed))
       ]);
@@ -10036,6 +10061,55 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
     return out;
   }
   var TOP_OK=/associated press|ap news|reuters|cnn|cbs news|nbc news|abc news|fox news|new york times|washington post|politico|bloomberg|wall street journal|npr|bbc|the hill|axios|usa today|cnbc|the guardian|time magazine|newsweek|huffpost|vox|the atlantic|forbes|business insider|weather channel|accuweather|syracuse\.com|localsyr|cny central|(abc|cbs|nbc|fox)\s?\d|kark|wsyr|wstm|wtvh/i;
+  /* Direct publisher RSS (Dec 15, 2026): NYT + Fox feeds send
+     Access-Control-Allow-Origin: * (verified live with Origin
+     header), so the phone fetches them with NO proxy — same
+     reason Sports (direct ESPN) never froze. Titles get the
+     source appended so splitTitle/collectItems work unchanged. */
+  function directFeed(url,label){
+    var C=window.__dnRssCache||(window.__dnRssCache={});
+    var hit=C[url];
+    if(hit&&Date.now()-hit.at<2*60*1000)return Promise.resolve(hit.items);
+    var ac=('AbortController' in window)?new AbortController():null;
+    var to=ac?setTimeout(function(){ac.abort();},10000):null;
+    return fetch(url,{cache:'no-store',signal:ac?ac.signal:undefined}).then(function(r){
+      if(to)clearTimeout(to);
+      if(!r.ok)throw new Error(r.status);
+      return r.text();
+    }).then(function(xml){
+      var doc=new DOMParser().parseFromString(xml,'text/xml');
+      var nodes=doc.querySelectorAll('item');
+      if(!nodes.length)throw new Error('empty');
+      var out=[];
+      nodes.forEach(function(n){
+        function tx(sel){var e=n.querySelector(sel);return e?window.__dnDecodeEnt(e.textContent):'';}
+        var thumb='';
+        var mc=n.getElementsByTagName('media:content')[0]||n.getElementsByTagName('media:thumbnail')[0];
+        if(mc)thumb=mc.getAttribute('url')||'';
+        if(!thumb){var enc=n.querySelector('enclosure');if(enc)thumb=enc.getAttribute('url')||'';}
+        var desc=tx('description');
+        if(!thumb){var im=desc.match(/<img[^>]+src="([^"]+)"/i);if(im)thumb=im[1];}
+        out.push({title:tx('title')+' - '+label,link:tx('link'),pubDate:tx('pubDate'),description:desc,thumbnail:thumb});
+      });
+      C[url]={at:Date.now(),items:out};
+      return out;
+    },function(e){if(to)clearTimeout(to);throw e;});
+  }
+  function directCollect(feeds,keep,cap,maxAge){
+    return Promise.all(feeds.map(function(f){return directFeed(f[0],f[1]).catch(function(){return null;});})).then(function(lists){
+      if(lists.every(function(x){return !x;}))throw new Error('direct');
+      var all=[];lists.forEach(function(items){(items||[]).forEach(function(it){all.push(it);});});
+      return collectItems(all,keep,cap,null,maxAge);
+    });
+  }
+  function mergeNews(a,b,cap){
+    var seen={},out=[];
+    (a||[]).concat(b||[]).sort(function(x,y){return (y.ts||0)-(x.ts||0);}).forEach(function(it){
+      var k=String(it.title||'').toLowerCase();
+      if(seen[k])return;seen[k]=1;out.push(it);
+    });
+    return out.slice(0,cap||20);
+  }
   function fetchTopNews(){
     /* Curated top-stories feed first (its timestamps run old, so a
        36h window), then fresh 12-hour search stories from major
@@ -10054,7 +10128,7 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
     ]);
     return Promise.all([topP,srchP]).then(function(res){
       var top=res[0],srch=res[1];
-      if(!top&&srch.every(function(x){return !x;}))throw new Error('rss');
+      if(!top&&srch.every(function(x){return !x;})&&!(res[2]&&res[2].length))throw new Error('rss');
       var main=collectItems(top||[],null,20,null,36*3600*1000);
       var extra=[];
       srch.forEach(function(items){(items||[]).forEach(function(it){extra.push(it);});});
@@ -10077,7 +10151,7 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
         }));
       }
       out.sort(function(a,b){return b.ts-a.ts;});
-      return out.slice(0,20);
+      return mergeNews(out,res[2],20);
     });
   }
   function fetchCny(){
@@ -10183,12 +10257,53 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
         return rssCollect(q,placeKeep,12,7*24*3600*1000);
       });
     }
-    return rssCollect(LOCAL_Q,localKeep,12,72*3600*1000).catch(function(){
+    var googleP=rssCollect(LOCAL_Q,localKeep,12,72*3600*1000).catch(function(){
       return rssCollect(LOCAL_Q,localKeep,12,7*24*3600*1000);
+    }).catch(function(){return [];});
+    /* Direct NY-region feed filtered to CNY places, so Local can
+       advance live even when proxies are down (Dec 15, 2026). */
+    var directP=directCollect([
+      ['https://rss.nytimes.com/services/xml/rss/nyt/NYRegion.xml','New York Times']
+    ],function(sp,it){
+      return /syracuse|cicero|onondaga|central new york|cny|oswego|auburn|utica|ithaca|binghamton|rochester/i.test(String(sp.title||'')+' '+String((it&&it.description)||''));
+    },12,72*3600*1000).catch(function(){return [];});
+    return Promise.all([googleP,directP]).then(function(r){
+      var out=mergeNews(r[0],r[1],12);
+      if(!out.length)throw new Error('rss');
+      return out;
     });
   }
-  function fetchPolitics(){return rssFeed('https://news.google.com/rss/headlines/section/topic/POLITICS?hl=en-US&gl=US&ceid=US:en').then(function(items){return collectItems(items,polKeep,12,null,36*3600*1000);});}
-  function fetchEntertainment(){return rssFeed('https://news.google.com/rss/headlines/section/topic/ENTERTAINMENT?hl=en-US&gl=US&ceid=US:en').then(function(items){return collectItems(items,null,12,null,72*3600*1000);});}
+  function fetchPolitics(){
+    /* Wires-only Google path kept; direct NYT+Fox pair (balanced,
+       he-said filter still applied) guarantees live updates when
+       every proxy is down — Dec 15, 2026. */
+    var directP=directCollect([
+      ['https://rss.nytimes.com/services/xml/rss/nyt/Politics.xml','New York Times'],
+      ['https://moxie.foxnews.com/google-publisher/politics.xml','Fox News']
+    ],function(sp,it){
+      var t=String(sp.title||'')+' '+String((it&&it.description)||'');
+      for(var i=0;i<HE_SAID.length;i++)if(HE_SAID[i].test(t))return false;
+      return true;
+    },12,36*3600*1000).catch(function(){return [];});
+    var googleP=rssFeed('https://news.google.com/rss/headlines/section/topic/POLITICS?hl=en-US&gl=US&ceid=US:en').then(function(items){return collectItems(items,polKeep,12,null,36*3600*1000);}).catch(function(){return [];});
+    return Promise.all([directP,googleP]).then(function(r){
+      var out=mergeNews(r[0],r[1],12);
+      if(!out.length)throw new Error('rss');
+      return out;
+    });
+  }
+  function fetchEntertainment(){
+    var directP=directCollect([
+      ['https://rss.nytimes.com/services/xml/rss/nyt/Arts.xml','New York Times'],
+      ['https://moxie.foxnews.com/google-publisher/entertainment.xml','Fox News']
+    ],null,12,72*3600*1000).catch(function(){return [];});
+    var googleP=rssFeed('https://news.google.com/rss/headlines/section/topic/ENTERTAINMENT?hl=en-US&gl=US&ceid=US:en').then(function(items){return collectItems(items,null,12,null,72*3600*1000);}).catch(function(){return [];});
+    return Promise.all([directP,googleP]).then(function(r){
+      var out=mergeNews(r[0],r[1],12);
+      if(!out.length)throw new Error('rss');
+      return out;
+    });
+  }
   /* Weather category (Derek, Dec 9, 2026): storm coverage as its own
      News section — national severe-weather stories plus CNY weather
      from local outlets. Server copy comes from news.json (weather
@@ -10203,8 +10318,17 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
     return WEATHER_RE.test(String(sp.title||''));
   }
   function fetchWeatherNews(){
-    return rssCollect(WEATHER_Q,weatherKeep,12,72*3600*1000).catch(function(){
+    var directP=directCollect([
+      ['https://rss.nytimes.com/services/xml/rss/nyt/Climate.xml','New York Times'],
+      ['https://moxie.foxnews.com/google-publisher/latest.xml','Fox News']
+    ],weatherKeep,12,72*3600*1000).catch(function(){return [];});
+    var googleP=rssCollect(WEATHER_Q,weatherKeep,12,72*3600*1000).catch(function(){
       return rssCollect(WEATHER_Q,weatherKeep,12,7*24*3600*1000);
+    }).catch(function(){return [];});
+    return Promise.all([directP,googleP]).then(function(r){
+      var out=mergeNews(r[1],r[0],12);
+      if(!out.length)throw new Error('rss');
+      return out;
     });
   }
   function splitTitle(t){
@@ -10553,7 +10677,7 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
     active=key;
     expanded=false;
     var c=cache[key];
-    var stale=!c||!c.fetchedAt||(Date.now()-c.fetchedAt>REFRESH_MS);
+    var stale=!c||!c.fetchedAt||(Date.now()-c.fetchedAt>2*60*1000);
     renderFeed();
     if(!c||stale)fetchSection(key);
   }
@@ -10606,6 +10730,16 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
      15s apart so the proxy queue isn't burst), not one background
      section per cycle — that rotation left chips up to 24 minutes
      behind even when live fetching worked. */
+  /* iPhone Safari suspends timers in background; refresh on
+     return if the active chip is >2 min stale (Dec 15, 2026). */
+  function refreshIfStale(){
+    if(document.hidden)return;
+    var c=cache[active];
+    if(!c||!c.fetchedAt||Date.now()-c.fetchedAt>2*60*1000)fetchSection(active);
+  }
+  document.addEventListener('visibilitychange',refreshIfStale);
+  window.addEventListener('focus',refreshIfStale);
+  window.addEventListener('pageshow',refreshIfStale);
   setInterval(function(){
     var order=['topnews','local','sports','weather','politics','entertainment'];
     order.sort(function(a,b){return (a===active?-1:0)-(b===active?-1:0);});
