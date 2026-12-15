@@ -3556,6 +3556,123 @@ body.on-sports footer{color:#d8b8b2!important}
   <a class="team-btn" href="https://www.dazn.com/en-US/news/boxing/pacheco-fulghum-rws-how-to-watch-combat-sports-weekend-t3r/qvrum1kxeuu11np12ht34vb2c" target="_blank" rel="noopener">This weekend&rsquo;s fights on DAZN &rarr;</a>
   </section>
   </div>
+<style>
+.sp-extra .sp-row{display:flex;justify-content:space-between;gap:12px;padding:9px 2px;border-bottom:1px solid rgba(255,255,255,.12);color:#fff;text-decoration:none;text-align:left}
+.sp-extra .sp-row:last-child{border-bottom:none}
+.sp-extra .sp-t{font-weight:600;font-size:15px;line-height:1.35}
+.sp-extra .sp-m{flex:none;font-size:12.5px;opacity:.75;text-align:right}
+.sp-extra .sp-more{margin-top:6px}
+</style>
+<script>
+/* Per-sport Upcoming / Highlights / News (Derek, Dec 15): appended to
+   each sport panel after scores/standings, lazy-loaded on first open.
+   Sources: ESPN sport news + scoreboard (NFL/NBA/NHL/MLB/UFC);
+   highlights = ESPN Media/Recap articles. Boxing has no ESPN feed
+   (400/404 verified Dec 15) — Google News RSS via existing proxies. */
+(function(){
+  var SPORTS={
+    football:{label:'NFL',path:'football/nfl'},
+    basketball:{label:'NBA',path:'basketball/nba'},
+    hockey:{label:'NHL',path:'hockey/nhl'},
+    baseball:{label:'MLB',path:'baseball/mlb'},
+    ufc:{label:'UFC',path:'mma/ufc'},
+    boxing:{label:'Boxing',path:null}
+  };
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function fetchJSON(u){var ac=('AbortController' in window)?new AbortController():null;var to=ac?setTimeout(function(){ac.abort();},10000):null;return fetch(u,ac?{signal:ac.signal}:undefined).then(function(r){if(to)clearTimeout(to);if(!r.ok)throw new Error(r.status);return r.json();},function(e){if(to)clearTimeout(to);throw e;});}
+  function ago(iso){var t=new Date(iso).getTime();if(isNaN(t))return'';var s=Math.floor((Date.now()-t)/1000);if(s<3600)return Math.max(1,Math.floor(s/60))+'m ago';if(s<86400)return Math.floor(s/3600)+'h ago';return Math.floor(s/86400)+'d ago';}
+  function when(iso){var d=new Date(iso);if(isNaN(d))return'';return d.toLocaleDateString('en-US',{timeZone:'America/New_York',weekday:'short',month:'short',day:'numeric'})+' · '+d.toLocaleTimeString('en-US',{timeZone:'America/New_York',hour:'numeric',minute:'2-digit'});}
+  function rows(items,show){
+    return items.map(function(it,i){
+      var inner='<span class="sp-t">'+esc(it.title)+'</span><span class="sp-m">'+esc(it.meta||'')+'</span>';
+      var style=i>=show?' style="display:none" data-sp-extra="1"':'';
+      return it.link?'<a class="sp-row" href="'+esc(it.link)+'" target="_blank" rel="noopener"'+style+'>'+inner+'</a>':'<div class="sp-row"'+style+'>'+inner+'</div>';
+    }).join('')+(items.length>show?'<button type="button" class="wxmore-btn sp-more" aria-expanded="false"><span class="wxmore-line" aria-hidden="true"></span><span class="wxmore-mid"><span class="wxmore-word">More</span><svg class="wxmore-chev" width="14" height="8" viewBox="0 0 14 8" aria-hidden="true"><polyline points="1,1 7,7 13,1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="wxmore-line" aria-hidden="true"></span></button>':'');
+  }
+  function wireMore(card){
+    var b=card.querySelector('.sp-more');if(!b)return;
+    b.addEventListener('click',function(){
+      var open=b.getAttribute('aria-expanded')==='true';
+      card.querySelectorAll('[data-sp-extra]').forEach(function(r){r.style.display=open?'none':'';});
+      b.setAttribute('aria-expanded',String(!open));
+      var w=b.querySelector('.wxmore-word');if(w)w.textContent=open?'More':'Less';
+      var ch=b.querySelector('.wxmore-chev');if(ch)ch.style.transform=open?'':'rotate(180deg)';
+    });
+  }
+  function card(panel,title){
+    var s=document.createElement('section');s.className='acard sp-extra';
+    s.innerHTML='<h2>'+esc(title)+'</h2><p class="astatus">Loading…</p><div class="sp-list"></div>';
+    panel.appendChild(s);return s;
+  }
+  function fill(c,items,show,empty){
+    var st=c.querySelector('.astatus'),list=c.querySelector('.sp-list');
+    if(!items.length){st.textContent=empty;return;}
+    st.textContent='';list.innerHTML=rows(items,show);wireMore(c);
+  }
+  function espnNews(path){return fetchJSON('https://site.api.espn.com/apis/site/v2/sports/'+path+'/news?limit=30').then(function(d){return d.articles||[];});}
+  function artItem(a){return{title:a.headline||'',link:(((a.links||{}).web||{}).href)||'',meta:'ESPN'+(a.published?' · '+ago(a.published):'')}; }
+  function gnews(q){
+    var feed='https://news.google.com/rss/search?q='+encodeURIComponent(q)+'&hl=en-US&gl=US&ceid=US:en';
+    function grab(u){return fetch(u).then(function(r){if(!r.ok)throw new Error(r.status);return r.text();});}
+    return grab('https://api.allorigins.win/raw?url='+encodeURIComponent(feed)).catch(function(){
+      return grab('https://api.codetabs.com/v1/proxy?quest='+encodeURIComponent(feed));
+    }).then(function(xml){
+      var doc=new DOMParser().parseFromString(xml,'text/xml'),out=[];
+      doc.querySelectorAll('item').forEach(function(it){
+        function tx(t){var e=it.querySelector(t);return e?e.textContent.trim():'';}
+        var title=tx('title'),src=tx('source'),pub=tx('pubDate');
+        if(src&&title.slice(-(src.length+3))===' - '+src)title=title.slice(0,-(src.length+3));
+        if(title)out.push({title:title,link:tx('link'),meta:(src||'Google News')+(pub?' · '+ago(pub):''),ts:new Date(pub).getTime()||0});
+      });
+      return out;
+    });
+  }
+  function load(name){
+    var panel=document.getElementById('sport-'+name),cfg=SPORTS[name];
+    if(!panel||!cfg||panel.dataset.spLoaded)return;
+    panel.dataset.spLoaded='1';
+    var upCard=card(panel,'📅 Upcoming Events');
+    var hiCard=card(panel,'🎬 Highlights');
+    var newsCard=card(panel,'📰 '+cfg.label+' News');
+    if(cfg.path){
+      var now=new Date(),end=new Date(now.getTime()+14*86400000);
+      function key(d){return d.toISOString().slice(0,10).replace(/-/g,'');}
+      var sb='https://site.api.espn.com/apis/site/v2/sports/'+cfg.path+'/scoreboard';
+      fetchJSON(sb+'?dates='+key(now)+'-'+key(end)).then(function(d){
+        var ev=(d.events||[]).filter(function(e){return new Date(e.date)>=new Date(now.getTime()-6*3600000);});
+        if(ev.length)return ev;
+        return fetchJSON(sb).then(function(d2){return (d2.events||[]).filter(function(e){return new Date(e.date)>=new Date(now.getTime()-6*3600000);});});
+      }).then(function(ev){
+        ev.sort(function(a,b){return new Date(a.date)-new Date(b.date);});
+        fill(upCard,ev.slice(0,8).map(function(e){return{title:e.name||e.shortName||'Event',meta:when(e.date)};}),4,'No upcoming events listed right now.');
+      }).catch(function(){fill(upCard,[],4,'Couldn’t load upcoming events right now.');});
+      espnNews(cfg.path).then(function(arts){
+        var fresh=arts.filter(function(a){return a.published&&(Date.now()-new Date(a.published).getTime())<=72*3600000;});
+        fill(newsCard,(fresh.length?fresh:arts).slice(0,8).map(artItem),4,'No '+cfg.label+' news right now.');
+        var hi=arts.filter(function(a){return a.type==='Media'||a.type==='Recap';});
+        if(!hi.length)hi=arts.filter(function(a){return a.type==='Story';});
+        fill(hiCard,hi.slice(0,6).map(artItem),3,'No recent highlights right now.');
+      }).catch(function(){
+        fill(newsCard,[],4,'Couldn’t load '+cfg.label+' news right now.');
+        fill(hiCard,[],3,'Couldn’t load highlights right now.');
+      });
+    }else{
+      gnews('boxing news when:3d').then(function(items){
+        fill(newsCard,items.slice(0,8),4,'No boxing news right now.');
+      }).catch(function(){fill(newsCard,[],4,'Couldn’t load boxing news right now.');});
+      gnews('boxing highlights knockout when:7d').then(function(items){
+        fill(hiCard,items.slice(0,6),3,'No recent boxing highlights right now.');
+      }).catch(function(){fill(hiCard,[],3,'Couldn’t load highlights right now.');});
+      gnews('upcoming boxing fights schedule when:7d').then(function(items){
+        fill(upCard,items.slice(0,6),4,'No upcoming fight schedule found right now.');
+      }).catch(function(){fill(upCard,[],4,'Couldn’t load the fight schedule right now.');});
+    }
+  }
+  document.querySelectorAll('#view-sports [data-sport]').forEach(function(b){
+    b.addEventListener('click',function(){load(b.getAttribute('data-sport'));});
+  });
+})();
+</script>
 </main>
 <!-- FAITH / RELIGION -->
 <main class="wrap view" id="view-faith">
