@@ -97,6 +97,13 @@
       "date": "Dec 14, 2026",
       "file": "archives/2026-12-14-before-live-sky-throughout.html",
       "notes": "Site as it stood Dec 14, 2026 before restoring live condition-matched sky throughout the Weather section: live sky only over live conditions with a long fade into Christmas green from Next 24 hours down (Derek called the blending awful Dec 14 and asked for live weather throughout)."
+    },
+    {
+      "id": "2026-12-15-christmas-checklist",
+      "name": "Christmas Checklist 2026",
+      "date": "Dec 15, 2026",
+      "file": "archives/2026-12-15-christmas-checklist.html",
+      "notes": "Full site as it stood Dec 15, 2026 before Derek archived the Christmas Checklist widget out of the Christmas section (overly-simplify pass). Snapshot preserves the checklist markup, its 6 items, and its script; visitor checked state lives in localStorage key dn-xmas-checklist and was left untouched, so restoring this snapshot by name brings the checklist back with checks intact. Same build also shrank the Advent calendar."
     }
   ]
 }
