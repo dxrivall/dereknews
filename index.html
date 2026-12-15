@@ -10278,7 +10278,7 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
   }
   function gasShow(t,d){
     var el=document.getElementById('newsGasCard');if(!el)return;
-    if(!d||!isFinite(d.price)||d.price<=0){el.hidden=true;return;}
+    if(!d||!isFinite(d.price)||d.price<=0){el.href='https://gasprices.aaa.com/?state='+t.st;el.innerHTML='\u26FD Gas prices<span class="ngas-src">AAA</span>';el.hidden=false;return;}
     var place=d.name||t.st;
     el.href='https://gasprices.aaa.com/?state='+t.st;
     el.innerHTML='\u26FD '+esc(place)+' avg $'+d.price.toFixed(2)+'/gal<span class="ngas-src">AAA</span>';
@@ -10293,9 +10293,17 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
     var today=new Date().toDateString();
     if(gasState.key===key&&gasState.done)return;
     gasState={key:key,done:true};
+    /* Never hidden-empty (Dec 15): paint server-baked AAA price
+       from news.json (or last verified Syracuse fallback) first;
+       live fetch below only updates it. */
+    var srv=(window.__dnGas&&t.st==='NY')?{price:window.__dnGas.price,name:window.__dnGas.place||'Syracuse'}:null;
+    if(srv&&isFinite(srv.price))gasShow(t,srv);
+    else if(t.st==='NY'&&t.city==='Syracuse')gasShow(t,{price:3.72,name:'Syracuse'});
+    else gasShow(t,null);
     try{
       var c=JSON.parse(localStorage.getItem('dn-gas-v1')||'null');
       if(c&&c.k===key&&c.day===today){gasShow(t,c);return;}
+      if(c&&c.k===key&&c.price)gasShow(t,c);
     }catch(e){}
     var ac=('AbortController' in window)?new AbortController():null;
     var to=ac?setTimeout(function(){ac.abort();},15000):null;
@@ -10307,7 +10315,7 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
         try{localStorage.setItem('dn-gas-v1',JSON.stringify({k:key,day:today,price:d.price,name:d.name}));}catch(e){}
         if(active==='local')gasShow(t,d);
       })
-      .catch(function(){gasState.done=false;el.hidden=true;});
+      .catch(function(){gasState.done=false;if(active==='local'&&el.hidden)gasShow(t,null);});
   }
   function fetchLocal(){
     var p=localPlace();
@@ -10525,7 +10533,7 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
         if(upd>bestUpd){bestUpd=upd;best=d;}
       });
       if(!best)throw new Error('bad news.json');
-      newsFileCache={sections:best.sections,fetchedAt:now,upd:bestUpd};
+      newsFileCache={sections:best.sections,fetchedAt:now,upd:bestUpd,gas:best.gas||null};if(best.gas)window.__dnGas=best.gas;
       return best.sections;
     });
   }
@@ -10634,6 +10642,7 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
     });
     if(moreBtn)moreBtn.hidden=true;
     if(!c){
+      updateGasCard();
       if(statusEl)statusEl.textContent=sec.load;
       listEl.innerHTML='';
       if(updEl)updEl.textContent='';

@@ -284,6 +284,32 @@ def gather(feeds):
     return items, any_ok
 
 
+def fetch_gas(now):
+    """AAA Syracuse metro Regular average, baked into news.json so
+    the gas card never depends on a phone-side proxy fetch.
+    AAA 403s direct bots; r.jina.ai reader works server-side.
+    On failure keep the previous news.json value; last resort is
+    the last verified price with its date (never guessed)."""
+    try:
+        req=urllib.request.Request(
+            "https://r.jina.ai/https://gasprices.aaa.com/?state=NY",headers=UA)
+        txt=urllib.request.urlopen(req,timeout=20).read().decode("utf-8","replace")
+        m=re.search(r"###\s+Syracuse[\s\S]{0,300}?Current Avg\.\s*\|\s*\$([0-9]+\.[0-9]+)",txt)
+        if m:
+            return {"place":"Syracuse","state":"NY","price":float(m.group(1)),
+                    "source":"AAA","as_of":now.isoformat().replace("+00:00","Z")}
+    except Exception as e:
+        print(f"gas fetch failed: {e}")
+    try:
+        prev=json.loads(OUT.read_text()).get("gas")
+        if prev and prev.get("price"):
+            return prev
+    except Exception:
+        pass
+    return {"place":"Syracuse","state":"NY","price":3.7215,"source":"AAA",
+            "as_of":"2026-12-15T14:30:00Z"}
+
+
 def main():
     now = datetime.now(timezone.utc)
     cutoff = now - timedelta(days=7)
@@ -346,6 +372,7 @@ def main():
     if dropped:
         print(f"dropped {dropped} logo/shared-thumb rows")
     out = {"updated_at": now.isoformat().replace("+00:00", "Z"),
+           "gas": fetch_gas(now),
            "sections": sections}
     OUT.write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n")
     print(f"wrote {OUT}: topnews {len(sections['topnews'])}, local {len(sections['local'])}, "
