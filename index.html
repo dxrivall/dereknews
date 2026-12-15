@@ -9940,6 +9940,13 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
     var age=Date.now()-ts;
     return age>=-60*60*1000&&age<=(maxAge||NEWS_MAX_AGE_MS);
   }
+  function firstOk(ps){
+    return new Promise(function(res,rej){
+      var left=ps.length,done=false;
+      if(!left){rej(new Error('empty'));return;}
+      ps.forEach(function(pr){Promise.resolve(pr).then(function(v){if(!done){done=true;res(v);}},function(){if(--left===0&&!done)rej(new Error('all failed'));});});
+    });
+  }
   function rssFeed(feed){
     /* Fetch the RSS XML itself through a CORS proxy and parse it —
        rss2json's search feeds are rate-limited by Google and its
@@ -9949,7 +9956,7 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
        hammer the proxy into throttling. */
     var C=window.__dnRssCache||(window.__dnRssCache={});
     var hit=C[feed];
-    if(hit&&Date.now()-hit.at<5*60*1000)return Promise.resolve(hit.items);
+    if(hit&&Date.now()-hit.at<3*60*1000)return Promise.resolve(hit.items);
     function viaXml(){
       var qf=window.__dnQueueFetch||function(u){return fetch(u);};
       function parseXml(xml){
@@ -9971,9 +9978,17 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
           return r.text();
         }).then(parseXml);
       }
-      return grab('https://api.allorigins.win/raw?url='+encodeURIComponent(feed)).catch(function(){
-        return grab('https://api.codetabs.com/v1/proxy?quest='+encodeURIComponent(feed));
-      });
+      /* Dec 15, 2026: race the proxies in parallel, first success
+         wins. The old sequential allorigins -> codetabs -> retry
+         chain burned 12s+ per feed in the 2-lane queue (allorigins
+         hanging to its 6s abort), so a 4-feed section blew the
+         25s fetch race and the live result was discarded — News
+         froze at the server copy while Sports (direct ESPN, no
+         proxy) stayed fresh. */ 
+      return firstOk([
+        grab('https://api.allorigins.win/raw?url='+encodeURIComponent(feed)),
+        grab('https://api.codetabs.com/v1/proxy?quest='+encodeURIComponent(feed))
+      ]);
     }
     function viaJson(){
       return fetchJSON('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(feed)+'&t='+Date.now()).then(function(d){
@@ -9981,9 +9996,7 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
         return d.items||[];
       });
     }
-    return viaXml().catch(function(){
-      return new Promise(function(res){setTimeout(res,1200);}).then(viaXml);
-    }).catch(viaJson).then(function(items){
+    return viaXml().catch(viaJson).then(function(items){
       C[feed]={at:Date.now(),items:items};
       return items;
     });
@@ -10460,8 +10473,10 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
        (window.__dnNewsSig) has every section's headlines, mirroring
        what the old grid loaded on page load. Staggered a few
        seconds apart; per-tick refreshes never do this. */
-    ['local'].forEach(function(k,i){
-      setTimeout(function(){if(!cache[k])fetchSection(k);},3000*(i+1));
+    /* Dec 15, 2026: prefetch EVERY chip staggered, not just Local,
+       so no section sits frozen at the server copy until tapped. */
+    ['local','sports','weather','politics','entertainment'].forEach(function(k,i){
+      setTimeout(function(){fetchSection(k);},4000*(i+1));
     });
   }
   function fetchSection(key){
@@ -10482,7 +10497,9 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
     fetchNewsFile().then(function(sections){
       var items=newsItems(sections[key],key);
       var upd=(newsFileCache&&newsFileCache.upd)||0;
-      if(items.length&&(!cache[key]||!cache[key].items||!cache[key].items.length||upd>(cache[key].fetchedAt||0))){
+      var srvNewest=items.reduce(function(m,a){return Math.max(m,a.ts||0);},0);
+      var curNewest=((cache[key]&&cache[key].items)||[]).reduce(function(m,a){return Math.max(m,a.ts||0);},0);
+      if(items.length&&(!cache[key]||!cache[key].items||!cache[key].items.length||srvNewest>curNewest)){
         cache[key]={items:items,fetchedAt:(newsFileCache&&newsFileCache.upd)||Date.now(),error:false,server:true};
         serverDone=true;
         if(active===key)renderFeed();
@@ -10491,9 +10508,26 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
     }).catch(function(){if(n<1)setTimeout(function(){serverTry(n+1);},2000);});
     }
     serverTry(0);
-    var p=Promise.race([SECTIONS[key].fetch(),new Promise(function(_,rej){setTimeout(function(){rej(new Error('timeout'));},25000);})]).then(function(items){
+    /* Dec 15, 2026: no timeout race discarding a slow-but-good
+       live result. Live items merge with whatever is on screen
+       (server copy or last good), deduped by title+link, newest
+       first. The Updated stamp only advances when the live fetch
+       actually brought something at least as new as what was
+       showing — a stale proxy copy (rss2json runs hours behind)
+       fills in below without faking freshness. */
+    var p=SECTIONS[key].fetch().then(function(items){
       if(items&&items.length){
-        cache[key]={items:items,fetchedAt:Date.now(),error:false};
+        var prev=(cache[key]&&cache[key].items)||[];
+        var prevNewest=prev.reduce(function(m,a){return Math.max(m,a.ts||0);},0);
+        var liveNewest=items.reduce(function(m,a){return Math.max(m,a.ts||0);},0);
+        var seen={},merged=[];
+        items.concat(prev).sort(function(a,b){return (b.ts||0)-(a.ts||0);}).forEach(function(a){
+          var k=String(a.title||'').toLowerCase()+'|'+String(a.link||'');
+          if(seen[k])return;seen[k]=1;merged.push(a);
+        });
+        merged=merged.slice(0,20);
+        var stamp=(liveNewest>=prevNewest)?Date.now():((cache[key]&&cache[key].fetchedAt)||Date.now());
+        cache[key]={items:merged,fetchedAt:stamp,error:false};
       }else if(!serverDone&&(!cache[key]||!cache[key].items||!cache[key].items.length)){
         cache[key]={items:items||[],fetchedAt:Date.now(),error:false};
       }
@@ -10539,7 +10573,7 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
        file cache is busted, and a failure keeps the last good
        stories (see renderFeed). The spinning glyph, the
        Refreshing status, and the Updated line make it visible. */
-    newsFileCache=null;inFlight={};newsForceBust=true;
+    newsFileCache=null;inFlight={};newsForceBust=true;window.__dnRssCache={};
     refreshBtn.disabled=true;refreshBtn.classList.add('spin');refreshBtn.setAttribute('aria-label','Refreshing…');
     if(statusEl)statusEl.textContent='Refreshing…';
     fetchSection(active).then(function(){refreshBtn.disabled=false;refreshBtn.classList.remove('spin');refreshBtn.setAttribute('aria-label','Refresh feed');});
@@ -10568,11 +10602,14 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
   /* Auto-refresh: every 4 minutes, the ACTIVE section — plus one
      background section in rotation, so a section you haven't tapped
      (like Local) still stays fresh instead of freezing at page load. */
-  var bgOrder=['local','weather','politics','entertainment','sports','topnews'],bgIdx=0;
+  /* Dec 15, 2026: every chip live-refreshes every cycle (staggered
+     15s apart so the proxy queue isn't burst), not one background
+     section per cycle — that rotation left chips up to 24 minutes
+     behind even when live fetching worked. */
   setInterval(function(){
-    fetchSection(active);
-    var k=bgOrder[bgIdx%bgOrder.length];bgIdx++;
-    if(k!==active)fetchSection(k);
+    var order=['topnews','local','sports','weather','politics','entertainment'];
+    order.sort(function(a,b){return (a===active?-1:0)-(b===active?-1:0);});
+    order.forEach(function(k,i){setTimeout(function(){fetchSection(k);},15000*i);});
   },REFRESH_MS);
   /* Sports + Weather tab news (Derek, Nov 18): the News feed's
      Weather and Sports chips were removed — those stories now live
