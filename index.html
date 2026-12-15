@@ -3074,13 +3074,13 @@ body.on-sports footer{color:#d8b8b2!important}
 #sportsHome .sport-list::before{content:"Browse Sports";position:absolute;top:0;left:0;font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#ff6b61}
 #sportsHome .sport-row{position:relative;flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:6px;box-sizing:border-box;text-align:center;min-height:76px;padding:2px 0;background:none;border:0;color:#fff;cursor:pointer;font:inherit;-webkit-tap-highlight-color:transparent}
 #sportsHome .sport-row:active .emoji{transform:scale(.94)}
-#sportsHome .sport-row .emoji{flex:none;font-size:24px;width:min(52px,13.5vw);height:min(52px,13.5vw);display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.25);border-radius:50%;line-height:1;transition:transform .12s ease,background .15s ease,box-shadow .15s ease}
+#sportsHome .sport-row .emoji{flex:none;font-size:22px;width:min(47px,12vw);height:min(47px,12vw);display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.25);border-radius:50%;line-height:1;transition:transform .12s ease,background .15s ease,box-shadow .15s ease}
 #sportsHome .sport-row b{display:block;font-size:11px;font-weight:500;line-height:1.2;opacity:.85;white-space:nowrap}
 #sportsHome .sport-row .sport-sub,#sportsHome .sport-row .sport-live{display:none}
 #sportsHome .sport-row[aria-pressed="true"] .emoji{background:rgba(255,255,255,.92);border-color:transparent;box-shadow:0 0 0 2px #35d07f}
 #sportsHome .sport-row[aria-pressed="true"] b{font-weight:700;opacity:1}
 #sportsHome .sport-row:focus-visible{outline:2px solid #35d07f;outline-offset:2px;border-radius:14px}
-#sportsHome .sport-row .dn-dot{top:0;right:calc(50% - min(26px,6.75vw) - 2px)}
+#sportsHome .sport-row .dn-dot{top:0;right:calc(50% - min(23.5px,6vw) - 2px)}
 </style>
   <div class="hero"><div class="garland" aria-hidden="true"><svg viewBox="0 0 600 78" role="presentation" focusable="false"><path d="M12 12 Q300 74 588 12" fill="none" stroke="#123b24" stroke-width="11" stroke-linecap="round"/><path d="M12 9 Q300 71 588 9" fill="none" stroke="#1c5a35" stroke-width="6" stroke-linecap="round" opacity=".9"/><use href="#ptn" transform="translate(12 10)"/><use href="#ptn" transform="translate(70 21)"/><use href="#ptn" transform="translate(128 29)"/><use href="#ptn" transform="translate(186 35)"/><use href="#ptn" transform="translate(244 39)"/><use href="#ptn" transform="translate(300 40)"/><use href="#ptn" transform="translate(356 39)"/><use href="#ptn" transform="translate(414 35)"/><use href="#ptn" transform="translate(472 29)"/><use href="#ptn" transform="translate(530 21)"/><use href="#ptn" transform="translate(588 10)"/><use href="#ornn" transform="translate(180 33)"/><use href="#ornn" transform="translate(420 33)"/><use href="#brn" transform="translate(100 25)"/><use href="#brn" transform="translate(300 40)"/><use href="#brn" transform="translate(500 22)"/><use href="#ltn" class="tw" transform="translate(50 15)"/><use href="#ltn" class="tw d1" transform="translate(240 38)"/><use href="#ltn" class="tw d2" transform="translate(460 28)"/></svg></div><h1>🏟️ Sports</h1></div>
   <div class="teams-overlay" id="teamsPicker" hidden role="dialog" aria-modal="true" aria-label="Choose your favorite teams">
@@ -3104,13 +3104,8 @@ body.on-sports footer{color:#d8b8b2!important}
     <button type="button" class="sport-row" data-sport="baseball" aria-pressed="false" aria-label="MLB baseball — Yankees"><span class="emoji" aria-hidden="true">⚾</span><b>MLB</b><span class="sport-live" data-live="mlb"></span><span class="dn-dot" data-sportdot="baseball" aria-hidden="true"></span></button>
     <button type="button" class="sport-row" data-sport="ufc" aria-pressed="false" aria-label="UFC — weekend fights"><span class="emoji" aria-hidden="true">👊</span><b>UFC</b><span class="dn-dot" data-sportdot="ufc" aria-hidden="true"></span></button>
     <button type="button" class="sport-row" data-sport="boxing" aria-pressed="false" aria-label="Boxing — weekend fights"><span class="emoji" aria-hidden="true">🥊</span><b>Boxing</b><span class="dn-dot" data-sportdot="boxing" aria-hidden="true"></span></button>
+    <button type="button" class="sport-row" data-sport-news aria-label="Sports news — opens News with the Sports section selected"><span class="emoji" aria-hidden="true">📰</span><b>News</b></button>
   </div>
-  <section class="acard" aria-label="Sports news">
-  <div class="ahead"><h2>📰 Sports News</h2></div>
-  <p class="astatus" id="sportsNewsStatus">Loading sports news…</p>
-  <div class="nfeed" id="sportsNewsList"></div>
-  <p class="nfeed-updated" id="sportsNewsUpdated"></p>
-  </section>
   <p style="text-align:center;margin:20px 0 6px"><button type="button" class="sette-btn sette-btn-small" id="setTeamsBtn">⚙️ Set Teams</button></p>
   </div>
   <div class="sport-panel" id="sport-baseball" hidden>
@@ -6209,6 +6204,14 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
   document.querySelectorAll('#view-sports [data-sport]').forEach(function(b){b.addEventListener('click',function(){markSport(b.getAttribute('data-sport'));openSport(b.getAttribute('data-sport'));});});
   document.querySelectorAll('#view-sports [data-sport-back]').forEach(function(b){b.addEventListener('click',function(){openSport('');});});
   document.querySelectorAll('[data-go="sports"]').forEach(function(el){el.addEventListener('click',function(){openSport('');});});
+  /* News circle (Derek, Dec 14, 2026): jump to News with the Sports
+     chip selected. Chip click runs selectSection; the bottom-nav
+     News tab click runs show(), which scrolls in stacked mode and
+     switches tabs in tab mode. */
+  document.querySelectorAll('#sportsHome [data-sport-news]').forEach(function(b){b.addEventListener('click',function(){
+    var chip=document.querySelector('#newsFeedCard .nchip[data-nfeed="sports"]');if(chip)chip.click();
+    var tab=document.querySelector('.bottomnav .tab[data-go="news"]');if(tab)tab.click();
+  });});
 })();
 </script>
 <script>
@@ -10172,7 +10175,7 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
      or the tab opening, so they don't compete with first
      paint. Opening the tab starts them immediately. */
   var __newsStarted=false,__newsWatch=null;
-  function __startnews(){if(__newsStarted)return;var __nv=document.getElementById('view-news');if(!__nv||__nv.hidden)return;__newsStarted=true;if(__newsWatch){clearInterval(__newsWatch);__newsWatch=null;}selectSection('topnews');}
+  function __startnews(){if(__newsStarted)return;var __nv=document.getElementById('view-news');if(!__nv||__nv.hidden)return;__newsStarted=true;if(__newsWatch){clearInterval(__newsWatch);__newsWatch=null;}selectSection(active);}
   function __chknews(){var v=document.getElementById('view-news');if(v&&v.classList.contains('pg-on'))__startnews();}
   __newsWatch=setInterval(__chknews,200);__chknews();
   if(window.requestIdleCallback)requestIdleCallback(__startnews,{timeout:1500});else setTimeout(__startnews,1500);
@@ -10203,11 +10206,6 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
       if(st)st.textContent=errMsg;list.innerHTML='';if(up)up.textContent='';
     });
   }
-  function refreshTabNews(){
-    fillTabNews('sportsNewsList','sportsNewsStatus','sportsNewsUpdated',fetchSports,'No sports stories right now.','Couldn\u2019t load sports stories right now.');
-  }
-  refreshTabNews();
-  setInterval(refreshTabNews,REFRESH_MS);
   /* Election countdown (Derek, Dec 9, 2026): the 2028 polls/odds
      are hidden on purpose — no one should lean their opinion
      because their opponent is up or down. Just the dates, so
