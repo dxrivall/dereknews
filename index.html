@@ -1715,18 +1715,26 @@ body.on-weather #view-weather .radar{border-color:rgba(74,222,128,.45)}
 body.on-weather #view-weather .radar-tint{position:absolute;inset:0;z-index:1;border-radius:18px;pointer-events:none;background:linear-gradient(180deg,rgba(11,46,26,.18),rgba(7,31,18,.28))}
 body.on-weather #view-weather .wx-herolabel,body.on-weather #view-weather .wxsec{color:#eafff0}
 /* Header snowflakes (inline SVG, not emoji — the Weather tab stays
-   emoji-free for its weather data). */
-.wx-xmas-snow{position:absolute;top:0;left:0;right:0;height:360px;overflow:hidden;pointer-events:none;z-index:1}
-.wx-flake{position:absolute;top:-26px;display:block;line-height:0;opacity:0}
+   emoji-free for its weather data). Christmas-theme flakes obey
+   Derek's 3-second rule (Dec 15): they show only during the snow
+   intro when Weather first appears, then fade out — after that the
+   animation matches the live condition only, so cloudy 38° never
+   shows falling snow. Paused until wxSnowIntro adds .intro-on. */
+.wx-xmas-snow{position:absolute;top:0;left:0;right:0;height:360px;overflow:hidden;pointer-events:none;z-index:1;opacity:1;transition:opacity 1s ease}
+.wx-xmas-snow.intro-done{opacity:0}
+.wx-xmas-snow.intro-done .wx-flake{animation:none}
+.wx-flake{position:absolute;top:-26px;display:block;line-height:0;opacity:0;animation-play-state:paused}
+.wx-xmas-snow.intro-on .wx-flake{animation-play-state:running}
 .wx-flake svg{display:block;width:100%;height:auto}
-.wx-flake.f1{left:4%;width:15px;animation:wxflake-fall 11s linear infinite;animation-delay:.5s}
-.wx-flake.f2{left:16%;width:20px;animation:wxflake-fall 13s linear infinite;animation-delay:2s}
-.wx-flake.f3{left:30%;width:13px;animation:wxflake-fall 10s linear infinite;animation-delay:4s}
-.wx-flake.f4{left:44%;width:18px;animation:wxflake-fall 12s linear infinite;animation-delay:1s}
-.wx-flake.f5{left:58%;width:14px;animation:wxflake-fall 11s linear infinite;animation-delay:3s}
-.wx-flake.f6{left:71%;width:21px;animation:wxflake-fall 14s linear infinite;animation-delay:5s}
-.wx-flake.f7{left:84%;width:15px;animation:wxflake-fall 10.5s linear infinite;animation-delay:2.5s}
-.wx-flake.f8{left:93%;width:18px;animation:wxflake-fall 12.5s linear infinite;animation-delay:6s}
+.wx-flake.f1{left:4%;width:15px;animation:wxflake-fall 11s linear infinite;animation-delay:-1s}
+.wx-flake.f2{left:16%;width:20px;animation:wxflake-fall 13s linear infinite;animation-delay:-3s}
+.wx-flake.f3{left:30%;width:13px;animation:wxflake-fall 10s linear infinite;animation-delay:-5s}
+.wx-flake.f4{left:44%;width:18px;animation:wxflake-fall 12s linear infinite;animation-delay:-2s}
+.wx-flake.f5{left:58%;width:14px;animation:wxflake-fall 11s linear infinite;animation-delay:-6s}
+.wx-flake.f6{left:71%;width:21px;animation:wxflake-fall 14s linear infinite;animation-delay:-8s}
+.wx-flake.f7{left:84%;width:15px;animation:wxflake-fall 10.5s linear infinite;animation-delay:-4s}
+.wx-flake.f8{left:93%;width:18px;animation:wxflake-fall 12.5s linear infinite;animation-delay:-7s}
+.wx-xmas-snow:not(.intro-on) .wx-flake{animation-play-state:paused}
 @keyframes wxflake-fall{0%{transform:translateY(0) rotate(0deg);opacity:0}10%{opacity:.55}85%{opacity:.5}100%{transform:translateY(390px) rotate(260deg);opacity:0}}
 @media(prefers-reduced-motion:reduce){.wx-flake{animation:none}}
 </style>
@@ -5442,6 +5450,14 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
   function wxLiveStart(){if(wxLive.started)return;wxLive.started=true;wxLiveSize();wxLiveBuild();if(wxLive.reduced){wxLiveDraw(600);return;}requestAnimationFrame(wxLiveTick);}
   function wxSnowIntro(){
     if(wxLive.introStart||wxLive.introDone||wxLive.reduced)return;
+    /* Christmas-theme header flakes share the 3s intro (Derek,
+       Dec 15): start with the canvas snow, fade out over the
+       last second, gone by 3s. Live snow (canvas) continues
+       only when it is actually snowing. */
+    try{
+      var xmas=document.querySelector('.wx-xmas-snow');
+      if(xmas){xmas.classList.add('intro-on');setTimeout(function(){xmas.classList.add('intro-done');},2000);}
+    }catch(e){}
     var skyEl=document.getElementById('wxLiveSky');
     var W=(skyEl&&skyEl.clientWidth)||window.innerWidth||360,H=(skyEl&&skyEl.clientHeight)||window.innerHeight||640;
     wxLive.introParts=[];
