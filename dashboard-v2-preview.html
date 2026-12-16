@@ -1079,13 +1079,13 @@ body.dn-dash #view-home .widget-stack{display:none!important}
 #dnDash{display:none}
 body.dn-dash:not(.dn-sec-open) #dnDash{display:block;max-width:680px;margin:14px auto 8px;padding:0 2px}
 .dn-tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.dn-tile{appearance:none;text-align:left;font:inherit;color:#eafff0;background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.28);border-radius:20px;padding:14px;min-height:104px;cursor:pointer;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 10px 24px rgba(2,10,5,.28);overflow:hidden}
+.dn-tile{appearance:none;text-align:left;font:inherit;color:#eafff0;background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.28);border-radius:22px;padding:18px;min-height:132px;cursor:pointer;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 10px 24px rgba(2,10,5,.28);overflow:hidden}
 .dn-tile:active{transform:scale(.98)}
-.dn-tile.wide{grid-column:1/-1;min-height:88px}
+.dn-tile.wide{grid-column:1/-1;min-height:104px}
 .dn-tile .dt-k{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;opacity:.75}
-.dn-tile .dt-big{font-size:34px;font-weight:300;line-height:1.1;margin-top:4px}
-.dn-tile .dt-main{font-size:15.5px;font-weight:700;line-height:1.35;margin-top:5px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.dn-tile .dt-sub{font-size:13px;opacity:.82;line-height:1.4;margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.dn-tile .dt-big{font-size:40px;font-weight:300;line-height:1.1;margin-top:4px}
+.dn-tile .dt-main{font-size:17px;font-weight:700;line-height:1.35;margin-top:5px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.dn-tile .dt-sub{font-size:14px;opacity:.82;line-height:1.4;margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 #dnBack{display:none;position:fixed;top:calc(env(safe-area-inset-top,0px) + 12px);left:12px;z-index:9999;appearance:none;border:1px solid rgba(255,255,255,.4);background:rgba(7,31,18,.85);color:#eafff0;font:inherit;font-weight:800;font-size:14px;border-radius:999px;padding:9px 16px;min-height:40px;cursor:pointer;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 8px 20px rgba(2,10,5,.4)}
 body.dn-dash.dn-sec-open #dnBack{display:block!important}
 body.dn-dash .cuts-bottom{display:none!important}
@@ -1290,7 +1290,7 @@ body.dn-dash.dn-sec-open .pager-viewport{margin-top:56px}
 <button type="button" class="dn-tile" data-open="weather"><div class="dt-k">🌦 Weather</div><div class="dt-big" id="dtWxTemp">—</div><div class="dt-sub" id="dtWxSub">Loading…</div></button>
 <button type="button" class="dn-tile" data-open="christmas"><div class="dt-k">🎄 Christmas</div><div class="dt-big" id="dtXBig">—</div><div class="dt-sub" id="dtXSub">White Christmas odds —</div></button>
 <button type="button" class="dn-tile wide" data-open="news"><div class="dt-k">📰 Top story</div><div class="dt-main" id="dtNewsMain">Loading headlines…</div><div class="dt-sub" id="dtNewsSub"></div></button>
-<button type="button" class="dn-tile" data-open="sports"><div class="dt-k">🏈 Sports</div><div class="dt-main" id="dtSportsMain">Loading games…</div><div class="dt-sub" id="dtSportsSub"></div></button>
+<button type="button" class="dn-tile wide" data-open="sports"><div class="dt-k">🏈 Sports</div><div class="dt-main" id="dtSportsMain">Loading games…</div><div class="dt-sub" id="dtSportsSub"></div></button>
 <button type="button" class="dn-tile" data-open="coc"><div class="dt-k">⚔️ Clan War</div><div class="dt-main" id="dtCocMain">Loading war…</div><div class="dt-sub" id="dtCocSub"></div></button>
 <button type="button" class="dn-tile" data-open="faith"><div class="dt-k">🙏 Faith</div><div class="dt-main" id="dtFaithMain">Verse of the day</div><div class="dt-sub" id="dtFaithSub"></div></button>
 <button type="button" class="dn-tile" data-open="cuts"><div class="dt-k">✂️ Haircut</div><div class="dt-main">Request a cut</div><div class="dt-sub" id="dtCutsSub"></div></button>
@@ -12095,7 +12095,7 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
     window.__dnDashOpen=openSec;window.__dnDashClose=closeSec;
   }
   /* ---- tile data: mirror existing live widgets ---- */
-  function firstText(sel){var e=document.querySelector(sel);return e?(e.textContent||'').replace(/\s+/g,' ').trim():'';}
+  function firstText(sel){var e=document.querySelector(sel);if(!e)return'';var t=(e.textContent||'').replace(/\s+/g,' ').trim();t=t.replace(/([a-z])([A-Z])/g,'$1 · $2').replace(/([A-Za-z])(\d)/g,'$1 $2').replace(/(\d)([A-Za-z])/g,'$1 $2').replace(/(\d{4})(\d-\d)/g,'$1 · $2').replace(/\s+·\s+·\s+/g,' · ');return t;}
   function fillTiles(){
     var t=txt('stripTemp');if(t&&t!=='—')set('dtWxTemp',t);
     var cond=txt('stripCond'),loc=txt('homeLocLabel'),hl=txt('homeWxHL');
