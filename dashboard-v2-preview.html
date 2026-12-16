@@ -12071,7 +12071,7 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
   function txt(id){var e=$(id);return e?(e.textContent||'').trim():'';}
   function set(id,v){var e=$(id);if(e&&v)e.textContent=v;}
   if(dashOn){
-    document.body.classList.add('dn-dash');document.body.classList.add('dn-allpage');var _pt=document.getElementById('pagerTrack');if(_pt){_pt.style.transform='none';_pt.style.flexDirection='column';}
+    document.body.classList.add('dn-dash');document.body.classList.add('dn-allpage');document.documentElement.classList.remove('dn-dash-pre');var _pt=document.getElementById('pagerTrack');if(_pt){_pt.style.transform='none';_pt.style.flexDirection='column';}
     var _bb=$('dnBack'),_tg=$('dnV2Tag');if(_bb)document.body.appendChild(_bb);if(_tg)document.body.appendChild(_tg);
     document.querySelectorAll('iframe').forEach(function(f){try{f.loading='lazy';}catch(e){}});
     var savedY=0;
