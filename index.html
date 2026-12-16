@@ -2878,7 +2878,7 @@ body.on-weather #view-weather .wx-herolabel,body.on-weather #view-weather .wxsec
       if(!WAR.test(t))return false;
       if(NOISE.test(t))return false;
       return true;
-    }).sort(function(a,b){return (b.when||0)-(a.when||0);}).slice(0,6);
+    }).sort(function(a,b){return (b.when||0)-(a.when||0);}).slice(0,1);
     if(!list.length){box.innerHTML='<p class="lstatus">No war headlines right now.</p>';return;}
     box.innerHTML=list.map(function(it){
       var title=String(it.title||'').replace(/\s+-[^-]{2,40}$/,'').trim();
@@ -2958,7 +2958,7 @@ body.on-weather #view-weather .wx-herolabel,body.on-weather #view-weather .wxsec
           });
         });
         all.sort(function(a,b){return b.when-a.when;});
-        renderItems(all.slice(0,6));
+        renderItems(all.slice(0,1));
         renderTension(countAttacks(all),false);
       }).catch(function(){
         wgLoading=false;
@@ -3619,7 +3619,7 @@ body.on-sports footer{color:#d8b8b2!important}
         fill(newsCard,(fresh.length?fresh:arts).slice(0,8).map(artItem),4,'No '+cfg.label+' news right now.');
         var hi=arts.filter(function(a){return a.type==='Media'||a.type==='Recap';});
         if(!hi.length)hi=arts.filter(function(a){return a.type==='Story';});
-        fill(hiCard,hi.slice(0,6).map(artItem),3,'No recent highlights right now.');
+        fill(hiCard,hi.slice(0,1).map(artItem),3,'No recent highlights right now.');
       }).catch(function(){
         fill(newsCard,[],4,'Couldn’t load '+cfg.label+' news right now.');
         fill(hiCard,[],3,'Couldn’t load highlights right now.');
@@ -3629,10 +3629,10 @@ body.on-sports footer{color:#d8b8b2!important}
         fill(newsCard,items.slice(0,8),4,'No boxing news right now.');
       }).catch(function(){fill(newsCard,[],4,'Couldn’t load boxing news right now.');});
       gnews('boxing highlights knockout when:7d').then(function(items){
-        fill(hiCard,items.slice(0,6),3,'No recent boxing highlights right now.');
+        fill(hiCard,items.slice(0,1),3,'No recent boxing highlights right now.');
       }).catch(function(){fill(hiCard,[],3,'Couldn’t load highlights right now.');});
       gnews('upcoming boxing fights schedule when:7d').then(function(items){
-        fill(upCard,items.slice(0,6),4,'No upcoming fight schedule found right now.');
+        fill(upCard,items.slice(0,1),4,'No upcoming fight schedule found right now.');
       }).catch(function(){fill(upCard,[],4,'Couldn’t load the fight schedule right now.');});
     }
   }
@@ -3875,20 +3875,7 @@ body.on-faith footer{color:#e8cf9f!important}
      hard-coded day counts that go stale. */
   (function(){
     var box=document.getElementById('faithEventsList');if(!box)return;
-    var EV=[
-      {d:'2026-11-22',name:'Christ the King',note:'Last Sunday of the liturgical year'},
-      {d:'2026-12-08',name:'Immaculate Conception',note:'Patronal feast of the United States'},
-      {d:'2027-01-01',name:'Mary, Mother of God'},
-      {d:'2027-01-03',name:'Epiphany of the Lord',note:'Observed on Sunday in the U.S. (traditional date Jan 6)'},
-      {d:'2027-03-21',name:'Palm Sunday',note:'Holy Week begins'},
-      {d:'2027-03-25',name:'Holy Thursday',note:'Mass of the Lord\u2019s Supper'},
-      {d:'2027-03-26',name:'Good Friday',note:'A day of fasting and abstinence'},
-      {d:'2027-05-06',name:'Ascension of the Lord',note:'In many other U.S. dioceses it is observed on Sun, May 9, 2027 instead'},
-      {d:'2027-05-16',name:'Pentecost Sunday',note:'The birthday of the Church'},
-      {d:'2027-08-15',name:'Assumption of Mary',note:'Falls on a Sunday in 2027'},
-      {d:'2027-11-01',name:'All Saints Day',note:'Falls on a Monday in 2027'},
-      {d:'2027-12-08',name:'Immaculate Conception',note:'Patronal feast of the United States'},
-    ];
+    var EV=[{d:'2026-11-26',name:'Thanksgiving'},{d:'2026-11-29',name:'Advent begins'},{d:'2026-12-25',name:'Christmas'},{d:'2027-02-10',name:'Ash Wednesday',note:'Lent begins'},{d:'2027-03-19',name:'St. Joseph Day'},{d:'2027-03-28',name:'Easter Sunday'},{d:'2027-05-01',name:'Crowning of Mary',note:'May Crowning'},{d:'2027-11-25',name:'Thanksgiving'},{d:'2027-11-28',name:'Advent begins'},{d:'2027-12-25',name:'Christmas'}];
     var WD=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
     var MO=['January','February','March','April','May','June','July','August','September','October','November','December'];
     function parts(iso){var q=iso.split('-');return{y:+q[0],m:+q[1],d:+q[2]};}
@@ -3898,11 +3885,11 @@ body.on-faith footer{color:#e8cf9f!important}
     function render(){
       var today=fmtET.format(new Date());
       var tNum=dayNum(today);
-      var up=EV.map(function(e){return{e:e,days:dayNum(e.d)-tNum};}).filter(function(x){return x.days>=0;}).sort(function(a,b){return a.days-b.days;}).slice(0,6);
+      var up=EV.map(function(e){return{e:e,days:dayNum(e.d)-tNum};}).filter(function(x){return x.days>=0||(x.e.name==='Advent begins'&&x.days>=-26);}).sort(function(a,b){return Math.abs(a.days)-Math.abs(b.days);}).slice(0,1);
       if(!up.length){box.innerHTML='<p class="faith-note">No upcoming events.</p>';return;}
       box.innerHTML=up.map(function(x){
         var e=x.e;
-        var when=x.days===0?'Today':(x.days===1?'Tomorrow':('in '+x.days+' days'));
+        var when=x.days<0?'Now':(x.days===0?'Today':(x.days===1?'Tomorrow':('in '+x.days+' days')));
         return '<div class="fe-event"><div class="fe-event-main"><div class="fe-event-name">'+e.name+'</div><div class="fe-event-date">'+fmt(e.d)+(e.note?' \u00b7 '+e.note:'')+'</div></div><span class="fe-when">'+when+'</span></div>';
       }).join('');
     }
@@ -7252,7 +7239,7 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
       (st.categories||[]).forEach(function(cat){(cat.events||[]).forEach(function(e){var id=String(e.eventId||'');if(!id||seen[id])return;seen[id]=1;evs.push(e);});});
       evs.sort(function(a,b){var da=(evMap[String(a.eventId)]||{}).gameDate||'',db=(evMap[String(b.eventId)]||{}).gameDate||'';return db<da?-1:(db>da?1:0);});
       if(evs.length<6)return null;
-      var last6=evs.slice(0,6),labels=d.labels||[],names=d.names||[];
+      var last6=evs.slice(0,1),labels=d.labels||[],names=d.names||[];
       function parseVal(raw){if(raw==null)return null;var v=parseFloat(String(raw).replace(/,/g,'').split('-')[0]);return isNaN(v)?null:v;}
       function series(def){
         if(def.sum){
@@ -7318,7 +7305,7 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
         return dnGamelog(lg,pl.id).catch(function(){return null;}).then(function(gd){
         Object.keys(STREAK_META[lg.key]).forEach(function(statKey){
           var vals=res[statKey];if(!vals||vals.length<6)return;
-          vals=vals.slice(0,6);
+          vals=vals.slice(0,1);
           var meta=STREAK_META[lg.key][statKey];
           /* Highest line hit in ALL 6 = the 6-game minimum. For
              counting stats / yards the "N+" line is floor(min):
@@ -7545,7 +7532,7 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
   function fillLegs(legs,pool,target){
     var used={};legs.forEach(function(l){used[l.key]=1;});
     for(var i=0;i<pool.length&&legs.length<target;i++){if(!used[pool[i].key]){legs.push(pool[i]);used[pool[i].key]=1;}}
-    return legs.slice(0,6);
+    return legs.slice(0,1);
   }
   function sig(legs){return legs.map(function(l){return l.key;}).sort().join('|');}
   function fmtOdds(dec){if(!dec||dec<=1)return'';return dec>=2?('+'+Math.round((dec-1)*100)):('−'+Math.round(100/(dec-1)));}
@@ -9904,7 +9891,7 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
         add(main);add(fill);add(res[2]||[]);
         if(out.length<4)add(pick(res[0],null,6,null,72*3600*1000));
         out.sort(function(a,b){return b.ts-a.ts;});
-        return out.slice(0,6);
+        return out.slice(0,1);
       });
     }
     var topP=topFeed();
