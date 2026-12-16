@@ -5781,7 +5781,7 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
     var w=document.getElementById('snowDayWidget');
     if(!pctEl)return;
     var r=calcSnowDay();
-    if(!r){pctEl.textContent='\u2014';if(labEl)labEl.textContent='Snow Day Chance';if(lineEl)lineEl.textContent=snowWxFailed?'Live forecast unavailable':'Checking the live forecast\u2026';if(ring)ring.style.strokeDashoffset='552.9';if(delayEl)delayEl.textContent='';if(w)w.style.display='none';return;}
+    if(!r){pctEl.textContent='\u2014';if(labEl)labEl.textContent='Snow Day Chance';if(lineEl)lineEl.textContent=snowWxFailed?'Live forecast unavailable':'Checking the live forecast\u2026';if(ring)ring.style.strokeDashoffset='552.9';if(delayEl)delayEl.textContent='';if(w){w.hidden=false;w.style.display='';}return;}
     if(labEl)labEl.textContent='Snow Day Chance \u2014 '+r.dayName;
     pctEl.textContent=r.pct+'%';
     if(lineEl)lineEl.textContent=r.line;
@@ -5789,7 +5789,7 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
     if(delayEl)delayEl.textContent='Chance of a delay: '+(r.delayPct!=null?r.delayPct+'%':'\u2014');
     /* Auto-hide: show only when the chance is meaningful (snow day
        >= 5% or delay >= 25%). Near-zero chances stay hidden. */
-    if(w)w.style.display=(r.pct<5&&r.delayPct<25?'none':'');
+    if(w){w.hidden=false;w.style.display='';}
   }
   // ---- Tappable 7-day detail (Weather tab only) ----
   var wxData=null, wxOpenDay=-1, wxDragDist=0, wxDragX=null, wxDragY=null;
@@ -5937,7 +5937,7 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
   /* end snowSeasonShow */
   fetch('https://api.open-meteo.com/v1/forecast?latitude='+__wxLoc.lat+'&longitude='+__wxLoc.lon+'&daily=temperature_2m_max,temperature_2m_min,snowfall_sum&temperature_unit=fahrenheit&timezone='+(__wxLoc.live?'auto':'America%2FNew_York')+'&forecast_days=16').then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(d){
     var w=document.getElementById('snowDayWidget');
-    if(w&&!snowSeasonShow(d))w.hidden=true;
+    if(w)w.hidden=false;
   }).catch(function(){/* Extended forecast unavailable — leave the widget as-is */});
   function compass(deg){var dirs=['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSW','SW','WSW','W','WNW','NW','NNW'];return dirs[Math.round(((deg%360)+360)%360/22.5)%16];}
   function fmtClock(iso){if(!iso)return'—';var dt=new Date(iso);if(isNaN(dt))return'—';return dt.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});}
