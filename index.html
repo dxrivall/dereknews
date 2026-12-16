@@ -170,7 +170,6 @@ body.dn-allpage .dn-jump button.dn-near .dn-mini{width:26px;height:26px;border-r
 .dn-jump button:focus-visible{outline:2px solid #4ade80;outline-offset:2px}
 body.dn-allpage .dn-coc-block{scroll-margin-top:14px}
 @media(max-width:380px){body.dn-allpage .dn-jump{right:8px}.dn-jump button{width:44px;height:40px}}
-@media(max-width:699px){body.dn-allpage .dn-jump{flex-direction:row;top:auto;right:auto;left:50%;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);max-height:none;max-width:calc(100% - 20px);overflow-x:auto;overflow-y:hidden;padding:7px 10px;border-radius:999px}body.dn-allpage .dn-jump.dn-idle{transform:translateX(-50%) translateY(14px)}body.dn-allpage .dn-jump button.dn-near{width:40px;height:40px}body.dn-allpage .dn-jump.open button{width:44px;height:44px}body.dn-allpage .dn-jump button{display:flex!important;width:44px;height:44px;opacity:1}body.dn-allpage .dn-jump button span{font-size:19px}body.dn-allpage .dn-jump .dn-mini{width:34px;height:34px}}
 
 body.dn-allpage .pager-viewport{overflow:visible;height:auto!important}
 body.dn-allpage .pager-track{flex-direction:column;transform:none!important}
@@ -373,6 +372,7 @@ body.dn-allpage #view-christmas{background:linear-gradient(160deg,#14532d 0%,#0f
 .wxd-barfill{position:absolute;top:0;bottom:0;border-radius:3px;background:linear-gradient(90deg,#2f6fd0,#e5484d)}
 .wxd-note{font-size:11px;color:rgba(255,255,255,.72);margin:0;line-height:1.45;text-align:left}
 .wxd-note a{color:#fff;text-decoration:underline}
+body.dn-allpage .dn-jump button{display:flex!important;opacity:1}
 </style>
 
 <style>
@@ -1121,7 +1121,6 @@ body.dn-allpage #view-weather .wx-hero-hourly .hour.sun,body.on-weather #view-we
   <button type="button" data-jump="sports"><span aria-hidden="true">🏈</span> Sports</button>
   <button type="button" data-jump="news"><span aria-hidden="true">📰</span> News</button>
   <button type="button" data-jump="faith"><span aria-hidden="true">🙏</span> Faith</button>
-  <button type="button" hidden style="display:none" data-jump="cuts" aria-label="Haircut requests"><span aria-hidden="true">✂️</span> Cuts</button>
   <button type="button" data-jump="christmas"><span aria-hidden="true">🎄</span> Christmas</button>
 </nav>
 <div class="dn-allpage-bar" id="dnAllPageBar">
