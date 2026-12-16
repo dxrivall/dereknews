@@ -1,20 +1,34 @@
 {
-  "updated_at": "2026-12-16T12:23:51.435165Z",
+  "updated_at": "2026-12-16T12:28:54.076359Z",
   "sections": {
     "topnews": [
+      {
+        "title": "Banksy unveils mysterious new artwork in Wales",
+        "source": "BBC News",
+        "link": "https://www.bbc.co.uk/news/articles/cw8dvznpd19yo?at_medium=RSS&at_campaign=rss",
+        "published": "2026-12-16T12:28:24Z",
+        "thumb": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/4fff/live/7ec41880-f94b-11f1-a11e-7d1d67700488.jpg"
+      },
       {
         "title": "Tommy Robinson given suspended jail sentence for harassing journalists",
         "source": "BBC News",
         "link": "https://www.bbc.co.uk/news/articles/cj62pyx5w6qgo?at_medium=RSS&at_campaign=rss",
-        "published": "2026-12-16T12:20:21Z",
+        "published": "2026-12-16T12:26:52Z",
         "thumb": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/1fba/live/a64049d0-f935-11f1-a177-cdd300155b36.jpg"
+      },
+      {
+        "title": "WATCH: College carolers carry on great tradition by phone",
+        "source": "ABC News",
+        "link": "https://abcnews.com/video/138967428/",
+        "published": "2026-12-16T12:26:22Z",
+        "thumb": "https://s.abcnews.com/images/US/261216_gmafl_carolers_hpMain_4x3_384.jpg"
       },
       {
         "title": "Newcastle United announce plan to build new stadium",
         "source": "BBC News",
         "link": "https://www.bbc.co.uk/sport/football/articles/cjqlqnxe06xlo?at_medium=RSS&at_campaign=rss",
-        "published": "2026-12-16T12:18:56Z",
-        "thumb": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/eb7a/live/5c0f70d0-6139-11ee-ac8c-9d18dbc280ea.png"
+        "published": "2026-12-16T12:24:05Z",
+        "thumb": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/49ac/live/975b3870-f94a-11f1-91f0-89536d3253f4.jpg"
       },
       {
         "title": "West Ham co-owner David Sullivan faces new sexual misconduct claims",
@@ -43,13 +57,6 @@
         "link": "https://www.theguardian.com/uk-news/live/2026/dec/16/tommy-robinson-sentenced-court-harassing-journalists-mailonline-latest-news-updates",
         "published": "2026-12-16T12:11:28Z",
         "thumb": "https://i.guim.co.uk/img/media/829a080592c710d6862bcb2fdb2f4caafb3cefcd/448_0_5236_4189/master/5236.jpg?width=140&quality=85&auto=format&fit=max&s=093660ffeeede48fabf12787f7180c78"
-      },
-      {
-        "title": "Banksy unveils mysterious new artwork in Wales",
-        "source": "BBC News",
-        "link": "https://www.bbc.co.uk/news/articles/cw8dvznpd19yo?at_medium=RSS&at_campaign=rss",
-        "published": "2026-12-16T12:08:41Z",
-        "thumb": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/72af/live/d3e7bcd0-f947-11f1-a177-cdd300155b36.jpg"
       },
       {
         "title": "Tommy Robinson given suspended sentence for campaign of harassment against journalists",
@@ -99,13 +106,6 @@
         "link": "https://www.cbsnews.com/news/hippo-meat-anthrax-kenya-human-deaths/",
         "published": "2026-12-16T11:56:16Z",
         "thumb": ""
-      },
-      {
-        "title": "Zelenskyy arrives in Paris for Ukraine talks with Macron – Europe live",
-        "source": "The Guardian",
-        "link": "https://www.theguardian.com/world/live/2026/dec/16/france-ukraine-macron-zelenskyy-russia-putin-g20-europe-latest-news",
-        "published": "2026-12-16T11:50:51Z",
-        "thumb": "https://i.guim.co.uk/img/media/a9a30109893704ba038a7640c7280bc2992857e7/497_0_3737_2990/master/3737.jpg?width=140&quality=85&auto=format&fit=max&s=f579150063674d2c72eea91116bc8d09"
       }
     ],
     "local": [
@@ -368,6 +368,13 @@
     ],
     "weather": [
       {
+        "title": "Warm, rainy start Wednesday before turning much colder with snow showers for parts of Massachusetts",
+        "source": "The Boston Globe",
+        "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQYnl3ZGZOcW1JSjRJaU9YR04tdlBsT0M4ZG82UFVPMkdKQUlTbEVVTl9DNU0teE9hakRLMkdTZjFpMmcwaHhCRmlqUF9QcFNZYS1HR2hMQ3ZnSFdPLUpRYmU3RVNrYm9NU1RZeVBWam04ZTFQbE5YOVNqM1dWdG5kanRnT0YtT2VLS3dYVjFJamRoUQ?oc=5",
+        "published": "2026-12-16T12:13:30Z",
+        "thumb": ""
+      },
+      {
         "title": "Will New York have a white Christmas? See Dec. 25 snow chances",
         "source": "Democrat and Chronicle",
         "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPMm9leUpGczBKbkRpU0hRa3RwUlQtRmRNQTczLVJWSVdoXzBERGVTaTdfcFNsaE9mYllzOGlNTEpoUFNQMjZPSjVrbUh1MmkyQnhmMkxNSVktdWs5dEx2VDBxV3JKT2wwSlNsbjI5WDBndWQzUkV2WW5odlZhYmcxaEVNWkhLNG54VWJnc1FqYm9tNTBkMnNXTFBKcjNlbUVwLXVVempDZzVlSkE2alVjWjB6REl5U2VRWEJrbA?oc=5",
@@ -403,6 +410,13 @@
         "thumb": ""
       },
       {
+        "title": "Winter Weather Advisory: Slick roads in eastern Iowa into Thursday morning",
+        "source": "KGAN",
+        "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQN2FxR2E0UkxRUVh0emcxbkU2aTdTNV9WQVB2YUV6MW5USW03RnZhQXgwRGRwMUNDUGRtYlNNMS1PU1RueXFpZWVlQ3RLMWVkRmo0a2RHYlBXbTdTTWNUcUJpQmhHWEhQMVJrRFZqOUtkNmcwb2RnVGNHbU5rQXBlTlhlQko2djR4aFR4ZENLaG5qQ09uTUVCZ3IxVTZ0clBOaUJVTmpPX1g?oc=5",
+        "published": "2026-12-16T10:02:33Z",
+        "thumb": ""
+      },
+      {
         "title": "How much snow will NY get today? See latest snowfall projections",
         "source": "Democrat and Chronicle",
         "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPU25Cck4yZ3FlMXNNbXJySFpxSDlTc2VCTjdad2N5NHVleU5Pci1zbkJHNzVORkg4UDdMWHlFcGEtenZYYkVZUjlHOExnRGhaV1hMOTAyMFRDMV9HZUFuMGlMQU8tbElvU09BNm9HenhuX3E5d0ZxdlEyZVBLdlJNMDNuaTlvZndmOWFmampxZDd5Qzc3SzN0YUF6amRveGpBM0tYX1R3SFNpUU9GNXpTMXBJekdhUDhN?oc=5",
@@ -435,20 +449,6 @@
         "source": "AOL.com",
         "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNblA5bjZHVFZOVjVXZC1PS1FIaUM3TEZKa0dkODFMZmtGNHB4cjhDemdZRm56RG5kSm9aWUdHcW1QdHlBWW1CUzJtVGl6Wks4SU8tX0xOQ0RwYndoaHZGQnpYSGFXT0RST2ZUTGdydXpTeThkUko4eC1WdEVHa1J5Yg?oc=5",
         "published": "2026-12-16T00:22:00Z",
-        "thumb": ""
-      },
-      {
-        "title": "High Wind Warnings, Winter Weather Advisories today; prolonged winter system this weekend",
-        "source": "NBC Montana",
-        "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOeU96ZEFFWFE3YXFUckp2Y245X2poNjNTT0FPRFVlaHBsTVRZdThzTDFsVGprWGtpQWpnZGtPbHV0c3NmMDFibmFRLVI1bm9LemtVaktyUWZSR0UtQmV5VmRkZWxnMlRFYS1jcTJBVkRlMWxKbDRSOEYzTkFMTjFoUDN2ajhXLXRyOGhEc0FmQmV5X1ppZTZyTW5yLVhiU0s4Y3RZWUNyVDJ2d0pWREhrckJSZHNtdGswVFg3bDFhZ3BmUVpxZkdv?oc=5",
-        "published": "2026-12-16T00:15:45Z",
-        "thumb": ""
-      },
-      {
-        "title": "Slick roads cause travel trouble, school delays; lake effect snow expected Tuesday",
-        "source": "WSBT",
-        "link": "https://news.google.com/rss/articles/CBMiqAJBVV95cUxPU1BCWTdSRzJmUUNjOF9SY0FPZmo4WC1ucXdqejBYZThpdERJZmhQWTNxbjFrSEJOalJRVEhlZzJCSWdpZHlQd01abjI3cXFMZ2ZBcl91M05DYVkwX1NxVVJEd1ZkLWctVWE3cHI3Z2d6aUFfSVlEN3N1XzZBOFh2MWszeC1SOGM5OG83cUtDaE9RY1BubXdkbEptd1VBM3FTQ25ZNGVlU2JiMVJsS0UxY292eThoM0t2SDdSaGgtbDhLSEJpMDlTUVl6aktUNHBsWnlPbXF5Yi01TUZJX0tCdEdscHBjZC1HNXFWMEkwQ2JFYVdZZzVhUk56X1ktYzk3M0F1em1ybXZrVm1ySkFmWkx5UHd3emNyVGJTUU1aSkxQbU0zd0w0ZQ?oc=5",
-        "published": "2026-12-15T23:38:05Z",
         "thumb": ""
       }
     ]
