@@ -104,6 +104,13 @@
       "date": "Dec 15, 2026",
       "file": "archives/2026-12-15-christmas-checklist.html",
       "notes": "Full site as it stood Dec 15, 2026 before Derek archived the Christmas Checklist widget out of the Christmas section (overly-simplify pass). Snapshot preserves the checklist markup, its 6 items, and its script; visitor checked state lives in localStorage key dn-xmas-checklist and was left untouched, so restoring this snapshot by name brings the checklist back with checks intact. Same build also shrank the Advent calendar."
+    },
+    {
+      "id": "2026-12-16-pre-dashboard",
+      "name": "Pre-Dashboard One Page 2026",
+      "date": "Dec 16, 2026",
+      "file": "archives/2026-12-16-pre-dashboard.html",
+      "notes": "The All on One Page stacked-scroll site as it stood Dec 16, 2026 before Derek chose Mode A Dashboard (one-screen live tiles, tap to open a section) to cut the scroll. Restore by name to bring back the long scroll."
     }
   ]
 }

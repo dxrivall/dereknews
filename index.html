@@ -1055,6 +1055,48 @@ body.dn-allpage #view-weather .wx-hero-hourly .hour.sun,body.on-weather #view-we
 /* Home Sports: first visible team section until expanded */
 #homeSportsWidget:not(.hmore-open) div[id^="homeSec"]:not([hidden])~div[id^="homeSec"]:not([hidden]){display:none}
 </style>
+<script>/* Mode A Dashboard (Derek, Dec 16, 2026) pre-paint */
+try{var _dq=/[?&]dash=0\b/.test(location.search)||localStorage.getItem('dn-dash')==='0';
+if(!_dq)document.documentElement.classList.add('dn-dash-pre');}catch(e){document.documentElement.classList.add('dn-dash-pre');}
+</script>
+<style id="dnDashCss">
+html.dn-dash-pre body.dn-allpage .pager-track>.view:not(#view-home),
+html.dn-dash-pre body.dn-allpage .dn-coc-block{display:none!important}
+body.dn-dash .dn-jump{display:none!important}
+body.dn-dash:not(.dn-sec-open) .pager-track>.view:not(#view-home),
+body.dn-dash:not(.dn-sec-open) .dn-coc-block,
+body.dn-dash:not(.dn-sec-open) footer{display:none!important}
+body.dn-dash.dn-sec-open .pager-track>.view{display:none!important}
+body.dn-dash.dn-sec-open[data-open="weather"] #view-weather,
+body.dn-dash.dn-sec-open[data-open="sports"] #view-sports,
+body.dn-dash.dn-sec-open[data-open="news"] #view-news,
+body.dn-dash.dn-sec-open[data-open="faith"] #view-faith,
+body.dn-dash.dn-sec-open[data-open="christmas"] #view-christmas,
+body.dn-dash.dn-sec-open[data-open="cuts"] #view-christmas{display:block!important}
+body.dn-dash.dn-sec-open .dn-coc-block{display:none!important}
+body.dn-dash.dn-sec-open[data-open="coc"] .dn-coc-block{display:block!important}
+body.dn-dash #view-home .widget-stack{display:none!important}
+#dnDash{display:none}
+body.dn-dash:not(.dn-sec-open) #dnDash{display:block;max-width:680px;margin:14px auto 8px;padding:0 2px}
+.dn-tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dn-tile{appearance:none;text-align:left;font:inherit;color:#eafff0;background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.28);border-radius:20px;padding:14px;min-height:104px;cursor:pointer;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 10px 24px rgba(2,10,5,.28);overflow:hidden}
+.dn-tile:active{transform:scale(.98)}
+.dn-tile.wide{grid-column:1/-1;min-height:88px}
+.dn-tile .dt-k{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;opacity:.75}
+.dn-tile .dt-big{font-size:34px;font-weight:300;line-height:1.1;margin-top:4px}
+.dn-tile .dt-main{font-size:15.5px;font-weight:700;line-height:1.35;margin-top:5px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.dn-tile .dt-sub{font-size:13px;opacity:.82;line-height:1.4;margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#dnBack{display:none;position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);left:12px;z-index:80;appearance:none;border:1px solid rgba(255,255,255,.4);background:rgba(7,31,18,.85);color:#eafff0;font:inherit;font-weight:800;font-size:14px;border-radius:999px;padding:9px 16px;min-height:40px;cursor:pointer;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 8px 20px rgba(2,10,5,.4)}
+body.dn-dash.dn-sec-open #dnBack{display:block}
+body.dn-dash.dn-sec-open .pager-viewport{margin-top:56px}
+.dn-models{max-width:680px;margin:18px auto 0;background:linear-gradient(160deg,rgba(11,46,26,.66),rgba(7,31,18,.55));border:1px solid rgba(74,222,128,.45);border-radius:20px;padding:16px;color:#fff}
+.dn-models h3{margin:0 0 10px;font-size:16px}
+.dn-mrow{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid rgba(255,255,255,.16);font-size:14px}
+.dn-mrow b{font-weight:800}.dn-mrow span{opacity:.88;text-align:right;font-variant-numeric:tabular-nums}
+.dn-mnote{font-size:12px;opacity:.7;margin:9px 0 0}
+.xp-wc-method{font-size:12px;opacity:.75;margin:2px 0 0}
+@media(max-width:360px){.dn-tile .dt-big{font-size:29px}.dn-tile{padding:12px;min-height:96px}}
+</style>
 </head>
 <body>
 <script>window.__dnTest=(function(){try{return new URLSearchParams(location.search).get('test')||'';}catch(e){return '';}})();</script>
@@ -1239,7 +1281,18 @@ body.dn-allpage #view-weather .wx-hero-hourly .hour.sun,body.on-weather #view-we
   </script>
   <div class="hero"><div class="title-wrap"><div class="garland" aria-hidden="true"><svg viewBox="0 0 600 78" role="presentation" focusable="false"><defs><g id="pt"><path d="M0 0 L-10 11 M0 0 L-3 14 M0 0 L4 14 M0 0 L11 10" stroke="#1e6b3d" stroke-width="3" stroke-linecap="round" fill="none"/><circle r="6.5" fill="#175233"/><circle cx="-4" cy="-3" r="4.5" fill="#1d6540"/><circle cx="5" cy="-2" r="4" fill="#123f27"/></g><g id="br"><circle r="3.4" fill="#c1271d"/><circle cx="7.5" cy="2" r="3" fill="#d92f24"/><circle cx="3" cy="6.5" r="2.8" fill="#a91e15"/><circle cx="-1" cy="-1" r="1" fill="#fff" opacity=".55"/></g><g id="lt"><circle r="7.5" fill="#ffd98a" opacity=".38"/><circle r="3.2" fill="#fff3b0" stroke="#ffb454" stroke-width=".8"/><circle cx="-1" cy="-1" r="1" fill="#fff"/></g><g id="orn"><path d="M0 0 V7" stroke="#3a3a3a" stroke-width="1.4"/><circle cy="14" r="6.8" fill="#b91f16" stroke="#7f130e"/><circle cx="-2.2" cy="11" r="2" fill="#fff" opacity=".65"/></g></defs><path d="M12 12 Q300 74 588 12" fill="none" stroke="#123b24" stroke-width="11" stroke-linecap="round"/><path d="M12 9 Q300 71 588 9" fill="none" stroke="#1c5a35" stroke-width="6" stroke-linecap="round" opacity=".9"/><use href="#pt" transform="translate(12 10)"/><use href="#pt" transform="translate(41 16)"/><use href="#pt" transform="translate(70 21)"/><use href="#pt" transform="translate(99 25)"/><use href="#pt" transform="translate(128 29)"/><use href="#pt" transform="translate(157 33)"/><use href="#pt" transform="translate(186 35)"/><use href="#pt" transform="translate(215 37)"/><use href="#pt" transform="translate(244 39)"/><use href="#pt" transform="translate(272 40)"/><use href="#pt" transform="translate(300 40)"/><use href="#pt" transform="translate(328 40)"/><use href="#pt" transform="translate(356 39)"/><use href="#pt" transform="translate(385 37)"/><use href="#pt" transform="translate(414 35)"/><use href="#pt" transform="translate(443 33)"/><use href="#pt" transform="translate(472 29)"/><use href="#pt" transform="translate(501 25)"/><use href="#pt" transform="translate(530 21)"/><use href="#pt" transform="translate(559 16)"/><use href="#pt" transform="translate(588 10)"/><use href="#pt" transform="translate(12 16) rotate(24)"/><use href="#pt" transform="translate(588 16) rotate(-24)"/><use href="#orn" transform="translate(150 32)"/><use href="#orn" transform="translate(300 40)"/><use href="#orn" transform="translate(450 32)"/><use href="#br" transform="translate(72 19)"/><use href="#br" transform="translate(182 31)"/><use href="#br" transform="translate(262 36)"/><use href="#br" transform="translate(378 34)"/><use href="#br" transform="translate(498 21)"/><use href="#lt" class="tw" transform="translate(40 13)"/><use href="#lt" class="tw d1" transform="translate(120 26)"/><use href="#lt" class="tw d2" transform="translate(210 34)"/><use href="#lt" class="tw" transform="translate(285 37)"/><use href="#lt" class="tw d1" transform="translate(362 36)"/><use href="#lt" class="tw d2" transform="translate(468 26)"/><use href="#lt" class="tw" transform="translate(545 13)"/></svg><div class="garland-snow" aria-hidden="true"><svg viewBox="0 0 48 48" role="presentation" focusable="false"><path d="M24 9 V1.5" stroke="#dceefb" stroke-width="1.6" stroke-linecap="round" fill="none"/><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M24 9 V39 M11 16.5 L37 31.5 M37 16.5 L11 31.5 M24 16.5 L20.5 13 M24 16.5 L27.5 13 M24 31.5 L20.5 35 M24 31.5 L27.5 35 M17.5 20.2 L16.2 15.5 M17.5 20.2 L12.7 21.5 M30.5 27.8 L32.3 32.5 M30.5 27.8 L35.3 26.5 M30.5 20.2 L35.3 21.5 M30.5 20.2 L31.8 15.5 M17.5 27.8 L12.7 26.5 M17.5 27.8 L16.2 32.5" stroke="#8db8d6" stroke-width="5.4"/><path d="M24 9 V39 M11 16.5 L37 31.5 M37 16.5 L11 31.5 M24 16.5 L20.5 13 M24 16.5 L27.5 13 M24 31.5 L20.5 35 M24 31.5 L27.5 35 M17.5 20.2 L16.2 15.5 M17.5 20.2 L12.7 21.5 M30.5 27.8 L32.3 32.5 M30.5 27.8 L35.3 26.5 M30.5 20.2 L35.3 21.5 M30.5 20.2 L31.8 15.5 M17.5 27.8 L12.7 26.5 M17.5 27.8 L16.2 32.5" stroke="#ffffff" stroke-width="2.7"/></g><circle cx="24" cy="24" r="2.5" fill="#ffffff" stroke="#8db8d6" stroke-width="1"/></svg></div></div><h1 aria-label="Derek News"><span class="ht-red">derek</span> <span class="ht-green">news</span></h1></div>
   <div class="dateline" id="todayLine">Loading date…</div></div>
-  <div class="widget-stack">
+  <div id="dnDash" aria-label="Dashboard">
+<div class="dn-tiles">
+<button type="button" class="dn-tile" data-open="weather"><div class="dt-k">🌦 Weather</div><div class="dt-big" id="dtWxTemp">—</div><div class="dt-sub" id="dtWxSub">Loading…</div></button>
+<button type="button" class="dn-tile" data-open="christmas"><div class="dt-k">🎄 Christmas</div><div class="dt-big" id="dtXBig">—</div><div class="dt-sub" id="dtXSub">White Christmas odds —</div></button>
+<button type="button" class="dn-tile wide" data-open="news"><div class="dt-k">📰 Top story</div><div class="dt-main" id="dtNewsMain">Loading headlines…</div><div class="dt-sub" id="dtNewsSub"></div></button>
+<button type="button" class="dn-tile" data-open="sports"><div class="dt-k">🏈 Sports</div><div class="dt-main" id="dtSportsMain">Loading games…</div><div class="dt-sub" id="dtSportsSub"></div></button>
+<button type="button" class="dn-tile" data-open="coc"><div class="dt-k">⚔️ Clan War</div><div class="dt-main" id="dtCocMain">Loading war…</div><div class="dt-sub" id="dtCocSub"></div></button>
+<button type="button" class="dn-tile" data-open="faith"><div class="dt-k">🙏 Faith</div><div class="dt-main" id="dtFaithMain">Verse of the day</div><div class="dt-sub" id="dtFaithSub"></div></button>
+<button type="button" class="dn-tile" data-open="cuts"><div class="dt-k">✂️ Haircut</div><div class="dt-main">Request a cut</div><div class="dt-sub" id="dtCutsSub"></div></button>
+</div></div>
+<button type="button" id="dnBack">‹ Home</button>
+<div class="widget-stack">
 
   <!-- Andrew's birthday banner (Dec 9, 2026, Derek's ask): slim
        banner shown on Dec 9 only; ?bday=1 forces it for testing. -->
@@ -2251,7 +2304,8 @@ body.on-weather #view-weather .wx-herolabel,body.on-weather #view-weather .wxsec
     },8000);
   })();
   </script>
-  <p class="wxstamp" id="wxStamp">Forecast &amp; alerts: <a href="https://www.weather.gov/" target="_blank" rel="noopener">NWS</a> · Data: Open-Meteo · Cicero, NY</p>
+  <div class="dn-models" id="dnModels" hidden><h3>🧭 Forecast models · next 7 days</h3><div id="dnModelRows"></div><p class="dn-mnote" id="dnModelNote"></p></div>
+<p class="wxstamp" id="wxStamp">Forecast &amp; alerts: <a href="https://www.weather.gov/" target="_blank" rel="noopener">NWS</a> · Data: Open-Meteo · Cicero, NY</p>
   </div>
   </div>
   </div>
@@ -4053,7 +4107,7 @@ body.on-christmas{color-scheme:light}
   </section>
     <div class="xp-row xp-white">
       <div class="xp-ic" aria-hidden="true">❄️</div>
-      <div class="xp-main xp-white-main"><p class="xp-wc" id="xWhiteCombined">—</p><p class="xp-wc-note">White Christmas odds</p></div>
+      <div class="xp-main xp-white-main"><p class="xp-wc" id="xWhiteCombined">—</p><p class="xp-wc-note">White Christmas odds</p><p class="xp-wc-method" id="xWhiteMethod"></p></div>
     </div>
     <div class="xp-row">
       <div class="xp-ic" aria-hidden="true">💡</div>
@@ -11996,5 +12050,145 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
 })();
 </script>
   <div id="gtaPalms" aria-hidden="true"><span class="pl">🌴</span><span class="pr">🌴</span></div>
+
+<script>
+/* Mode A Dashboard + forecast models + White Christmas update
+   (Derek, Dec 16, 2026). Additive layer: every existing section,
+   feed and data path stays exactly as it was; tiles read the same
+   live elements the home widgets already populate. ?dash=0 or
+   localStorage dn-dash=0 returns the stacked scroll. */
+(function(){
+  var dashOn=document.documentElement.classList.contains('dn-dash-pre');
+  function $(id){return document.getElementById(id);}
+  function txt(id){var e=$(id);return e?(e.textContent||'').trim():'';}
+  function set(id,v){var e=$(id);if(e&&v)e.textContent=v;}
+  if(dashOn){
+    document.body.classList.add('dn-dash');
+    document.querySelectorAll('iframe').forEach(function(f){try{f.loading='lazy';}catch(e){}});
+    var savedY=0;
+    function openSec(key){
+      savedY=window.scrollY||0;
+      document.body.dataset.open=key;
+      document.body.classList.add('dn-sec-open');
+      window.scrollTo(0,0);
+      if(key==='cuts'){var c=$('cutsCard');if(c)setTimeout(function(){c.scrollIntoView({block:'start'});},60);}
+      if(key==='weather')loadModels();
+    }
+    function closeSec(){
+      document.body.classList.remove('dn-sec-open');
+      delete document.body.dataset.open;
+      window.scrollTo(0,savedY);
+    }
+    document.querySelectorAll('#dnDash .dn-tile').forEach(function(t){
+      t.addEventListener('click',function(){openSec(t.getAttribute('data-open'));});
+    });
+    var back=$('dnBack');if(back)back.addEventListener('click',closeSec);
+    window.__dnDashOpen=openSec;window.__dnDashClose=closeSec;
+  }
+  /* ---- tile data: mirror existing live widgets ---- */
+  function firstText(sel){var e=document.querySelector(sel);return e?(e.textContent||'').replace(/\s+/g,' ').trim():'';}
+  function fillTiles(){
+    var t=txt('stripTemp');if(t&&t!=='—')set('dtWxTemp',t);
+    var cond=txt('stripCond'),loc=txt('homeLocLabel'),hl=txt('homeWxHL');
+    if(cond||loc)set('dtWxSub',[loc,cond,hl].filter(Boolean).join(' · '));
+    var xd=txt('homeXDays'),xs=txt('homeXSuffix');
+    if(xd)set('dtXBig',xd+(xs?' '+xs.replace(/until Christmas/i,'').trim():''));
+    var wc=txt('xWhiteCombined');if(wc&&wc!=='—')set('dtXSub','White Christmas odds '+wc);
+    var head=firstText('#homeNewsList .hn-title')||firstText('#homeNewsList a')||firstText('#homeNewsList li');
+    if(head&&head.length>8)set('dtNewsMain',head.slice(0,140));
+    var upd=txt('homeNewsUpdated');if(upd)set('dtNewsSub',upd);
+    var game=firstText('#homeNflGames .hwg')||firstText('#homeNbaGames .hwg')||firstText('#homeYankees .hwg');
+    if(game)set('dtSportsMain',game.slice(0,110));
+    var warT=txt('homeFeatTime'),warD=txt('homeFeatDay'),warL=txt('homeFeatTimeLabel');
+    if(warT)set('dtCocMain',(warL?warL+' ':'')+warT);
+    if(warD)set('dtCocSub',warD);
+    var vt=txt('votdText');if(vt&&vt.length>8)set('dtFaithMain',vt.slice(0,120));
+  }
+  fillTiles();
+  var n=0,iv=setInterval(function(){fillTiles();if(++n>40){clearInterval(iv);setInterval(fillTiles,30000);}},1000);
+  /* same-origin server copy paints the top story + gas fast */
+  fetch('news.json?v='+Math.floor(Date.now()/60000)).then(function(r){return r.json();}).then(function(d){
+    var top=d&&d.sections&&d.sections.topnews&&d.sections.topnews[0];
+    if(top&&top.title&&txt('dtNewsMain').indexOf('Loading')===0){
+      set('dtNewsMain',top.title);
+      var when=top.published?new Date(top.published):null;
+      set('dtNewsSub',(top.source||'')+(when&&!isNaN(when)?' · '+when.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}):''));
+    }
+    if(d&&d.gas&&d.gas.price)set('dtWxSub',(txt('dtWxSub')?txt('dtWxSub')+' · ':'')+'⛽ $'+Number(d.gas.price).toFixed(2));
+  }).catch(function(){});
+  fetch('requests.json?v='+Math.floor(Date.now()/60000)).then(function(r){return r.json();}).then(function(d){
+    var c=(d&&d.requests||[]).length;if(c)set('dtCutsSub',c+' request'+(c===1?'':'s')+' in');
+  }).catch(function(){});
+
+  /* ---- multi-model forecast (Open-Meteo, real model data) ---- */
+  var modelsLoaded=false;
+  function loadModels(){
+    if(modelsLoaded)return;modelsLoaded=true;
+    var MODELS=[['gfs_seamless','GFS'],['ecmwf_ifs025','ECMWF'],['icon_seamless','ICON'],['gem_seamless','GEM']];
+    var u='https://api.open-meteo.com/v1/forecast?latitude=43.1713&longitude=-76.1250&timezone=America%2FNew_York&temperature_unit=fahrenheit&precipitation_unit=inch&daily=temperature_2m_max,snowfall_sum&forecast_days=8&models='+MODELS.map(function(m){return m[0];}).join(',');
+    fetch(u).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(d){
+      var dd=d&&d.daily;if(!dd)return;
+      var rows='',his=[];
+      MODELS.forEach(function(m){
+        var hi=dd['temperature_2m_max_'+m[0]],sn=dd['snowfall_sum_'+m[0]];
+        if(!hi)return;
+        var week=hi.slice(0,7).filter(function(v){return v!=null;});
+        var snow=(sn||[]).slice(0,7).reduce(function(a,v){return a+(v||0);},0);
+        if(hi[1]!=null)his.push(hi[1]);
+        rows+='<div class="dn-mrow"><b>'+m[1]+'</b><span>tomorrow '+(hi[1]!=null?Math.round(hi[1])+'°':'—')+
+          ' · 7-day high '+(week.length?Math.round(Math.max.apply(null,week))+'°':'—')+
+          ' · snow '+snow.toFixed(1)+'"</span></div>';
+      });
+      if(!rows)return;
+      $('dnModelRows').innerHTML=rows;
+      if(his.length>1){
+        var spread=Math.round(Math.max.apply(null,his)-Math.min.apply(null,his));
+        $('dnModelNote').textContent='Models disagree by '+spread+'° on tomorrow\u2019s high — wider spread, less certainty. Open-Meteo model data, Cicero, NY.';
+      }
+      $('dnModels').hidden=false;
+    }).catch(function(){modelsLoaded=false;});
+  }
+  if(!dashOn)loadModels();
+  else if('requestIdleCallback' in window)requestIdleCallback(loadModels,{timeout:4000});
+  else setTimeout(loadModels,2500);
+
+  /* ---- White Christmas: multi-model Dec 24–25 update ---- */
+  (function(){
+    var P=$('xWhiteCombined'),M=$('xWhiteMethod');
+    if(!P)return;
+    var now=new Date();
+    if(now>new Date(2026,11,25,23,59,59))return;
+    var MODELS=['gfs_seamless','ecmwf_ifs025','icon_seamless','gem_seamless'];
+    var u='https://api.open-meteo.com/v1/forecast?latitude=43.1713&longitude=-76.1250&timezone=America%2FNew_York&temperature_unit=fahrenheit&precipitation_unit=inch&daily=temperature_2m_max,snowfall_sum,precipitation_probability_max&forecast_days=16&models='+MODELS.join(',');
+    fetch(u).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(d){
+      var dd=d&&d.daily;if(!dd||!dd.time)return;
+      function dayScore(iso){
+        var i=dd.time.indexOf(iso);if(i<0)return null;
+        var scores=[];
+        MODELS.forEach(function(m){
+          var hi=(dd['temperature_2m_max_'+m]||[])[i],sn=(dd['snowfall_sum_'+m]||[])[i];
+          if(hi==null)return;
+          if(sn!=null&&sn>=0.1)scores.push(70);
+          else if(sn!=null&&sn>0)scores.push(45);
+          else if(hi<=36)scores.push(25);
+          else if(hi>45)scores.push(5);
+          else scores.push(15);
+        });
+        if(!scores.length)return null;
+        return scores.reduce(function(a,v){return a+v;},0)/scores.length;
+      }
+      var eve=dayScore('2026-12-24'),day=dayScore('2026-12-25');
+      if(eve==null&&day==null)return;
+      var live=(eve!=null&&day!=null)?(eve+day)/2:(eve!=null?eve:day);
+      var lead=Math.max(0,Math.round((new Date(2026,11,24)-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/86400000));
+      var w=lead>=14?0.35:lead>=7?0.75:1;
+      var pct=Math.round(w*live+(1-w)*47);
+      P.textContent=pct+'%';
+      if(M)M.textContent='GFS/ECMWF/ICON/GEM snow + temps for Dec 24–25, blended with the 47% long-range average.';
+      set('dtXSub','White Christmas odds '+pct+'%');
+    }).catch(function(){});
+  })();
+})();
+</script>
 </body>
 </html>
