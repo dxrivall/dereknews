@@ -373,6 +373,12 @@ body.dn-allpage #view-christmas{background:linear-gradient(160deg,#14532d 0%,#0f
 .wxd-note{font-size:11px;color:rgba(255,255,255,.72);margin:0;line-height:1.45;text-align:left}
 .wxd-note a{color:#fff;text-decoration:underline}
 body.dn-allpage .dn-jump button{display:flex!important;opacity:1}
+
+#view-christmas .xp-row{background:linear-gradient(145deg,rgba(255,255,255,.14),rgba(255,255,255,.05));border:1px solid rgba(255,215,130,.45)!important;border-radius:20px;margin:12px;padding:18px;box-shadow:0 10px 28px rgba(0,0,0,.28)}
+#view-christmas .xp-main h2{color:#ffe9a8!important}
+#view-christmas .xp-main p{color:#fff!important}
+#view-christmas .xmas-panel,#view-christmas .pool-bracket,#view-christmas .polar-post{background:transparent!important;border:0!important;box-shadow:none!important}
+#view-christmas .hero h1{font-size:clamp(38px,9vw,56px)}
 </style>
 
 <style>
@@ -4762,7 +4768,7 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
      bottom-bar buttons (filtered + sorted by this same list) and the
      selection pill are all derived from tabOrder, so pager and pill
      stay in sync. */
-  var tabOrder=['home','weather','sports','news','faith','christmas'];
+  var tabOrder=['home','weather','christmas','sports','news','faith'];
   var currentTab='home';
   var currentIdx=0;
   var allPage=true;
@@ -4948,7 +4954,7 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
   // above Sports, not a slide, so it is handled by name.
   var lastJumpKey='home';
   function jumpButtons(){return Array.prototype.slice.call(document.querySelectorAll('#dnJump button[data-jump]'));}
-  var jumpOrder=['home','weather','coc','sports','news','faith','christmas'];
+  var jumpOrder=['home','weather','christmas','coc','sports','news','faith'];
   function setJumpActive(key){
     lastJumpKey=key;
     var ki=jumpOrder.indexOf(key);
