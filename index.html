@@ -5938,7 +5938,7 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
   /* end snowSeasonShow */
   fetch('https://api.open-meteo.com/v1/forecast?latitude='+__wxLoc.lat+'&longitude='+__wxLoc.lon+'&daily=temperature_2m_max,temperature_2m_min,snowfall_sum&temperature_unit=fahrenheit&timezone='+(__wxLoc.live?'auto':'America%2FNew_York')+'&forecast_days=16').then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(d){
     var w=document.getElementById('snowDayWidget');
-    if(w)w.hidden=false;
+    if(w&&!snowSeasonShow(d))w.hidden=true;
   }).catch(function(){/* Extended forecast unavailable — leave the widget as-is */});
   function compass(deg){var dirs=['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSW','SW','WSW','W','WNW','NW','NNW'];return dirs[Math.round(((deg%360)+360)%360/22.5)%16];}
   function fmtClock(iso){if(!iso)return'—';var dt=new Date(iso);if(isNaN(dt))return'—';return dt.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});}
