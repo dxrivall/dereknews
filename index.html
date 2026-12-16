@@ -1119,7 +1119,7 @@ body.dn-allpage #view-weather .wx-hero-hourly .hour.sun,body.on-weather #view-we
   <button type="button" data-jump="sports"><span aria-hidden="true">🏈</span> Sports</button>
   <button type="button" data-jump="news"><span aria-hidden="true">📰</span> News</button>
   <button type="button" data-jump="faith"><span aria-hidden="true">🙏</span> Faith</button>
-  <button type="button" data-jump="cuts" aria-label="Haircut requests"><span aria-hidden="true">✂️</span> Cuts</button>
+  <button type="button" hidden style="display:none" data-jump="cuts" aria-label="Haircut requests"><span aria-hidden="true">✂️</span> Cuts</button>
   <button type="button" data-jump="christmas"><span aria-hidden="true">🎄</span> Christmas</button>
 </nav>
 <div class="dn-allpage-bar" id="dnAllPageBar">
@@ -4124,7 +4124,7 @@ body.on-christmas{color-scheme:light}
     </script>
   </section>
   </main>
-<main class="wrap cuts-bottom">
+<main class="wrap cuts-bottom" hidden style="display:none">
 <section class="hwidget cuts-card" id="cutsCard" aria-label="Request a haircut">
   <h2>✂️ Request a haircut</h2>
   <form id="cutsForm" novalidate>
