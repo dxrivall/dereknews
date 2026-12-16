@@ -2036,8 +2036,8 @@ body.on-weather #view-weather .wx-herolabel,body.on-weather #view-weather .wxsec
   <div class="wx-hero-hourly" id="wxHeroHourly" aria-label="Hourly forecast for the next 24 hours"><p style="margin:2px;font-size:14px;opacity:.9">Loading hourly…</p></div>
   <button type="button" class="wxmore-btn" id="wxMoreBtn" aria-expanded="false" aria-controls="wxMore"><span class="wxmore-line" aria-hidden="true"></span><span class="wxmore-mid"><span class="wxmore-word">More</span><svg class="wxmore-chev" width="14" height="8" viewBox="0 0 14 8" aria-hidden="true" focusable="false"><polyline points="1,1 7,7 13,1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="wxmore-line" aria-hidden="true"></span></button>
   <div class="wxmore" id="wxMore"><div class="wxmore-inner">
-<h3 class="wx-herolabel">7-day outlook</h3>
-  <div class="days" id="wxDays" aria-label="7-day forecast"></div>
+<h3 class="wx-herolabel">10-day outlook</h3>
+  <div class="days" id="wxDays" aria-label="10-day forecast"></div>
   <div class="wxday-detail" id="wxDayDetail" hidden role="region" aria-label="Day detail" aria-live="polite"></div>
   <div id="wxSevereWrap" hidden>
   <h3 class="wxsec">⚠️ Severe Weather — <span id="wxSevereLoc">Cicero, NY</span></h3>
@@ -5911,7 +5911,7 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
   }
   var __wxLoc=(window.__dnLoc?window.__dnLoc.get():{lat:43.1713,lon:-76.1250,label:'Cicero, NY',live:false});
   window.__wxLocRef=function(){return __wxLoc;};
-  var url='https://api.open-meteo.com/v1/forecast?latitude='+__wxLoc.lat+'&longitude='+__wxLoc.lon+'&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,pressure_msl,wind_speed_10m,wind_direction_10m,wind_gusts_10m,is_day&hourly=temperature_2m,precipitation_probability,weather_code,is_day,snowfall,relative_humidity_2m,apparent_temperature,precipitation,rain,uv_index,wind_speed_10m,wind_gusts_10m,wind_direction_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,uv_index_max,precipitation_probability_max,wind_speed_10m_max,snowfall_sum,wind_gusts_10m_max,precipitation_sum,rain_sum,apparent_temperature_max,apparent_temperature_min,wind_direction_10m_dominant&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone='+(__wxLoc.live?'auto':'America%2FNew_York')+'&forecast_days=7';
+  var url='https://api.open-meteo.com/v1/forecast?latitude='+__wxLoc.lat+'&longitude='+__wxLoc.lon+'&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,pressure_msl,wind_speed_10m,wind_direction_10m,wind_gusts_10m,is_day&hourly=temperature_2m,precipitation_probability,weather_code,is_day,snowfall,relative_humidity_2m,apparent_temperature,precipitation,rain,uv_index,wind_speed_10m,wind_gusts_10m,wind_direction_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,uv_index_max,precipitation_probability_max,wind_speed_10m_max,snowfall_sum,wind_gusts_10m_max,precipitation_sum,rain_sum,apparent_temperature_max,apparent_temperature_min,wind_direction_10m_dominant&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone='+(__wxLoc.live?'auto':'America%2FNew_York')+'&forecast_days=10';
   /* Snow Day Calculator visibility — decided fresh on every load from the
      LIVE extended (16-day) Open-Meteo forecast for the visitor's actual
      location. No city list, no manual switch:
