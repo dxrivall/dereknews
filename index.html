@@ -384,6 +384,7 @@ body.dn-allpage #view-christmas{background:linear-gradient(160deg,#14532d 0%,#0f
 #view-christmas .xp-main p{color:#fff!important}
 #view-christmas .xmas-panel{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
 #view-christmas .xp-ic{font-size:40px!important}
+#snowDayWidget{width:100%;max-width:680px;margin:0 auto 14px;border-radius:22px}
 </style>
 
 <style>
@@ -2053,15 +2054,15 @@ body.on-weather #view-weather .wx-herolabel,body.on-weather #view-weather .wxsec
   </section>
   <h3 class="wxsec">📋 Today&rsquo;s Details</h3>
   <div class="wxdetails-panel" id="wxDetailsPanel">
-  <div class="wdetails" id="wxDetails" aria-label="Today's weather details"></div>
-  </div>
-
-
   <section class="snowday slim" id="snowDayWidget" aria-label="Snow day calculator">
     <div class="snowday-dialrow"><div class="snowday-dial" id="snowDayDial"><svg viewBox="0 0 200 200" role="presentation" aria-hidden="true"><defs><linearGradient id="snowDialGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#38bdf8"/><stop offset="55%" stop-color="#a5f3fc"/><stop offset="100%" stop-color="#ffffff"/></linearGradient></defs><circle class="ring-bg" cx="100" cy="100" r="88"></circle><circle class="ring-fg" id="snowDayDialRing" cx="100" cy="100" r="88" stroke-dasharray="552.9" stroke-dashoffset="552.9"></circle></svg><div class="snowday-pct" id="snowDayPct">&mdash;</div></div></div>
     <div class="snowday-text"><div class="snowday-label" id="snowDayLabel">Snow Day Chance</div><p class="snowday-line" id="snowDayLine">Checking the live forecast&hellip;</p>
     <p class="snowday-delay" id="snowDayDelay"></p>
   </div></section>
+  <div class="wdetails" id="wxDetails" aria-label="Today's weather details"></div>
+  </div>
+
+
   <!-- Power Outages: Cicero-exclusive (see the script below the widget).
        The outage feed is NY-only (Onondaga County / New York State via
        outages.json, refreshed by a GitHub Action), so the heading and
