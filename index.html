@@ -5794,7 +5794,7 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
     if(!pctEl)return;
     var r=calcSnowDay();
     if(!r){pctEl.textContent='\u2014';if(labEl)labEl.textContent='Snow Day Chance';if(lineEl)lineEl.textContent=snowWxFailed?'Live forecast unavailable':'Checking the live forecast\u2026';if(ring)ring.style.strokeDashoffset='552.9';if(delayEl)delayEl.textContent='';if(w){w.hidden=false;w.style.display='';}return;}
-    if(labEl)labEl.textContent='Snow Day Chance \u2014 '+r.dayName;
+    if(labEl)labEl.textContent='\u2744\uFE0F Day Odds \u2014 '+r.dayName;
     pctEl.textContent=r.pct+'%';
     if(lineEl)lineEl.textContent=r.line;
     if(ring)ring.style.strokeDashoffset=String((552.9*(1-r.pct/100)).toFixed(1));
@@ -12001,5 +12001,5 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
 })();
 </script>
   <div id="gtaPalms" aria-hidden="true"><span class="pl">🌴</span><span class="pr">🌴</span></div>
-<style>.wxdetails-panel{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important}.wxdetails-panel .wdetails{display:contents!important}#snowDayWidget{width:100%!important;height:100%!important;margin:0!important;padding:12px!important}.wxdetails-panel .wdet{aspect-ratio:1/1!important;display:flex!important;flex-direction:column!important;justify-content:center!important;padding:8px!important;overflow:hidden!important}.wxdetails-panel .wdet .wdet-val,.wxdetails-panel .wdet b{font-size:16px!important}#snowDayWidget .snowday-dial{width:110px!important;height:110px!important}#snowDayWidget .snowday-pct{font-size:34px!important}</style></body>
+<style>.wxdetails-panel{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important}.wxdetails-panel .wdetails{display:contents!important}#snowDayWidget{width:100%!important;height:100%!important;margin:0!important;padding:12px!important}.wxdetails-panel .wdet{aspect-ratio:1/1!important;display:flex!important;flex-direction:column!important;justify-content:center!important;padding:8px!important;overflow:hidden!important}.wxdetails-panel .wdet .wdet-val,.wxdetails-panel .wdet b{font-size:16px!important}#snowDayWidget .snowday-dial{width:110px!important;height:110px!important}#snowDayWidget .snowday-pct{font-size:34px!important}</style><style>.wxdetails-panel .wdet{aspect-ratio:4/3!important}#snowDayWidget{aspect-ratio:4/3!important}#snowDayWidget .snowday-line{display:none!important}#snowDayWidget .snowday-dial{width:84px!important;height:84px!important}#snowDayWidget .snowday-pct{font-size:28px!important}</style></body>
 </html>
