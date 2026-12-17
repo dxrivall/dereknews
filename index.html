@@ -21,6 +21,20 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Derek News">
+<!-- iOS launch splash (Dec 16, 2026): without these, iOS shows a blank
+     blurred snapshot for ~2s while the page loads. Green + logo, instant.
+     NOTE: iOS caches these at Add-to-Home-Screen time — delete and
+     re-add the home screen icon once after this ships. -->
+<link rel="apple-touch-startup-image" media="(device-width:375px) and (device-height:667px) and (-webkit-device-pixel-ratio:2)" href="images/splash-750x1334.jpg">
+<link rel="apple-touch-startup-image" media="(device-width:414px) and (device-height:896px) and (-webkit-device-pixel-ratio:2)" href="images/splash-828x1792.jpg">
+<link rel="apple-touch-startup-image" media="(device-width:375px) and (device-height:812px) and (-webkit-device-pixel-ratio:3)" href="images/splash-1125x2436.jpg">
+<link rel="apple-touch-startup-image" media="(device-width:390px) and (device-height:844px) and (-webkit-device-pixel-ratio:3)" href="images/splash-1170x2532.jpg">
+<link rel="apple-touch-startup-image" media="(device-width:393px) and (device-height:852px) and (-webkit-device-pixel-ratio:3)" href="images/splash-1179x2556.jpg">
+<link rel="apple-touch-startup-image" media="(device-width:402px) and (device-height:874px) and (-webkit-device-pixel-ratio:3)" href="images/splash-1206x2622.jpg">
+<link rel="apple-touch-startup-image" media="(device-width:414px) and (device-height:736px) and (-webkit-device-pixel-ratio:3)" href="images/splash-1242x2208.jpg">
+<link rel="apple-touch-startup-image" media="(device-width:414px) and (device-height:896px) and (-webkit-device-pixel-ratio:3)" href="images/splash-1242x2688.jpg">
+<link rel="apple-touch-startup-image" media="(device-width:430px) and (device-height:932px) and (-webkit-device-pixel-ratio:3)" href="images/splash-1290x2796.jpg">
+<link rel="apple-touch-startup-image" media="(device-width:440px) and (device-height:956px) and (-webkit-device-pixel-ratio:3)" href="images/splash-1320x2868.jpg">
 <!-- Push notifications (OneSignal) — Custom Code setup, App ID
      cc53b67c-be8a-4e1c-86fa-7c7abc08f663.
      SUBPATH FIX (Nov 13, 2026): this site lives at
@@ -1084,6 +1098,10 @@ body.dn-allpage #view-weather .wx-hero-hourly .hour.sun,body.on-weather #view-we
 /* Home Sports: first visible team section until expanded */
 #homeSportsWidget:not(.hmore-open) div[id^="homeSec"]:not([hidden])~div[id^="homeSec"]:not([hidden]){display:none}
 </style>
+<script>/* Cached shell (Dec 16, 2026): register the same worker OneSignal
+   uses so the page itself is cached — launches paint instantly instead
+   of re-downloading ~915KB. Same URL+scope = same registration. */
+(function(){if(!('serviceWorker' in navigator))return;function reg(){navigator.serviceWorker.register('OneSignalSDKWorker.js',{scope:'/dereknews/'}).catch(function(){});}if(window.requestIdleCallback)requestIdleCallback(reg,{timeout:4000});else setTimeout(reg,2000);})();</script>
 </head>
 <body>
 <script>/* Instant open (Derek, Dec 16, 2026): apply the saved layout before
@@ -3115,7 +3133,7 @@ body.on-sports footer{color:#d8b8b2!important}
 /* Featured-card design (Derek, Dec 16, 2026): every game card uses the
    big top-widget layout, compact — status top-left, league top-right,
    logo PNG + abbr/star + big score each side, vs + win % center. */
-#view-sports .agame.agame-fx{display:block;border:1px solid rgba(255,255,255,.18);border-radius:24px;overflow:hidden;margin:10px 0;padding:12px 14px 14px;box-shadow:0 8px 22px rgba(0,0,10,.3);cursor:pointer;-webkit-tap-highlight-color:transparent}
+#view-sports .agame.agame-fx{display:block;border:1px solid rgba(255,255,255,.18);border-radius:32px;overflow:hidden;margin:10px 0;padding:12px 14px 14px;box-shadow:0 8px 22px rgba(0,0,10,.3);cursor:pointer;-webkit-tap-highlight-color:transparent}
 #view-sports .agame-fx .ag-chev{display:inline-block;margin-left:6px;opacity:.75;transition:transform .2s}
 #view-sports .agame-fx[aria-expanded="true"] .ag-chev{transform:rotate(180deg)}
 #view-sports .ag-stats{margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.22);cursor:default;text-transform:none;letter-spacing:0}
@@ -3146,7 +3164,7 @@ body.on-sports footer{color:#d8b8b2!important}
 #view-sports .agame-fx .acenter .ag-vs{font-size:15px;font-weight:800;color:rgba(255,255,255,.92)}
 #view-sports .agame-fx .winpct{font-size:12.5px;white-space:nowrap}
 #view-sports .winpct{display:block;color:#7ee2a8;font-size:12.5px;font-weight:700;margin-top:3px;letter-spacing:.01em;text-transform:none}
-#view-sports .league-banner{position:relative;overflow:hidden;border-radius:24px;padding:20px 14px;font-size:34px;font-weight:900;letter-spacing:.22em;text-indent:.22em;border:1px solid rgba(255,255,255,.22);box-shadow:0 10px 26px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.25)}
+#view-sports .league-banner{position:relative;overflow:hidden;border-radius:32px;padding:20px 14px;font-size:34px;font-weight:900;letter-spacing:.22em;text-indent:.22em;border:1px solid rgba(255,255,255,.22);box-shadow:0 10px 26px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.25)}
 #view-sports .league-banner::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.14) 48%,transparent 62%);pointer-events:none}
 #view-sports .league-banner img{width:44px;height:44px;filter:drop-shadow(0 3px 8px rgba(0,0,0,.45))}
 #view-sports .lb-nba{background:linear-gradient(100deg,#17408b 0%,#0b1e3a 52%,#c8102e 130%)}
@@ -3165,7 +3183,7 @@ body.on-sports footer{color:#d8b8b2!important}
 .anone{text-align:center;color:#d8b8b2;font-size:15px;line-height:1.6;padding:20px 10px;margin:0}
 .stoday{margin-top:6px}
 .stoday .agame{padding:10px 2px}
-.stoday-featured{border:1.5px solid rgba(255,107,97,.75);border-radius:24px;overflow:hidden;padding:10px 8px 4px;margin:2px 0 4px;background:rgba(255,107,97,.07);text-align:center}
+.stoday-featured{border:1.5px solid rgba(255,107,97,.75);border-radius:32px;overflow:hidden;padding:10px 8px 4px;margin:2px 0 4px;background:rgba(255,107,97,.07);text-align:center}
 .stoday-featured .agame{padding-top:8px;padding-bottom:10px;border-bottom:0;text-align:left}
 .stoday-featured .ateam img{width:48px;height:48px}
 .stoday-featured .aside.score{font-size:22px}
@@ -6357,12 +6375,14 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
   function implied(o){o=parseInt(o,10);if(isNaN(o)||o===0)return null;return o<0?(-o)/((-o)+100):100/(o+100);}
   function winLine(g,away,home){
     if(!g||g.state==='post')return '';
-    if(!g.ml)return g.state==='in'?'<span class="winpct" data-live-wp="1"></span>':'';
+    var live=g.state==='in';
+    var slot=live?' data-live-wp="1"':'';
+    if(!g.ml)return live?'<span class="winpct"'+slot+'>Win chance loading…</span>':'';
     var pa=implied(g.ml.away),ph=implied(g.ml.home);
-    if(pa==null||ph==null)return g.state==='in'?'<span class="winpct" data-live-wp="1"></span>':'';
-    if(Math.abs(pa-ph)<0.005)return '<span class="winpct">50/50</span>';
+    if(pa==null||ph==null)return live?'<span class="winpct"'+slot+'>Win chance loading…</span>':'';
+    if(Math.abs(pa-ph)<0.005)return '<span class="winpct"'+slot+'>50/50</span>';
     var fav=pa>ph?away:home,p=Math.max(pa,ph);
-    return '<span class="winpct">'+esc(fav.abbr||fav.name||'')+' '+Math.round(p*100)+'% to win</span>';
+    return '<span class="winpct"'+slot+'>'+esc(fav.abbr||fav.name||'')+' '+Math.round(p*100)+'% to win</span>';
   }
   var PATHS={nba:'basketball/nba',nfl:'football/nfl',nhl:'hockey/nhl',mlb:'baseball/mlb'};
   var cache={},expanded={};
@@ -6387,16 +6407,39 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
     if(v>1)v=v/100;
     return Math.max(0,Math.min(1,v));
   }
+  var wpQueue=[],wpActive=0,wpQueued={};
+  function pumpWP(){
+    while(wpActive<3&&wpQueue.length){
+      var job=wpQueue.shift();wpActive++;
+      (function(job){
+        fetchSummary(job.lg,job.id,'in').then(function(d){
+          var hw=homeWP(d);
+          document.querySelectorAll('#view-sports .agame-fx[data-game-id="'+job.id+'"][data-league="'+job.lg+'"] [data-live-wp]').forEach(function(slot){
+            var card=slot.closest('.agame-fx');
+            var away=card.getAttribute('data-away')||'',home=card.getAttribute('data-home')||'';
+            if(hw==null){if(!/% to win|50\/50/.test(slot.textContent))slot.textContent='';return;}
+            slot.textContent=Math.abs(hw-0.5)<0.005?'50/50':(hw>0.5?home:away)+' '+Math.round(Math.max(hw,1-hw)*100)+'% to win';
+          });
+        }).then(function(){wpActive--;delete wpQueued[job.lg+':'+job.id];pumpWP();});
+      })(job);
+    }
+  }
   function applyLiveWP(card){
     if(card.getAttribute('data-state')!=='in')return;
-    var slot=card.querySelector('[data-live-wp]');
-    if(!slot||slot.textContent)return;
-    fetchSummary(card.getAttribute('data-league'),card.getAttribute('data-game-id'),'in').then(function(d){
-      var hw=homeWP(d);if(hw==null)return;
-      var away=card.getAttribute('data-away')||'',home=card.getAttribute('data-home')||'';
-      if(Math.abs(hw-0.5)<0.005){slot.textContent='50/50';return;}
-      slot.textContent=(hw>0.5?home:away)+' '+Math.round(Math.max(hw,1-hw)*100)+'% to win';
-    });
+    if(!card.querySelector('[data-live-wp]'))return;
+    var lg=card.getAttribute('data-league'),id=card.getAttribute('data-game-id'),key=lg+':'+id;
+    var c=cache[key];
+    if(c&&c.data&&Date.now()-c.at<45000){
+      var hw=homeWP(c.data);
+      if(hw!=null){
+        var slot=card.querySelector('[data-live-wp]');
+        var away=card.getAttribute('data-away')||'',home=card.getAttribute('data-home')||'';
+        slot.textContent=Math.abs(hw-0.5)<0.005?'50/50':(hw>0.5?home:away)+' '+Math.round(Math.max(hw,1-hw)*100)+'% to win';
+      }
+      return;
+    }
+    if(wpQueued[key])return;
+    wpQueued[key]=1;wpQueue.push({lg:lg,id:id});pumpWP();
   }
   function compTeams(d){
     var comp=d&&d.header&&d.header.competitions&&d.header.competitions[0];
@@ -6506,7 +6549,7 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
   if(window.MutationObserver){
     new MutationObserver(queueScan).observe(document.documentElement,{childList:true,subtree:true});
   }
-  setInterval(scan,60000);
+  setInterval(scan,30000);
   window.__dnFx={grad:grad,winLine:winLine};
 })();
 </script>
