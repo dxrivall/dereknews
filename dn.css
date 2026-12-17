@@ -2261,3 +2261,21 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
 #sportsHome .sport-list{flex-wrap:wrap;row-gap:14px}
 #sportsHome .sport-row{flex:1 1 18%;max-width:20%}
 @media(max-width:420px){#sportsHome .sport-row b{font-size:10.5px}#view-sports .league-tiny span{font-size:14px}}
+
+/* Syracuse featured college sport (Derek, Dec 16, 2026) */
+#sportsHome .sport-row-syracuse .syr-circle{background:rgba(216,69,0,.18);border-color:rgba(255,122,26,.75);box-shadow:0 0 0 1px rgba(255,122,26,.18),0 6px 18px rgba(216,69,0,.22)}
+#sportsHome .sport-row-syracuse .syr-circle img{width:34px;height:34px;object-fit:contain}
+#sportsHome .sport-row-syracuse b{color:#ffb27a;font-weight:750}
+#view-sports .league-tiny-syracuse b{color:#ffb27a}
+#view-sports .syr-team-card{border-color:rgba(255,122,26,.38)!important}
+#view-sports .syr-record{background:rgba(216,69,0,.22)!important;border:1px solid rgba(255,122,26,.55);color:#ffd2b3!important}
+#view-sports .syr-featured-tag{margin:4px 2px 8px;color:#ffb27a;font-size:13px;font-weight:850;letter-spacing:.08em;text-transform:uppercase}
+#view-sports .syr-sched-h{margin:16px 2px 8px;color:#cfe8d8;font-size:13px;font-weight:850;letter-spacing:.12em;text-transform:uppercase}
+#view-sports .syr-sched-row{display:flex;align-items:center;gap:10px;padding:11px 13px;margin:8px 0;border-radius:18px;color:#fff;cursor:pointer}
+#view-sports .syr-sched-when{flex:0 0 104px;color:#d7e9dd;font-size:12.5px;font-weight:700;line-height:1.25}
+#view-sports .syr-sched-opp{flex:1;min-width:0;display:flex;align-items:center;gap:8px;font-weight:750}
+#view-sports .syr-sched-opp img{width:26px;height:26px;object-fit:contain;flex:none}
+#view-sports .syr-sched-opp span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#view-sports .syr-sched-right{flex:none;text-align:right;font-weight:800;white-space:nowrap}
+#view-sports .syr-sched-right .winpct{font-size:12.5px}
+@media(max-width:420px){#view-sports .syr-sched-when{flex-basis:88px;font-size:11.5px}#view-sports .syr-sched-row{gap:7px;padding:10px}#sportsHome .sport-row-syracuse b{font-size:10px}}

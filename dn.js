@@ -27,8 +27,8 @@ window.__dnLoc=(function(){
 })();
 window.__dnLocPoint=(function(){var l=window.__dnLoc.get();return l.lat+','+l.lon;})();
 window.__dnTeams=(function(){
-  var TEAMS={"mlb": [["29", "ARI", "Arizona Diamondbacks"], ["11", "ATH", "Athletics"], ["15", "ATL", "Atlanta Braves"], ["1", "BAL", "Baltimore Orioles"], ["2", "BOS", "Boston Red Sox"], ["16", "CHC", "Chicago Cubs"], ["4", "CHW", "Chicago White Sox"], ["17", "CIN", "Cincinnati Reds"], ["5", "CLE", "Cleveland Guardians"], ["27", "COL", "Colorado Rockies"], ["6", "DET", "Detroit Tigers"], ["18", "HOU", "Houston Astros"], ["7", "KC", "Kansas City Royals"], ["3", "LAA", "Los Angeles Angels"], ["19", "LAD", "Los Angeles Dodgers"], ["28", "MIA", "Miami Marlins"], ["8", "MIL", "Milwaukee Brewers"], ["9", "MIN", "Minnesota Twins"], ["21", "NYM", "New York Mets"], ["10", "NYY", "New York Yankees"], ["22", "PHI", "Philadelphia Phillies"], ["23", "PIT", "Pittsburgh Pirates"], ["25", "SD", "San Diego Padres"], ["26", "SF", "San Francisco Giants"], ["12", "SEA", "Seattle Mariners"], ["24", "STL", "St. Louis Cardinals"], ["30", "TB", "Tampa Bay Rays"], ["13", "TEX", "Texas Rangers"], ["14", "TOR", "Toronto Blue Jays"], ["20", "WSH", "Washington Nationals"]], "nba": [["1", "ATL", "Atlanta Hawks"], ["2", "BOS", "Boston Celtics"], ["17", "BKN", "Brooklyn Nets"], ["30", "CHA", "Charlotte Hornets"], ["4", "CHI", "Chicago Bulls"], ["5", "CLE", "Cleveland Cavaliers"], ["6", "DAL", "Dallas Mavericks"], ["7", "DEN", "Denver Nuggets"], ["8", "DET", "Detroit Pistons"], ["9", "GS", "Golden State Warriors"], ["10", "HOU", "Houston Rockets"], ["11", "IND", "Indiana Pacers"], ["12", "LAC", "LA Clippers"], ["13", "LAL", "Los Angeles Lakers"], ["29", "MEM", "Memphis Grizzlies"], ["14", "MIA", "Miami Heat"], ["15", "MIL", "Milwaukee Bucks"], ["16", "MIN", "Minnesota Timberwolves"], ["3", "NO", "New Orleans Pelicans"], ["18", "NY", "New York Knicks"], ["25", "OKC", "Oklahoma City Thunder"], ["19", "ORL", "Orlando Magic"], ["20", "PHI", "Philadelphia 76ers"], ["21", "PHX", "Phoenix Suns"], ["22", "POR", "Portland Trail Blazers"], ["23", "SAC", "Sacramento Kings"], ["24", "SA", "San Antonio Spurs"], ["28", "TOR", "Toronto Raptors"], ["26", "UTAH", "Utah Jazz"], ["27", "WSH", "Washington Wizards"]], "nfl": [["22", "ARI", "Arizona Cardinals"], ["1", "ATL", "Atlanta Falcons"], ["33", "BAL", "Baltimore Ravens"], ["2", "BUF", "Buffalo Bills"], ["29", "CAR", "Carolina Panthers"], ["3", "CHI", "Chicago Bears"], ["4", "CIN", "Cincinnati Bengals"], ["5", "CLE", "Cleveland Browns"], ["6", "DAL", "Dallas Cowboys"], ["7", "DEN", "Denver Broncos"], ["8", "DET", "Detroit Lions"], ["9", "GB", "Green Bay Packers"], ["34", "HOU", "Houston Texans"], ["11", "IND", "Indianapolis Colts"], ["30", "JAX", "Jacksonville Jaguars"], ["12", "KC", "Kansas City Chiefs"], ["13", "LV", "Las Vegas Raiders"], ["24", "LAC", "Los Angeles Chargers"], ["14", "LAR", "Los Angeles Rams"], ["15", "MIA", "Miami Dolphins"], ["16", "MIN", "Minnesota Vikings"], ["17", "NE", "New England Patriots"], ["18", "NO", "New Orleans Saints"], ["19", "NYG", "New York Giants"], ["20", "NYJ", "New York Jets"], ["21", "PHI", "Philadelphia Eagles"], ["23", "PIT", "Pittsburgh Steelers"], ["25", "SF", "San Francisco 49ers"], ["26", "SEA", "Seattle Seahawks"], ["27", "TB", "Tampa Bay Buccaneers"], ["10", "TEN", "Tennessee Titans"], ["28", "WSH", "Washington Commanders"]], "nhl": [["25", "ANA", "Anaheim Ducks"], ["1", "BOS", "Boston Bruins"], ["2", "BUF", "Buffalo Sabres"], ["3", "CGY", "Calgary Flames"], ["7", "CAR", "Carolina Hurricanes"], ["4", "CHI", "Chicago Blackhawks"], ["17", "COL", "Colorado Avalanche"], ["29", "CBJ", "Columbus Blue Jackets"], ["9", "DAL", "Dallas Stars"], ["5", "DET", "Detroit Red Wings"], ["6", "EDM", "Edmonton Oilers"], ["26", "FLA", "Florida Panthers"], ["8", "LA", "Los Angeles Kings"], ["30", "MIN", "Minnesota Wild"], ["10", "MTL", "Montreal Canadiens"], ["27", "NSH", "Nashville Predators"], ["11", "NJ", "New Jersey Devils"], ["12", "NYI", "New York Islanders"], ["13", "NYR", "New York Rangers"], ["14", "OTT", "Ottawa Senators"], ["15", "PHI", "Philadelphia Flyers"], ["16", "PIT", "Pittsburgh Penguins"], ["18", "SJ", "San Jose Sharks"], ["124292", "SEA", "Seattle Kraken"], ["19", "STL", "St. Louis Blues"], ["20", "TB", "Tampa Bay Lightning"], ["21", "TOR", "Toronto Maple Leafs"], ["129764", "UTAH", "Utah Mammoth"], ["22", "VAN", "Vancouver Canucks"], ["37", "VGK", "Vegas Golden Knights"], ["23", "WSH", "Washington Capitals"], ["28", "WPG", "Winnipeg Jets"]], "ncaaf": [["103", "BC", "Boston College Eagles"], ["25", "CAL", "California Golden Bears"], ["228", "CLEM", "Clemson Tigers"], ["150", "DUKE", "Duke Blue Devils"], ["52", "FSU", "Florida State Seminoles"], ["59", "GT", "Georgia Tech Yellow Jackets"], ["97", "LOU", "Louisville Cardinals"], ["2390", "MIA", "Miami Hurricanes"], ["152", "NCST", "NC State Wolfpack"], ["153", "UNC", "North Carolina Tar Heels"], ["221", "PITT", "Pittsburgh Panthers"], ["2567", "SMU", "SMU Mustangs"], ["24", "STAN", "Stanford Cardinal"], ["183", "SYR", "Syracuse Orange"], ["258", "UVA", "Virginia Cavaliers"], ["259", "VT", "Virginia Tech Hokies"], ["154", "WAKE", "Wake Forest Demon Deacons"]], "ncaam": [["103", "BC", "Boston College Eagles"], ["25", "CAL", "California Golden Bears"], ["228", "CLEM", "Clemson Tigers"], ["150", "DUKE", "Duke Blue Devils"], ["52", "FSU", "Florida State Seminoles"], ["59", "GT", "Georgia Tech Yellow Jackets"], ["97", "LOU", "Louisville Cardinals"], ["2390", "MIA", "Miami Hurricanes"], ["152", "NCST", "NC State Wolfpack"], ["153", "UNC", "North Carolina Tar Heels"], ["87", "ND", "Notre Dame Fighting Irish"], ["221", "PITT", "Pittsburgh Panthers"], ["2567", "SMU", "SMU Mustangs"], ["24", "STAN", "Stanford Cardinal"], ["183", "SYR", "Syracuse Orange"], ["258", "UVA", "Virginia Cavaliers"], ["259", "VT", "Virginia Tech Hokies"], ["154", "WAKE", "Wake Forest Demon Deacons"]]};
-  var DEFAULTS={mlb:['10'],nba:['13','21'],nfl:['30','17','18','21'],nhl:[],ncaaf:['183'],ncaam:['183']};
+  var TEAMS={"mlb": [["29", "ARI", "Arizona Diamondbacks"], ["11", "ATH", "Athletics"], ["15", "ATL", "Atlanta Braves"], ["1", "BAL", "Baltimore Orioles"], ["2", "BOS", "Boston Red Sox"], ["16", "CHC", "Chicago Cubs"], ["4", "CHW", "Chicago White Sox"], ["17", "CIN", "Cincinnati Reds"], ["5", "CLE", "Cleveland Guardians"], ["27", "COL", "Colorado Rockies"], ["6", "DET", "Detroit Tigers"], ["18", "HOU", "Houston Astros"], ["7", "KC", "Kansas City Royals"], ["3", "LAA", "Los Angeles Angels"], ["19", "LAD", "Los Angeles Dodgers"], ["28", "MIA", "Miami Marlins"], ["8", "MIL", "Milwaukee Brewers"], ["9", "MIN", "Minnesota Twins"], ["21", "NYM", "New York Mets"], ["10", "NYY", "New York Yankees"], ["22", "PHI", "Philadelphia Phillies"], ["23", "PIT", "Pittsburgh Pirates"], ["25", "SD", "San Diego Padres"], ["26", "SF", "San Francisco Giants"], ["12", "SEA", "Seattle Mariners"], ["24", "STL", "St. Louis Cardinals"], ["30", "TB", "Tampa Bay Rays"], ["13", "TEX", "Texas Rangers"], ["14", "TOR", "Toronto Blue Jays"], ["20", "WSH", "Washington Nationals"]], "nba": [["1", "ATL", "Atlanta Hawks"], ["2", "BOS", "Boston Celtics"], ["17", "BKN", "Brooklyn Nets"], ["30", "CHA", "Charlotte Hornets"], ["4", "CHI", "Chicago Bulls"], ["5", "CLE", "Cleveland Cavaliers"], ["6", "DAL", "Dallas Mavericks"], ["7", "DEN", "Denver Nuggets"], ["8", "DET", "Detroit Pistons"], ["9", "GS", "Golden State Warriors"], ["10", "HOU", "Houston Rockets"], ["11", "IND", "Indiana Pacers"], ["12", "LAC", "LA Clippers"], ["13", "LAL", "Los Angeles Lakers"], ["29", "MEM", "Memphis Grizzlies"], ["14", "MIA", "Miami Heat"], ["15", "MIL", "Milwaukee Bucks"], ["16", "MIN", "Minnesota Timberwolves"], ["3", "NO", "New Orleans Pelicans"], ["18", "NY", "New York Knicks"], ["25", "OKC", "Oklahoma City Thunder"], ["19", "ORL", "Orlando Magic"], ["20", "PHI", "Philadelphia 76ers"], ["21", "PHX", "Phoenix Suns"], ["22", "POR", "Portland Trail Blazers"], ["23", "SAC", "Sacramento Kings"], ["24", "SA", "San Antonio Spurs"], ["28", "TOR", "Toronto Raptors"], ["26", "UTAH", "Utah Jazz"], ["27", "WSH", "Washington Wizards"]], "nfl": [["22", "ARI", "Arizona Cardinals"], ["1", "ATL", "Atlanta Falcons"], ["33", "BAL", "Baltimore Ravens"], ["2", "BUF", "Buffalo Bills"], ["29", "CAR", "Carolina Panthers"], ["3", "CHI", "Chicago Bears"], ["4", "CIN", "Cincinnati Bengals"], ["5", "CLE", "Cleveland Browns"], ["6", "DAL", "Dallas Cowboys"], ["7", "DEN", "Denver Broncos"], ["8", "DET", "Detroit Lions"], ["9", "GB", "Green Bay Packers"], ["34", "HOU", "Houston Texans"], ["11", "IND", "Indianapolis Colts"], ["30", "JAX", "Jacksonville Jaguars"], ["12", "KC", "Kansas City Chiefs"], ["13", "LV", "Las Vegas Raiders"], ["24", "LAC", "Los Angeles Chargers"], ["14", "LAR", "Los Angeles Rams"], ["15", "MIA", "Miami Dolphins"], ["16", "MIN", "Minnesota Vikings"], ["17", "NE", "New England Patriots"], ["18", "NO", "New Orleans Saints"], ["19", "NYG", "New York Giants"], ["20", "NYJ", "New York Jets"], ["21", "PHI", "Philadelphia Eagles"], ["23", "PIT", "Pittsburgh Steelers"], ["25", "SF", "San Francisco 49ers"], ["26", "SEA", "Seattle Seahawks"], ["27", "TB", "Tampa Bay Buccaneers"], ["10", "TEN", "Tennessee Titans"], ["28", "WSH", "Washington Commanders"]], "nhl": [["25", "ANA", "Anaheim Ducks"], ["1", "BOS", "Boston Bruins"], ["2", "BUF", "Buffalo Sabres"], ["3", "CGY", "Calgary Flames"], ["7", "CAR", "Carolina Hurricanes"], ["4", "CHI", "Chicago Blackhawks"], ["17", "COL", "Colorado Avalanche"], ["29", "CBJ", "Columbus Blue Jackets"], ["9", "DAL", "Dallas Stars"], ["5", "DET", "Detroit Red Wings"], ["6", "EDM", "Edmonton Oilers"], ["26", "FLA", "Florida Panthers"], ["8", "LA", "Los Angeles Kings"], ["30", "MIN", "Minnesota Wild"], ["10", "MTL", "Montreal Canadiens"], ["27", "NSH", "Nashville Predators"], ["11", "NJ", "New Jersey Devils"], ["12", "NYI", "New York Islanders"], ["13", "NYR", "New York Rangers"], ["14", "OTT", "Ottawa Senators"], ["15", "PHI", "Philadelphia Flyers"], ["16", "PIT", "Pittsburgh Penguins"], ["18", "SJ", "San Jose Sharks"], ["124292", "SEA", "Seattle Kraken"], ["19", "STL", "St. Louis Blues"], ["20", "TB", "Tampa Bay Lightning"], ["21", "TOR", "Toronto Maple Leafs"], ["129764", "UTAH", "Utah Mammoth"], ["22", "VAN", "Vancouver Canucks"], ["37", "VGK", "Vegas Golden Knights"], ["23", "WSH", "Washington Capitals"], ["28", "WPG", "Winnipeg Jets"]]};
+  var DEFAULTS={mlb:['10'],nba:['13','21'],nfl:['30','17','18','21'],nhl:[]};
   function saved(){try{var s=JSON.parse(localStorage.getItem('dn-my-teams-v1')||'null');if(s&&typeof s==='object')return s;}catch(e){}return null;}
   function ids(lg){var s=saved();var a=(s&&Array.isArray(s[lg]))?s[lg]:DEFAULTS[lg];return a.slice();}
   function favs(lg){var m={};ids(lg).forEach(function(id){m[id]=1;});return m;}
@@ -3690,110 +3690,146 @@ window.__dnTeams=(function(){
      or the tab opening, so they don't compete with first
      paint. Opening the tab starts them immediately. */
 
-  /* ---------------- NCAAF + NCAAM (ACC, Syracuse favorite) ---------------- */
-  var NCAA_CFG=[
-    {key:'ncaaf',label:'NCAAF',path:'football/college-football',group:'1',daysAhead:14,upcomingMax:40},
-    {key:'ncaam',label:'NCAAM',path:'basketball/mens-college-basketball',group:'2',daysAhead:7,upcomingMax:48}
+  /* ---------------- Syracuse featured college teams ----------------
+     Derek correction (Dec 16, 2026): no college-sports listings and
+     no other college teams. One featured Syracuse panel containing
+     only Syracuse football and Syracuse men's basketball (ESPN team
+     id 183 in both). Internal ncaaf/ncaam keys remain only so the
+     shared tap-stats/win-chance helpers hit the right ESPN summary
+     endpoints; they are not shown as leagues. */
+  var SYR_ID='183';
+  var SYR_CFG=[
+    {key:'ncaaf',sport:'Football',path:'football/college-football',group:'1',featuredId:'syrFootballFeatured',scheduleId:'syrFootballSchedule',statusId:'syrFootballStatus',stampId:'syrFootballStamp',recordId:'syrFootballRecord'},
+    {key:'ncaam',sport:'Basketball',path:'basketball/mens-college-basketball',group:'2',featuredId:'syrBasketballFeatured',scheduleId:'syrBasketballSchedule',statusId:'syrBasketballStatus',stampId:'syrBasketballStamp',recordId:'syrBasketballRecord'}
   ];
-  var ncaaBoards={},ncaaLoading={};
-  NCAA_CFG.forEach(function(cfg){
-    cfg.favs=(window.__dnTeams?window.__dnTeams.favs(cfg.key):{'183':1});
-    ncaaBoards[cfg.key]=makeBoard({league:cfg.key,label:cfg.label,logoLeague:'ncaa',logoById:true,prefix:cfg.key,favs:cfg.favs,gamesId:cfg.key+'Games',statusId:cfg.key+'LiveStatus',upcomingMax:cfg.upcomingMax,showDateUnderTime:true,
-      emptyMsg:{yesterday:'No ACC games yesterday.',today:'No ACC games today — tap Upcoming for the next games.',upcoming:'No upcoming ACC games found right now.'}});
-  });
-  function setLeagueDot(key,on){document.querySelectorAll('[data-league-dot="'+key+'"]').forEach(function(d){d.classList.toggle('on',!!on);});}
-  function loadNcaaGames(cfg){
-    if(ncaaLoading[cfg.key])return;ncaaLoading[cfg.key]=true;
-    var tk=todayKey(),range=keyPlus(tk,-1).replace(/-/g,'')+'-'+keyPlus(tk,cfg.daysAhead).replace(/-/g,'');
-    var favIds=Object.keys(cfg.favs);if(!favIds.length)favIds=['183'];
-    var ps=favIds.map(function(id){return fetchJSON('https://site.api.espn.com/apis/site/v2/sports/'+cfg.path+'/teams/'+id+'/schedule').catch(function(){return null;});});
-    ps.push(fetchJSON('https://site.api.espn.com/apis/site/v2/sports/'+cfg.path+'/scoreboard?dates='+range+'&groups='+cfg.group+'&limit=200').catch(function(){return null;}));
+  var syrLoading={},syrLive={};
+  function isSyracuseGame(g){return !!g&&g.teams&&g.teams.some(function(t){return String(t.id)===SYR_ID;});}
+  function filterSyracuseGames(list){return (list||[]).filter(isSyracuseGame);}
+  function syrSides(g){
+    var away=g.teams.filter(function(t){return t.homeAway==='away';})[0]||g.teams[0]||{};
+    var home=g.teams.filter(function(t){return t.homeAway==='home';})[0]||g.teams[1]||{};
+    return{away:away,home:home};
+  }
+  function pickSyracuseFeatured(list){
+    var games=filterSyracuseGames(list).slice().sort(function(a,b){return new Date(a.date)-new Date(b.date);});
+    if(!games.length)return null;
+    var tk=todayKey();
+    return games.filter(function(g){return g.state==='in';})[0]
+      ||games.filter(function(g){return etKey(g.date)===tk;})[0]
+      ||games.filter(function(g){return g.state==='pre'&&new Date(g.date)>=Date.now()-3*3600000;})[0]
+      ||games.filter(function(g){return g.state==='post';}).slice(-1)[0]
+      ||games[games.length-1];
+  }
+  function syrRecord(games){
+    var w=0,l=0;
+    games.forEach(function(g){
+      if(g.state!=='post')return;
+      var me=g.teams.filter(function(t){return String(t.id)===SYR_ID;})[0];
+      if(!me)return;
+      if(me.winner)w++;else l++;
+    });
+    return (w||l)?(w+'–'+l):'—';
+  }
+  function syrTeamCell(t){
+    return '<div class="ateam">'+logoImg('ncaa',t.id,'g',t.abbr)
+      +(t.abbr?'<span class="abbr">'+esc(t.abbr)+(String(t.id)===SYR_ID?' <span class="star" aria-label="Syracuse">★</span>':'')+'</span>':'')
+      +'<span class="an">'+esc(t.name)+'</span></div>';
+  }
+  function syrSideVal(t,g){
+    if(g.state!=='pre'&&t.score!=null&&t.score!=='')return '<div class="aside score'+((g.state==='post'&&!t.winner)?' lost':'')+'">'+esc(t.score)+'</div>';
+    return '<div class="aside">'+esc(t.record||'')+'</div>';
+  }
+  function syrFeaturedLabel(g){
+    if(g.state==='in')return '● Live now';
+    if(etKey(g.date)===todayKey())return g.state==='post'?'Today · Final':'Today';
+    return g.state==='pre'?'Next game':'Latest result';
+  }
+  function syrGameCard(cfg,g){
+    var sides=syrSides(g),away=sides.away,home=sides.home;
+    var status;
+    if(g.state==='in')status='<span class="live">● LIVE</span> · '+esc(g.detail||'Live')+(g.displayClock?' · '+esc(g.displayClock):'');
+    else if(g.state==='post')status='Final · '+esc(dateStr(g.date));
+    else status=esc(timeStr(g.date))+' · '+esc(dateStr(g.date));
+    var inner='<div class="ag-top"><span>'+status+'</span><span class="ag-lg">Syracuse '+esc(cfg.sport)+'</span></div>'
+      +'<div class="ag-main"><div class="ag-side">'+syrTeamCell(away)+syrSideVal(away,g)+'</div>'
+      +'<div class="acenter"><div class="at ag-vs">vs</div>'+(window.__dnFx?window.__dnFx.winLine(g,away,home):'')+'</div>'
+      +'<div class="ag-side">'+syrTeamCell(home)+syrSideVal(home,g)+'</div></div>';
+    var fx=window.__dnFx?' class="agame agame-fx syr-featured-game" style="'+window.__dnFx.grad(away,home)+'"':' class="agame syr-featured-game"';
+    return '<p class="syr-featured-tag">'+esc(syrFeaturedLabel(g))+'</p><div'+fx+' role="button" tabindex="0" aria-expanded="false" data-game-id="'+esc(g.id)+'" data-league="'+esc(cfg.key)+'" data-state="'+esc(g.state)+'" data-away="'+esc(away.abbr)+'" data-home="'+esc(home.abbr)+'" data-link="'+esc(g.link||'')+'" aria-label="'+esc((away.full||away.name)+' at '+(home.full||home.name))+'. Tap for stats">'+inner+'</div>';
+  }
+  function syrScheduleRow(cfg,g){
+    var sides=syrSides(g),away=sides.away,home=sides.home;
+    var me=String(away.id)===SYR_ID?away:home;
+    var opp=me===away?home:away;
+    var when=(g.state==='post'?'Final · ':'')+dateStr(g.date)+(g.state==='pre'?' · '+timeStr(g.date):'');
+    var right='';
+    if(g.state==='in')right='<span class="live">● LIVE</span> '+esc(me.score||'')+'–'+esc(opp.score||'');
+    else if(g.state==='post')right='<b>'+(me.winner?'W':'L')+'</b> '+esc(me.score||'')+'–'+esc(opp.score||'');
+    else right=(window.__dnFx?window.__dnFx.winLine(g,away,home):'');
+    var fx=window.__dnFx?' class="agame agame-fx syr-sched-row" style="'+window.__dnFx.grad(away,home)+'"':' class="agame syr-sched-row"';
+    return '<div'+fx+' role="button" tabindex="0" aria-expanded="false" data-game-id="'+esc(g.id)+'" data-league="'+esc(cfg.key)+'" data-state="'+esc(g.state)+'" data-away="'+esc(away.abbr)+'" data-home="'+esc(home.abbr)+'" data-link="'+esc(g.link||'')+'" aria-label="Syracuse versus '+esc(opp.full||opp.name)+'. Tap for stats">'
+      +'<span class="syr-sched-when">'+esc(when)+'</span>'
+      +'<span class="syr-sched-opp">'+logoImg('ncaa',opp.id,'s',opp.abbr)+'<span>'+(me.homeAway==='home'?'vs ':'@ ')+esc(opp.name)+'</span></span>'
+      +'<span class="syr-sched-right">'+right+'</span></div>';
+  }
+  function renderSyracuse(cfg,games){
+    games=filterSyracuseGames(games).slice().sort(function(a,b){return new Date(a.date)-new Date(b.date);});
+    var featured=pickSyracuseFeatured(games);
+    var fBox=document.getElementById(cfg.featuredId),box=document.getElementById(cfg.scheduleId);
+    var st=document.getElementById(cfg.statusId),rec=document.getElementById(cfg.recordId);
+    if(rec)rec.textContent=syrRecord(games);
+    if(fBox)fBox.innerHTML=featured?syrGameCard(cfg,featured):'';
+    var rest=games.filter(function(g){return !featured||g.id!==featured.id;});
+    var results=rest.filter(function(g){return g.state==='post';}).slice(-4).reverse();
+    var upcoming=rest.filter(function(g){return g.state==='pre';}).slice(0,6);
+    var html='';
+    if(results.length)html+='<h3 class="syr-sched-h">Results</h3>'+results.map(function(g){return syrScheduleRow(cfg,g);}).join('');
+    if(upcoming.length)html+='<h3 class="syr-sched-h">Upcoming</h3>'+upcoming.map(function(g){return syrScheduleRow(cfg,g);}).join('');
+    if(box)box.innerHTML=html;
+    if(st){
+      if(!games.length)st.textContent='No Syracuse '+cfg.sport.toLowerCase()+' games found right now.';
+      else if(!upcoming.length&&featured&&featured.state==='post')st.textContent='Season complete · No upcoming game scheduled.';
+      else st.textContent='';
+    }
+    syrLive[cfg.key]=games.some(function(g){return g.state==='in';});
+    document.querySelectorAll('[data-league-dot="syracuse"]').forEach(function(d){d.classList.toggle('on',!!(syrLive.ncaaf||syrLive.ncaam));});
+  }
+  function loadSyracuseTeam(cfg){
+    if(syrLoading[cfg.key])return;syrLoading[cfg.key]=true;
+    var tk=todayKey(),range=keyPlus(tk,-1).replace(/-/g,'')+'-'+keyPlus(tk,2).replace(/-/g,'');
+    var ps=[
+      fetchJSON('https://site.api.espn.com/apis/site/v2/sports/'+cfg.path+'/teams/'+SYR_ID+'/schedule').catch(function(){return null;}),
+      fetchJSON('https://site.api.espn.com/apis/site/v2/sports/'+cfg.path+'/scoreboard?dates='+range+'&groups='+cfg.group+'&limit=200').catch(function(){return null;})
+    ];
     Promise.all(ps).then(function(res){
-      ncaaLoading[cfg.key]=false;
+      syrLoading[cfg.key]=false;
       var byId={},order=[];
-      function add(g){if(!g||!g.id)return;if(!byId[g.id])order.push(g.id);byId[g.id]=g;}
-      /* Favorite schedules first (Syracuse upcoming is never missed),
-         then the ACC scoreboard overwrites with fresher live data. */
+      function add(g){if(!isSyracuseGame(g)||!g.id)return;if(!byId[g.id])order.push(g.id);byId[g.id]=g;}
+      /* Schedule first for the full Syracuse slate; scoreboard then
+         overwrites today/live games with fresher data. Every event is
+         filtered to Syracuse team id 183 before it can render. */
       res.forEach(function(d){((d&&d.events)||[]).forEach(function(ev){add(norm(ev,cfg.key));});});
-      var all=order.map(function(id){return byId[id];});
-      var errEl=document.getElementById(cfg.key+'LiveErr');
-      if(!all.length){if(errEl)errEl.hidden=false;var st=document.getElementById(cfg.key+'LiveStatus');if(st)st.textContent='';return;}
-      if(errEl)errEl.hidden=true;
-      ncaaBoards[cfg.key].fill(all);
-      setLeagueDot(cfg.key,all.some(function(g){return g.state==='in'&&etKey(g.date)===tk;}));
-      var stamp=document.getElementById(cfg.key+'LiveStamp');
-      if(stamp)stamp.textContent='Live data: ESPN · ACC · Syracuse first · Times in Eastern · Updated '+new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
-    }).catch(function(){ncaaLoading[cfg.key]=false;var e=document.getElementById(cfg.key+'LiveErr');if(e)e.hidden=false;});
-  }
-  function accEntries(d,group){
-    var best=null;
-    function walk(node){
-      if(!node||typeof node!=='object')return;
-      var entries=node.standings&&node.standings.entries;
-      if(entries&&entries.length){
-        var name=String(node.name||''),abbr=String(node.abbreviation||''),id=String(node.id||'');
-        var isAcc=/atlantic coast/i.test(name)||abbr.toUpperCase()==='ACC'||id===String(group);
-        var hasSyr=entries.some(function(e){return String((e.team||{}).id||'')==='183';});
-        if(isAcc&&hasSyr&&(!best||entries.length<best.length))best=entries;
-        else if(!best&&hasSyr&&entries.length>=15&&entries.length<=20)best=entries;
-      }
-      (node.children||[]).forEach(walk);
-    }
-    walk(d);
-    if(best)return best;
-    var root=d&&d.standings&&d.standings.entries;
-    return (root&&root.length)?root:null;
-  }
-  function confRecord(m){
-    var keys=['vsConf','conferenceRecord','confRecord','vsConference'];
-    for(var i=0;i<keys.length;i++){var v=sv(m,keys[i]);if(v)return v;}
-    var cw=sv(m,'conferenceWins'),cl=sv(m,'conferenceLosses');
-    if(cw!==''||cl!=='')return (cw||'0')+'-'+(cl||'0');
-    return '—';
-  }
-  function renderNcaaStandings(cfg,entries){
-    var board=ncaaBoards[cfg.key];
-    var h='<table class="stable"><thead><tr><th>Team</th><th></th><th>CONF</th><th>W</th><th>L</th><th>PCT</th></tr></thead><tbody>';
-    entries.forEach(function(e,i){
-      var m=statMap(e),t=e.team||{},id=String(t.id||'');
-      var hl=cfg.favs[id]?' class="hl"':'';
-      if(id)board.recMap[id]=sv(m,'wins')+'-'+sv(m,'losses');
-      var stTxt=confRecord(m)+' ACC · '+sv(m,'wins')+'-'+sv(m,'losses')+' overall';
-      h+='<tr data-team-id="'+esc(id)+'" data-league="'+cfg.key+'" data-team-name="'+esc(t.displayName||t.name||t.shortDisplayName||'')+'" data-stats="'+esc(stTxt)+'"'+hl+'><td class="rank">'+(i+1)+'</td><td class="team">'+logoImg('ncaa',id,'s',t.abbreviation||'')+esc(t.shortDisplayName||t.name||t.displayName||'')+(cfg.favs[id]?' <span class="star">★</span>':'')+'</td><td>'+esc(confRecord(m))+'</td><td>'+esc(sv(m,'wins'))+'</td><td>'+esc(sv(m,'losses'))+'</td><td>'+esc(fmtPct(m.winPercent))+'</td></tr>';
-    });
-    return h+'</tbody></table>';
-  }
-  function loadNcaaStandings(cfg){
-    var box=document.getElementById(cfg.key+'Standings'),st=document.getElementById(cfg.key+'StandingsStatus');
-    function draw(entries){
-      if(!entries||!entries.length)return false;
-      if(box)box.innerHTML=renderNcaaStandings(cfg,entries);
-      if(st)st.textContent='';
-      ncaaBoards[cfg.key].renderDay();
-      return true;
-    }
-    fetchJSON('https://site.api.espn.com/apis/v2/sports/'+cfg.path+'/standings?group='+cfg.group).then(function(d){
-      if(draw(accEntries(d,cfg.group)))return null;
-      return fetchJSON('https://site.api.espn.com/apis/v2/sports/'+cfg.path+'/standings').then(function(d2){
-        if(!draw(accEntries(d2,cfg.group))&&st)st.textContent='ACC standings unavailable right now.';
-      });
+      var games=order.map(function(id){return byId[id];});
+      renderSyracuse(cfg,games);
+      var stamp=document.getElementById(cfg.stampId);
+      if(stamp)stamp.textContent='Live data: ESPN · Syracuse only · Times in Eastern · Updated '+new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
     }).catch(function(){
-      fetchJSON('https://site.api.espn.com/apis/v2/sports/'+cfg.path+'/standings').then(function(d2){
-        if(!draw(accEntries(d2,cfg.group))&&st)st.textContent='ACC standings unavailable right now.';
-      }).catch(function(){if(st)st.textContent='Couldn’t load ACC standings right now — reload to try again.';});
+      syrLoading[cfg.key]=false;
+      var st=document.getElementById(cfg.statusId);
+      if(st)st.textContent='Couldn’t load Syracuse '+cfg.sport.toLowerCase()+' right now — reload to try again.';
     });
   }
-  function loadAllNcaa(){NCAA_CFG.forEach(function(cfg){loadNcaaGames(cfg);loadNcaaStandings(cfg);});}
+  function loadAllSyracuse(){SYR_CFG.forEach(loadSyracuseTeam);}
+  window.__dnSyracuseTest={isSyracuseGame:isSyracuseGame,filterGames:filterSyracuseGames,pickFeatured:pickSyracuseFeatured};
 
   var __nflStarted=false,__nflWatch=null;
-  function __startnfl(){if(__nflStarted)return;__nflStarted=true;if(__nflWatch){clearInterval(__nflWatch);__nflWatch=null;}loadNflGames();loadNflStandings();loadNflDivisions();loadFpi();loadNhlGames();loadNhlStandings();loadAllNcaa();}
+  function __startnfl(){if(__nflStarted)return;__nflStarted=true;if(__nflWatch){clearInterval(__nflWatch);__nflWatch=null;}loadNflGames();loadNflStandings();loadNflDivisions();loadFpi();loadNhlGames();loadNhlStandings();loadAllSyracuse();}
   function __chknfl(){var v=document.getElementById('view-sports');if(v&&v.classList.contains('pg-on'))__startnfl();}
   __nflWatch=setInterval(__chknfl,200);__chknfl();
   if(window.requestIdleCallback)requestIdleCallback(__startnfl,{timeout:1500});else setTimeout(__startnfl,1500);
   setInterval(loadNflGames,60000);
   setInterval(loadNhlGames,60000);
-  setInterval(function(){NCAA_CFG.forEach(loadNcaaGames);},60000);
-  setInterval(function(){NCAA_CFG.forEach(loadNcaaStandings);},300000);
+  setInterval(loadAllSyracuse,60000);
 })();
 
 ;
@@ -6180,8 +6216,9 @@ window.__dnTeams=(function(){
   function etKey(iso){var d=new Date(iso);return isNaN(d)?'':dayFmt.format(d);}
   function todayKey(){return dayFmt.format(new Date());}
   function timeStr(iso){var d=new Date(iso);return isNaN(d)?'':d.toLocaleTimeString('en-US',{timeZone:'America/New_York',hour:'numeric',minute:'2-digit'});}
-  var FAVS=(window.__dnTeams?{mlb:window.__dnTeams.favs('mlb'),nba:window.__dnTeams.favs('nba'),nfl:window.__dnTeams.favs('nfl'),nhl:window.__dnTeams.favs('nhl'),ncaaf:window.__dnTeams.favs('ncaaf'),ncaam:window.__dnTeams.favs('ncaam')}:{mlb:{'10':1},nba:{'13':1,'21':1},nfl:{'30':1,'17':1,'18':1,'21':1},nhl:{},ncaaf:{'183':1},ncaam:{'183':1}});
-  var LG={mlb:'⚾ MLB',nba:'🏀 NBA',nfl:'🏈 NFL',nhl:'🏒 NHL',ncaaf:'🎓 NCAAF',ncaam:'🍊 NCAAM'};
+  var FAVS=(window.__dnTeams?{mlb:window.__dnTeams.favs('mlb'),nba:window.__dnTeams.favs('nba'),nfl:window.__dnTeams.favs('nfl'),nhl:window.__dnTeams.favs('nhl'),ncaaf:{'183':1},ncaam:{'183':1}}:{mlb:{'10':1},nba:{'13':1,'21':1},nfl:{'30':1,'17':1,'18':1,'21':1},nhl:{},ncaaf:{'183':1},ncaam:{'183':1}});
+  var LG={mlb:'⚾ MLB',nba:'🏀 NBA',nfl:'🏈 NFL',nhl:'🏒 NHL',ncaaf:'🍊 Syracuse Football',ncaam:'🍊 Syracuse Basketball'};
+  var LGSHORT={mlb:'MLB',nba:'NBA',nfl:'NFL',nhl:'NHL',ncaaf:'Syracuse Football',ncaam:'Syracuse Basketball'};
   function logo(league,abbr,id){
     var college=(league==='ncaaf'||league==='ncaam');
     var s=college?String(id||''):(abbr||'').toLowerCase();if(!s)return '<span class="tlogo-fb g">?</span>';
@@ -6269,7 +6306,7 @@ window.__dnTeams=(function(){
       res.forEach(function(r){((r.d&&r.d.events)||[]).forEach(function(ev){
         var g=norm(ev,r.league);if(!g||!g.id)return;
         var isToday=etKey(g.date)===tk;
-        if(isToday){var ck=r.league+':'+g.id;if(!seenC[ck]){seenC[ck]=1;var cc=counts[r.league]=counts[r.league]||{today:0,live:0};cc.today++;if(g.state==='in')cc.live++;}}
+        if(isToday){var college=(r.league==='ncaaf'||r.league==='ncaam');var syrGame=g.teams.some(function(t){return t.id==='183';});if(!college||syrGame){var ck=r.league+':'+g.id;if(!seenC[ck]){seenC[ck]=1;var cc=counts[r.league]=counts[r.league]||{today:0,live:0};cc.today++;if(g.state==='in')cc.live++;if(college){var sc=counts.syracuse=counts.syracuse||{today:0,live:0};sc.today++;if(g.state==='in')sc.live++;}}}}
         if(!isToday&&!recentFinal(g))return; /* today, or a final under 24h old */
         var fav=FAVS[g.league];
         if(fav&&!g.teams.some(function(t){return fav[t.id];}))return;
@@ -8089,11 +8126,11 @@ window.__dnTeams=(function(){
   if(overlay.parentNode!==document.body)document.body.appendChild(overlay);
   if(!openBtn){var __hero=document.querySelector('#view-sports .hero');if(__hero){openBtn=document.createElement('button');openBtn.type='button';openBtn.className='sette-btn';openBtn.id='setTeamsBtn';openBtn.textContent='\u2699\uFE0F Set Teams';__hero.appendChild(openBtn);}}
   if(!openBtn)return;
-  var LGNAMES={mlb:'\u26BE MLB',nba:'\uD83C\uDFC0 NBA',nfl:'\uD83C\uDFC8 NFL',nhl:'\uD83C\uDFD2 NHL',ncaaf:'\uD83C\uDF93 NCAAF · ACC',ncaam:'\uD83C\uDF4A NCAAM · ACC'};
+  var LGNAMES={mlb:'\u26BE MLB',nba:'\uD83C\uDFC0 NBA',nfl:'\uD83C\uDFC8 NFL',nhl:'\uD83C\uDFD2 NHL'};
   var draft=null;
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
   function renderPicker(){
-    leaguesEl.innerHTML=['mlb','nba','nfl','nhl','ncaaf','ncaam'].map(function(lg){
+    leaguesEl.innerHTML=['mlb','nba','nfl','nhl'].map(function(lg){
       var chips=T.TEAMS[lg].map(function(tm){
         var on=draft[lg].indexOf(tm[0])>-1;
         return '<button type="button" class="team-chip" data-lg="'+lg+'" data-id="'+tm[0]+'" aria-pressed="'+(on?'true':'false')+'">'+esc(tm[2])+'</button>';
@@ -8110,7 +8147,7 @@ window.__dnTeams=(function(){
     b.setAttribute('aria-pressed',i>-1?'false':'true');
   });
   openBtn.addEventListener('click',function(){
-    draft={mlb:T.ids('mlb'),nba:T.ids('nba'),nfl:T.ids('nfl'),nhl:T.ids('nhl'),ncaaf:T.ids('ncaaf'),ncaam:T.ids('ncaam')};
+    draft={mlb:T.ids('mlb'),nba:T.ids('nba'),nfl:T.ids('nfl'),nhl:T.ids('nhl')};
     renderPicker(); overlay.hidden=false;
   });
   var cancelBtn=document.getElementById('teamsCancel'); if(cancelBtn)cancelBtn.addEventListener('click',function(){overlay.hidden=true;});
@@ -8569,7 +8606,7 @@ window.__dnTeams=(function(){
   function save(s){try{localStorage.setItem(LS,JSON.stringify(s));}catch(e){}}
   var seen=load();
   var nav={home:false,weather:false,news:false,sports:false,faith:false,christmas:false};
-  var sport={baseball:false,basketball:false,football:false,hockey:false,ufc:false,boxing:false,ncaaf:false,ncaam:false};
+  var sport={baseball:false,basketball:false,football:false,hockey:false,ufc:false,boxing:false,syracuse:false};
   var bet={nba:false,nfl:false,nhl:false};
   function activeTab(){var el=document.querySelector('.bottomnav .tab[aria-selected="true"]');return el?el.getAttribute('data-go'):'home';}
   function render(){
@@ -8588,9 +8625,9 @@ window.__dnTeams=(function(){
   }
   function dayStr(d){return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
   function fj(u){return fetch(u,{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json();}).catch(function(){return null;});}
-  function anyLive(d){
+  function anyLive(d,syracuseOnly){
     if(!d||!d.events)return false;
-    for(var i=0;i<d.events.length;i++){var ev=d.events[i];var comps=ev.competitions||[];for(var j=0;j<comps.length;j++){var st=comps[j].status&&comps[j].status.type;if(st&&st.state==='in')return true;}}
+    for(var i=0;i<d.events.length;i++){var ev=d.events[i];var comps=ev.competitions||[];for(var j=0;j<comps.length;j++){var st=comps[j].status&&comps[j].status.type;if(st&&st.state==='in'){if(!syracuseOnly)return true;var cs=comps[j].competitors||[];if(cs.some(function(c){return String((c.team||{}).id||'')==='183';}))return true;}}}
     return false;
   }
   var API='https://site.api.espn.com/apis/site/v2/sports/';
@@ -8602,20 +8639,20 @@ window.__dnTeams=(function(){
       ['baseball',API+'baseball/mlb/scoreboard'],
       ['ufc',API+'mma/ufc/scoreboard'],
       ['boxing',API+'boxing/scoreboard'],
-      ['ncaaf',API+'football/college-football/scoreboard?groups=1&limit=100'],
-      ['ncaam',API+'basketball/mens-college-basketball/scoreboard?groups=2&limit=100']
+      ['syracuse',API+'football/college-football/scoreboard?groups=1&limit=100'],
+      ['syracuse',API+'basketball/mens-college-basketball/scoreboard?groups=2&limit=100']
     ];
     var done=0;
     jobs.forEach(function(job){
       fj(job[1]).then(function(d){
-        sport[job[0]]=anyLive(d);
+        sport[job[0]]=job[0]==='syracuse'?(sport.syracuse||anyLive(d,true)):anyLive(d);
         if(job[0]==='basketball')bet.nba=sport.basketball;
         if(job[0]==='football')bet.nfl=sport.football;
         if(job[0]==='hockey')bet.nhl=sport.hockey;
         done++;
         if(done===jobs.length){
           var par=document.getElementById('parlayList');
-          nav.sports=!!(sport.baseball||sport.basketball||sport.football||sport.hockey||sport.ufc||sport.boxing||sport.ncaaf||sport.ncaam);
+          nav.sports=!!(sport.baseball||sport.basketball||sport.football||sport.hockey||sport.ufc||sport.boxing||sport.syracuse);
           render();
         }
       });
@@ -8680,7 +8717,7 @@ window.__dnTeams=(function(){
   (function(){
     var sheet=document.getElementById('teamSheet');if(!sheet)return;
     var curTeam={id:null,lg:null};
-    var PATH={nba:'basketball/nba',nfl:'football/nfl',nhl:'hockey/nhl',mlb:'baseball/mlb',ncaaf:'football/college-football',ncaam:'basketball/mens-college-basketball'};
+    var PATH={nba:'basketball/nba',nfl:'football/nfl',nhl:'hockey/nhl',mlb:'baseball/mlb'};
     function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
     function fmtDay(iso){try{var d=new Date(iso);return d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});}catch(e){return '';}}
     function fmtTime(iso){try{var d=new Date(iso);return d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});}catch(e){return '';}}
