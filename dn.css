@@ -2250,3 +2250,14 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
 #snowDayWidget{overflow:hidden!important}#snowDayWidget .snowday-dial{width:76px!important;height:76px!important}#snowDayWidget .snowday-pct{font-size:25px!important}#snowDayWidget .snowday-label{font-size:11px!important;white-space:nowrap!important}#snowDayWidget .snowday-delay{font-size:11px!important}
 /* Polar Post gold ring like Christmas Village (Derek, Dec 16 2026) */
 #view-christmas .polar-post{background:linear-gradient(145deg,#7c1d12,#14532d)!important;border:2px solid #ffd782!important;border-radius:22px!important;margin:14px!important;padding:20px!important;box-shadow:0 14px 34px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.38)!important}
+
+/* Tiny league labels + NCAA circles (Derek, Dec 16, 2026) */
+#view-sports .league-tiny{display:flex;align-items:center;gap:9px;margin:16px 4px 12px;color:#fff}
+#view-sports .league-tiny img{width:28px;height:28px;object-fit:contain;flex:none;filter:drop-shadow(0 2px 6px rgba(0,0,0,.4))}
+#view-sports .league-tiny b{font-size:21px;font-weight:850;letter-spacing:.04em;line-height:1}
+#view-sports .league-tiny span{color:#cfe8d8;font-size:15px;font-weight:650;white-space:nowrap}
+#view-sports .league-live-dot{display:none;width:9px;height:9px;border-radius:50%;background:#ff453a;margin-left:auto;flex:none;box-shadow:0 0 0 3px rgba(255,69,58,.18)}
+#view-sports .league-live-dot.on{display:block}
+#sportsHome .sport-list{flex-wrap:wrap;row-gap:14px}
+#sportsHome .sport-row{flex:1 1 18%;max-width:20%}
+@media(max-width:420px){#sportsHome .sport-row b{font-size:10.5px}#view-sports .league-tiny span{font-size:14px}}

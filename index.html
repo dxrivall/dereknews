@@ -112,8 +112,8 @@ window.OneSignalDeferred=window.OneSignalDeferred||[];
 
 
 <style>html{background:#0b2e1a}body{margin:0;font-family:Roboto,Arial,sans-serif}body.dn-allpage #view-christmas,body.dn-allpage #view-coc,body.dn-allpage #view-sports,body.dn-allpage #view-news,body.dn-allpage #view-faith{content-visibility:auto;contain-intrinsic-size:auto 900px}</style>
-<link rel="stylesheet" href="dn.css?v=4">
-<script defer src="dn.js?v=2"></script>
+<link rel="stylesheet" href="dn.css?v=5">
+<script defer src="dn.js?v=3"></script>
 <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('OneSignalSDKWorker.js',{scope:'/dereknews/',updateViaCache:'none'}).catch(function(){});}</script>
 </head>
 <body>
@@ -740,6 +740,8 @@ window.__logoErr=function(img){
   <div class="sport-list" role="group" aria-label="Browse sports">
     <button type="button" class="sport-row" data-sport="football" aria-pressed="false" aria-label="NFL football — Jaguars, Patriots, Saints, Eagles"><span class="emoji" aria-hidden="true">🏈</span><b>NFL</b><span class="sport-live" data-live="nfl"></span><span class="dn-dot" data-sportdot="football" aria-hidden="true"></span></button>
     <button type="button" class="sport-row" data-sport="basketball" aria-pressed="false" aria-label="NBA basketball — Lakers, Suns"><span class="emoji" aria-hidden="true">🏀</span><b>NBA</b><span class="sport-live" data-live="nba"></span><span class="dn-dot" data-sportdot="basketball" aria-hidden="true"></span></button>
+    <button type="button" class="sport-row" data-sport="ncaaf" aria-pressed="false" aria-label="NCAA football ACC — Syracuse favorite"><span class="emoji" aria-hidden="true">🎓</span><b>NCAAF</b><span class="sport-live" data-live="ncaaf"></span><span class="dn-dot" data-sportdot="ncaaf" aria-hidden="true"></span></button>
+    <button type="button" class="sport-row" data-sport="ncaam" aria-pressed="false" aria-label="NCAA mens basketball ACC — Syracuse favorite"><span class="emoji" aria-hidden="true">🍊</span><b>NCAAM</b><span class="sport-live" data-live="ncaam"></span><span class="dn-dot" data-sportdot="ncaam" aria-hidden="true"></span></button>
     <button type="button" class="sport-row" data-sport="hockey" aria-pressed="false" aria-label="NHL hockey — all NHL teams"><span class="emoji" aria-hidden="true">🏒</span><b>NHL</b><span class="sport-live" data-live="nhl"></span><span class="dn-dot" data-sportdot="hockey" aria-hidden="true"></span></button>
     <button type="button" class="sport-row" data-sport="baseball" aria-pressed="false" aria-label="MLB baseball — Yankees"><span class="emoji" aria-hidden="true">⚾</span><b>MLB</b><span class="sport-live" data-live="mlb"></span><span class="dn-dot" data-sportdot="baseball" aria-hidden="true"></span></button>
     <button type="button" class="sport-row" data-sport="ufc" aria-pressed="false" aria-label="UFC — weekend fights"><span class="emoji" aria-hidden="true">👊</span><b>UFC</b><span class="dn-dot" data-sportdot="ufc" aria-hidden="true"></span></button>
@@ -803,9 +805,7 @@ window.__logoErr=function(img){
   </div>
   <div class="sport-panel" id="sport-basketball" hidden>
   <button type="button" class="back-btn" data-sport-back>&larr; Back to Sports</button>
-  <section class="acard" aria-label="Basketball">
-  <div class="league-banner lb-nba"><img src="https://a.espncdn.com/i/teamlogos/leagues/500/nba.png" alt="" loading="eager" onerror="this.style.display='none'"> NBA</div>
-  </section>
+  <div class="league-tiny" aria-label="NBA"><img src="https://a.espncdn.com/i/teamlogos/leagues/500/nba.png" alt="" loading="eager" onerror="this.style.display='none'"><b>NBA</b><span>2026–27</span><i class="league-live-dot" data-league-dot="nba" aria-hidden="true"></i></div>
   <section class="acard" aria-label="NBA games — all teams, favorites first — Yesterday, Today, Upcoming">
   <div class="daytabs" role="tablist" aria-label="Choose day">
     <button type="button" role="tab" data-day="yesterday" aria-selected="false">Yesterday</button>
@@ -849,10 +849,7 @@ window.__logoErr=function(img){
   </div>
   <div class="sport-panel" id="sport-football" hidden>
   <button type="button" class="back-btn" data-sport-back>&larr; Back to Sports</button>
-  <section class="acard" aria-label="Football">
-  <div class="league-banner lb-nfl"><img src="https://a.espncdn.com/i/teamlogos/leagues/500/nfl.png" alt="" loading="eager" onerror="this.style.display='none'"> NFL</div>
-  <p class="astatus" id="nflWeekLabel" style="font-weight:700;color:#fff">Loading week…</p>
-  </section>
+  <div class="league-tiny" aria-label="NFL"><img src="https://a.espncdn.com/i/teamlogos/leagues/500/nfl.png" alt="" loading="eager" onerror="this.style.display='none'"><b>NFL</b><span id="nflWeekLabel">Loading week…</span><i class="league-live-dot" data-league-dot="nfl" aria-hidden="true"></i></div>
   <section class="acard" aria-label="NFL games — all teams, favorites first — Yesterday, Today, Upcoming">
   <div class="daytabs" role="tablist" aria-label="Choose day">
     <button type="button" role="tab" data-nfl-day="yesterday" aria-selected="false">Yesterday</button>
@@ -902,9 +899,7 @@ window.__logoErr=function(img){
   </div>
   <div class="sport-panel" id="sport-hockey" hidden>
   <button type="button" class="back-btn" data-sport-back>&larr; Back to Sports</button>
-  <section class="acard" aria-label="Hockey — all NHL scores">
-  <div class="league-banner lb-nhl"><img src="https://a.espncdn.com/i/teamlogos/leagues/500/nhl.png" alt="" loading="eager" onerror="this.style.display='none'"> NHL</div>
-  </section>
+  <div class="league-tiny" aria-label="NHL"><img src="https://a.espncdn.com/i/teamlogos/leagues/500/nhl.png" alt="" loading="eager" onerror="this.style.display='none'"><b>NHL</b><span>2026–27</span><i class="league-live-dot" data-league-dot="nhl" aria-hidden="true"></i></div>
   <section class="acard" aria-label="NHL games — all teams, favorites first — Yesterday, Today, Upcoming">
   <div class="daytabs" role="tablist" aria-label="Choose day">
     <button type="button" role="tab" data-nhl-day="yesterday" aria-selected="false">Yesterday</button>
@@ -937,6 +932,48 @@ window.__logoErr=function(img){
   <p class="astatus" id="nhlWestStatus">Loading standings…</p>
   <div id="nhlStandingsWest"></div>
   <p class="asrc">Standings: ESPN &middot; W / L / OTL / PTS</p>
+  </section>
+  </div>
+  <div class="sport-panel" id="sport-ncaaf" hidden>
+  <button type="button" class="back-btn" data-sport-back>&larr; Back to Sports</button>
+  <div class="league-tiny" aria-label="NCAA football ACC"><img src="https://a.espncdn.com/i/teamlogos/ncaa/500/183.png" alt="" loading="eager" onerror="this.style.display='none'"><b>NCAAF</b><span>ACC · Syracuse ★</span><i class="league-live-dot" data-league-dot="ncaaf" aria-hidden="true"></i></div>
+  <section class="acard" aria-label="NCAA football ACC games — Syracuse first — Yesterday, Today, Upcoming">
+  <div class="daytabs" role="tablist" aria-label="Choose day">
+    <button type="button" role="tab" data-ncaaf-day="yesterday" aria-selected="false">Yesterday</button>
+    <button type="button" role="tab" data-ncaaf-day="today" aria-selected="true">Today</button>
+    <button type="button" role="tab" data-ncaaf-day="upcoming" aria-selected="false">Upcoming</button>
+  </div>
+  <p class="astatus" id="ncaafLiveStatus">Loading games…</p>
+  <div id="ncaafGames"></div>
+  <div class="aerr" id="ncaafLiveErr" hidden>Couldn&rsquo;t load games right now — reload to try again.</div>
+  <p class="asrc" id="ncaafLiveStamp">Live data: ESPN · ACC · Syracuse first · Times in Eastern</p>
+  </section>
+  <section class="acard" aria-label="ACC football standings">
+  <h2>ACC Standings</h2>
+  <p class="astatus" id="ncaafStandingsStatus">Loading standings…</p>
+  <div id="ncaafStandings"></div>
+  <p class="asrc">Standings: ESPN · <span style="color:#ff6b61">★</span> = Syracuse</p>
+  </section>
+  </div>
+  <div class="sport-panel" id="sport-ncaam" hidden>
+  <button type="button" class="back-btn" data-sport-back>&larr; Back to Sports</button>
+  <div class="league-tiny" aria-label="NCAA mens basketball ACC"><img src="https://a.espncdn.com/i/teamlogos/ncaa/500/183.png" alt="" loading="eager" onerror="this.style.display='none'"><b>NCAAM</b><span>ACC · Syracuse ★</span><i class="league-live-dot" data-league-dot="ncaam" aria-hidden="true"></i></div>
+  <section class="acard" aria-label="NCAA mens basketball ACC games — Syracuse first — Yesterday, Today, Upcoming">
+  <div class="daytabs" role="tablist" aria-label="Choose day">
+    <button type="button" role="tab" data-ncaam-day="yesterday" aria-selected="false">Yesterday</button>
+    <button type="button" role="tab" data-ncaam-day="today" aria-selected="true">Today</button>
+    <button type="button" role="tab" data-ncaam-day="upcoming" aria-selected="false">Upcoming</button>
+  </div>
+  <p class="astatus" id="ncaamLiveStatus">Loading games…</p>
+  <div id="ncaamGames"></div>
+  <div class="aerr" id="ncaamLiveErr" hidden>Couldn&rsquo;t load games right now — reload to try again.</div>
+  <p class="asrc" id="ncaamLiveStamp">Live data: ESPN · ACC · Syracuse first · Times in Eastern</p>
+  </section>
+  <section class="acard" aria-label="ACC mens basketball standings">
+  <h2>ACC Standings</h2>
+  <p class="astatus" id="ncaamStandingsStatus">Loading standings…</p>
+  <div id="ncaamStandings"></div>
+  <p class="asrc">Standings: ESPN · <span style="color:#ff6b61">★</span> = Syracuse</p>
   </section>
   </div>
   <div class="sport-panel" id="sport-ufc" hidden>
