@@ -215,7 +215,17 @@ window.OneSignalDeferred=window.OneSignalDeferred||[];
     var note=document.getElementById('homeNscsdNote'),list=document.getElementById('homeNscsdList'),when=document.getElementById('homeNscsdWhen');
     if(!note||!list)return;
     // Cicero mode only: any saved/switched location turns this off.
-    var loc=(window.__dnLoc?window.__dnLoc.get():null);
+    // dn.js is deferred, so __dnLoc may not exist yet when this runs;
+    // fall back to the same saved-location check dn.js uses.
+    var loc=null;
+    if(window.__dnLoc){loc=window.__dnLoc.get();}
+    else{
+      var saved=null;
+      try{saved=JSON.parse(localStorage.getItem('dn-location-v1')||'null');}catch(e){}
+      loc=(saved&&isFinite(saved.lat)&&isFinite(saved.lon))
+        ? {lat:+saved.lat,lon:+saved.lon,label:saved.label||'Your location',live:true}
+        : {lat:43.1713,lon:-76.1250,label:'Cicero, NY',live:false};
+    }
     if(!loc||loc.live)return;
     function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
     function isNscsd(name){return String(name||'').toLowerCase().indexOf('north syracuse')>-1;}
