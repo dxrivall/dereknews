@@ -1560,50 +1560,36 @@ window.__dnTeams=(function(){
   document.addEventListener('click',function(e){
     if(jumpRail&&jumpRail.classList.contains('open')&&!jumpRail.contains(e.target))jumpRail.classList.remove('open');
   });
-  // Haircut requests (Dec 10, 2026): form -> FormSubmit -> Muse's
-  // mailbox (dereknews@muse.ai). Muse notifies Derek and appends
-  // name/day to requests.json; phone numbers never publish.
+  // Haircut requests: private form only. Day/time/name/number go to
+  // Muse's mailbox (dereknews@muse.ai); requests are never listed
+  // publicly on Derek News.
   (function(){
     var form=document.getElementById('cutsForm');if(!form)return;
     var msg=document.getElementById('cutsMsg'),send=document.getElementById('cutsSend');
-    var dayEl=document.getElementById('cutsDay');
+    var dayEl=document.getElementById('cutsDay'),timeEl=document.getElementById('cutsTime');
     try{var t=new Date();dayEl.min=t.toISOString().slice(0,10);}catch(e){}
     form.addEventListener('submit',function(ev){
       ev.preventDefault();
       var name=document.getElementById('cutsName').value.trim();
       var day=dayEl.value;
+      var time=timeEl.value;
       var phone=document.getElementById('cutsPhone').value.trim();
-      var note=document.getElementById('cutsNote').value.trim();
-      if(!name||!day||phone.replace(/\D/g,'').length<7){msg.textContent='Add your name, a day, and a phone number so Derek can reach you.';return;}
+      if(!name||!day||!time||phone.replace(/\D/g,'').length<7){msg.textContent='Add a day, time, name, and number so Derek can reach you.';return;}
       send.disabled=true;msg.textContent='Sending…';
-      var dayTxt=day;
+      var dayTxt=day,timeTxt=time;
       try{dayTxt=new Date(day+'T12:00:00').toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});}catch(e){}
+      try{timeTxt=new Date(day+'T'+time+':00').toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});}catch(e){}
       fetch('https://formsubmit.co/ajax/59cdc0ae1ac5b84b029bd741fb4b550e',{
         method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
-        body:JSON.stringify({name:name,day:dayTxt,day_iso:day,phone:phone,note:note||'(none)',_subject:'Haircut request — '+name+' — '+dayTxt,_template:'table'})
+        body:JSON.stringify({name:name,day:dayTxt,day_iso:day,time:timeTxt,time_24h:time,phone:phone,_subject:'Haircut request — '+name+' — '+dayTxt+' at '+timeTxt,_template:'table'})
       }).then(function(r){return r.json();}).then(function(j){
         if(j&&(j.success==='true'||j.success===true)){
-          msg.textContent='Got it, '+name.split(' ')[0]+' — Derek will text you to lock in '+dayTxt+'. ✂️';
+          msg.textContent='Got it, '+name.split(' ')[0]+' — Derek will text you to lock in '+dayTxt+' at '+timeTxt+'. ✂️';
           form.reset();
-          try{var mine=JSON.parse(localStorage.getItem('dn-my-cuts')||'[]');mine.push({day:dayTxt,at:Date.now()});localStorage.setItem('dn-my-cuts',JSON.stringify(mine));}catch(e){}
         }else{msg.textContent='Hmm, that did not go through — try once more.';}
       }).catch(function(){msg.textContent='Hmm, that did not go through — check your connection and try again.';})
       .then(function(){send.disabled=false;});
     });
-    var wrap=document.getElementById('cutsSheetWrap'),list=document.getElementById('cutsList');
-    function renderReqs(reqs){
-      if(!reqs||!reqs.length){list.innerHTML='<p class="cuts-empty">No requests yet — be the first. ✂️</p>';return;}
-      list.innerHTML=reqs.slice().reverse().map(function(r){
-        return '<div class="cuts-item"><div class="ci-name">'+r.name+'</div><div class="ci-meta">Wants: '+r.day+' · requested '+r.received+'</div></div>';
-      }).join('');
-    }
-    window.__dnCutsOpen=function(){
-      wrap.hidden=false;
-      fetch('requests.json?v='+Date.now()).then(function(r){return r.json();}).then(function(j){renderReqs(j.requests||[]);}).catch(function(){renderReqs([]);});
-    };
-    var see=document.getElementById('cutsSeeBtn');if(see)see.addEventListener('click',window.__dnCutsOpen);
-    var close=document.getElementById('cutsSheetClose');if(close)close.addEventListener('click',function(){wrap.hidden=true;});
-    wrap.addEventListener('click',function(e){if(e.target===wrap)wrap.hidden=true;});
   })();
   // Bubble auto-hide (Dec 10, 2026): fades out 2s after scrolling
   // stops so screenshots stay clean; any scroll brings it back.

@@ -113,7 +113,7 @@ window.OneSignalDeferred=window.OneSignalDeferred||[];
 
 <style>html{background:#0b2e1a}body{margin:0;font-family:Roboto,Arial,sans-serif}body.dn-allpage #view-christmas,body.dn-allpage #view-coc,body.dn-allpage #view-sports,body.dn-allpage #view-news,body.dn-allpage #view-faith{content-visibility:auto;contain-intrinsic-size:auto 900px}</style>
 <link rel="stylesheet" href="dn.css?v=6">
-<script defer src="dn.js?v=4"></script>
+<script defer src="dn.js?v=5"></script>
 <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('OneSignalSDKWorker.js',{scope:'/dereknews/',updateViaCache:'none'}).catch(function(){});}</script>
 </head>
 <body>
@@ -1145,30 +1145,22 @@ window.__logoErr=function(img){
     </script>
   </section>
   </main>
-<main class="wrap cuts-bottom" hidden style="display:none">
+<main class="wrap cuts-bottom">
 <section class="hwidget cuts-card" id="cutsCard" aria-label="Request a haircut">
   <h2>✂️ Request a haircut</h2>
   <form id="cutsForm" novalidate>
-    <label class="cuts-lbl" for="cutsName">Your name</label>
-    <input id="cutsName" name="name" type="text" autocomplete="name" placeholder="e.g. Marcus" required>
-    <label class="cuts-lbl" for="cutsDay">Day you want</label>
+    <label class="cuts-lbl" for="cutsDay">Day</label>
     <input id="cutsDay" name="day" type="date" required>
-    <label class="cuts-lbl" for="cutsPhone">Phone number</label>
+    <label class="cuts-lbl" for="cutsTime">Time</label>
+    <input id="cutsTime" name="time" type="time" required>
+    <label class="cuts-lbl" for="cutsName">Name</label>
+    <input id="cutsName" name="name" type="text" autocomplete="name" placeholder="e.g. Marcus" required>
+    <label class="cuts-lbl" for="cutsPhone">Number</label>
     <input id="cutsPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(315) 555-0123" required>
-    <label class="cuts-lbl" for="cutsNote">What are you thinking? <span class="cuts-opt">(optional)</span></label>
-    <input id="cutsNote" name="note" type="text" placeholder="e.g. mid fade, keep the top">
     <button type="submit" class="cuts-send" id="cutsSend">Send request</button>
     <p class="cuts-msg" id="cutsMsg" role="status" aria-live="polite"></p>
   </form>
-  <button type="button" class="cuts-see" id="cutsSeeBtn">See requests</button>
 </section>
-<div class="cuts-sheet-wrap" id="cutsSheetWrap" hidden>
-  <div class="cuts-sheet" role="dialog" aria-label="Haircut requests">
-    <div class="cuts-sheet-head"><span>✂️ Haircut requests</span><button type="button" id="cutsSheetClose" aria-label="Close">✕</button></div>
-    <div class="cuts-list" id="cutsList"><p class="cuts-empty">Loading…</p></div>
-    <p class="cuts-note">Numbers stay private.</p>
-  </div>
-</div>
 </main>
 <main class="wrap view" id="view-coc" hidden>
 
