@@ -1159,7 +1159,9 @@ button.wxalerts-head{width:100%;border:0;cursor:pointer;text-align:left;font:inh
 .cuts-sub{margin:0 0 10px;font-size:13.5px;opacity:.9;line-height:1.45}
 .cuts-lbl{display:block;font-size:12.5px;font-weight:700;margin:10px 0 4px}
 .cuts-opt{font-weight:400;opacity:.75}
-.cuts-card input{width:100%;box-sizing:border-box;padding:11px 12px;border-radius:12px;border:1.5px solid rgba(255,255,255,.4);background:rgba(6,18,26,.55);color:#fff;font:inherit;font-size:16px}
+.cuts-card form{min-width:0}
+.cuts-card input{display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box;padding:11px 12px;border-radius:12px;border:1.5px solid rgba(255,255,255,.4);background:rgba(6,18,26,.55);color:#fff;font:inherit;font-size:16px}
+.cuts-card input[type="date"],.cuts-card input[type="time"]{-webkit-appearance:none;appearance:none;min-height:48px}
 .cuts-card input::placeholder{color:rgba(255,255,255,.5)}
 .cuts-send{width:100%;margin-top:14px;padding:13px;border:0;border-radius:99px;background:#eafff0;color:#0b2e1a;font:inherit;font-weight:800;font-size:15px;cursor:pointer}
 .cuts-send:disabled{opacity:.55}
