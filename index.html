@@ -3096,6 +3096,18 @@ body.on-sports footer{color:#d8b8b2!important}
 .odds-credit{text-align:center;color:#c9cdd6;font-size:11px;line-height:1.4;margin:8px 0 0}
 #view-sports .league-banner{display:flex;align-items:center;justify-content:center;gap:10px;font-size:26px;font-weight:800;letter-spacing:.08em;padding:16px 10px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#fff;text-transform:uppercase}
 #view-sports .league-banner img{width:30px;height:30px;object-fit:contain}
+/* Sports gradients + league banner + win % (Derek, Dec 16, 2026) */
+#view-sports .agame.agame-fx{border:1px solid rgba(255,255,255,.18);border-radius:16px;margin:8px 0;padding:14px 6px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+#view-sports .agame-fx .an{color:rgba(255,255,255,.82)}
+#view-sports .agame-fx .aside{color:rgba(255,255,255,.85)}
+#view-sports .agame-fx .acenter .as{color:rgba(255,255,255,.78)}
+#view-sports .winpct{display:block;color:#7ee2a8;font-size:12.5px;font-weight:700;margin-top:3px;letter-spacing:.01em;text-transform:none}
+#view-sports .league-banner{position:relative;overflow:hidden;border-radius:18px;padding:20px 14px;font-size:34px;font-weight:900;letter-spacing:.22em;text-indent:.22em;border:1px solid rgba(255,255,255,.22);box-shadow:0 10px 26px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.25)}
+#view-sports .league-banner::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.14) 48%,transparent 62%);pointer-events:none}
+#view-sports .league-banner img{width:44px;height:44px;filter:drop-shadow(0 3px 8px rgba(0,0,0,.45))}
+#view-sports .lb-nba{background:linear-gradient(100deg,#17408b 0%,#0b1e3a 52%,#c8102e 130%)}
+#view-sports .lb-nfl{background:linear-gradient(100deg,#013369 0%,#0a1628 52%,#d50a0a 135%)}
+#view-sports .lb-nhl{background:linear-gradient(100deg,#111827 0%,#1f3a5f 55%,#7dd3fc 145%)}
 #turkeyRain{position:fixed;inset:0;pointer-events:none;z-index:9999;overflow:hidden}
 #turkeyRain .tk{position:absolute;top:-70px;animation:tkFall linear forwards;will-change:transform;line-height:1}
 @keyframes tkFall{0%{transform:translate3d(0,-8vh,0) rotate(0deg);opacity:1}90%{opacity:1}100%{transform:translate3d(var(--drift,0px),108vh,0) rotate(var(--spin,300deg));opacity:0}}
@@ -3370,7 +3382,7 @@ body.on-sports footer{color:#d8b8b2!important}
   <div class="sport-panel" id="sport-basketball" hidden>
   <button type="button" class="back-btn" data-sport-back>&larr; Back to Sports</button>
   <section class="acard" aria-label="Basketball">
-  <div class="league-banner"><img src="https://a.espncdn.com/i/teamlogos/leagues/500/nba.png" alt="" loading="eager" onerror="this.style.display='none'"> NBA</div>
+  <div class="league-banner lb-nba"><img src="https://a.espncdn.com/i/teamlogos/leagues/500/nba.png" alt="" loading="eager" onerror="this.style.display='none'"> NBA</div>
   </section>
   <section class="acard" aria-label="NBA games — all teams, favorites first — Yesterday, Today, Upcoming">
   <div class="daytabs" role="tablist" aria-label="Choose day">
@@ -3416,7 +3428,7 @@ body.on-sports footer{color:#d8b8b2!important}
   <div class="sport-panel" id="sport-football" hidden>
   <button type="button" class="back-btn" data-sport-back>&larr; Back to Sports</button>
   <section class="acard" aria-label="Football">
-  <div class="league-banner"><img src="https://a.espncdn.com/i/teamlogos/leagues/500/nfl.png" alt="" loading="eager" onerror="this.style.display='none'"> NFL</div>
+  <div class="league-banner lb-nfl"><img src="https://a.espncdn.com/i/teamlogos/leagues/500/nfl.png" alt="" loading="eager" onerror="this.style.display='none'"> NFL</div>
   <p class="astatus" id="nflWeekLabel" style="font-weight:700;color:#fff">Loading week…</p>
   </section>
   <section class="acard" aria-label="NFL games — all teams, favorites first — Yesterday, Today, Upcoming">
@@ -3469,7 +3481,7 @@ body.on-sports footer{color:#d8b8b2!important}
   <div class="sport-panel" id="sport-hockey" hidden>
   <button type="button" class="back-btn" data-sport-back>&larr; Back to Sports</button>
   <section class="acard" aria-label="Hockey — all NHL scores">
-  <div class="ahead"><h2>🏒 Hockey</h2><span class="league-pill"><img src="https://a.espncdn.com/i/teamlogos/leagues/500/nhl.png" alt="" loading="eager" onerror="this.style.display='none'"> NHL</span></div>
+  <div class="league-banner lb-nhl"><img src="https://a.espncdn.com/i/teamlogos/leagues/500/nhl.png" alt="" loading="eager" onerror="this.style.display='none'"> NHL</div>
   </section>
   <section class="acard" aria-label="NHL games — all teams, favorites first — Yesterday, Today, Upcoming">
   <div class="daytabs" role="tablist" aria-label="Choose day">
@@ -6290,6 +6302,30 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
 })();
 </script>
 <script>
+/* Sports team gradients + favorite win %
+   (Derek, Dec 16, 2026). Colors come from ESPN team.color in each
+   feed; logos stay the existing ESPN PNG builders passed in by each
+   module (league banner itself is pure CSS). Win % = implied probability from the moneyline, favorite
+   only, under the time/vs center. No odds = no line, never guessed. */
+(function(){
+  function esc(s){return String(s==null?'':s).replace(/[&<>\"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function col(t,fb){var c=String((t&&t.color)||'').replace('#','');return /^[0-9a-fA-F]{6}$/.test(c)?'#'+c:fb;}
+  function grad(away,home){
+    return 'background:linear-gradient(100deg,'+col(away,'#14532d')+' 0%,rgba(10,14,12,.72) 42%,rgba(10,14,12,.72) 58%,'+col(home,'#1f2937')+' 100%)';
+  }
+  function implied(o){o=parseInt(o,10);if(isNaN(o)||o===0)return null;return o<0?(-o)/((-o)+100):100/(o+100);}
+  function winLine(g,away,home){
+    if(!g||!g.ml||g.state==='post')return '';
+    var pa=implied(g.ml.away),ph=implied(g.ml.home);
+    if(pa==null||ph==null)return '';
+    if(Math.abs(pa-ph)<0.005)return '<span class="winpct">50/50</span>';
+    var fav=pa>ph?away:home,p=Math.max(pa,ph);
+    return '<span class="winpct">'+esc(fav.abbr||fav.name||'')+' '+Math.round(p*100)+'% to win</span>';
+  }
+  window.__dnFx={grad:grad,winLine:winLine};
+})();
+</script>
+<script>
 (function(){
   var TEAM_IDS=(window.__dnTeams?window.__dnTeams.favs('nba'):{'13':1,'21':1}); /* favorites for pinning/stars: My Teams picks, Derek's defaults (Lakers & Suns) otherwise */
   // Canonical logo slug per ESPN team id — verified for all 30 teams.
@@ -6361,7 +6397,7 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
       // logo above is only a fallback candidate — teamCell() builds the
       // real src from the team id via logoImg() so every feed agrees.
       var rec='';if(c.records&&c.records.length)rec=c.records[0].summary||'';
-      return{id:String((c.team&&c.team.id)||''),abbr:((c.team&&c.team.abbreviation)||''),name:(c.team&&(c.team.shortDisplayName||c.team.name))||'',full:(c.team&&(c.team.displayName))||'',logo:logo,score:sv,winner:!!c.winner,homeAway:c.homeAway||'',record:rec};
+      return{id:String((c.team&&c.team.id)||''),abbr:((c.team&&c.team.abbreviation)||''),name:(c.team&&(c.team.shortDisplayName||c.team.name))||'',full:(c.team&&(c.team.displayName))||'',logo:logo,score:sv,winner:!!c.winner,homeAway:c.homeAway||'',record:rec,color:(c.team&&c.team.color)||''};
     });
     var link='';(ev.links||[]).forEach(function(l){if(!link&&l.href&&l.href.indexOf('https://www.espn.com/nba/game/')===0)link=l.href;});
     return{id:String(ev.id||''),date:ev.date||comp.date||'',state:st.state||'',detail:st.detail||st.shortDetail||'',displayClock:(comp.status&&comp.status.displayClock)||'',period:(comp.status&&comp.status.period)||0,venue:(comp.venue&&comp.venue.fullName)||'',teams:teams,link:link,spread:spread,ml:ml};
@@ -6371,7 +6407,6 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
     var h='<div class="ateam">';
     h+=logoImg(t.id,'g',t.logo);
     h+=(t.abbr?'<span class="abbr">'+esc(t.abbr)+'</span>':'')+'<span class="an">'+esc(t.name)+(TEAM_IDS[t.id]?' <span class="star" aria-label="favorite">★</span>':'')+'</span>';
-    if(g&&g.ml){var mv=(t.homeAway==='home')?g.ml.home:g.ml.away;if(mv!=null)h+='<span class="espn-ml">'+esc(mv)+'</span>';}
     h+='</div>';
     return h;
   }
@@ -6386,10 +6421,11 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
     var center='',sub='';
     if(g.state==='in'){center='<span class="live">● LIVE</span>';sub=esc(g.detail||'Live')+(g.displayClock?' · '+esc(g.displayClock):'');}
     else if(g.state==='post'){center='Final';sub=esc(dateStr(g.date));}
-    else{center=esc(timeStr(g.date));sub=esc(dateStr(g.date))+(g.spread?' · '+esc(g.spread):'');}
-    var inner=teamCell(away,home,g)+sideVal(away,g)+'<div class="acenter"><div class="at">'+center+'</div>'+(sub?'<div class="as">'+sub+'</div>':'')+'</div>'+sideVal(home,g)+teamCell(home,away,g);
-    if(g.link)return '<a class="agame" href="'+esc(g.link)+'" target="_blank" rel="noopener" aria-label="'+esc((away.full||away.name)+' at '+(home.full||home.name))+'">'+inner+'</a>';
-    return '<div class="agame">'+inner+'</div>';
+    else{center=esc(timeStr(g.date));sub=esc(dateStr(g.date));}
+    var inner=teamCell(away,home,g)+sideVal(away,g)+'<div class="acenter"><div class="at">'+center+'</div>'+(sub?'<div class="as">'+sub+'</div>':'')+(window.__dnFx?window.__dnFx.winLine(g,away,home):'')+'</div>'+sideVal(home,g)+teamCell(home,away,g);
+    var fx=window.__dnFx?' class="agame agame-fx" style="'+window.__dnFx.grad(away,home)+'"':' class="agame"';
+    if(g.link)return '<a'+fx+' href="'+esc(g.link)+'" target="_blank" rel="noopener" aria-label="'+esc((away.full||away.name)+' at '+(home.full||home.name))+'">'+inner+'</a>';
+    return '<div'+fx+'>'+inner+'</div>';
   }
   var buckets={yesterday:[],today:[],upcoming:[]};
   var curDay='today';
@@ -6560,7 +6596,7 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
       if(s!=null){sv=(typeof s==='object')?(s.displayValue||(s.value!=null?String(Math.round(s.value)):'')):String(s);}
       var rec='';if(c.records&&c.records.length)rec=c.records[0].summary||'';
       var t=c.team||{};
-      return{id:String(t.id||''),abbr:t.abbreviation||'',name:t.shortDisplayName||t.name||'',full:t.displayName||'',score:sv,winner:!!c.winner,homeAway:c.homeAway||'',record:rec};
+      return{id:String(t.id||''),abbr:t.abbreviation||'',name:t.shortDisplayName||t.name||'',full:t.displayName||'',score:sv,winner:!!c.winner,homeAway:c.homeAway||'',record:rec,color:t.color||''};
     });
     var link='';(ev.links||[]).forEach(function(l){if(!link&&l.href&&l.href.indexOf('https://www.espn.com/'+league+'/game/')===0)link=l.href;});
     return{id:String(ev.id||''),date:ev.date||comp.date||'',state:st.state||'',detail:st.detail||st.shortDetail||'',displayClock:(comp.status&&comp.status.displayClock)||'',venue:(comp.venue&&comp.venue.fullName)||'',teams:teams,link:link,spread:spread,ml:ml};
@@ -6572,7 +6608,6 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
     function teamCell(t,opp,g){
       var h='<div class="ateam">'+logoImg(cfg.league,t.abbr,'g');
       h+=(t.abbr?'<span class="abbr">'+esc(t.abbr)+'</span>':'')+'<span class="an">'+esc(t.name)+(cfg.favs[t.id]?' <span class="star" aria-label="favorite">★</span>':'')+'</span>';
-      if(g&&g.ml){var mv=(t.homeAway==='home')?g.ml.home:g.ml.away;if(mv!=null)h+='<span class="espn-ml">'+esc(mv)+'</span>';}
       h+='</div>';
       return h;
     }
@@ -6591,11 +6626,12 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
            top and its DATE directly under it — even when a spread
            exists (the spread follows the date) and even when the
            game is today. */
-        center=esc(timeStr(g.date));sub=esc(dateStr(g.date))+(g.spread?' · '+esc(g.spread):'');
+        center=esc(timeStr(g.date));sub=esc(dateStr(g.date));
       }
-      var inner=teamCell(away,home,g)+sideVal(away,g)+'<div class="acenter"><div class="at">'+center+'</div>'+(sub?'<div class="as">'+sub+'</div>':'')+'</div>'+sideVal(home,g)+teamCell(home,away,g);
-      if(g.link)return '<a class="agame" href="'+esc(g.link)+'" target="_blank" rel="noopener" aria-label="'+esc((away.full||away.name)+' at '+(home.full||home.name))+'">'+inner+'</a>';
-      return '<div class="agame">'+inner+'</div>';
+      var inner=teamCell(away,home,g)+sideVal(away,g)+'<div class="acenter"><div class="at">'+center+'</div>'+(sub?'<div class="as">'+sub+'</div>':'')+(window.__dnFx?window.__dnFx.winLine(g,away,home):'')+'</div>'+sideVal(home,g)+teamCell(home,away,g);
+      var fx=window.__dnFx?' class="agame agame-fx" style="'+window.__dnFx.grad(away,home)+'"':' class="agame"';
+      if(g.link)return '<a'+fx+' href="'+esc(g.link)+'" target="_blank" rel="noopener" aria-label="'+esc((away.full||away.name)+' at '+(home.full||home.name))+'">'+inner+'</a>';
+      return '<div'+fx+'>'+inner+'</div>';
     }
     /* Scoreboard order: favorites pinned first, then live games, then by start time. */
     function favRank(g){return g.teams.some(function(t){return !!cfg.favs[t.id];})?0:1;}
@@ -9332,13 +9368,13 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
       var t=c.team||{};var s=c.score,sv=null;
       if(s!=null)sv=(typeof s==='object')?(s.displayValue||(s.value!=null?String(Math.round(s.value)):'')):String(s);
       var rec='';if(c.records&&c.records.length)rec=c.records[0].summary||'';
-      return{id:String(t.id||''),abbr:t.abbreviation||'',name:t.shortDisplayName||t.name||'',score:sv,homeAway:c.homeAway||'',record:rec};
+      return{id:String(t.id||''),abbr:t.abbreviation||'',name:t.shortDisplayName||t.name||'',score:sv,homeAway:c.homeAway||'',record:rec,color:t.color||''};
     });
     var link='';(ev.links||[]).forEach(function(l){if(!link&&l.href&&l.href.indexOf('https://www.espn.com/'+league+'/game/')===0)link=l.href;});
     var ml=null;if(comp.odds&&comp.odds.length){var od=comp.odds[0];if(od.moneyline){var ho=od.moneyline.home&&od.moneyline.home.close&&od.moneyline.home.close.odds;var ao=od.moneyline.away&&od.moneyline.away.close&&od.moneyline.away.close.odds;if(ho!=null&&ao!=null)ml={home:String(ho),away:String(ao)};}}
     return{id:String(ev.id||''),league:league,date:ev.date||comp.date||'',state:st.state||'',detail:st.detail||st.shortDetail||'',displayClock:(comp.status&&comp.status.displayClock)||'',period:(comp.status&&comp.status.period)||0,teams:teams,link:link,ml:ml};
   }
-  function teamCell(t,league,opp,g){var mh='';if(g&&g.ml){var mv=(t.homeAway==='home')?g.ml.home:g.ml.away;if(mv!=null)mh='<span class="espn-ml">'+esc(mv)+'</span>';}return '<div class="ateam">'+logo(league,t.abbr)+(t.abbr?'<span class="abbr">'+esc(t.abbr)+'</span>':'')+'<span class="an">'+esc(t.name)+'</span>'+mh+'</div>';}
+  function teamCell(t,league,opp,g){return '<div class="ateam">'+logo(league,t.abbr)+(t.abbr?'<span class="abbr">'+esc(t.abbr)+'</span>':'')+'<span class="an">'+esc(t.name)+'</span></div>';}
   function sideVal(t,g){
     if(g.state!=='pre'&&t.score!=null&&t.score!=='')return '<div class="aside score'+((g.state==='post'&&!t.winner)?' lost':'')+'">'+esc(t.score)+'</div>';
     return '<div class="aside">'+esc(t.record||'')+'</div>';
@@ -9350,10 +9386,11 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
     if(g.state==='in'){center='<span class="live">● LIVE</span>';sub=esc(g.detail||'Live')+(g.displayClock?' · '+esc(g.displayClock):'');}
     else if(g.state==='post'){center='Final';sub=esc(LG[g.league]||'');}
     else{center=esc(timeStr(g.date));sub=esc(LG[g.league]||'');}
-    var inner=teamCell(away,g.league,home,g)+sideVal(away,g)+'<div class="acenter"><div class="at">'+center+'</div>'+(sub?'<div class="as">'+sub+'</div>':'')+'</div>'+sideVal(home,g)+teamCell(home,g.league,away,g);
+    var inner=teamCell(away,g.league,home,g)+sideVal(away,g)+'<div class="acenter"><div class="at">'+center+'</div>'+(sub?'<div class="as">'+sub+'</div>':'')+(window.__dnFx?window.__dnFx.winLine(g,away,home):'')+'</div>'+sideVal(home,g)+teamCell(home,g.league,away,g);
     var html;
-    if(g.link)html='<a class="agame" href="'+esc(g.link)+'" target="_blank" rel="noopener">'+inner+'</a>';
-    else html='<div class="agame">'+inner+'</div>';
+    var fx=window.__dnFx?' class="agame agame-fx" style="'+window.__dnFx.grad(away,home)+'"':' class="agame"';
+    if(g.link)html='<a'+fx+' href="'+esc(g.link)+'" target="_blank" rel="noopener">'+inner+'</a>';
+    else html='<div'+fx+'>'+inner+'</div>';
     if(featured)return '<div class="stoday-featured"><p class="stoday-tag">⭐ Featured — Suns '+(g.state==='post'?'final':'today')+'</p>'+html+'</div>';
     return html;
   }
@@ -11352,7 +11389,7 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
       var rec='';if(c.records&&c.records.length)rec=c.records[0].summary||'';
       var t=c.team||{};
       var logo=t.logo||'';if(!logo&&t.logos&&t.logos.length)logo=t.logos[0].href||'';
-      return{id:String(t.id||''),abbr:t.abbreviation||'',name:t.shortDisplayName||t.name||'',full:t.displayName||'',logo:logo,score:sv,winner:!!c.winner,homeAway:c.homeAway||'',record:rec};
+      return{id:String(t.id||''),abbr:t.abbreviation||'',name:t.shortDisplayName||t.name||'',full:t.displayName||'',logo:logo,score:sv,winner:!!c.winner,homeAway:c.homeAway||'',record:rec,color:t.color||''};
     });
     var link='';(ev.links||[]).forEach(function(l){if(!link&&l.href&&l.href.indexOf('https://www.espn.com/mlb/game/')===0)link=l.href;});
     return{id:String(ev.id||''),date:ev.date||comp.date||'',state:st.state||'',detail:st.detail||st.shortDetail||'',displayClock:(comp.status&&comp.status.displayClock)||'',venue:(comp.venue&&comp.venue.fullName)||'',teams:teams,link:link,spread:spread,ml:ml};
@@ -11366,7 +11403,6 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
   function teamCell(t,opp,g){
     var h='<div class="ateam">'+logoHtml(t);
     h+=(t.abbr?'<span class="abbr">'+esc(t.abbr)+'</span>':'')+'<span class="an">'+esc(t.name)+(FAVS[t.id]?' <span class="star" aria-label="favorite">★</span>':'')+'</span>';
-    if(g&&g.ml){var mv=(t.homeAway==='home')?g.ml.home:g.ml.away;if(mv!=null)h+='<span class="espn-ml">'+esc(mv)+'</span>';}
     h+='</div>';
     return h;
   }
@@ -11380,10 +11416,11 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
     var center='',sub='';
     if(g.state==='in'){center='<span class="live">● LIVE</span>';sub=esc(g.detail||'Live')+(g.displayClock?' · '+esc(g.displayClock):'');}
     else if(g.state==='post'){center='Final';sub=esc(dateStr(g.date));}
-    else{center=esc(timeStr(g.date));sub=esc(dateStr(g.date))+(g.spread?' · '+esc(g.spread):'');}
-    var inner=teamCell(away,home,g)+sideVal(away,g)+'<div class="acenter"><div class="at">'+center+'</div>'+(sub?'<div class="as">'+sub+'</div>':'')+'</div>'+sideVal(home,g)+teamCell(home,away,g);
-    if(g.link)return '<a class="agame" href="'+esc(g.link)+'" target="_blank" rel="noopener" aria-label="'+esc((away.full||away.name)+' at '+(home.full||home.name))+'">'+inner+'</a>';
-    return '<div class="agame">'+inner+'</div>';
+    else{center=esc(timeStr(g.date));sub=esc(dateStr(g.date));}
+    var inner=teamCell(away,home,g)+sideVal(away,g)+'<div class="acenter"><div class="at">'+center+'</div>'+(sub?'<div class="as">'+sub+'</div>':'')+(window.__dnFx?window.__dnFx.winLine(g,away,home):'')+'</div>'+sideVal(home,g)+teamCell(home,away,g);
+    var fx=window.__dnFx?' class="agame agame-fx" style="'+window.__dnFx.grad(away,home)+'"':' class="agame"';
+    if(g.link)return '<a'+fx+' href="'+esc(g.link)+'" target="_blank" rel="noopener" aria-label="'+esc((away.full||away.name)+' at '+(home.full||home.name))+'">'+inner+'</a>';
+    return '<div'+fx+'>'+inner+'</div>';
   }
   function isFav(g){return g.teams.some(function(t){return !!FAVS[t.id];});}
   function stateRank(g){return g.state==='in'?0:(g.state==='pre'?1:2);}
