@@ -3097,10 +3097,23 @@ body.on-sports footer{color:#d8b8b2!important}
 #view-sports .league-banner{display:flex;align-items:center;justify-content:center;gap:10px;font-size:26px;font-weight:800;letter-spacing:.08em;padding:16px 10px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#fff;text-transform:uppercase}
 #view-sports .league-banner img{width:30px;height:30px;object-fit:contain}
 /* Sports gradients + league banner + win % (Derek, Dec 16, 2026) */
-#view-sports .agame.agame-fx{border:1px solid rgba(255,255,255,.18);border-radius:16px;margin:8px 0;padding:14px 6px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
-#view-sports .agame-fx .an{color:rgba(255,255,255,.82)}
-#view-sports .agame-fx .aside{color:rgba(255,255,255,.85)}
-#view-sports .agame-fx .acenter .as{color:rgba(255,255,255,.78)}
+/* Featured-card design (Derek, Dec 16, 2026): every game card uses the
+   big top-widget layout, compact — status top-left, league top-right,
+   logo PNG + abbr/star + big score each side, vs + win % center. */
+#view-sports .agame.agame-fx{display:block;border:1px solid rgba(255,255,255,.18);border-radius:18px;margin:10px 0;padding:12px 14px 14px;box-shadow:0 8px 22px rgba(0,0,10,.3)}
+#view-sports .agame-fx .ag-top{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12px;font-weight:700;letter-spacing:.04em;color:rgba(255,255,255,.92);text-transform:uppercase;margin-bottom:8px}
+#view-sports .agame-fx .ag-top .live{color:#ffb3ab}
+#view-sports .agame-fx .ag-lg{opacity:.85;letter-spacing:.12em}
+#view-sports .agame-fx .ag-main{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px}
+#view-sports .agame-fx .ag-side{display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0}
+#view-sports .agame-fx .ateam img{width:46px;height:46px;margin-bottom:3px;filter:drop-shadow(0 3px 8px rgba(0,0,0,.4))}
+#view-sports .agame-fx .ateam .abbr{font-size:17px;font-weight:900;letter-spacing:.03em}
+#view-sports .agame-fx .an{color:rgba(255,255,255,.82);font-size:11.5px}
+#view-sports .agame-fx .aside{color:rgba(255,255,255,.88);font-size:12px;font-weight:700;margin-top:2px}
+#view-sports .agame-fx .aside.score{font-size:30px;font-weight:900;line-height:1.05;color:#fff;margin-top:3px}
+#view-sports .agame-fx .aside.score.lost{color:rgba(255,255,255,.55)}
+#view-sports .agame-fx .acenter .ag-vs{font-size:15px;font-weight:800;color:rgba(255,255,255,.92)}
+#view-sports .agame-fx .winpct{font-size:12.5px;white-space:nowrap}
 #view-sports .winpct{display:block;color:#7ee2a8;font-size:12.5px;font-weight:700;margin-top:3px;letter-spacing:.01em;text-transform:none}
 #view-sports .league-banner{position:relative;overflow:hidden;border-radius:18px;padding:20px 14px;font-size:34px;font-weight:900;letter-spacing:.22em;text-indent:.22em;border:1px solid rgba(255,255,255,.22);box-shadow:0 10px 26px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.25)}
 #view-sports .league-banner::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.14) 48%,transparent 62%);pointer-events:none}
@@ -6311,7 +6324,7 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
   function esc(s){return String(s==null?'':s).replace(/[&<>\"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
   function col(t,fb){var c=String((t&&t.color)||'').replace('#','');return /^[0-9a-fA-F]{6}$/.test(c)?'#'+c:fb;}
   function grad(away,home){
-    return 'background:linear-gradient(100deg,'+col(away,'#14532d')+' 0%,rgba(10,14,12,.72) 42%,rgba(10,14,12,.72) 58%,'+col(home,'#1f2937')+' 100%)';
+    return 'background:linear-gradient(100deg,'+col(away,'#14532d')+' 0%,rgba(10,14,12,.45) 46%,rgba(10,14,12,.45) 54%,'+col(home,'#1f2937')+' 100%)';
   }
   function implied(o){o=parseInt(o,10);if(isNaN(o)||o===0)return null;return o<0?(-o)/((-o)+100):100/(o+100);}
   function winLine(g,away,home){
@@ -6406,7 +6419,7 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
   function teamCell(t,opp,g){
     var h='<div class="ateam">';
     h+=logoImg(t.id,'g',t.logo);
-    h+=(t.abbr?'<span class="abbr">'+esc(t.abbr)+'</span>':'')+'<span class="an">'+esc(t.name)+(TEAM_IDS[t.id]?' <span class="star" aria-label="favorite">★</span>':'')+'</span>';
+    h+=(t.abbr?'<span class="abbr">'+esc(t.abbr)+(TEAM_IDS[t.id]?' <span class="star" aria-label="favorite">★</span>':'')+'</span>':'')+'<span class="an">'+esc(t.name)+'</span>';
     h+='</div>';
     return h;
   }
@@ -6422,7 +6435,8 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
     if(g.state==='in'){center='<span class="live">● LIVE</span>';sub=esc(g.detail||'Live')+(g.displayClock?' · '+esc(g.displayClock):'');}
     else if(g.state==='post'){center='Final';sub=esc(dateStr(g.date));}
     else{center=esc(timeStr(g.date));sub=esc(dateStr(g.date));}
-    var inner=teamCell(away,home,g)+sideVal(away,g)+'<div class="acenter"><div class="at">'+center+'</div>'+(sub?'<div class="as">'+sub+'</div>':'')+(window.__dnFx?window.__dnFx.winLine(g,away,home):'')+'</div>'+sideVal(home,g)+teamCell(home,away,g);
+    var status=center+(sub?' · '+sub:'');
+    var inner='<div class="ag-top"><span>'+status+'</span><span class="ag-lg">'+'NBA'+'</span></div>'+'<div class="ag-main"><div class="ag-side">'+teamCell(away,home,g)+sideVal(away,g)+'</div>'+'<div class="acenter"><div class="at ag-vs">vs</div>'+(window.__dnFx?window.__dnFx.winLine(g,away,home):'')+'</div>'+'<div class="ag-side">'+teamCell(home,away,g)+sideVal(home,g)+'</div></div>';
     var fx=window.__dnFx?' class="agame agame-fx" style="'+window.__dnFx.grad(away,home)+'"':' class="agame"';
     if(g.link)return '<a'+fx+' href="'+esc(g.link)+'" target="_blank" rel="noopener" aria-label="'+esc((away.full||away.name)+' at '+(home.full||home.name))+'">'+inner+'</a>';
     return '<div'+fx+'>'+inner+'</div>';
@@ -6607,7 +6621,7 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
     var curDay='today';
     function teamCell(t,opp,g){
       var h='<div class="ateam">'+logoImg(cfg.league,t.abbr,'g');
-      h+=(t.abbr?'<span class="abbr">'+esc(t.abbr)+'</span>':'')+'<span class="an">'+esc(t.name)+(cfg.favs[t.id]?' <span class="star" aria-label="favorite">★</span>':'')+'</span>';
+      h+=(t.abbr?'<span class="abbr">'+esc(t.abbr)+(cfg.favs[t.id]?' <span class="star" aria-label="favorite">★</span>':'')+'</span>':'')+'<span class="an">'+esc(t.name)+'</span>';
       h+='</div>';
       return h;
     }
@@ -6628,7 +6642,8 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
            game is today. */
         center=esc(timeStr(g.date));sub=esc(dateStr(g.date));
       }
-      var inner=teamCell(away,home,g)+sideVal(away,g)+'<div class="acenter"><div class="at">'+center+'</div>'+(sub?'<div class="as">'+sub+'</div>':'')+(window.__dnFx?window.__dnFx.winLine(g,away,home):'')+'</div>'+sideVal(home,g)+teamCell(home,away,g);
+      var status=center+(sub?' · '+sub:'');
+    var inner='<div class="ag-top"><span>'+status+'</span><span class="ag-lg">'+esc(String(cfg.league||'').toUpperCase())+'</span></div>'+'<div class="ag-main"><div class="ag-side">'+teamCell(away,home,g)+sideVal(away,g)+'</div>'+'<div class="acenter"><div class="at ag-vs">vs</div>'+(window.__dnFx?window.__dnFx.winLine(g,away,home):'')+'</div>'+'<div class="ag-side">'+teamCell(home,away,g)+sideVal(home,g)+'</div></div>';
       var fx=window.__dnFx?' class="agame agame-fx" style="'+window.__dnFx.grad(away,home)+'"':' class="agame"';
       if(g.link)return '<a'+fx+' href="'+esc(g.link)+'" target="_blank" rel="noopener" aria-label="'+esc((away.full||away.name)+' at '+(home.full||home.name))+'">'+inner+'</a>';
       return '<div'+fx+'>'+inner+'</div>';
@@ -9374,7 +9389,7 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
     var ml=null;if(comp.odds&&comp.odds.length){var od=comp.odds[0];if(od.moneyline){var ho=od.moneyline.home&&od.moneyline.home.close&&od.moneyline.home.close.odds;var ao=od.moneyline.away&&od.moneyline.away.close&&od.moneyline.away.close.odds;if(ho!=null&&ao!=null)ml={home:String(ho),away:String(ao)};}}
     return{id:String(ev.id||''),league:league,date:ev.date||comp.date||'',state:st.state||'',detail:st.detail||st.shortDetail||'',displayClock:(comp.status&&comp.status.displayClock)||'',period:(comp.status&&comp.status.period)||0,teams:teams,link:link,ml:ml};
   }
-  function teamCell(t,league,opp,g){return '<div class="ateam">'+logo(league,t.abbr)+(t.abbr?'<span class="abbr">'+esc(t.abbr)+'</span>':'')+'<span class="an">'+esc(t.name)+'</span></div>';}
+  function teamCell(t,league,opp,g){var fav=g&&FAVS[g.league]&&FAVS[g.league][t.id];return '<div class="ateam">'+logo(league,t.abbr)+(t.abbr?'<span class="abbr">'+esc(t.abbr)+(fav?' <span class="star" aria-label="favorite">★</span>':'')+'</span>':'')+'<span class="an">'+esc(t.name)+'</span></div>';}
   function sideVal(t,g){
     if(g.state!=='pre'&&t.score!=null&&t.score!=='')return '<div class="aside score'+((g.state==='post'&&!t.winner)?' lost':'')+'">'+esc(t.score)+'</div>';
     return '<div class="aside">'+esc(t.record||'')+'</div>';
@@ -9386,7 +9401,11 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
     if(g.state==='in'){center='<span class="live">● LIVE</span>';sub=esc(g.detail||'Live')+(g.displayClock?' · '+esc(g.displayClock):'');}
     else if(g.state==='post'){center='Final';sub=esc(LG[g.league]||'');}
     else{center=esc(timeStr(g.date));sub=esc(LG[g.league]||'');}
-    var inner=teamCell(away,g.league,home,g)+sideVal(away,g)+'<div class="acenter"><div class="at">'+center+'</div>'+(sub?'<div class="as">'+sub+'</div>':'')+(window.__dnFx?window.__dnFx.winLine(g,away,home):'')+'</div>'+sideVal(home,g)+teamCell(home,g.league,away,g);
+    var status=g.state==='in'?center+(sub?' · '+sub:''):center;
+    var inner='<div class="ag-top"><span>'+status+'</span><span class="ag-lg">'+esc(String(g.league||'').toUpperCase())+'</span></div>'
+      +'<div class="ag-main"><div class="ag-side">'+teamCell(away,g.league,home,g)+sideVal(away,g)+'</div>'
+      +'<div class="acenter"><div class="at ag-vs">vs</div>'+(window.__dnFx?window.__dnFx.winLine(g,away,home):'')+'</div>'
+      +'<div class="ag-side">'+teamCell(home,g.league,away,g)+sideVal(home,g)+'</div></div>';
     var html;
     var fx=window.__dnFx?' class="agame agame-fx" style="'+window.__dnFx.grad(away,home)+'"':' class="agame"';
     if(g.link)html='<a'+fx+' href="'+esc(g.link)+'" target="_blank" rel="noopener">'+inner+'</a>';
@@ -11402,7 +11421,7 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
   }
   function teamCell(t,opp,g){
     var h='<div class="ateam">'+logoHtml(t);
-    h+=(t.abbr?'<span class="abbr">'+esc(t.abbr)+'</span>':'')+'<span class="an">'+esc(t.name)+(FAVS[t.id]?' <span class="star" aria-label="favorite">★</span>':'')+'</span>';
+    h+=(t.abbr?'<span class="abbr">'+esc(t.abbr)+(FAVS[t.id]?' <span class="star" aria-label="favorite">★</span>':'')+'</span>':'')+'<span class="an">'+esc(t.name)+'</span>';
     h+='</div>';
     return h;
   }
@@ -11417,7 +11436,8 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
     if(g.state==='in'){center='<span class="live">● LIVE</span>';sub=esc(g.detail||'Live')+(g.displayClock?' · '+esc(g.displayClock):'');}
     else if(g.state==='post'){center='Final';sub=esc(dateStr(g.date));}
     else{center=esc(timeStr(g.date));sub=esc(dateStr(g.date));}
-    var inner=teamCell(away,home,g)+sideVal(away,g)+'<div class="acenter"><div class="at">'+center+'</div>'+(sub?'<div class="as">'+sub+'</div>':'')+(window.__dnFx?window.__dnFx.winLine(g,away,home):'')+'</div>'+sideVal(home,g)+teamCell(home,away,g);
+    var status=center+(sub?' · '+sub:'');
+    var inner='<div class="ag-top"><span>'+status+'</span><span class="ag-lg">'+'MLB'+'</span></div>'+'<div class="ag-main"><div class="ag-side">'+teamCell(away,home,g)+sideVal(away,g)+'</div>'+'<div class="acenter"><div class="at ag-vs">vs</div>'+(window.__dnFx?window.__dnFx.winLine(g,away,home):'')+'</div>'+'<div class="ag-side">'+teamCell(home,away,g)+sideVal(home,g)+'</div></div>';
     var fx=window.__dnFx?' class="agame agame-fx" style="'+window.__dnFx.grad(away,home)+'"':' class="agame"';
     if(g.link)return '<a'+fx+' href="'+esc(g.link)+'" target="_blank" rel="noopener" aria-label="'+esc((away.full||away.name)+' at '+(home.full||home.name))+'">'+inner+'</a>';
     return '<div'+fx+'>'+inner+'</div>';
