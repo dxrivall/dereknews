@@ -2387,3 +2387,9 @@ html{background:#062b18}
 .faith-swipe #votdImg{max-height:240px;object-fit:cover;margin-top:8px!important}
 .faith-swipe .mass-embed{padding-top:44%}
 .faith-swipe .faith-events{font-size:14px}
+
+/* Faith overlap + tap jump fixes */
+html,body{overflow-anchor:none}
+.faith-swipe{scroll-padding-left:2px}
+.faith-swipe>.votd,.faith-swipe>.mass,.faith-swipe>.faith-events{flex:0 0 calc(100% - 30px)!important}
+.faith-scene{margin-top:6px}

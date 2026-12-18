@@ -111,7 +111,7 @@ window.OneSignalDeferred=window.OneSignalDeferred||[];
 
 
 
-<style>html{background:#b5121b}body{margin:0;font-family:Roboto,Arial,sans-serif}body.dn-allpage #view-christmas,body.dn-allpage #view-coc,body.dn-allpage #view-sports,body.dn-allpage #view-news,body.dn-allpage #view-faith{content-visibility:auto;contain-intrinsic-size:auto 900px}</style>
+<style>html{background:#b5121b}body{margin:0;font-family:Roboto,Arial,sans-serif}body.dn-allpage #view-christmas,body.dn-allpage #view-coc,body.dn-allpage #view-sports,body.dn-allpage #view-news,body.dn-allpage #view-faith{content-visibility:visible}</style>
 <link rel="preconnect" href="https://embed.windy.com" crossorigin>
 <link rel="dns-prefetch" href="//embed.windy.com">
 <style>
@@ -125,7 +125,7 @@ window.OneSignalDeferred=window.OneSignalDeferred||[];
 #dnLaunch.ready img{opacity:1}#dnLaunch.ready .dn-launch-santa{animation-play-state:running}#dnLaunch.done{opacity:0;visibility:hidden;pointer-events:none}
 @media(prefers-reduced-motion:reduce){.dn-launch-santa{animation-duration:.01s}#dnLaunch{transition-duration:.15s}}
 </style>
-<link rel="stylesheet" href="dn.css?v=24">
+<link rel="stylesheet" href="dn.css?v=25">
 <script defer src="dn.js?v=16"></script>
 <script>if('serviceWorker' in navigator){var dnHadController=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',function(){if(dnHadController&&!sessionStorage.getItem('dn-sw-reloaded')){sessionStorage.setItem('dn-sw-reloaded','1');sessionStorage.setItem('dn-launch-at',String(Date.now()));location.reload();}});navigator.serviceWorker.register('OneSignalSDKWorker.js',{scope:'/dereknews/',updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});}</script>
 <link rel="preload" as="image" href="icon-512.png" fetchpriority="high"></head>
@@ -1032,7 +1032,6 @@ window.__logoErr=function(img){
     <h2>Weekly Mass</h2>
     <div class="mass-embed"><iframe src="https://www.youtube.com/embed/videoseries?list=UUv0TUu1tuIdVqRLFwGlos4A&rel=0" title="Heart of the Nation — Weekly Mass" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
     </section>
-  <div class="faith-scene" aria-hidden="true"><svg viewBox="0 0 600 90" preserveAspectRatio="xMidYMax slice" role="presentation" focusable="false"><path d="M0 78 Q120 46 240 66 T480 58 T600 70 V90 H0 Z" fill="rgba(0,0,0,.28)"/><path d="M0 86 Q160 62 320 76 T600 80 V90 H0 Z" fill="rgba(0,0,0,.34)"/><g fill="rgba(0,0,0,.45)"><rect x="286" y="34" width="28" height="56"/><path d="M282 36 L300 20 L318 36 Z"/><rect x="297" y="8" width="6" height="16"/><rect x="292" y="2" width="16" height="4"/></g></svg></div>
   <script>(function(){function ph(){var h=new Date().getHours();return (h>=5&&h<8)?'dawn':(h>=8&&h<16)?'day':(h>=16&&h<19)?'dusk':'night';}function set(){document.body.setAttribute('data-faith-phase',ph());}set();setInterval(set,60*60*1000);})();</script>
   <section class="faith-events" aria-label="Upcoming religious events">
     <div style="font-size:46px;line-height:1" aria-hidden="true">🗓️</div>
@@ -1040,6 +1039,7 @@ window.__logoErr=function(img){
     <div id="faithEventsList"><p class="faith-note">Loading upcoming events&hellip;</p></div>
   </section>
   </div><div class="faith-dots" id="faithDots"><button type="button" class="faith-dot on" aria-label="Daily verse card"></button><button type="button" class="faith-dot" aria-label="Weekly Mass card"></button><button type="button" class="faith-dot" aria-label="Upcoming holidays card"></button></div>
+  <div class="faith-scene" aria-hidden="true"><svg viewBox="0 0 600 90" preserveAspectRatio="xMidYMax slice" role="presentation" focusable="false"><path d="M0 78 Q120 46 240 66 T480 58 T600 70 V90 H0 Z" fill="rgba(0,0,0,.28)"/><path d="M0 86 Q160 62 320 76 T600 80 V90 H0 Z" fill="rgba(0,0,0,.34)"/><g fill="rgba(0,0,0,.45)"><rect x="286" y="34" width="28" height="56"/><path d="M282 36 L300 20 L318 36 Z"/><rect x="297" y="8" width="6" height="16"/><rect x="292" y="2" width="16" height="4"/></g></svg></div>
   <script>(function(){var sw=document.getElementById('faithSwipe'),dots=document.querySelectorAll('#faithDots .faith-dot');if(!sw)return;function sync(){var w=sw.clientWidth||1,idx=Math.round(sw.scrollLeft/w);dots.forEach(function(b,i){b.classList.toggle('on',i===idx);});}sw.addEventListener('scroll',function(){requestAnimationFrame(sync);},{passive:true});dots.forEach(function(b,i){b.addEventListener('click',function(){sw.scrollTo({left:i*(sw.clientWidth+12),behavior:'smooth'});});});})();</script>
 </main>
 <!-- CHRISTMAS -->
