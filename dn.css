@@ -752,6 +752,13 @@ img.nfeed-thumb[src=""],img.nfeed-thumb:not([src]){display:none}
 .xmas-banner{display:flex;align-items:center;justify-content:space-between;gap:10px;background:linear-gradient(135deg,rgba(176,24,24,.85),rgba(18,94,52,.85));border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:8px 14px;margin:0 0 10px;color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.25)}
 .xmas-banner .xb-text{font-size:16px;font-weight:600;letter-spacing:.01em}
 .xmas-banner .xb-text b{font-size:20px;font-weight:800}
+.xmas-tiles{display:block;background:linear-gradient(135deg,#7f0d18,#14532d);border:2px solid #ffd782;border-radius:22px;padding:16px;box-shadow:0 8px 24px rgba(0,0,0,.28)}
+.xmas-tiles .xb-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.xmas-tiles .xb-text{font-size:15px;font-weight:900;letter-spacing:.08em}
+.xmas-tiles .xb-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:12px}
+.xmas-tiles .xb-tile{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:14px;text-align:center;padding:10px 2px;min-width:0}
+.xmas-tiles .xb-tile b{display:block;font-size:28px;line-height:1;font-weight:900;font-variant-numeric:tabular-nums}
+.xmas-tiles .xb-tile span{display:block;margin-top:4px;font-size:10px;font-weight:900;letter-spacing:.08em;opacity:.88}
 .xmas-banner .xmas-radio-btn{flex:none;width:36px;height:36px;min-height:36px;border-radius:50%}
 .tg-banner{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:8px 14px;margin:0 0 10px;color:#fff}
 .tg-banner .xb-text{font-size:15px;font-weight:600}

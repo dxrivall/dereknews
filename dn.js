@@ -1793,10 +1793,14 @@ window.__dnTeams=(function(){
     var xSuffix=document.getElementById('xSuffix');if(xSuffix)xSuffix.textContent=xDetailed?'':' days';
     var xBig=document.getElementById('xBig');if(xBig)xBig.classList.toggle('detailed',!!xDetailed);
     document.getElementById('xLine').textContent=xIsDay?'Merry Christmas! 🎄 Today is the day.':'';
-    var hxD=document.getElementById('homeXDays');if(hxD)hxD.textContent=xDetailed||days;
-    var hxSuffix=document.getElementById('homeXSuffix');if(hxSuffix)hxSuffix.textContent=xDetailed?' until Christmas':' days until Christmas';
+    var hxMs=Math.max(0,xmas.getTime()-now.getTime());
+    var hxTotalSecs=Math.floor(hxMs/1000);
+    var hxD=document.getElementById('homeXDays');if(hxD)hxD.textContent=xIsDay?'0':Math.floor(hxTotalSecs/86400);
+    var hxH=document.getElementById('homeXHours');if(hxH)hxH.textContent=xIsDay?'0':Math.floor((hxTotalSecs%86400)/3600);
+    var hxM=document.getElementById('homeXMins');if(hxM)hxM.textContent=xIsDay?'0':String(Math.floor((hxTotalSecs%3600)/60)).padStart(2,'0');
+    var hxS=document.getElementById('homeXSecs');if(hxS)hxS.textContent=xIsDay?'0':String(hxTotalSecs%60).padStart(2,'0');
+    var hxSuffix=document.getElementById('homeXSuffix');if(hxSuffix)hxSuffix.textContent=xIsDay?'MERRY CHRISTMAS!':'UNTIL CHRISTMAS';
     var hxBig=document.getElementById('homeXBig');
-    if(hxBig&&xIsDay)hxBig.textContent='Merry Christmas!';
     if(hxBig)hxBig.classList.toggle('detailed',!!xDetailed);
     var hxL=document.getElementById('homeXLine');if(hxL)hxL.textContent=document.getElementById('xLine').textContent;
     // Relevance filter: the Home Christmas widget only shows in the run-up to
@@ -1950,7 +1954,8 @@ window.__dnTeams=(function(){
   }
   updateTGCountdown();
   // Countdowns tick live (minutes) while the page is open.
-  setInterval(function(){updateXmasCountdown();updateTGCountdown();updateTreeCountdown();updateSchoolDays();updateEveCountdown();},30000);
+  setInterval(updateXmasCountdown,1000);
+  setInterval(function(){updateTGCountdown();updateTreeCountdown();updateSchoolDays();updateEveCountdown();},30000);
   if(location.hash && tabOrder.indexOf(location.hash.slice(1))>=0) show(location.hash.slice(1));
   // Live weather — Open-Meteo, no API key, Cicero NY (43.1713, -76.1250)
   var codes={0:['☀️','Clear sky'],1:['🌤️','Mainly clear'],2:['⛅','Partly cloudy'],3:['☁️','Overcast'],45:[wxFogSvg(),'Fog'],48:[wxFogSvg(),'Fog'],51:['🌦️','Light drizzle'],53:['🌦️','Drizzle'],55:['🌦️','Drizzle'],56:['🌦️','Freezing drizzle'],57:['🌦️','Freezing drizzle'],61:['🌧️','Light rain'],63:['🌧️','Rain'],65:['🌧️','Heavy rain'],66:['🌧️','Freezing rain'],67:['🌧️','Freezing rain'],71:['🌨️','Light snow'],73:['🌨️','Snow'],75:['❄️','Heavy snow'],77:['🌨️','Snow grains'],80:['🌦️','Light showers'],81:['🌧️','Showers'],82:['🌧️','Heavy showers'],85:['🌨️','Snow showers'],86:['🌨️','Snow showers'],95:['⛈️','Thunderstorm'],96:['⛈️','Thunderstorm with hail'],99:['⛈️','Thunderstorm with hail']};

@@ -112,8 +112,8 @@ window.OneSignalDeferred=window.OneSignalDeferred||[];
 
 
 <style>html{background:#0b2e1a}body{margin:0;font-family:Roboto,Arial,sans-serif}body.dn-allpage #view-christmas,body.dn-allpage #view-coc,body.dn-allpage #view-sports,body.dn-allpage #view-news,body.dn-allpage #view-faith{content-visibility:auto;contain-intrinsic-size:auto 900px}</style>
-<link rel="stylesheet" href="dn.css?v=7">
-<script defer src="dn.js?v=5"></script>
+<link rel="stylesheet" href="dn.css?v=8">
+<script defer src="dn.js?v=6"></script>
 <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('OneSignalSDKWorker.js',{scope:'/dereknews/',updateViaCache:'none'}).catch(function(){});}</script>
 </head>
 <body>
@@ -261,8 +261,14 @@ window.OneSignalDeferred=window.OneSignalDeferred||[];
   </section>
   <script>(function(){var show=false;try{var parts=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',month:'numeric',day:'numeric'}).formatToParts(new Date());var mo=0,da=0;parts.forEach(function(x){if(x.type==='month')mo=+x.value;if(x.type==='day')da=+x.value;});show=(mo===12&&da===9);}catch(e){var n=new Date();show=(n.getMonth()===11&&n.getDate()===9);}if(show||location.search.indexOf('bday=1')>-1){var b=document.getElementById('homeAndrewBday');if(b)b.hidden=false;}})();</script>
   <!-- Christmas widget: first on Home (Nov 27, 2026) — countdown + play button only -->
-  <section class="xmas-banner" id="homeChristmasWidget" aria-label="Christmas countdown">
-    <span class="xb-text" id="homeXBig">🎄 <b id="homeXDays">—</b><span id="homeXSuffix"> days until Christmas</span></span><button class="yc-plus" id="ycPlusXmas" type="button" aria-label="Add your own countdown">+</button>
+  <section class="xmas-banner xmas-tiles" id="homeChristmasWidget" aria-label="Christmas countdown">
+    <div class="xb-head"><span class="xb-text" id="homeXBig">🎄 <span id="homeXSuffix">UNTIL CHRISTMAS</span></span><button class="yc-plus" id="ycPlusXmas" type="button" aria-label="Add your own countdown">+</button></div>
+    <div class="xb-tiles" role="timer" aria-label="Time until Christmas">
+      <div class="xb-tile"><b id="homeXDays">—</b><span>DAYS</span></div>
+      <div class="xb-tile"><b id="homeXHours">—</b><span>HOURS</span></div>
+      <div class="xb-tile"><b id="homeXMins">—</b><span>MIN</span></div>
+      <div class="xb-tile"><b id="homeXSecs">—</b><span>SEC</span></div>
+    </div>
   </section>
   <!-- Thanksgiving widget: above the weather widget -->
   <section class="tg-banner" id="homeThanksgivingWidget" aria-label="Thanksgiving countdown">
