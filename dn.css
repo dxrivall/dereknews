@@ -2316,3 +2316,18 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
 #view-weather .wx-ot-panel,#view-weather .wxtrend,#view-weather .wdet{background:linear-gradient(180deg,rgba(10,45,38,.58),rgba(8,36,34,.48))!important;border:1px solid rgba(255,255,255,.16)!important;box-shadow:0 8px 24px rgba(0,0,0,.16)!important}
 
 .wx-ot-btn[hidden],.wx-ot-panel[hidden]{display:none!important}
+
+/* Derek News Santa Tracker (Dec 18 2026) */
+.santa-tracker{background:linear-gradient(145deg,#7f0d18,#14532d);border:2px solid #ffd782;border-radius:22px;margin:14px;padding:18px;color:#fff;box-shadow:0 14px 34px rgba(0,0,0,.4)}
+.st-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.st-head h2{margin:0;font-size:23px;color:#ffe9a8}.st-head span{flex:none;background:#fff;color:#8f0f16;border-radius:999px;padding:5px 9px;font-size:10px;font-weight:1000;letter-spacing:.08em}
+.st-status{font-size:17px;font-weight:800;line-height:1.35;margin:12px 0 4px}
+.st-route{position:relative;height:54px;margin:8px 4px 2px;border-bottom:3px dashed rgba(255,255,255,.55)}
+.st-route-fill{position:absolute;left:0;bottom:-3px;height:3px;width:0;background:#ffd782;box-shadow:0 0 12px #ffd782}
+.st-sleigh{position:absolute;left:0;bottom:8px;transform:translateX(-50%);font-size:34px;white-space:nowrap;filter:drop-shadow(0 5px 8px rgba(0,0,0,.4));transition:left 1s linear}
+.st-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.st-grid div{background:rgba(0,0,0,.24);border:1px solid rgba(255,255,255,.2);border-radius:16px;padding:12px}.st-grid b{display:block;font-size:17px;line-height:1.2;overflow-wrap:anywhere}.st-grid span{display:block;margin-top:4px;font-size:11px;font-weight:900;letter-spacing:.07em;text-transform:uppercase;opacity:.82}
+.st-sources{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.st-sources a{color:#fff;text-decoration:none;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.42);border-radius:999px;padding:9px 12px;font-size:13px;font-weight:900}.st-sources a:active{transform:scale(.97)}
+
+/* Weather blend v2 (Derek, Dec 18 2026): sky extends beyond section and melts on every edge. */
+#view-weather{overflow:visible}
+#wxLiveSky{top:-280px;bottom:-280px;height:calc(100% + 560px);left:-12px;right:-12px;border-radius:0;-webkit-mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.16) 180px,rgba(0,0,0,.42) 340px,rgba(0,0,0,.74) 500px,#000 680px,#000 calc(100% - 680px),rgba(0,0,0,.74) calc(100% - 500px),rgba(0,0,0,.42) calc(100% - 340px),rgba(0,0,0,.16) calc(100% - 180px),transparent 100%),linear-gradient(90deg,transparent 0,#000 54px,#000 calc(100% - 54px),transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.16) 180px,rgba(0,0,0,.42) 340px,rgba(0,0,0,.74) 500px,#000 680px,#000 calc(100% - 680px),rgba(0,0,0,.74) calc(100% - 500px),rgba(0,0,0,.42) calc(100% - 340px),rgba(0,0,0,.16) calc(100% - 180px),transparent 100%),linear-gradient(90deg,transparent 0,#000 54px,#000 calc(100% - 54px),transparent 100%);mask-composite:intersect}
+#wxLiveSky::before{background:linear-gradient(180deg,rgba(7,54,32,.96) 0,rgba(7,54,32,.78) 260px,rgba(7,54,32,.38) 520px,rgba(7,54,32,.08) 760px,rgba(7,54,32,0) 920px,rgba(7,54,32,0) calc(100% - 920px),rgba(7,54,32,.1) calc(100% - 760px),rgba(7,54,32,.42) calc(100% - 520px),rgba(7,54,32,.8) calc(100% - 260px),rgba(7,54,32,.97) 100%)}

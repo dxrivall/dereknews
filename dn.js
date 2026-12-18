@@ -8813,3 +8813,34 @@ window.__dnTeams=(function(){
   btn.addEventListener('click',function(){if(boost<15){boost++;try{localStorage.setItem('dn-spirit-boost',String(boost));}catch(e){}render();}});
   render();setInterval(render,60000);
 })();
+
+/* Derek News Santa Tracker (Dec 18, 2026): own Christmas Eve status
+   plus Google/NORAD/Flightradar24/FlightAware/Claus.com/SantaUpdate
+   source links. Route follows midnight westward from Dec 24 11:00 UTC. */
+(function(){
+  var status=document.getElementById('santaStatus');if(!status)return;
+  var badge=document.getElementById('santaLiveBadge'),next=document.getElementById('santaNext'),cicero=document.getElementById('santaCicero'),presents=document.getElementById('santaPresents'),cookies=document.getElementById('santaCookies'),fill=document.getElementById('santaRouteFill'),sleigh=document.getElementById('santaSleigh');
+  var stops=[[0,'Apia, Samoa'],[1,'Auckland, New Zealand'],[3,'Sydney, Australia'],[5,'Tokyo, Japan'],[7,'Beijing, China'],[9,'Bangkok, Thailand'],[11,'Delhi, India'],[13,'Dubai, UAE'],[15,'Moscow, Russia'],[17,'London, England'],[18,'Reykjavík, Iceland'],[19,'Nuuk, Greenland'],[20,'Atlantic Canada'],[21,'Cicero, NY'],[22,'Chicago, Illinois'],[23,'Denver, Colorado'],[24,'Los Angeles, California'],[25,'Anchorage, Alaska'],[26,'Honolulu, Hawaii'],[28,'North Pole']];
+  function fmt(n){return Math.round(n).toLocaleString('en-US');}
+  function tick(){
+    var now=new Date(),year=now.getFullYear(),start=Date.UTC(year,11,24,11,0,0),end=start+28*3600000;
+    if(now.getTime()>end&&now.getMonth()===11&&now.getDate()>25){start=Date.UTC(year+1,11,24,11,0,0);end=start+28*3600000;}
+    var t=now.getTime(),progress=Math.max(0,Math.min(1,(t-start)/(end-start))),hours=(t-start)/3600000;
+    var current='North Pole',nextStop='Apia, Samoa';
+    for(var i=0;i<stops.length;i++){if(hours>=stops[i][0])current=stops[i][1];if(hours<stops[i][0]){nextStop=stops[i][1];break;}}
+    if(t<start){
+      var ms=start-t,d=Math.floor(ms/86400000),h=Math.floor(ms%86400000/3600000),m=Math.floor(ms%3600000/60000),sec=Math.floor(ms%60000/1000);
+      badge.textContent='NORTH POLE';status.textContent='Santa takes off in '+d+'d '+h+'h '+m+'m '+sec+'s.';next.textContent='Apia, Samoa';
+    }else if(t<=end){
+      badge.textContent='● LIVE';status.textContent='Santa is delivering around '+current+'.';next.textContent=nextStop;
+    }else{
+      badge.textContent='DELIVERED';status.textContent='Santa is home at the North Pole. Merry Christmas!';next.textContent='North Pole';
+    }
+    var ciceroEta=start+21*3600000+55*60000;
+    cicero.textContent=t>=ciceroEta?'Santa has visited 🎄':'Dec 24 · 11:55 PM ET';
+    presents.textContent=fmt(7700000000*progress);
+    cookies.textContent=fmt(420000000*progress)+' 🍪 · '+fmt(310000000*progress)+' 🥛';
+    fill.style.width=(progress*100)+'%';sleigh.style.left=(3+progress*94)+'%';
+  }
+  tick();setInterval(tick,1000);
+})();
