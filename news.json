@@ -1,7 +1,14 @@
 {
-  "updated_at": "2026-12-18T23:15:36.662536Z",
+  "updated_at": "2026-12-18T23:20:40.683846Z",
   "sections": {
     "topnews": [
+      {
+        "title": "The Nvidia scandal is coming for the Trump administration",
+        "source": "NPR",
+        "link": "https://www.npr.org/2026/12/18/nx-s1-6078571/the-nvidia-scandal-is-coming-for-the-trump-administration",
+        "published": "2026-12-18T23:07:39Z",
+        "thumb": ""
+      },
       {
         "title": "Russell leads Bath to record away win at Newcastle",
         "source": "BBC News",
@@ -36,6 +43,13 @@
         "link": "https://www.bbc.co.uk/news/articles/crgj3j26q4x4o?at_medium=RSS&at_campaign=rss",
         "published": "2026-12-18T22:46:45Z",
         "thumb": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/8fcc/live/32b3aaf0-fb35-11f1-876a-434c2f79affa.jpg"
+      },
+      {
+        "title": "Cuba’s GDP collapses, US imposes new sanctions: What we know",
+        "source": "Al Jazeera",
+        "link": "https://www.aljazeera.com/news-analysis/2026/12/18/cubas-gdp-collapses-us-imposes-new-sanctions-what-we-know?traffic_source=rss",
+        "published": "2026-12-18T22:43:57Z",
+        "thumb": ""
       },
       {
         "title": "Arkansas Supreme Court chief justice challenges suspension over bar exam scandal",
@@ -92,20 +106,6 @@
         "link": "https://www.cbsnews.com/news/missing-new-hampshire-plane-found-canada-police/",
         "published": "2026-12-18T21:53:16Z",
         "thumb": ""
-      },
-      {
-        "title": "Ukraine strikes Russian bridge to Crimea, Russia says",
-        "source": "BBC News",
-        "link": "https://www.bbc.co.uk/news/articles/cvglrr7804rro?at_medium=RSS&at_campaign=rss",
-        "published": "2026-12-18T21:45:15Z",
-        "thumb": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/1aa6/live/9d822fb0-fab7-11f1-911a-e113cdce18ed.jpg"
-      },
-      {
-        "title": "LIVE: ABC News Live",
-        "source": "ABC News",
-        "link": "https://abcnews.com/video/41463246/",
-        "published": "2026-12-18T21:44:02Z",
-        "thumb": "https://s.abcnews.com/images/Live/abc_news_live-abc-ml-250210_1739199021469_hpMain_4x3t_384.jpg"
       }
     ],
     "local": [
@@ -396,10 +396,24 @@
         "thumb": ""
       },
       {
+        "title": "Chilly weather through weekend for Long Island; disruptive storm possible Christmas week",
+        "source": "News12 | Long Island",
+        "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOeHZidHJrQTVNV09xMTltRW9fZENyU1RJdHRZY3ZNT00xNkg4NlhLRFdXZTNzMW9QSjV5R29QTlpHcGE4TnBmTEZaUGJjdEhkWmprS0NaaWR6Y24xaFItVndNVlV3YVJTcHh4RkdKdFhoTDN0NnV6ZXlPQVVSZWcwOC1Ub3N0WUc4VEcwRjZycEw2ZmZTWk1xNVpMVlZnWnlVYVlkbQ?oc=5",
+        "published": "2026-12-18T20:35:51Z",
+        "thumb": ""
+      },
+      {
         "title": "Snow forecast in Bellingham. See photos of city as a winter wonderland",
         "source": "Bellingham Herald",
         "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1yWmhZMW9iR0VDdG9ZUWtFdGtfakZoc3BrcUQycXpoY0RkdUtJb1ZIZFlBX1J5TVdBU3VRNXMzTkRoV1phazYzV3lVcGE4eGtHM1B3bnZfQ0lpZGpYVzJPcE1OazFnZHBEazlTem1pNGRycTdFLUdUOHhaOUzSAXxBVV95cUxOXzRBa2YtbjF3THNnV2FXYlE2N0VNTmh4YTlaa3c1WmlHcWhHSnpjaGo3MHJ3MDBMSFlQUHhMWTAyTlVhYzBiWFh2M2NyczQzb2w0VU9lUmR1Y2ZxWlc5VGJDX2EwQTd1bF9waEZZazNWNXloVlRXdEJERHlX?oc=5",
         "published": "2026-12-18T19:26:00Z",
+        "thumb": ""
+      },
+      {
+        "title": "Warmer weather and possible Christmas Eve storm ahead for Brooklyn",
+        "source": "News12 | Brooklyn",
+        "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQck8yb2RsQXh2aERlTzRCaUdmckFrcjZXTHRRc0VGNHgySDN0ZHUwUEFxUkZQMGpka09VaWcwUW1YeDA5YWdFYXcxV3NUYV9WMzliX3c4cUxfdE05REJUcDAyTkZyT18wNzBDZWI0Vko4dkh2NHhjZGxXdTFGNDZiYlhCN2pmSTJwODlNT1pkaTU0TVBqRk5xbGMzY2JiVGs?oc=5",
+        "published": "2026-12-18T19:25:07Z",
         "thumb": ""
       },
       {
@@ -435,20 +449,6 @@
         "source": "Detroit Free Press",
         "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQd0RuUWo2d21yNGhVX29HNGpFMkt6a0FKdEs1aVViN21DcTh4UmZhdXRaNUMwQWFnZnBSNHJhb1RmbWk0UGMxZDItZEt1TWdDcEZrQkczaUR1MjJPblhXczdvcHAxbjkxeld6clk0ZUIweDdjM1prczFEWW5YRDRPdmFfM2VsaXZDbmZYVElyYVp0MGtieHA3bVE5bjhaU3pZTnV1SFM4b2g?oc=5",
         "published": "2026-12-18T18:36:21Z",
-        "thumb": ""
-      },
-      {
-        "title": "Major Christmas-week storm threatens travel with snow, downpours and severe weather",
-        "source": "AccuWeather",
-        "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOWFdfZFhmNm5pNHBGeF9WY3k4ZUM5NnV4VXZVenp6M0EzU3haQmRJTEs5Xzk0cjEzMmJibm9NZlg0eHA0Q1prVnhVT2ZTZ213bk9JU0VzbmpzWUJWWTRFRmRSeEdxTXB0MnRXd2M3Q0R5WDFiZHhKbEhNZkdwX0hSdEllUF94Mmt6YjZBYjgwbVRuQ244NlE4WGlPYzhNRU9jNVRNdXl3YWVRR3RkeDEwcENZaXlUeGhNN2ZJMDZXQ282Tm1qd3Z3?oc=5",
-        "published": "2026-12-18T18:22:46Z",
-        "thumb": ""
-      },
-      {
-        "title": "Snow squalls could cut visibility to near zero across southern Ontario, with up to 15 centimetres forecast overnight",
-        "source": "Inside Halton",
-        "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOWWJDS1hlN3FkdmJjZzhWN1NZNnNEM25mUnlzSkdJWXY5UXhrYXVxYnNfVG5oY0JHYlI4MGlra1BYSVZYclBKZ2NyTllEQVR0aTJsUGdNbVdBZzc0aE9hN3JSQVFIYkI0bDF4V1NWclBBWjJHZ055TWlyakNaOXk5WGN6RVdJS1g3R0lvZVhsNmRFNlJ5UWVMVXcyTkxQbXpMMDlRNkdFN3lJRDlXcGJJUU9HUm5rWnZGZVlhRA?oc=5",
-        "published": "2026-12-18T17:28:00Z",
         "thumb": ""
       }
     ]
