@@ -114,7 +114,7 @@ window.OneSignalDeferred=window.OneSignalDeferred||[];
 <style>html{background:#0b2e1a}body{margin:0;font-family:Roboto,Arial,sans-serif}body.dn-allpage #view-christmas,body.dn-allpage #view-coc,body.dn-allpage #view-sports,body.dn-allpage #view-news,body.dn-allpage #view-faith{content-visibility:auto;contain-intrinsic-size:auto 900px}</style>
 <link rel="preconnect" href="https://embed.windy.com" crossorigin>
 <link rel="dns-prefetch" href="//embed.windy.com">
-<link rel="stylesheet" href="dn.css?v=18">
+<link rel="stylesheet" href="dn.css?v=19">
 <script defer src="dn.js?v=14"></script>
 <script>if('serviceWorker' in navigator){var dnHadController=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',function(){if(dnHadController&&!sessionStorage.getItem('dn-sw-reloaded')){sessionStorage.setItem('dn-sw-reloaded','1');sessionStorage.setItem('dn-launch-at',String(Date.now()));location.reload();}});navigator.serviceWorker.register('OneSignalSDKWorker.js',{scope:'/dereknews/',updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});}</script>
 <link rel="preload" as="image" href="icon-192.png" fetchpriority="high"></head>
@@ -1123,11 +1123,12 @@ window.__logoErr=function(img){
       <div class="xp-ic" aria-hidden="true">❄️</div>
       <div class="xp-main xp-white-main"><p class="xp-wc" id="xWhiteCombined">—</p><p class="xp-wc-note">White Christmas odds</p></div>
     </div>
-    <div class="xp-row">
-      <div class="xp-ic" aria-hidden="true">💡</div>
-      <div class="xp-main"><h2>Lights on the Lake</h2><p>Two-mile drive-through light show at Onondaga Lake Park, Liverpool. Nov 21 – Jan 4, nightly 5–10pm.</p></div>
-      <a class="xp-btn" href="https://www.lightsonthelake.com/" target="_blank" rel="noopener">See lights →</a>
-    </div>
+    <section class="lights-lake" aria-label="Lights on the Lake">
+      <div class="lights-lake-head"><div><h2>💡 Lights on the Lake</h2><p>Onondaga Lake Park · Liverpool</p></div><a class="xp-btn" href="https://www.lightsonthelake.com/" target="_blank" rel="noopener">Tickets</a></div>
+      <div class="lights-lake-chips"><span>Nov 21 – Jan 4</span><span>Nightly 5–10 PM</span><span>$10 Mon–Thu</span><span>$20 Fri–Sun</span></div>
+      <div class="lights-lake-video"><iframe title="Lights on the Lake full drive-through video" src="https://www.youtube-nocookie.com/embed/A1LMAUTXBzE" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+      <a class="lights-lake-watch" href="https://www.youtube.com/watch?v=A1LMAUTXBzE" target="_blank" rel="noopener">Watch the full ride in 4K →</a>
+    </section>
     <div class="xp-row">
       <img src="images/man-with-the-bag.jpg" alt="The Man with the Bag poster" loading="lazy" style="width:64px;height:auto;border-radius:8px;flex:none">
       <div class="xp-main"><h2>Christmas Eve Movie</h2><p>The Man with the Bag</p></div>
