@@ -2401,3 +2401,9 @@ body.dn-beta .hwidget,body.dn-beta .christmas-card,body.dn-beta .faith-swipe>.vo
 body.dn-beta button{min-height:44px}
 body.dn-beta input,body.dn-beta select{font-size:16px!important}
 body.dn-beta img{max-width:100%}
+
+/* New Beta unmistakable */
+body.dn-beta{background:#07130d}
+body.dn-beta #dnBetaPill{background:#ffd782;color:#3a2400;font-size:13px}
+body.dn-beta .hwidget,body.dn-beta .christmas-card{border-radius:26px!important}
+body.dn-beta #dnFooterName{color:#ffd782;font-weight:800}
