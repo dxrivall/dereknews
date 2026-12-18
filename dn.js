@@ -8845,4 +8845,4 @@ window.__dnTeams=(function(){
   tick();setInterval(tick,1000);
 })();
 
-(function(){var o=document.getElementById('santaTrackOpen'),p=document.getElementById('santaPage'),c=document.getElementById('santaPageClose');if(!o||!p)return;o.addEventListener('click',function(){p.hidden=false;document.body.style.overflow='hidden';});if(c)c.addEventListener('click',function(){p.hidden=true;document.body.style.overflow='';});})();
+(function(){var o=document.getElementById('santaTrackOpen'),p=document.getElementById('santaPage'),c=document.getElementById('santaPageClose');if(!o||!p)return;document.body.appendChild(p);o.addEventListener('click',function(){p.hidden=false;document.body.style.overflow='hidden';p.querySelectorAll('iframe[data-src]').forEach(function(f){if(!f.src)f.src=f.dataset.src;});});if(c)c.addEventListener('click',function(){p.hidden=true;document.body.style.overflow='';});})();
