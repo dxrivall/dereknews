@@ -7,7 +7,7 @@
 <meta name="description" content="Derek News — live local news, weather and sports for Cicero, NY, plus faith and Christmas.">
 <link rel="icon" href="data:,">
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#0b2e1a">
+<meta name="theme-color" content="#a80f18">
 <link rel="canonical" href="https://dxrivall.github.io/dereknews/">
 <meta property="og:title" content="Derek News">
 <meta property="og:description" content="Derek News — live local news, weather and sports for Cicero, NY, plus faith and Christmas.">
@@ -119,6 +119,17 @@ window.OneSignalDeferred=window.OneSignalDeferred||[];
 <script>if('serviceWorker' in navigator){var dnHadController=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',function(){if(dnHadController&&!sessionStorage.getItem('dn-sw-reloaded')){sessionStorage.setItem('dn-sw-reloaded','1');location.reload();}});navigator.serviceWorker.register('OneSignalSDKWorker.js',{scope:'/dereknews/',updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});}</script>
 </head>
 <body>
+<div id="dnLaunch" aria-hidden="true"><img src="icon-512.png" alt=""><div class="dn-launch-santa">🦌🛷🎅</div></div>
+<style>
+#dnLaunch{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 50% 42%,#e11d25 0%,#b5121b 42%,#76070e 100%);transition:opacity .55s ease,visibility .55s}
+#dnLaunch::before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,255,255,.9) 0 1.5px,transparent 2px),radial-gradient(circle,rgba(255,255,255,.55) 0 1px,transparent 1.8px);background-size:110px 110px,73px 73px;background-position:12px 20px,44px 58px;opacity:.55}
+#dnLaunch img{width:min(104vw,620px);height:min(104vw,620px);object-fit:cover;-webkit-mask-image:radial-gradient(ellipse 62% 62% at 50% 50%,#000 52%,rgba(0,0,0,.82) 66%,transparent 82%);mask-image:radial-gradient(ellipse 62% 62% at 50% 50%,#000 52%,rgba(0,0,0,.82) 66%,transparent 82%);filter:saturate(1.08)}
+.dn-launch-santa{position:absolute;top:16%;left:0;font-size:clamp(42px,11vw,76px);line-height:1;white-space:nowrap;filter:drop-shadow(0 8px 14px rgba(0,0,0,.35));animation:dnSantaFly 2.35s cubic-bezier(.22,.72,.28,1) forwards}
+@keyframes dnSantaFly{0%{transform:translate(-42vw,18px) rotate(-3deg)}45%{transform:translate(34vw,-18px) rotate(2deg)}100%{transform:translate(112vw,8px) rotate(-2deg)}}
+#dnLaunch.done{opacity:0;visibility:hidden;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.dn-launch-santa{animation-duration:.01s}#dnLaunch{transition-duration:.15s}}
+</style>
+<script>(function(){var el=document.getElementById('dnLaunch');if(!el)return;var standalone=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone;try{if(!standalone&&sessionStorage.getItem('dn-launch-seen')){el.remove();return;}sessionStorage.setItem('dn-launch-seen','1');}catch(e){}setTimeout(function(){el.classList.add('done');setTimeout(function(){el.remove();},650);},2450);})();</script>
 <script>/* Instant open (Derek, Dec 16, 2026): apply the saved layout before
    first paint — the main pager script sits thousands of lines below,
    and until it ran the page showed a blank/blurred splash. Mirrors
