@@ -2367,3 +2367,6 @@ html{background:#062b18}
 
 /* Santa previews are pressable so cookie choices can be saved */
 .santa-preview iframe{pointer-events:auto!important;touch-action:auto}
+
+/* Even Christmas card widths */
+#view-christmas .spirit-meter{margin:0 14px 14px!important}
