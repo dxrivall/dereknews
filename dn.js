@@ -2522,13 +2522,13 @@ window.__dnTeams=(function(){
      anchors as wxTempColor, lower saturation and a touch lighter — the
      85% version is too loud on the dark day cards. */
   function wxTrendChartSvg(hi,lo,pp,days){
-    var W=680,H=150,PL=18,PR=18,PT=22,PB=24,PW=W-PL-PR,PH=H-PT-PB,n=hi.length;
+    var W=680,H=172,PL=34,PR=22,PT=26,PB=30,PW=W-PL-PR,PH=H-PT-PB,n=hi.length;
     var yMin=Math.min.apply(null,lo)-4,yMax=Math.max.apply(null,hi)+4,yRg=(yMax-yMin)||1;
     function X(i){return n===1?PL+PW/2:PL+i*(PW/(n-1));}
     function Y(v){return PT+(yMax-v)/yRg*PH;}
     var s='<svg class="wxtrend-chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Chart of daily highs and lows for the week" preserveAspectRatio="xMidYMid meet">';
     [yMin,Math.round((yMin+yMax)/2),yMax].forEach(function(t,gi){var gy=Y(t);s+='<line x1="'+PL+'" y1="'+gy.toFixed(1)+'" x2="'+(W-PR)+'" y2="'+gy.toFixed(1)+'" stroke="rgba(255,255,255,.16)" stroke-width="1"/>';if(gi>0)s+='<text x="'+PL+'" y="'+(gy-4).toFixed(1)+'" fill="rgba(255,255,255,.72)" font-size="11">'+t+'\u00B0</text>';});
-    for(var b=0;b<n;b++){if(pp[b]==null)continue;var bh=pp[b]/100*PH,bx=X(b)-22;s+='<rect x="'+bx.toFixed(1)+'" y="'+(PT+PH-bh).toFixed(1)+'" width="44" height="'+bh.toFixed(1)+'" rx="4" fill="rgba(125,211,252,.28)"/>';}
+    for(var b=0;b<n;b++){if(pp[b]==null)continue;var bh=pp[b]/100*PH,bx=X(b)-13;s+='<rect x="'+bx.toFixed(1)+'" y="'+(PT+PH-bh).toFixed(1)+'" width="26" height="'+bh.toFixed(1)+'" rx="4" fill="rgba(125,211,252,.20)"/>';}
     function line(arr,col){var pts=arr.map(function(v,i){return X(i).toFixed(1)+','+Y(v).toFixed(1);}).join(' ');return '<polyline points="'+pts+'" fill="none" stroke="'+col+'" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>';}
     s+=line(hi,'#ff7a70')+line(lo,'#3ce882');
     for(var i=0;i<n;i++){
@@ -2536,7 +2536,7 @@ window.__dnTeams=(function(){
       s+='<text x="'+X(i).toFixed(1)+'" y="'+(Y(hi[i])-10).toFixed(1)+'" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">'+hi[i]+'\u00B0</text>';
       s+='<circle cx="'+X(i).toFixed(1)+'" cy="'+Y(lo[i]).toFixed(1)+'" r="4.5" fill="#3ce882" stroke="rgba(0,0,0,.45)" stroke-width="1.5"/>';
       s+='<text x="'+X(i).toFixed(1)+'" y="'+(Y(lo[i])+19).toFixed(1)+'" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">'+lo[i]+'\u00B0</text>';
-      s+='<text x="'+X(i).toFixed(1)+'" y="'+(H-8)+'" text-anchor="'+(i===0?'start':(i===n-1?'end':'middle'))+'" fill="rgba(255,255,255,.92)" font-size="12.5">'+days[i]+'</text>';
+      if(i%2===0||i===n-1)s+='<text x="'+X(i).toFixed(1)+'" y="'+(H-8)+'" text-anchor="'+(i===0?'start':(i===n-1?'end':'middle'))+'" fill="rgba(255,255,255,.92)" font-size="12.5">'+days[i]+'</text>';
     }
     return s+'</svg>';
   }
@@ -8844,3 +8844,5 @@ window.__dnTeams=(function(){
   }
   tick();setInterval(tick,1000);
 })();
+
+(function(){var o=document.getElementById('santaTrackOpen'),p=document.getElementById('santaPage'),c=document.getElementById('santaPageClose');if(!o||!p)return;o.addEventListener('click',function(){p.hidden=false;document.body.style.overflow='hidden';});if(c)c.addEventListener('click',function(){p.hidden=true;document.body.style.overflow='';});})();
