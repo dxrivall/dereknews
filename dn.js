@@ -1866,8 +1866,8 @@ window.__dnTeams=(function(){
       if(bigEl)bigEl.classList.add('detailed');
       return;
     }
-    var n=0;
-    for(var d=new Date(today);d<=last;d.setDate(d.getDate()+1)){
+    var n=0,start=new Date(today);if(now.getHours()>=14)start.setDate(start.getDate()+1);
+    for(var d=new Date(start);d<=last;d.setDate(d.getDate()+1)){
       var wd=d.getDay();if(wd===0||wd===6)continue;
       var k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
       if(NSCSD_OFF.indexOf(k)>=0)continue;
