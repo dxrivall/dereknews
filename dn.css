@@ -2378,3 +2378,12 @@ html{background:#062b18}
 .faith-dots{display:flex;gap:7px;justify-content:center;padding:12px 0 2px}
 .faith-dot{width:8px;height:8px;border-radius:50%;border:0;padding:0;background:rgba(255,255,255,.35);cursor:pointer}
 .faith-dot.on{background:#ffd782;transform:scale(1.25)}
+
+/* Faith compact, old card design kept */
+.faith-swipe{margin-top:18px}
+.faith-swipe>.votd,.faith-swipe>.mass,.faith-swipe>.faith-events{padding:18px 16px!important}
+.faith-swipe h2{font-size:20px!important}
+.faith-swipe .votd-open{font-size:30px!important}
+.faith-swipe #votdImg{max-height:240px;object-fit:cover;margin-top:8px!important}
+.faith-swipe .mass-embed{padding-top:44%}
+.faith-swipe .faith-events{font-size:14px}
