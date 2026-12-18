@@ -2364,3 +2364,6 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
 /* Lights header glitch fix */
 .lights-lake-head>div{flex:1;min-width:0}.lights-lake-head .xp-btn{flex:0 0 auto;width:auto!important;min-width:0!important;padding:11px 18px!important;white-space:nowrap}.lights-lake h2{white-space:nowrap;font-size:clamp(21px,6vw,25px)}
 html{background:#062b18}
+
+/* Santa previews are pressable so cookie choices can be saved */
+.santa-preview iframe{pointer-events:auto!important;touch-action:auto}
