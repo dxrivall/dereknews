@@ -112,9 +112,9 @@ window.OneSignalDeferred=window.OneSignalDeferred||[];
 
 
 <style>html{background:#0b2e1a}body{margin:0;font-family:Roboto,Arial,sans-serif}body.dn-allpage #view-christmas,body.dn-allpage #view-coc,body.dn-allpage #view-sports,body.dn-allpage #view-news,body.dn-allpage #view-faith{content-visibility:auto;contain-intrinsic-size:auto 900px}</style>
-<link rel="stylesheet" href="dn.css?v=8">
-<script defer src="dn.js?v=6"></script>
-<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('OneSignalSDKWorker.js',{scope:'/dereknews/',updateViaCache:'none'}).catch(function(){});}</script>
+<link rel="stylesheet" href="dn.css?v=9">
+<script defer src="dn.js?v=7"></script>
+<script>if('serviceWorker' in navigator){var dnHadController=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',function(){if(dnHadController&&!sessionStorage.getItem('dn-sw-reloaded')){sessionStorage.setItem('dn-sw-reloaded','1');location.reload();}});navigator.serviceWorker.register('OneSignalSDKWorker.js',{scope:'/dereknews/',updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});}</script>
 </head>
 <body>
 <script>/* Instant open (Derek, Dec 16, 2026): apply the saved layout before
@@ -1061,6 +1061,11 @@ window.__logoErr=function(img){
     <button class="xmas-dot" type="button" data-i="2" aria-label="School days countdown"></button>
     <button class="xmas-dot" type="button" data-i="3" aria-label="Christmas Eve countdown"></button>
   </div><audio id="xmasRadioAudio" preload="none" src="https://stream.revma.ihrhls.com/zc4596"></audio></div>
+  <section class="spirit-meter" aria-label="Christmas spirit meter">
+    <div class="sm-head"><h2>🎄 Christmas Spirit Meter</h2><b id="spiritPct">—</b></div>
+    <div class="sm-track" role="meter" aria-label="Christmas spirit" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="spiritTrack"><div class="sm-fill" id="spiritFill"></div><span class="sm-santa" id="spiritSanta">🎅</span></div>
+    <div class="sm-row"><span id="spiritLabel">Warming up…</span><button type="button" id="spiritBoost">✨ Add spirit</button></div>
+  </section>
   <section class="pool-bracket" aria-label="Christmas Eve pool championship tournament">
     <h2>🎱 Christmas Eve Pool Championship</h2>
     <p class="pb-champ" id="pbChamp" hidden></p>

@@ -8794,3 +8794,21 @@ window.__dnTeams=(function(){
     });
   })();
   
+/* Christmas Spirit Meter — rises as Christmas gets closer; visitor taps add a little extra, saved on their phone. */
+(function(){
+  var fill=document.getElementById('spiritFill'),pct=document.getElementById('spiritPct'),label=document.getElementById('spiritLabel'),track=document.getElementById('spiritTrack'),santa=document.getElementById('spiritSanta'),btn=document.getElementById('spiritBoost');
+  if(!fill||!pct||!label||!track||!santa||!btn)return;
+  var boost=0;try{boost=Math.min(15,Math.max(0,parseInt(localStorage.getItem('dn-spirit-boost')||'0',10)||0));}catch(e){}
+  function render(){
+    var now=new Date(),xmas=new Date(now.getFullYear(),11,25);
+    if(now>xmas&&now.toDateString()!==xmas.toDateString())xmas=new Date(now.getFullYear()+1,11,25);
+    var days=Math.max(0,Math.ceil((xmas-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/86400000));
+    var base=days>=60?18:Math.round(18+(60-days)/60*72);
+    var value=Math.min(100,base+boost);
+    fill.style.width=value+'%';santa.style.left=value+'%';pct.textContent=value+'%';track.setAttribute('aria-valuenow',String(value));
+    label.textContent=value>=100?'FULL SANTA MODE 🎅':value>=85?'Very merry ✨':value>=65?'Feeling festive 🎄':value>=40?'Warming up 🔥':'A little Grinchy 💚';
+    btn.textContent=boost>=15?'✨ Spirit maxed':'✨ Add spirit';
+  }
+  btn.addEventListener('click',function(){if(boost<15){boost++;try{localStorage.setItem('dn-spirit-boost',String(boost));}catch(e){}render();}});
+  render();setInterval(render,60000);
+})();
