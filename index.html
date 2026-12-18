@@ -115,7 +115,7 @@ window.OneSignalDeferred=window.OneSignalDeferred||[];
 <link rel="preconnect" href="https://embed.windy.com" crossorigin>
 <link rel="dns-prefetch" href="//embed.windy.com">
 <link rel="stylesheet" href="dn.css?v=22">
-<script defer src="dn.js?v=15"></script>
+<script defer src="dn.js?v=16"></script>
 <script>if('serviceWorker' in navigator){var dnHadController=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',function(){if(dnHadController&&!sessionStorage.getItem('dn-sw-reloaded')){sessionStorage.setItem('dn-sw-reloaded','1');sessionStorage.setItem('dn-launch-at',String(Date.now()));location.reload();}});navigator.serviceWorker.register('OneSignalSDKWorker.js',{scope:'/dereknews/',updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});}</script>
 <link rel="preload" as="image" href="icon-512.png" fetchpriority="high"></head>
 <body>
@@ -353,22 +353,14 @@ window.OneSignalDeferred=window.OneSignalDeferred||[];
     </div>
     <button type="button" class="wxmore-btn hmore-btn" data-hmore="homeWarMore" aria-expanded="false"><span class="wxmore-line" aria-hidden="true"></span><span class="wxmore-mid"><span class="wxmore-word">More</span><svg class="wxmore-chev" width="14" height="8" viewBox="0 0 14 8" aria-hidden="true" focusable="false"><polyline points="1,1 7,7 13,1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="wxmore-line" aria-hidden="true"></span></button><div class="wxmore" id="homeWarMore"><div class="wxmore-inner">
     <div class="cw-remain">⚔️ Attacks remaining: <b id="homeFeatRemain">10</b></div>
-    <div class="cw-odds" id="homeFeatOdds" hidden><span id="homeFeatOddsName">WAR II</span> — <b id="homeFeatOddsPct">–</b> to win</div>
+<div class="cw-next" id="homeTHLine">New Town Hall in <b id="homeTHCount">—</b></div>
     </div></div>
-  </section>
-  <!-- CoC coming up (Derek, Nov 30, 2026): Town Hall upgrade countdown +
-       predicted next war. Always visible — the war scoreboard above hides
-       between wars, but these two lines are about what's next. -->
-  <section class="hwidget coc-upcoming" id="homeCocUpcoming" aria-label="Clash of Clans — coming up">
-    <div class="hwidget-head"><h2>🏰 Coming Up</h2></div>
-    <div class="cw-next" id="homeTHLine">New Town Hall in <b id="homeTHCount">—</b></div>
-    <button type="button" class="wxmore-btn hmore-btn" data-hmore="homeCocMore" aria-expanded="false"><span class="wxmore-line" aria-hidden="true"></span><span class="wxmore-mid"><span class="wxmore-word">More</span><svg class="wxmore-chev" width="14" height="8" viewBox="0 0 14 8" aria-hidden="true" focusable="false"><polyline points="1,1 7,7 13,1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="wxmore-line" aria-hidden="true"></span></button><div class="wxmore" id="homeCocMore"><div class="wxmore-inner"><div class="cw-next" id="homeNextWar">Next war: ~Dec 2 (War League) · predicted</div></div></div>
   </section>
   </div><div class="coc-dots" id="cocDots"><button type="button" class="coc-dot on" aria-label="Clan War card"></button><button type="button" class="coc-dot" aria-label="Coming Up card"></button></div></div>
   <script>(function(){
     var sw=document.getElementById('cocSwipe'),dots=document.getElementById('cocDots');
     if(!sw||!dots)return;
-    var cards=[document.getElementById('homeWarWidget'),document.getElementById('homeCocUpcoming')];
+    var cards=[document.getElementById('homeWarWidget')];
     var btns=dots.querySelectorAll('.coc-dot');
     function visible(){return cards.filter(function(c){return c&&!c.hidden;});}
     function sync(){
@@ -1238,7 +1230,6 @@ window.__logoErr=function(img){
       </div>
     </div>
     <div class="cw-remain">⚔️ Attacks remaining: <b id="cocFeatRemain">10</b></div>
-    <div class="cw-odds" id="cocFeatOdds" hidden><span id="cocFeatOddsName">WAR II</span> — <b id="cocFeatOddsPct">–</b> to win</div>
   </section>
   <section class="cs-clan" aria-label="WAR II clan info">
     <div class="cs-head">
