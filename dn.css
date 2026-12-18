@@ -2370,3 +2370,11 @@ html{background:#062b18}
 
 /* Even Christmas card widths */
 #view-christmas .spirit-meter{margin:0 14px 14px!important}
+
+/* Faith swipeable 3 cards */
+.faith-swipe{display:flex;gap:12px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scrollbar-width:none;padding:2px;margin-top:34px}
+.faith-swipe::-webkit-scrollbar{display:none}
+.faith-swipe>.votd,.faith-swipe>.mass,.faith-swipe>.faith-events{flex:0 0 calc(100% - 4px);scroll-snap-align:start;margin-top:0!important;min-width:0}
+.faith-dots{display:flex;gap:7px;justify-content:center;padding:12px 0 2px}
+.faith-dot{width:8px;height:8px;border-radius:50%;border:0;padding:0;background:rgba(255,255,255,.35);cursor:pointer}
+.faith-dot.on{background:#ffd782;transform:scale(1.25)}

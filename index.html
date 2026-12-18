@@ -114,7 +114,7 @@ window.OneSignalDeferred=window.OneSignalDeferred||[];
 <style>html{background:#0b2e1a}body{margin:0;font-family:Roboto,Arial,sans-serif}body.dn-allpage #view-christmas,body.dn-allpage #view-coc,body.dn-allpage #view-sports,body.dn-allpage #view-news,body.dn-allpage #view-faith{content-visibility:auto;contain-intrinsic-size:auto 900px}</style>
 <link rel="preconnect" href="https://embed.windy.com" crossorigin>
 <link rel="dns-prefetch" href="//embed.windy.com">
-<link rel="stylesheet" href="dn.css?v=22">
+<link rel="stylesheet" href="dn.css?v=23">
 <script defer src="dn.js?v=16"></script>
 <script>if('serviceWorker' in navigator){var dnHadController=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',function(){if(dnHadController&&!sessionStorage.getItem('dn-sw-reloaded')){sessionStorage.setItem('dn-sw-reloaded','1');sessionStorage.setItem('dn-launch-at',String(Date.now()));location.reload();}});navigator.serviceWorker.register('OneSignalSDKWorker.js',{scope:'/dereknews/',updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});}</script>
 <link rel="preload" as="image" href="icon-512.png" fetchpriority="high"></head>
@@ -1016,6 +1016,7 @@ window.__logoErr=function(img){
 <main class="wrap view" id="view-faith">
 
   <div class="hero"><div class="garland" aria-hidden="true"><svg viewBox="0 0 600 78" role="presentation" focusable="false"><path d="M12 12 Q300 74 588 12" fill="none" stroke="#123b24" stroke-width="11" stroke-linecap="round"/><path d="M12 9 Q300 71 588 9" fill="none" stroke="#1c5a35" stroke-width="6" stroke-linecap="round" opacity=".9"/><use href="#ptn" transform="translate(12 10)"/><use href="#ptn" transform="translate(70 21)"/><use href="#ptn" transform="translate(128 29)"/><use href="#ptn" transform="translate(186 35)"/><use href="#ptn" transform="translate(244 39)"/><use href="#ptn" transform="translate(300 40)"/><use href="#ptn" transform="translate(356 39)"/><use href="#ptn" transform="translate(414 35)"/><use href="#ptn" transform="translate(472 29)"/><use href="#ptn" transform="translate(530 21)"/><use href="#ptn" transform="translate(588 10)"/><use href="#ornn" transform="translate(180 33)"/><use href="#ornn" transform="translate(420 33)"/><use href="#brn" transform="translate(100 25)"/><use href="#brn" transform="translate(300 40)"/><use href="#brn" transform="translate(500 22)"/><use href="#ltn" class="tw" transform="translate(50 15)"/><use href="#ltn" class="tw d1" transform="translate(240 38)"/><use href="#ltn" class="tw d2" transform="translate(460 28)"/></svg></div><h1>🙏 Faith</h1></div>
+<div class="faith-swipe" id="faithSwipe" aria-label="Faith cards — swipe for Mass and holidays">
 <section class="votd" aria-label="Daily Bible verse from YouVersion">
     <a class="votd-open" href="https://www.bible.com/verse-of-the-day" target="_blank" rel="noopener" aria-label="Open in the YouVersion App" style="display:inline-block;font-size:46px;line-height:1;text-decoration:none;cursor:pointer">📖</a>
     <h2>Daily Bible Verse</h2>
@@ -1035,10 +1036,11 @@ window.__logoErr=function(img){
   <script>(function(){function ph(){var h=new Date().getHours();return (h>=5&&h<8)?'dawn':(h>=8&&h<16)?'day':(h>=16&&h<19)?'dusk':'night';}function set(){document.body.setAttribute('data-faith-phase',ph());}set();setInterval(set,60*60*1000);})();</script>
   <section class="faith-events" aria-label="Upcoming religious events">
     <div style="font-size:46px;line-height:1" aria-hidden="true">🗓️</div>
-    <h2>Upcoming Religious Events</h2>
+    <h2>Upcoming Holidays</h2>
     <div id="faithEventsList"><p class="faith-note">Loading upcoming events&hellip;</p></div>
   </section>
-  
+  </div><div class="faith-dots" id="faithDots"><button type="button" class="faith-dot on" aria-label="Daily verse card"></button><button type="button" class="faith-dot" aria-label="Weekly Mass card"></button><button type="button" class="faith-dot" aria-label="Upcoming holidays card"></button></div>
+  <script>(function(){var sw=document.getElementById('faithSwipe'),dots=document.querySelectorAll('#faithDots .faith-dot');if(!sw)return;function sync(){var w=sw.clientWidth||1,idx=Math.round(sw.scrollLeft/w);dots.forEach(function(b,i){b.classList.toggle('on',i===idx);});}sw.addEventListener('scroll',function(){requestAnimationFrame(sync);},{passive:true});dots.forEach(function(b,i){b.addEventListener('click',function(){sw.scrollTo({left:i*(sw.clientWidth+12),behavior:'smooth'});});});})();</script>
 </main>
 <!-- CHRISTMAS -->
 <main class="wrap view" id="view-christmas">
