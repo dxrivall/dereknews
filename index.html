@@ -112,8 +112,10 @@ window.OneSignalDeferred=window.OneSignalDeferred||[];
 
 
 <style>html{background:#0b2e1a}body{margin:0;font-family:Roboto,Arial,sans-serif}body.dn-allpage #view-christmas,body.dn-allpage #view-coc,body.dn-allpage #view-sports,body.dn-allpage #view-news,body.dn-allpage #view-faith{content-visibility:auto;contain-intrinsic-size:auto 900px}</style>
-<link rel="stylesheet" href="dn.css?v=11">
-<script defer src="dn.js?v=7"></script>
+<link rel="preconnect" href="https://embed.windy.com" crossorigin>
+<link rel="dns-prefetch" href="//embed.windy.com">
+<link rel="stylesheet" href="dn.css?v=12">
+<script defer src="dn.js?v=8"></script>
 <script>if('serviceWorker' in navigator){var dnHadController=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',function(){if(dnHadController&&!sessionStorage.getItem('dn-sw-reloaded')){sessionStorage.setItem('dn-sw-reloaded','1');location.reload();}});navigator.serviceWorker.register('OneSignalSDKWorker.js',{scope:'/dereknews/',updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});}</script>
 </head>
 <body>
@@ -500,14 +502,17 @@ window.OneSignalDeferred=window.OneSignalDeferred||[];
     </div>
     <div class="wx-ot-panel" id="wxOtPanelRadar" hidden>
     <div class="radar seamless">
-    <iframe id="wxRadar" title="Live weather map" src="about:blank" loading="lazy" allowfullscreen></iframe>
+    <iframe id="wxRadar" title="Live weather map" src="about:blank" loading="eager" fetchpriority="high" allowfullscreen></iframe>
     <div class="radar-tint" aria-hidden="true"></div>
     <button type="button" class="radar-cover" id="radarCover" aria-label="Radar map — tap once to confirm, then tap again to move the map"></button>
     <span class="radar-confirm" id="radarConfirm" hidden>Tap again to move the map</span>
     </div>
     </div>
   </section>
-  <script>(function(){var c=document.getElementById('radarCover'),m=document.getElementById('radarConfirm');if(c){var armed=false,t=null;function disarm(){armed=false;if(m)m.hidden=true;c.setAttribute('aria-label','Radar map — tap once to confirm, then tap again to move the map');if(t){clearTimeout(t);t=null;}}c.addEventListener('click',function(){if(!armed){armed=true;if(m)m.hidden=false;c.setAttribute('aria-label','Tap again to move the map');t=setTimeout(disarm,4000);return;}disarm();c.hidden=true;});}var bi=document.getElementById('wxOtIntensity'),br=document.getElementById('wxOtRadar'),pi=document.getElementById('wxOtPanelIntensity'),pr=document.getElementById('wxOtPanelRadar');if(!bi||!br||!pi||!pr)return;function show(radar){bi.classList.toggle('on',!radar);br.classList.toggle('on',radar);bi.setAttribute('aria-selected',radar?'false':'true');br.setAttribute('aria-selected',radar?'true':'false');pi.hidden=radar;pr.hidden=!radar;}bi.addEventListener('click',function(){show(false);});br.addEventListener('click',function(){show(true);var f=document.getElementById('wxRadar');if(f&&(!f.getAttribute('src')||f.getAttribute('src')==='about:blank')){var L=(window.__dnLoc?window.__dnLoc.get():{lat:43.1713,lon:-76.1250});f.src='https://embed.windy.com/embed2.html?lat='+L.lat+'&lon='+L.lon+'&zoom=7&level=surface&overlay=radar&product=ecmwf';}});})();</script>
+  <script>(function(){var c=document.getElementById('radarCover'),m=document.getElementById('radarConfirm');if(c){var armed=false,t=null;function disarm(){armed=false;if(m)m.hidden=true;c.setAttribute('aria-label','Radar map — tap once to confirm, then tap again to move the map');if(t){clearTimeout(t);t=null;}}c.addEventListener('click',function(){if(!armed){armed=true;if(m)m.hidden=false;c.setAttribute('aria-label','Tap again to move the map');t=setTimeout(disarm,4000);return;}disarm();c.hidden=true;});}var bi=document.getElementById('wxOtIntensity'),br=document.getElementById('wxOtRadar'),pi=document.getElementById('wxOtPanelIntensity'),pr=document.getElementById('wxOtPanelRadar');if(!bi||!br||!pi||!pr)return;function show(radar){bi.classList.toggle('on',!radar);br.classList.toggle('on',radar);bi.setAttribute('aria-selected',radar?'false':'true');br.setAttribute('aria-selected',radar?'true':'false');pi.hidden=radar;pr.hidden=!radar;}function preloadRadar(){var f=document.getElementById('wxRadar');if(f&&(!f.getAttribute('src')||f.getAttribute('src')==='about:blank')){var L=(window.__dnLoc?window.__dnLoc.get():{lat:43.1713,lon:-76.1250});f.src='https://embed.windy.com/embed2.html?lat='+L.lat+'&lon='+L.lon+'&zoom=7&level=surface&overlay=radar&product=ecmwf';}}
+window.__dnPreloadRadar=preloadRadar;window.__dnShowRadar=function(){show(true);preloadRadar();};
+bi.addEventListener('click',function(){show(false);});br.addEventListener('pointerdown',preloadRadar);br.addEventListener('click',function(){show(true);preloadRadar();});
+try{var io=new IntersectionObserver(function(es){for(var i=0;i<es.length;i++){if(es[i].isIntersecting){preloadRadar();io.disconnect();break;}}},{rootMargin:'700px 0px'});var outlook=document.getElementById('wxOutlook');if(outlook)io.observe(outlook);}catch(e){setTimeout(preloadRadar,1200);}})();</script>
   <section class="wx-band" id="wxBand" hidden aria-label="Lake-effect snow band watch">
     <div class="wx-band-head"><span>❄️ Lake-effect watch</span><span class="wx-band-badge" id="wxBandBadge">—</span></div>
     <div class="wx-band-body">

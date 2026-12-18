@@ -7866,7 +7866,8 @@ window.__dnTeams=(function(){
     }
     function setOutlook(t){var o=document.getElementById('wxOutlookText');if(o)o.textContent=t;}
     var wet=idx.map(function(x){return amt(x)>0;});
-    if(!wet.some(function(w){return w;})){setHome('No precipitation expected in the next hour');setWxChart('<div class="wx-precip-cap">No precipitation expected in the next hour</div>');setOutlook('No precipitation expected in the next several hours.');return;}
+    if(!wet.some(function(w){return w;})){setHome('No precipitation expected in the next hour');setWxChart('<div class="wx-precip-cap">No precipitation expected in the next hour</div>');setOutlook('No precipitation expected in the next several hours.');var bi=document.getElementById('wxOtIntensity');if(bi)bi.hidden=true;if(window.__dnShowRadar)window.__dnShowRadar();return;}
+    var biWet=document.getElementById('wxOtIntensity');if(biWet)biWet.hidden=false;
     var firstWet=wet.indexOf(true);
     var label=kind(idx[firstWet]),inten=intens(idx[firstWet]),msg;
     if(wet[0]){
@@ -8055,7 +8056,7 @@ window.__dnTeams=(function(){
   setHidden('wxUseLoc',L.live); setHidden('wxUseCicero',!isOtherPlace);
   setHidden('homeUseLoc',L.live); setHidden('homeUseCicero',!isOtherPlace);
   var radar=document.getElementById('wxRadar');
-  if(radar&&isFinite(L.lat)&&isFinite(L.lon))radar.src='https://embed.windy.com/embed2.html?lat='+L.lat+'&lon='+L.lon+'&zoom=7&level=surface&overlay=radar&product=ecmwf';
+  if(radar&&isFinite(L.lat)&&isFinite(L.lon)){var radarUrl='https://embed.windy.com/embed2.html?lat='+L.lat+'&lon='+L.lon+'&zoom=7&level=surface&overlay=radar&product=ecmwf';if(radar.getAttribute('src')!==radarUrl)radar.src=radarUrl;}
   function status(msg){setTxt('wxLocStatus',msg);setTxt('homeLocStatus',msg);}
   if(L.live)status('Showing your location — saved on this device only.');
   var ALLOW_HELP='Location is blocked for this site. To allow it on iPhone: Settings \u2192 Privacy & Security \u2192 Location Services \u2192 Safari Websites \u2192 While Using the App \u2014 then reopen Derek News and tap Use my location again. Or skip GPS: type your city or ZIP in the box here and tap Set.';
