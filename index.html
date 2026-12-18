@@ -697,7 +697,7 @@ try{var io=new IntersectionObserver(function(es){for(var i=0;i<es.length;i++){if
     <button type="button" class="nfeed-more" id="newsFeedMore" aria-expanded="false" hidden><span class="nfeed-line" aria-hidden="true"></span><span class="nfeed-mid"><span class="nfeed-word">More</span><svg class="nfeed-chev" width="14" height="8" viewBox="0 0 14 8" aria-hidden="true" focusable="false"><polyline points="1,1 7,7 13,1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="nfeed-line" aria-hidden="true"></span></button>
     <p class="nfeed-updated" id="newsFeedUpdated"></p>
   </section>
-  <section class="ncard" aria-label="Election countdown">
+  <section class="ncard" id="electionCountdownCard" aria-label="Election countdown" hidden>
     <span class="nkick">Politics · Election Countdown</span><h2>🇺🇸 Election Countdown</h2>
     <div id="electionCountdown">
       <p class="ecd-main-lab">2028 Presidential Election · Tue Nov 7, 2028</p>
@@ -712,6 +712,7 @@ try{var io=new IntersectionObserver(function(es){for(var i=0;i<es.length;i++){if
     </div>
     <a class="isw" href="https://www.isidewith.com/" target="_blank" rel="noopener">iSideWith →</a>
   </section>
+  <script>(function(){var card=document.getElementById('electionCountdownCard');if(!card)return;var dates=[new Date(2027,10,2),new Date(2028,10,7)],now=new Date(),show=dates.some(function(d){var days=(d-now)/86400000;return days>=-1&&days<=90;});card.hidden=!show;})();</script>
   <script>
   /* Election countdown fail-safe (Dec 15, 2026): ticks independently
      of the News script so a news error can never leave dashes. */
