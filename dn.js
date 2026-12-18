@@ -6417,16 +6417,15 @@ window.__dnTeams=(function(){
     var h='<div class="pb-round"><p class="pb-rname">Quarterfinals</p>';
     for(var i=0;i<4;i++)h+=match(QF[i],st.qf[i],'qf',i);
     h+='</div>';
-    if(unlocked()){
+    if(st.qf.some(Boolean)){
       h+='<div class="pb-round"><p class="pb-rname">Semifinals</p>';
       for(var j=0;j<2;j++)h+=match(sfPlayers(j),st.sf[j],'sf',j);
-      h+='</div><div class="pb-round"><p class="pb-rname">Final</p>'+match(fPlayers(),st.f,'f',0)+'</div>';
-    }else{
-      h+='<p class="pb-locked">🔒 Semifinals &amp; Final · Dec 24</p>';
+      h+='</div>';
+      if(st.sf.some(Boolean))h+='<div class="pb-round"><p class="pb-rname">Final</p>'+match(fPlayers(),st.f,'f',0)+'</div>';
     }
     el.innerHTML=h;
     var champ=document.getElementById('pbChamp');
-    if(champ){if(st.f&&unlocked()){champ.textContent='🏆 Champion: '+st.f;champ.hidden=false;}else champ.hidden=true;}
+    if(champ){if(st.f){champ.textContent='🏆 Champion: '+st.f;champ.hidden=false;}else champ.hidden=true;}
     el.querySelectorAll('.pb-p[data-name]').forEach(function(b){
       b.addEventListener('click',function(){
         var r=b.getAttribute('data-round'),i=+b.getAttribute('data-idx'),n=b.getAttribute('data-name');
