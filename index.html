@@ -125,7 +125,7 @@ window.OneSignalDeferred=window.OneSignalDeferred||[];
 #dnLaunch.ready img{opacity:1}#dnLaunch.ready .dn-launch-santa{animation-play-state:running}#dnLaunch.done{opacity:0;visibility:hidden;pointer-events:none}
 @media(prefers-reduced-motion:reduce){.dn-launch-santa{animation-duration:.01s}#dnLaunch{transition-duration:.15s}}
 </style>
-<link rel="stylesheet" href="dn.css?v=25">
+<link rel="stylesheet" href="dn.css?v=26">
 <script defer src="dn.js?v=16"></script>
 <script>if('serviceWorker' in navigator){var dnHadController=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',function(){if(dnHadController&&!sessionStorage.getItem('dn-sw-reloaded')){sessionStorage.setItem('dn-sw-reloaded','1');sessionStorage.setItem('dn-launch-at',String(Date.now()));location.reload();}});navigator.serviceWorker.register('OneSignalSDKWorker.js',{scope:'/dereknews/',updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});}</script>
 <link rel="preload" as="image" href="icon-512.png" fetchpriority="high"></head>
@@ -1360,7 +1360,7 @@ window.__logoErr=function(img){
     <p class="asrc">From Supercell's official Clash of Titans release notes.</p>
   </section>
 </main>
-<footer style="position:relative;text-align:center;color:var(--soft);font-size:13px;padding:28px 16px 118px"><span id="dnFooterName">Derek News</span><div style="font-size:11.5px;opacity:.65;margin-top:5px">Last updated <span id="footerUpdated"></span></div></footer>
+<div id="dnBetaPill" hidden>BETA — press Derek News at bottom to revert</div><footer style="position:relative;text-align:center;color:var(--soft);font-size:13px;padding:28px 16px 118px"><span id="dnFooterName">Derek News</span><div style="font-size:11.5px;opacity:.65;margin-top:5px">Last updated <span id="footerUpdated"></span></div></footer>
 
 
 
@@ -1530,5 +1530,7 @@ window.__logoErr=function(img){
 })();
 </script>
   <div id="gtaPalms" aria-hidden="true"><span class="pl">🌴</span><span class="pr">🌴</span></div>
+<script>(function(){var n=document.getElementById('dnFooterName'),pill=document.getElementById('dnBetaPill');function apply(on){document.body.classList.toggle('dn-beta',on);if(pill)pill.hidden=!on;try{localStorage.setItem('dn-beta',on?'1':'0')}catch(e){}}try{apply(localStorage.getItem('dn-beta')==='1')}catch(e){}
+var clicks=0,t=null;if(n){n.style.cursor='pointer';n.title='Press for Beta / press again to revert';n.addEventListener('click',function(){clicks++;clearTimeout(t);t=setTimeout(function(){if(clicks<7)apply(!document.body.classList.contains('dn-beta'));clicks=0;},650);});}})();</script>
 </body>
 </html>

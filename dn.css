@@ -2393,3 +2393,11 @@ html,body{overflow-anchor:none}
 .faith-swipe{scroll-padding-left:2px}
 .faith-swipe>.votd,.faith-swipe>.mass,.faith-swipe>.faith-events{flex:0 0 calc(100% - 30px)!important}
 .faith-scene{margin-top:6px}
+
+/* Live Beta toggle — Weather untouched */
+#dnBetaPill{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));z-index:9998;background:#b5121b;color:#fff;font:700 12px system-ui;padding:8px 14px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.35);pointer-events:none}
+body.dn-beta #homeWarWidget{display:none!important}
+body.dn-beta .hwidget,body.dn-beta .christmas-card,body.dn-beta .faith-swipe>.votd,body.dn-beta .faith-swipe>.mass,body.dn-beta .faith-swipe>.faith-events{max-width:calc(100vw - 28px)}
+body.dn-beta button{min-height:44px}
+body.dn-beta input,body.dn-beta select{font-size:16px!important}
+body.dn-beta img{max-width:100%}
