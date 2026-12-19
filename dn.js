@@ -6524,14 +6524,14 @@ window.__dnTeams=(function(){
 })();
 
 /* White Christmas — ONE combined widget (Derek, Dec 8, 2026):
-   Christmas Eve and Christmas Day share a single odds number (the
-   two days land around the same chance). Percent + the words
-   "White Christmas odds" — nothing more. Long-range blend: Eve 48%,
-   Day 45% (ERA5 climatology + Dec 4 pattern blend) -> combined 47%.
-   Live Open-Meteo daily forecast for Cicero, NY takes over as each
-   date enters the 16-day window (Dec 24 on Dec 9, Dec 25 on Dec 10);
-   the combined number averages the two days. After Dec 25 the
-   widget reads "Merry Christmas!" */
+   Percent + "White Christmas odds" — nothing more. Realistic model
+   (Dec 19, 2026): a white Christmas means 1+ inch ON THE GROUND
+   Christmas morning, so this tracks a snowpack, not falling snow.
+   Each day Dec 19-25 adds forecast snowfall (scaled by precip
+   chance) and warm days/rain melt the pack down. Ground inches
+   convert to odds with an uncertainty floor — a 6-day forecast
+   never reads 0% or 90%. Warm rain Dec 23-24 therefore kills the
+   odds the way it kills the snow, instead of the old 47% base. */
 (function(){
   var P=document.getElementById('xWhiteCombined');
   if(!P)return;
@@ -6540,46 +6540,39 @@ window.__dnTeams=(function(){
     P.textContent='Merry Christmas! \uD83C\uDF84';P.classList.add('xp-wc-msg');
     return;
   }
-  var SNOW={71:1,73:1,75:1,77:1,85:1,86:1};
-  function show(eve,day){
-    if(eve==null&&day==null){P.textContent='\u2014';return;}
-    var v=(eve!=null&&day!=null)?(eve+day)/2:(eve!=null?eve:day);
-    P.textContent=Math.round(v)+'%';
-  }
-  function longRange(){show(48,45);}
-  longRange();
-  fetch('https://api.open-meteo.com/v1/forecast?latitude=43.1713&longitude=-76.1250&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,snowfall_sum&temperature_unit=fahrenheit&precipitation_unit=inch&timezone=America%2FNew_York&forecast_days=16')
+  function show(v){P.textContent=(v==null?'\u2014':Math.round(v)+'%');}
+  show(null);
+  fetch('https://api.open-meteo.com/v1/forecast?latitude=43.1713&longitude=-76.1250&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,snowfall_sum,rain_sum&temperature_unit=fahrenheit&precipitation_unit=inch&timezone=America%2FNew_York&forecast_days=16')
   .then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
   .then(function(d){
     var dd=d&&d.daily;
-    if(!dd||!dd.time){longRange();return;}
-    function day(iso){var i=dd.time.indexOf(iso);if(i<0)return null;return{code:dd.weather_code[i],prob:dd.precipitation_probability_max[i]};}
-    /* A white Christmas is snow ON THE GROUND, not only snow falling
-       that day, and a 16-day forecast is low-skill — so a non-snow
-       code is no longer a hard 0%. Each day's live value counts
-       falling snow (its precip chance) or, failing that, snow
-       already on the ground from the prior 5 days (decayed). The
-       live average is then blended with the 47% long-range number,
-       weighted by lead time: 35% live at 14+ days out, 60% inside
-       two weeks, fully live inside the final week. (Dec 10, 2026:
-       the hard-0% version flip-flopped 0%/47% between loads.) */
-    function carry(iso){
-      var idx=dd.time.indexOf(iso);
-      if(idx<0||!dd.snowfall_sum)return 5;
-      var s=0;
-      for(var k=Math.max(0,idx-5);k<idx;k++){s+=(dd.snowfall_sum[k]||0)*Math.pow(0.75,idx-k);}
-      return Math.min(30,Math.round(s*40));
+    if(!dd||!dd.time){show(15);return;}
+    var pack=0,seen=false;
+    for(var i=0;i<dd.time.length;i++){
+      var iso=dd.time[i];
+      if(iso<'2026-12-19'||iso>'2026-12-25')continue;
+      seen=true;
+      var tMax=dd.temperature_2m_max?dd.temperature_2m_max[i]:null;
+      var rain=dd.rain_sum?(dd.rain_sum[i]||0):0;
+      /* Melt first: warm air and rain eat the existing pack. */
+      var melt=tMax==null?0.1:tMax>=55?0.75:tMax>=50?0.6:tMax>=45?0.45:tMax>=40?0.3:tMax>=35?0.15:0.05;
+      pack*=Math.max(0,1-melt-Math.min(0.5,rain*1.2));
+      /* Then add the day's snow, weighted by its own precip chance;
+         Christmas Day snow only counts half — morning is the test. */
+      var prob=dd.precipitation_probability_max&&dd.precipitation_probability_max[i]!=null?dd.precipitation_probability_max[i]/100:0.7;
+      var add=(dd.snowfall_sum?(dd.snowfall_sum[i]||0):0)*(0.4+0.6*prob);
+      if(iso==='2026-12-25')add*=0.5;
+      pack+=add;
     }
-    function val(c,iso,lr){
-      if(!c)return lr;
-      if(SNOW[c.code])return c.prob==null?Math.max(lr,40):c.prob;
-      return carry(iso);
+    if(!seen){show(15);return;}
+    /* Ground inches -> odds of a true 1-inch white Christmas. */
+    var pts=[[0,6],[0.25,12],[0.5,22],[0.75,34],[1,48],[1.5,66],[2,78],[3,88]];
+    var pct=88;
+    for(var k=1;k<pts.length;k++){
+      if(pack<=pts[k][0]){var a=pts[k-1],b=pts[k];pct=a[1]+(b[1]-a[1])*(pack-a[0])/(b[0]-a[0]);break;}
     }
-    var live=(val(day('2026-12-24'),'2026-12-24',48)+val(day('2026-12-25'),'2026-12-25',45))/2;
-    var lead=Math.max(0,Math.round((new Date(2026,11,24)-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/86400000));
-    var w=lead>=14?0.35:lead>=7?0.6:1;
-    show(Math.round(w*live+(1-w)*47),null);
-  }).catch(function(){longRange();});
+    show(Math.max(5,Math.min(90,pct)));
+  }).catch(function(){show(15);});
 })();
 
 
