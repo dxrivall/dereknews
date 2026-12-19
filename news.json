@@ -1,7 +1,21 @@
 {
-  "updated_at": "2026-12-19T14:00:29.854761Z",
+  "updated_at": "2026-12-19T14:05:34.461685Z",
   "sections": {
     "topnews": [
+      {
+        "title": "San Francisco hunger striker nears fourth week outside Anthropic: ‘It’s empowering’",
+        "source": "The Guardian",
+        "link": "https://www.theguardian.com/us-news/2026/dec/19/san-francisco-hunger-striker-anthropic",
+        "published": "2026-12-19T14:00:39Z",
+        "thumb": "https://i.guim.co.uk/img/media/44f13d3754e4dcc1611e79e468ce6683820f59c7/179_0_5356_4284/master/5356.jpg?width=140&quality=85&auto=format&fit=max&s=97f18d0468cf423f74ae02040fec867e"
+      },
+      {
+        "title": "19 migrants, including 9 children, dead in shipwreck off Italian island",
+        "source": "CBS News",
+        "link": "https://www.cbsnews.com/news/migrants-dead-shipwreck-italy-lampedusa-island/",
+        "published": "2026-12-19T13:58:25Z",
+        "thumb": ""
+      },
       {
         "title": "Three dead in Londonderry house fire",
         "source": "BBC News",
@@ -92,20 +106,6 @@
         "link": "https://www.bbc.co.uk/news/articles/cq98x89164weo?at_medium=RSS&at_campaign=rss",
         "published": "2026-12-19T12:59:24Z",
         "thumb": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/10ac/live/1c965770-fba0-11f1-884f-fddda5f6509e.jpg"
-      },
-      {
-        "title": "Jansen’s IPL exit left Punjab Kings ‘in the lurch’, says coach Ponting",
-        "source": "Al Jazeera",
-        "link": "https://www.aljazeera.com/sports/2026/12/19/marco-jansen-indian-premier-league-cricket-ipl-ricky-ponting-punjab-kings?traffic_source=rss",
-        "published": "2026-12-19T12:58:43Z",
-        "thumb": ""
-      },
-      {
-        "title": "Dune apologises for costume designer's comments after China premiere cancelled",
-        "source": "BBC News",
-        "link": "https://www.bbc.co.uk/news/articles/c6y80857zv9no?at_medium=RSS&at_campaign=rss",
-        "published": "2026-12-19T12:37:58Z",
-        "thumb": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/4952/live/48a17c60-fbae-11f1-9e45-9b61e08bd868.jpg"
       }
     ],
     "local": [
@@ -368,6 +368,13 @@
     ],
     "weather": [
       {
+        "title": "Storm Alert Covers 63 São Paulo Municipalities After 50 Congonhas Flights Canceled",
+        "source": "International Business Times",
+        "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1lY1Y3aDJnNTJoaW1EQXpfeUlTdDFEdms3MlI2QUJ3NDhjbEJQdDEycEFnWTg0Tk1WcE9EM1VSUk4wc0lZNGE3c2VWbzJrSnN5Wjdtbl9UX2FjQkdvNmdDLUp3S192VWc5?oc=5",
+        "published": "2026-12-19T14:02:33Z",
+        "thumb": ""
+      },
+      {
         "title": "Christmas week storm threatens travel across 35 US states with snow, flooding and severe weather: Check alerts and warnings | Hindustan Times",
         "source": "Hindustan Times",
         "link": "https://news.google.com/rss/articles/CBMinAJBVV95cUxPYnhFVmZBSmFpNE1NMjFzVV82SE50Q05hWmNqTEFUUWRzdFZJQ29pcDFxUWxVeHAtMGZHUTFkWDhwWFBFU1ZkcXg2QTVBa3dqMDdKV2ZHamN0eWh2TmthQmpVeThlZVhNY0xoelRvYldISnEta2lQLXByUlJodVJjUG5pQW1PbzAzU0VvMVAxU19uRHFMaXF1Y2d5TC0xY05GQmowbmNpdHVsU1hsMmpfbGlYV1I0WmVNOFF1OUl1Y241ZVFpRDZrV3dLNnBiNHdfdW5GMFJsYXdOaEVqUmJ6TEphN0hyLWZEUDRnYWFiQlRCZ3o3ekNrVmdReUtXdjRWdVZWUTBsMGZOcFVjMXZpN00yRUJzeFdjbUtnQdIBogJBVV95cUxQaGpVeFJLajNoYXdRTW9uQ2I3OElRd2RmV2lZb1d1eElmMndFbGw3cDQyeFdQS2hSZUdXSUpZUkdEa0U5WFJFWGtUaXFVUU5tcGtWYzZsTXl6dHlOR1lXVmZUYm12S19ic29rOHYtc1RnRjFUTVZ1eVFYVElveEtkSzBsNk1vSWdNTkxZRGZIV3QyLVdtWHBGZkJ0OGxZQjZiOU1pNElIeWlZRTlTeWx6Q1JFbkVpTzg1SzIzcklpWDNUMk1NV21LZy05TUZFZ1VnNWJfU1p4VFRSQ1VGMzl3TzkzdzdaSWFHTk9hTVJkOHpwWDBJaVVfZjc0NmhFSVJNOHFpNTJIS2M4UEl4Z0JLR2pKTkFJSi1OVFlITVJiV2pSZw?oc=5",
@@ -442,13 +449,6 @@
         "source": "AccuWeather",
         "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxPa1hPVUd3UFFNRVVjTnoyVnJKTGtZMnRCSld4czRtZmZmWlpRYU5UTWJMXzFVcTJpVTA3djlJR2pheFJNNlVWakNyT05CLUtwOWlBeXBsVjBwVnQtN0VuejgyY3hwbVVGaE1ZM1pXMVRRd2lJOExQTndOb1I0V2ZROUJwYmRXMWNzR0JMV2lNYmZORkRkWWQ5NGViWnhIV3RNTWlRZVp1QXAyc1ZWcjAyTkhGemtQbFpvTGxTclRVTjJVUmtjMzNndTlqWDFwLS1lcFBrODFTNm1KcEU?oc=5",
         "published": "2026-12-19T09:10:39Z",
-        "thumb": ""
-      },
-      {
-        "title": "Christmas travel nightmare: 35 states in the storm’s path",
-        "source": "Rolling Out",
-        "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBvaU10LWJNZzRXMFpyZlljQWVkRElzb3pCMEZLUzR3VVlLLS1BTWFpQnR1bUo0V1g1Vmc0V012Tl9KV3FidTJWbHpGeWduc21JTm95S0g4SjhRMllQb0hBWE5xSS1YbjRhZEt3bVZHWDJLVG9tYXJkQUZjNW43dw?oc=5",
-        "published": "2026-12-19T09:07:20Z",
         "thumb": ""
       }
     ]
