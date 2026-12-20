@@ -1311,15 +1311,18 @@ window.__dnTeams=(function(){
      timer — it does not depend on clan.json. */
   (function(){
     var thEl=document.getElementById('homeTHCount'),thLine=document.getElementById('homeTHLine');
-    if(!thEl)return;
+    var cocEl=document.getElementById('cocTHCount'),cocLine=document.getElementById('cocTHLine');
+    if(!thEl&&!cocEl)return;
     var thTarget=new Date('2026-12-24T16:00:00-05:00').getTime();
     function tickTH(){
       var ms=thTarget-Date.now();
-      if(ms<=0){if(thLine)thLine.innerHTML='New Town Hall is <b>live!</b> 🎉';return;}
+      if(ms<=0){if(thLine)thLine.innerHTML='New Town Hall is <b>live!</b> 🎉';if(cocLine)cocLine.innerHTML='🏰 New Town Hall is <b>live!</b> 🎉';return;}
       var s=Math.floor(ms/1000),d=Math.floor(s/86400);s-=d*86400;
       var h=Math.floor(s/3600);s-=h*3600;
       var m=Math.floor(s/60);
-      thEl.textContent=d+'d '+h+'h '+m+'m '+(s-m*60)+'s';
+      var txt=d+'d '+h+'h '+m+'m '+(s-m*60)+'s';
+      if(thEl)thEl.textContent=txt;
+      if(cocEl)cocEl.textContent=txt;
     }
     tickTH();setInterval(tickTH,1000);
   })();
@@ -8838,3 +8841,42 @@ window.__dnTeams=(function(){
 })();
 
 (function(){var o=document.getElementById('santaTrackOpen'),p=document.getElementById('santaPage'),c=document.getElementById('santaPageClose');if(!o||!p)return;document.body.appendChild(p);o.addEventListener('click',function(){p.hidden=false;p.scrollTop=0;var now=new Date(),live=(now.getMonth()===11&&(now.getDate()===24||now.getDate()===25));p.querySelectorAll('.santa-visit[data-live-href]').forEach(function(a){if(live){a.href=a.dataset.liveHref;a.textContent='Live tracker';}});var frames=p.querySelectorAll('iframe[data-src]');frames.forEach(function(f,i){setTimeout(function(){if(!p.hidden&&!f.src)f.src=(live&&f.dataset.liveSrc)?f.dataset.liveSrc:f.dataset.src;},i*700);});});if(c)c.addEventListener('click',function(){p.hidden=true;});})();
+
+/* Section More/Less (Derek, Dec 20, 2026): every long section shows
+   about half by default with a quiet More button (same look as the
+   Weather More) expanding the rest in place; Less collapses.
+   Weather and News keep their existing More. Faith is already one
+   compact swipe row. Haircut form untouched. */
+(function(){
+  var configs=[
+    {view:'view-home',cls:'dn-sec-more-home',extras:['#homeNewsWidget','#homeSportsWidget','.faith-widget']},
+    {view:'view-christmas',extras:['.pool-bracket','.xmas-panel']},
+    {view:'view-coc',extras:['.cs-tabs','.cs-panel','#view-coc > .card']},
+    {view:'view-sports',extras:['.sport-panel']}
+  ];
+  configs.forEach(function(cfg){
+    var view=document.getElementById(cfg.view);if(!view)return;
+    var extras=[];
+    cfg.extras.forEach(function(sel){view.querySelectorAll(sel).forEach(function(el){extras.push(el);});});
+    if(!extras.length)return;
+    extras.forEach(function(el){el.classList.add('dn-sec-extra');});
+    var btn=document.createElement('button');
+    btn.type='button';
+    btn.className='wxmore-btn dn-sec-more'+(cfg.cls?' '+cfg.cls:'');
+    btn.setAttribute('aria-expanded','false');
+    btn.innerHTML='<span class="wxmore-line" aria-hidden="true"></span><span class="wxmore-mid"><span class="wxmore-word">More</span><svg class="wxmore-chev" width="14" height="8" viewBox="0 0 14 8" aria-hidden="true" focusable="false"><polyline points="1,1 7,7 13,1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="wxmore-line" aria-hidden="true"></span>';
+    extras[0].parentNode.insertBefore(btn,extras[0]);
+    view.classList.add('dn-sec-collapsed');
+    function set(open){
+      view.classList.toggle('dn-sec-collapsed',!open);
+      btn.setAttribute('aria-expanded',open?'true':'false');
+      btn.querySelector('.wxmore-word').textContent=open?'Less':'More';
+    }
+    btn.addEventListener('click',function(){set(view.classList.contains('dn-sec-collapsed'));});
+    if(cfg.view==='view-sports'){
+      view.querySelectorAll('.sport-row[data-sport]').forEach(function(row){
+        row.addEventListener('click',function(){set(true);});
+      });
+    }
+  });
+})();
