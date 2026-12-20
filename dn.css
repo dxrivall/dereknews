@@ -2399,5 +2399,5 @@ html,body{overflow-anchor:none}
    half by default; quiet More expands the rest in place. */
 .dn-sec-collapsed .dn-sec-extra{display:none!important}
 body.dn-allpage .dn-sec-more-home{display:none!important}
-.dn-th-timer{margin:10px auto 14px;max-width:520px;text-align:center;padding:12px 16px;border-radius:18px;background:linear-gradient(160deg,rgba(255,215,130,.22),rgba(255,255,255,.08));border:1px solid rgba(255,215,130,.55);color:#fff;font-size:16px;font-weight:600}
+.dn-th-timer{display:block!important;visibility:visible!important;margin:10px auto 14px;max-width:520px;text-align:center;padding:12px 16px;border-radius:18px;background:linear-gradient(160deg,rgba(255,215,130,.22),rgba(255,255,255,.08));border:1px solid rgba(255,215,130,.55);color:#fff;font-size:16px;font-weight:600}
 .dn-th-timer b{color:#ffd782;font-variant-numeric:tabular-nums}
