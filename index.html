@@ -125,8 +125,8 @@ window.OneSignalDeferred=window.OneSignalDeferred||[];
 #dnLaunch.ready img{opacity:1}#dnLaunch.ready .dn-launch-santa{animation-play-state:running}#dnLaunch.done{opacity:0;visibility:hidden;pointer-events:none}
 @media(prefers-reduced-motion:reduce){.dn-launch-santa{animation-duration:.01s}#dnLaunch{transition-duration:.15s}}
 </style>
-<link rel="stylesheet" href="dn.css?v=31">
-<script defer src="dn.js?v=20"></script>
+<link rel="stylesheet" href="dn.css?v=32">
+<script defer src="dn.js?v=21"></script>
 <script>if('serviceWorker' in navigator){var dnHadController=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',function(){if(dnHadController&&!sessionStorage.getItem('dn-sw-reloaded')){sessionStorage.setItem('dn-sw-reloaded','1');sessionStorage.setItem('dn-launch-at',String(Date.now()));location.reload();}});navigator.serviceWorker.register('OneSignalSDKWorker.js',{scope:'/dereknews/',updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});}</script>
 <link rel="preload" as="image" href="icon-512.png" fetchpriority="high"></head>
 <body>
@@ -318,7 +318,7 @@ window.OneSignalDeferred=window.OneSignalDeferred||[];
     <div class="home-locpop" id="homeLocPop" hidden>
     <div class="wxloc-controls"><button type="button" class="wxloc-btn" id="homeUseLoc"><svg class="dn-loc-ic" viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true" focusable="false"><g transform="rotate(45 12 12)"><path d="M12 3l5 18-5-4-5 4 5-18z"/></g></svg> Use my location</button><button type="button" class="wxloc-btn" id="homeUseCicero" hidden>&larr; Back to Cicero, NY</button></div>
     <p class="wxloc-status" id="homeLocStatus" role="status"></p>
-    <div class="wx-locmanual"><input type="text" id="homeLocInput" placeholder="Type a city or ZIP" aria-label="Type a city or ZIP code" autocomplete="off"><button type="button" id="homeLocGo">Set</button></div>
+    <div class="wx-locmanual"><input type="text" id="homeLocInput" placeholder="City ST or ZIP — e.g. Pulaski NY" aria-label="Type a city or ZIP code" autocomplete="off"><button type="button" id="homeLocGo">Set</button></div>
     </div>
     <div class="wxd-heromain"><div class="wxd-temp" id="stripTemp">&mdash;&deg;</div><div class="wxd-heroright"><div class="wxd-cond" id="stripCond">Loading live weather&hellip;</div><span class="wxd-hl" id="homeWxHL"></span></div></div>
     <button type="button" class="wxmore-btn hmore-btn" data-hmore="homeWxMore" aria-expanded="false"><span class="wxmore-line" aria-hidden="true"></span><span class="wxmore-mid"><span class="wxmore-word">More</span><svg class="wxmore-chev" width="14" height="8" viewBox="0 0 14 8" aria-hidden="true" focusable="false"><polyline points="1,1 7,7 13,1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="wxmore-line" aria-hidden="true"></span></button><div class="wxmore" id="homeWxMore"><div class="wxmore-inner"><div class="wxd-hourly" id="homeHourly" aria-label="Hourly forecast for the next 6 hours"><p class="wxd-status">Loading hourly…</p></div></div></div>
@@ -478,7 +478,7 @@ window.OneSignalDeferred=window.OneSignalDeferred||[];
   <div class="wx-locpop" id="wxLocPop" hidden>
   <div class="wxloc-controls"><button type="button" class="wxloc-btn" id="wxUseLoc"><svg class="dn-loc-ic" viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true" focusable="false"><g transform="rotate(45 12 12)"><path d="M12 3l5 18-5-4-5 4 5-18z"/></g></svg> Use my location</button><button type="button" class="wxloc-btn" id="wxUseCicero" hidden>&larr; Back to Cicero, NY</button></div>
   <p class="wxloc-status" id="wxLocStatus" role="status"></p>
-  <div class="wx-locmanual"><input type="text" id="wxLocInput" placeholder="Type a city or ZIP" aria-label="Type a city or ZIP code" autocomplete="off"><button type="button" id="wxLocGo">Set</button></div>
+  <div class="wx-locmanual"><input type="text" id="wxLocInput" placeholder="City ST or ZIP — e.g. Pulaski NY" aria-label="Type a city or ZIP code" autocomplete="off"><button type="button" id="wxLocGo">Set</button></div>
   </div>
   </div>
   <script>(function(){var p=document.getElementById('wxLocBar'),pop=document.getElementById('wxLocPop');if(!p||!pop)return;function close(){pop.hidden=true;p.setAttribute('aria-expanded','false');}p.addEventListener('click',function(e){e.stopPropagation();var open=pop.hidden;if(open){pop.hidden=false;p.setAttribute('aria-expanded','true');}else{close();}});pop.addEventListener('click',function(e){e.stopPropagation();});document.addEventListener('click',function(){if(!pop.hidden)close();});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!pop.hidden)close();});})();</script>
@@ -759,12 +759,22 @@ window.__logoErr=function(img){
     </div>
   </div>
   <div id="sportsHome">
-  <section class="acard stoday" id="sportsTodayWidget" aria-label="Today's games">
+  <section class="acard stoday" id="sportsTodayWidget" aria-label="Today's featured game">
     <div class="ahead"><h2><span id="todaySportEmoji" aria-hidden="true">⚾</span> Today</h2><span class="league-pill" id="sportsTodayDate">Today</span></div>
     <div id="sportsTodayFeatured"></div>
-    <p class="astatus" id="sportsTodayStatus">Loading today&rsquo;s games…</p>
-    <div id="sportsTodayGames"></div>
   </section>
+  <div class="sp-label"><span>⭐ Your teams</span><span class="sp-hint">Tap a game for the full sheet</span></div>
+  <p class="astatus" id="sportsTodayStatus">Loading today&rsquo;s games…</p>
+  <div id="sportsTodayGames"></div>
+  <div id="sportsOffToday" class="sp-offgrid"></div>
+  <button type="button" class="sp-morebar" id="sportsRestBtn" aria-expanded="false" aria-controls="sportsRest"><span class="sp-more-line" aria-hidden="true"></span><span class="sp-more-mid"><span class="sp-more-word">More</span><span class="sp-more-sub">Full slate · standings &amp; schedule · browse</span><span class="sp-more-chev" aria-hidden="true">⌄</span></span><span class="sp-more-line" aria-hidden="true"></span></button>
+  <div id="sportsRest" hidden>
+  <div class="sp-label"><span id="sportsSlateTitle">Today&rsquo;s slate</span><span class="sp-hint" id="sportsSlateHint">everyone else</span></div>
+  <div id="sportsSlateGames"><p class="astatus">Loading today&rsquo;s slate…</p></div>
+  <div class="sp-label"><span>Standings &amp; schedule</span><span class="sp-hint">Tap any team for its next games</span></div>
+  <div class="sp-seg" role="tablist" aria-label="Standings league"><button type="button" role="tab" data-spstand="nfl" aria-selected="true">🏈 NFL</button><button type="button" role="tab" data-spstand="nba" aria-selected="false">🏀 NBA</button></div>
+  <div id="sportsStandBody"><p class="astatus">Loading standings…</p></div>
+  <p class="sp-winhead">BROWSE SPORTS</p>
   <div class="sport-list" role="group" aria-label="Browse sports">
     <button type="button" class="sport-row" data-sport="football" aria-pressed="false" aria-label="NFL football — Jaguars, Patriots, Saints, Eagles"><span class="emoji" aria-hidden="true">🏈</span><b>NFL</b><span class="sport-live" data-live="nfl"></span><span class="dn-dot" data-sportdot="football" aria-hidden="true"></span></button>
     <button type="button" class="sport-row" data-sport="basketball" aria-pressed="false" aria-label="NBA basketball — Lakers, Suns"><span class="emoji" aria-hidden="true">🏀</span><b>NBA</b><span class="sport-live" data-live="nba"></span><span class="dn-dot" data-sportdot="basketball" aria-hidden="true"></span></button>
@@ -776,6 +786,7 @@ window.__logoErr=function(img){
     <button type="button" class="sport-row" data-sport-news aria-label="Sports news — opens News with the Sports section selected"><span class="emoji" aria-hidden="true">📰</span><b>News</b></button>
   </div>
   <p style="text-align:center;margin:20px 0 6px"><button type="button" class="sette-btn sette-btn-small" id="setTeamsBtn">⚙️ Set Teams</button></p>
+  </div>
   </div>
   <div class="sport-panel" id="sport-baseball" hidden>
   <button type="button" class="back-btn" data-sport-back>&larr; Back to Sports</button>

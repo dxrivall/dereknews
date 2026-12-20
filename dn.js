@@ -6269,8 +6269,8 @@ window.__dnTeams=(function(){
       +'<div class="ag-side">'+teamCell(home,g.league,away,g)+sideVal(home,g)+'</div></div>';
     var html;
     var fx=window.__dnFx?' class="agame agame-fx" style="'+window.__dnFx.grad(away,home)+'"':' class="agame"';
-    html='<div'+fx+' role="button" tabindex="0" aria-expanded="false" data-game-id="'+esc(g.id)+'" data-league="'+esc(g.league)+'" data-state="'+esc(g.state)+'" data-away="'+esc(away.abbr)+'" data-home="'+esc(home.abbr)+'" data-link="'+esc(g.link||'')+'" aria-label="Tap for stats">'+inner+'</div>';
-    if(featured)return '<div class="stoday-featured"><p class="stoday-tag">⭐ Featured — Suns '+(g.state==='post'?'final':'today')+'</p>'+html+'</div>';
+    html='<div'+fx+' role="button" tabindex="0" aria-expanded="false" data-game-id="'+esc(g.id)+'" data-league="'+esc(g.league)+'" data-state="'+esc(g.state)+'" data-away="'+esc(away.abbr)+'" data-home="'+esc(home.abbr)+'" data-date="'+esc(g.date||'')+'" data-link="'+esc(g.link||'')+'" aria-label="Tap for stats">'+inner+'</div>';
+    if(featured){var ft=g.teams.filter(function(t){return FAVS[g.league]&&FAVS[g.league][t.id];})[0]||{};return '<div class="stoday-featured"><p class="stoday-tag">⭐ Featured — '+esc(ft.name||'Your team')+' '+(g.state==='post'?'final':'today')+'</p>'+html+'</div>';}
     return html;
   }
   function isSuns(g){return g.league==='nba'&&g.teams.some(function(t){return t.id==='21';});}
@@ -6285,6 +6285,63 @@ window.__dnTeams=(function(){
     var start=new Date(g.date).getTime();if(isNaN(start))return false;
     var age=Date.now()-(start+(DUR_H[g.league]||3)*3600000);
     return age>=-3600000&&age<24*3600000;
+  }
+
+  /* Beta layout (Dec 20, 2026): everyone else's games today as small
+     gradient rows grouped by league + start window, behind More. */
+  function slateRow(g){
+    var away=g.teams.filter(function(t){return t.homeAway==='away';})[0]||g.teams[0]||{};
+    var home=g.teams.filter(function(t){return t.homeAway==='home';})[0]||g.teams[1]||{};
+    function line(t){
+      var sc=(g.state!=='pre'&&t.score!=null&&t.score!=='')?'<span class="sp-row-score'+((g.state==='post'&&!t.winner)?' lost':'')+'">'+esc(t.score)+'</span>':'';
+      return '<div class="sp-row-team">'+logo(g.league,t.abbr,t.id)+'<span class="sp-row-name">'+esc(t.name||t.abbr)+'</span>'+(t.record?'<span class="sp-row-rec">'+esc(t.record)+'</span>':'')+sc+'</div>';
+    }
+    var when;
+    if(g.state==='in')when='<span class="sp-row-live">● LIVE</span><span>'+esc(g.detail||'')+(g.displayClock?' '+esc(g.displayClock):'')+'</span>';
+    else if(g.state==='post')when='<span>Final</span>';
+    else{var ts=timeStr(g.date);var parts=ts.split(' ');when='<span>'+esc(parts[0]||'')+'</span><span>'+esc(parts[1]||'')+'</span>';}
+    var fx=window.__dnFx?' class="agame agame-fx sp-row" style="'+window.__dnFx.grad(away,home)+'"':' class="agame sp-row"';
+    return '<div'+fx+' role="button" tabindex="0" aria-expanded="false" data-game-id="'+esc(g.id)+'" data-league="'+esc(g.league)+'" data-state="'+esc(g.state)+'" data-away="'+esc(away.abbr)+'" data-home="'+esc(home.abbr)+'" data-date="'+esc(g.date||'')+'" data-link="'+esc(g.link||'')+'" aria-label="'+esc((away.name||away.abbr)+' at '+(home.name||home.abbr))+'. Tap for stats"><div class="sp-row-when">'+when+'</div><div class="sp-row-teams">'+line(away)+line(home)+'</div><span class="sp-row-chev" aria-hidden="true">›</span></div>';
+  }
+  function renderSlate(slate){
+    var box=document.getElementById('sportsSlateGames');if(!box)return;
+    var hint=document.getElementById('sportsSlateHint');
+    if(hint)hint.textContent=new Date().toLocaleDateString('en-US',{timeZone:'America/New_York',weekday:'short',month:'short',day:'numeric'})+' · everyone else';
+    if(!slate.length){box.innerHTML='<p class="astatus">No other games today.</p>';return;}
+    var groups={},order=[];
+    slate.forEach(function(g){
+      var key=g.league+'|'+(g.state==='in'?'live':timeStr(g.date));
+      if(!groups[key]){groups[key]={league:g.league,label:g.state==='in'?'LIVE NOW':timeStr(g.date),games:[],first:new Date(g.date).getTime()||0};order.push(key);}
+      groups[key].games.push(g);
+    });
+    order.sort(function(a,b){var ga=groups[a],gb=groups[b];if(ga.label==='LIVE NOW')return -1;if(gb.label==='LIVE NOW')return 1;return ga.first-gb.first;});
+    box.innerHTML=order.map(function(k){
+      var gr=groups[k];
+      gr.games.sort(function(a,b){return new Date(a.date)-new Date(b.date);});
+      return '<p class="sp-winhead">'+esc(LG[gr.league]||gr.league.toUpperCase())+' · '+esc(gr.label)+'</p><div class="sp-rows">'+gr.games.map(slateRow).join('')+'</div>';
+    }).join('');
+  }
+  /* Favorite teams with no game today/recent final: off-today pair. */
+  var OFFCOLORS={BUF:'00338d',SYR:'d44500',PHI:'06424d',LAL:'552583',PHX:'29127a',JAX:'006778',NE:'002244',NO:'101820',NYY:'132448',MIA:'008e97',NYG:'0b2265',NYJ:'125740'};
+  function renderOffToday(all){
+    var box=document.getElementById('sportsOffToday');if(!box)return;
+    var playing={};all.forEach(function(g){g.teams.forEach(function(t){playing[g.league+':'+t.id]=1;});});
+    var off=[];
+    [['nfl','NFL'],['nba','NBA']].forEach(function(pair){
+      var lg=pair[0];var teams=(window.__dnTeams&&window.__dnTeams.TEAMS[lg])||[];
+      Object.keys(FAVS[lg]||{}).forEach(function(id){
+        if(playing[lg+':'+id])return;
+        var tm=teams.filter(function(x){return x[0]===id;})[0];if(!tm)return;
+        off.push({lg:lg,id:id,abbr:tm[1],name:tm[2].replace(/^.*\s(?=\S+$)/,'')||tm[2],full:tm[2]});
+      });
+    });
+    if(!playing['ncaaf:183']&&!playing['ncaam:183'])off.push({lg:'syr',id:'183',abbr:'SYR',name:'Syracuse',full:'Syracuse'});
+    box.innerHTML=off.slice(0,6).map(function(t){
+      var col=OFFCOLORS[t.abbr]||'14532d';
+      var style=window.__dnFx?window.__dnFx.grad({color:col},{color:'141817'}):'';
+      var logoHtml=t.lg==='syr'?logo('ncaam','SYR','183'):logo(t.lg,t.abbr,t.id);
+      return '<button type="button" class="sp-offcard" style="'+style+'" data-team-open data-team-id="'+esc(t.id)+'" data-league="'+esc(t.lg)+'" data-team-name="'+esc(t.full)+'" data-stats="Off today">'+logoHtml+'<span class="sp-off-txt"><b>'+esc(t.name)+' <span class="star">★</span></b><span>Off today · tap for next games</span></span></button>';
+    }).join('');
   }
   var loading=false;
   function loadToday(){
@@ -6313,14 +6370,16 @@ window.__dnTeams=(function(){
       var st=document.getElementById('sportsTodayStatus'),fBox=document.getElementById('sportsTodayFeatured'),box=document.getElementById('sportsTodayGames');
       if(!box)return;
       if(res.every(function(r){return !r.d;})){if(st)st.textContent='Couldn’t load today’s games right now — open a sport below for live scores.';return;}
-      var seen={},all=[],counts={},seenC={};
+      var seen={},all=[],counts={},seenC={},seenS={},slate=[];
       res.forEach(function(r){((r.d&&r.d.events)||[]).forEach(function(ev){
         var g=norm(ev,r.league);if(!g||!g.id)return;
         var isToday=etKey(g.date)===tk;
         if(isToday){var college=(r.league==='ncaaf'||r.league==='ncaam');var syrGame=g.teams.some(function(t){return t.id==='183';});if(!college||syrGame){var ck=r.league+':'+g.id;if(!seenC[ck]){seenC[ck]=1;var cc=counts[r.league]=counts[r.league]||{today:0,live:0};cc.today++;if(g.state==='in')cc.live++;if(college){var sc=counts.syracuse=counts.syracuse||{today:0,live:0};sc.today++;if(g.state==='in')sc.live++;}}}}
-        if(!isToday&&!recentFinal(g))return; /* today, or a final under 24h old */
         var fav=FAVS[g.league];
-        if(fav&&!g.teams.some(function(t){return fav[t.id];}))return;
+        var isFav=!!(fav&&g.teams.some(function(t){return fav[t.id];}));
+        if(isToday&&!isFav&&r.league!=='ncaaf'&&r.league!=='ncaam'){var sk=g.league+':'+g.id;if(!seenS[sk]){seenS[sk]=1;slate.push(g);}}
+        if(!isToday&&!recentFinal(g))return; /* today, or a final under 24h old */
+        if(!isFav)return;
         var k=g.league+':'+g.id;if(seen[k])return;seen[k]=1;all.push(g);
       });});
       window.__dnTodayCounts=counts;
@@ -6334,10 +6393,11 @@ window.__dnTeams=(function(){
         var ra=rank(a),rb=rank(b);if(ra!==rb)return ra-rb;
         return new Date(a.date)-new Date(b.date);
       });
-      var suns=all.filter(function(g){return isSuns(g)&&etKey(g.date)===tk;})[0]||all.filter(isSuns)[0]||null;
+      var suns=all.filter(function(g){return isSuns(g)&&etKey(g.date)===tk;})[0]||all.filter(isSuns)[0]||all[0]||null;
       var rest=all.filter(function(g){return g!==suns;});
       if(fBox)fBox.innerHTML=suns?row(suns,true):'';
       box.innerHTML=rest.map(function(g){return row(g,false);}).join('');
+      renderSlate(slate);renderOffToday(all);
       if(st)st.textContent=all.length?'':'No games today.';
     }).catch(function(){loading=false;var st=document.getElementById('sportsTodayStatus');if(st)st.textContent='Couldn’t load today’s games right now — open a sport below for live scores.';});
   }
@@ -8065,49 +8125,85 @@ window.__dnTeams=(function(){
      and not when their saved place IS Cicero. */
   var nearCicero=Math.abs((+L.lat||0)-43.1713)<0.08&&Math.abs((+L.lon||0)+76.1250)<0.08;
   var isOtherPlace=!!(L.live&&!(nearCicero&&/cicero/i.test(L.label||'')));
-  setHidden('wxUseLoc',L.live); setHidden('wxUseCicero',!isOtherPlace);
-  setHidden('homeUseLoc',L.live); setHidden('homeUseCicero',!isOtherPlace);
+  setHidden('wxUseLoc',false); setHidden('wxUseCicero',!isOtherPlace);
+  setHidden('homeUseLoc',false); setHidden('homeUseCicero',!isOtherPlace);
   var radar=document.getElementById('wxRadar');
   if(radar&&isFinite(L.lat)&&isFinite(L.lon)){var radarUrl='https://embed.windy.com/embed2.html?lat='+L.lat+'&lon='+L.lon+'&zoom=7&level=surface&overlay=radar&product=ecmwf';if(radar.getAttribute('src')!==radarUrl)radar.src=radarUrl;}
   function status(msg){setTxt('wxLocStatus',msg);setTxt('homeLocStatus',msg);}
   if(L.live)status('Showing your location — saved on this device only.');
-  var ALLOW_HELP='Location is blocked for this site. To allow it on iPhone: Settings \u2192 Privacy & Security \u2192 Location Services \u2192 Safari Websites \u2192 While Using the App \u2014 then reopen Derek News and tap Use my location again. Or skip GPS: type your city or ZIP in the box here and tap Set.';
+  var ALLOW_HELP='Location is blocked for this site. On iPhone: Settings → Privacy & Security → Location Services (on) → Safari Websites → While Using the App, and Settings → Safari → Location → Allow. Then reopen Derek News and tap Use my location again. Or skip GPS: type your city and state (e.g. Pulaski NY) or ZIP in the box here and tap Set.';
   function useLoc(){
-    if(!navigator.geolocation){status(ALLOW_HELP);return;}
-    status('Finding your location\u2026');
-    navigator.geolocation.getCurrentPosition(function(pos){
-      var lat=+pos.coords.latitude.toFixed(4), lon=+pos.coords.longitude.toFixed(4);
-      function done(label){window.__dnLoc.save({lat:lat,lon:lon,label:label});location.reload();}
-      fetch('https://api.bigdatacloud.net/data/reverse-geocode-client?latitude='+lat+'&longitude='+lon+'&localityLanguage=en')
-        .then(function(r){return r.json();})
-        .then(function(d){
-          var city=(d.city||d.locality||'').replace(/^Town of /,'');
-          var code=(d.principalSubdivisionCode||'').split('-').pop();
-          var label=city?(city+(code?', '+code:'')):(d.principalSubdivision||'Your location');
-          done(label||'Your location');
-        }).catch(function(){done('Your location');});
-    },function(err){
-      if(err&&err.code===1)status(ALLOW_HELP);
-      else status('Couldn\u2019t get your location this time \u2014 try again, or type your city or ZIP in the box here and tap Set.');
-    },{timeout:12000,maximumAge:600000});
+    if(!navigator.geolocation){status('This browser can’t share location. '+ALLOW_HELP);return;}
+    if(window.isSecureContext===false){status('Location needs the secure Derek News address (https). Open https://dxrivall.github.io/dereknews/ and try again, or type your city and state below.');return;}
+    status('Finding your location…');
+    var tried=0;
+    function attempt(){
+      tried++;
+      navigator.geolocation.getCurrentPosition(function(pos){
+        var lat=+pos.coords.latitude.toFixed(4), lon=+pos.coords.longitude.toFixed(4);
+        function done(label){window.__dnLoc.save({lat:lat,lon:lon,label:label});location.reload();}
+        fetch('https://api.bigdatacloud.net/data/reverse-geocode-client?latitude='+lat+'&longitude='+lon+'&localityLanguage=en')
+          .then(function(r){return r.json();})
+          .then(function(d){
+            var city=(d.city||d.locality||'').replace(/^Town of /,'');
+            var code=(d.principalSubdivisionCode||'').split('-').pop();
+            var label=city?(city+(code?', '+code:'')):(d.principalSubdivision||'Your location');
+            done(label||'Your location');
+          }).catch(function(){done('Your location');});
+      },function(err){
+        var code=err&&err.code;
+        if(code===1){status(ALLOW_HELP);return;}
+        if(tried<2){status('Still finding your location…');attempt();return;}
+        if(code===3)status('Location timed out — move near a window or outdoors and tap Use my location again, or type your city and state (e.g. Pulaski NY) below and tap Set.');
+        else status('Your phone couldn’t determine its location right now. Check Location Services is on, then tap Use my location again — or type your city and state (e.g. Pulaski NY) below and tap Set.');
+      },{timeout:tried<2?10000:20000,maximumAge:tried<2?600000:0,enableHighAccuracy:tried>=2});
+    }
+    attempt();
   }
-  /* Manual fallback — no browser permission needed. The typed place is
-     geocoded (Open-Meteo, free, no key), saved exactly like a GPS fix,
-     and the page reloads onto that place's weather. */
+  /* Manual fallback — no browser permission needed. Open-Meteo's
+     geocoder matches place names only: "Pulaski NY" returns nothing,
+     so the state is parsed off and matched against admin1 instead
+     (verified Dec 20, 2026: Pulaski/Scottsville/Hastings/Mexico NY). */
+  var US_STATES={AL:'Alabama',AK:'Alaska',AZ:'Arizona',AR:'Arkansas',CA:'California',CO:'Colorado',CT:'Connecticut',DE:'Delaware',FL:'Florida',GA:'Georgia',HI:'Hawaii',ID:'Idaho',IL:'Illinois',IN:'Indiana',IA:'Iowa',KS:'Kansas',KY:'Kentucky',LA:'Louisiana',ME:'Maine',MD:'Maryland',MA:'Massachusetts',MI:'Michigan',MN:'Minnesota',MS:'Mississippi',MO:'Missouri',MT:'Montana',NE:'Nebraska',NV:'Nevada',NH:'New Hampshire',NJ:'New Jersey',NM:'New Mexico',NY:'New York',NC:'North Carolina',ND:'North Dakota',OH:'Ohio',OK:'Oklahoma',OR:'Oregon',PA:'Pennsylvania',RI:'Rhode Island',SC:'South Carolina',SD:'South Dakota',TN:'Tennessee',TX:'Texas',UT:'Utah',VT:'Vermont',VA:'Virginia',WA:'Washington',WV:'West Virginia',WI:'Wisconsin',WY:'Wyoming',DC:'District of Columbia'};
+  function parsePlace(q){
+    q=String(q||'').trim().replace(/\s+/g,' ');
+    if(/^\d{5}(-\d{4})?$/.test(q))return{zip:q.slice(0,5)};
+    var m=q.match(/^(.+?)[,\s]+([A-Za-z]{2})$/);
+    if(m&&US_STATES[m[2].toUpperCase()])return{city:m[1].replace(/,$/,''),state:US_STATES[m[2].toUpperCase()]};
+    var names=Object.keys(US_STATES).map(function(k){return US_STATES[k];}).sort(function(a,b){return b.length-a.length;});
+    for(var i=0;i<names.length;i++){
+      var re=new RegExp('^(.+?)[,\\s]+'+names[i].replace(/ /g,'\\s+')+'$','i');
+      var mm=q.match(re);if(mm)return{city:mm[1].replace(/,$/,''),state:names[i]};
+    }
+    return{city:q.replace(/,$/,''),state:null};
+  }
   function setManual(q){
     q=String(q||'').trim();
-    if(!q){status('Type a city or ZIP first, then tap Set.');return;}
-    status('Finding \u201c'+q+'\u201d\u2026');
-    fetch('https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(q)+'&count=1&language=en&format=json')
-      .then(function(r){return r.json();})
+    if(!q){status('Type a city and state (e.g. Pulaski NY) or a ZIP first, then tap Set.');return;}
+    var p=parsePlace(q);
+    status('Finding “'+q+'”…');
+    var name=p.zip||p.city;
+    fetch('https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(name)+'&count=10&language=en&format=json&countryCode=US')
+      .then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.json();})
       .then(function(d){
-        var hit=(d&&d.results&&d.results[0])||null;
-        if(!hit||!isFinite(hit.latitude)||!isFinite(hit.longitude))throw new Error('no result');
+        var results=(d&&d.results)||[];
+        var hit=null;
+        if(p.zip)hit=results.filter(function(r){return (r.postcodes||[]).indexOf(p.zip)>-1;})[0]||results[0]||null;
+        else if(p.state)hit=results.filter(function(r){return (r.admin1||'').toLowerCase()===p.state.toLowerCase();})[0]||null;
+        else hit=results[0]||null;
+        if(!hit||!isFinite(hit.latitude)||!isFinite(hit.longitude)){
+          var seen={};var states=[];
+          results.forEach(function(r){if(r.admin1&&!seen[r.admin1]){seen[r.admin1]=1;states.push(r.admin1);}});
+          status(states.length&&!p.zip
+            ?'Found '+name+' in '+states.slice(0,4).join(', ')+(states.length>4?'…':'')+' — add your state, e.g. “'+name+' NY”, then tap Set.'
+            :'Couldn’t find “'+q+'” — try city and state together (e.g. Pulaski NY) or the ZIP code.');
+          return;
+        }
         var label=hit.name+(hit.admin1?', '+hit.admin1:'');
         window.__dnLoc.save({lat:+hit.latitude.toFixed(4),lon:+hit.longitude.toFixed(4),label:label});
         location.reload();
       })
-      .catch(function(){status('Couldn\u2019t find \u201c'+q+'\u201d \u2014 check the spelling, or try the ZIP code.');});
+      .catch(function(){status('Location search couldn’t reach the lookup service — check your connection and tap Set again, or try the ZIP code.');});
   }
   [['wxLocGo','wxLocInput'],['homeLocGo','homeLocInput']].forEach(function(pair){
     var b=document.getElementById(pair[0]),inp=document.getElementById(pair[1]);
@@ -8721,7 +8817,7 @@ window.__dnTeams=(function(){
   (function(){
     var sheet=document.getElementById('teamSheet');if(!sheet)return;
     var curTeam={id:null,lg:null};
-    var PATH={nba:'basketball/nba',nfl:'football/nfl',nhl:'hockey/nhl',mlb:'baseball/mlb'};
+    var PATH={nba:'basketball/nba',nfl:'football/nfl',nhl:'hockey/nhl',mlb:'baseball/mlb',syr:'basketball/mens-college-basketball'};
     function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
     function fmtDay(iso){try{var d=new Date(iso);return d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});}catch(e){return '';}}
     function fmtTime(iso){try{var d=new Date(iso);return d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});}catch(e){return '';}}
@@ -8738,7 +8834,7 @@ window.__dnTeams=(function(){
     sheet.querySelectorAll('[data-team-close]').forEach(function(b){b.addEventListener('click',close);});
     document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!sheet.hidden)close();});
     document.addEventListener('click',function(e){
-      var tr=e.target.closest?e.target.closest('tr[data-team-id]'):null;
+      var tr=e.target.closest?e.target.closest('[data-team-open],tr[data-team-id]'):null;
       if(!tr)return;
       var id=tr.getAttribute('data-team-id'),lg=tr.getAttribute('data-league');
       if(!id||!lg||!PATH[lg])return;
@@ -8868,8 +8964,7 @@ window.__dnTeams=(function(){
   var configs=[
     {view:'view-home',cls:'dn-sec-more-home',extras:['#homeNewsWidget','#homeSportsWidget','.faith-widget']},
     {view:'view-christmas',extras:['.pool-bracket','.xmas-panel']},
-    {view:'view-coc',extras:['.cs-tabs','.cs-panel','#view-coc > .card']},
-    {view:'view-sports',extras:['.sport-panel']}
+    {view:'view-coc',extras:['.cs-tabs','.cs-panel','#view-coc > .card']}
   ];
   configs.forEach(function(cfg){
     var view=document.getElementById(cfg.view);if(!view)return;
@@ -8933,14 +9028,11 @@ window.__dnTeams=(function(){
   pill.setAttribute('aria-label','Live games — tap to jump to this game');
   var hero=view.querySelector('.hero');
   if(hero&&hero.nextSibling)view.insertBefore(pill,hero.nextSibling);else view.insertBefore(pill,view.firstChild);
-  var pillIdx=0,pillCards=[];
-  function cardScore(card){
-    var sides=card.querySelectorAll('.ag-side .aside.score');
-    var a=card.getAttribute('data-away')||'',h=card.getAttribute('data-home')||'';
-    var top=card.querySelector('.ag-top span');
-    var detail=top?top.textContent.replace(/●\s*LIVE\s*·?\s*/,'').trim():'';
-    var sa=sides[0]?sides[0].textContent.trim():'',sh=sides[1]?sides[1].textContent.trim():'';
-    return '● LIVE · '+a+' '+sa+' – '+sh+' '+h+(detail?' · '+detail:'');
+  var pillIdx=0,pillCards=[],pillNext=null;
+  function pillLogo(card,side){
+    var sides=card.querySelectorAll('.ag-side .ateam img,.sp-row-team img');
+    var img=sides[side];if(!img)return '';
+    return '<img class="dn-pill-logo" src="'+esc(img.getAttribute('src')||'')+'" alt="" onerror="this.style.display=\'none\'">';
   }
   function refreshPill(){
     var seen={},cards=[];
@@ -8949,18 +9041,98 @@ window.__dnTeams=(function(){
       if(seen[k])return;seen[k]=1;cards.push(c);
     });
     pillCards=cards;
-    if(!cards.length){pill.hidden=true;return;}
-    if(pillIdx>=cards.length)pillIdx=0;
-    pill.textContent=cardScore(cards[pillIdx])+(cards.length>1?'  ·  '+(pillIdx+1)+'/'+cards.length:'');
+    if(cards.length){
+      pillNext=null;
+      if(pillIdx>=cards.length)pillIdx=0;
+      var card=cards[pillIdx];
+      var scores=card.querySelectorAll('.aside.score,.sp-row-score');
+      var a=card.getAttribute('data-away')||'',h=card.getAttribute('data-home')||'';
+      var top=card.querySelector('.ag-top span,.sp-row-when');
+      var detail=top?top.textContent.replace(/●\s*LIVE\s*·?\s*/,'').trim():'';
+      pill.innerHTML='<span class="dn-pill-dot" aria-hidden="true"></span>'+pillLogo(card,0)
+        +'<span class="dn-pill-score">'+esc(a)+' '+esc(scores[0]?scores[0].textContent.trim():'')+' <i>–</i> '+esc(scores[1]?scores[1].textContent.trim():'')+' '+esc(h)+'</span>'
+        +pillLogo(card,1)+(detail?'<span class="dn-pill-clock">'+esc(detail)+'</span>':'')
+        +(cards.length>1?'<span class="dn-pill-count">'+(pillIdx+1)+'/'+cards.length+'</span>':'')
+        +'<span class="dn-pill-chev" aria-hidden="true">›</span>';
+      pill.hidden=false;return;
+    }
+    /* No live games: beta Next-up pill from the earliest upcoming card. */
+    var now=Date.now(),next=null,nextT=Infinity,preCount=0;
+    view.querySelectorAll('.agame-fx[data-state="pre"][data-date]').forEach(function(c){
+      var t=new Date(c.getAttribute('data-date')).getTime();if(isNaN(t))return;
+      var today=new Date();today.setHours(23,59,59,999);
+      if(t>today.getTime())return;
+      preCount++;
+      if(t<nextT){nextT=t;next=c;}
+    });
+    pillNext=next;
+    if(!next){pill.hidden=true;return;}
+    var time=new Date(nextT).toLocaleTimeString('en-US',{timeZone:'America/New_York',hour:'numeric',minute:'2-digit'});
+    var lg=(next.getAttribute('data-league')||'').toUpperCase();
+    pill.innerHTML='<span class="dn-pill-dot dn-pill-dot-next" aria-hidden="true"></span>'
+      +'<span class="dn-pill-score">Next up · '+esc(time)+' '+esc(lg)+' slate</span>'
+      +(preCount>1?'<span class="dn-pill-clock">'+preCount+' games</span>':'')
+      +'<span class="dn-pill-chev" aria-hidden="true">⌄</span>';
     pill.hidden=false;
   }
   pill.addEventListener('click',function(){
-    var c=pillCards[pillIdx];if(!c)return;
-    var panel=c.closest('.sport-panel');
-    if(panel&&panel.hidden){var row=view.querySelector('.sport-row[data-sport]');}
-    c.scrollIntoView({behavior:'smooth',block:'center'});
+    if(pillCards.length){var c=pillCards[pillIdx];if(c)c.scrollIntoView({behavior:'smooth',block:'center'});return;}
+    var btn=document.getElementById('sportsRestBtn'),rest=document.getElementById('sportsRest');
+    if(btn&&rest&&rest.hidden)btn.click();
+    var slate=document.getElementById('sportsSlateGames');
+    if(slate)setTimeout(function(){slate.scrollIntoView({behavior:'smooth',block:'start'});},80);
   });
-  setInterval(function(){if(pillCards.length>1){pillIdx=(pillIdx+1)%pillCards.length;}refreshPill();},4000);
+  setInterval(function(){if(pillCards.length>1){pillIdx=(pillIdx+1)%pillCards.length;}refreshPill();},5000);
+  /* Beta More bar + standings (real ESPN, lazy-loaded on first open) */
+  var restBtn=document.getElementById('sportsRestBtn'),rest=document.getElementById('sportsRest');
+  var standLoaded={};
+  function statVal(e,k){var v='';(e.stats||[]).forEach(function(x){if(x.name===k)v=x.displayValue!=null?String(x.displayValue):'';});return v;}
+  function pctFmt(v){if(v&&v.charAt(0)==='0'&&v.charAt(1)==='.')return v.slice(1);return v||'';}
+  function standTable(title,entries,lg){
+    var favs=(window.__dnTeams?window.__dnTeams.favs(lg):{});
+    var rows=entries.map(function(e,i){
+      var t=e.team||{};var mine=!!favs[String(t.id||'')];
+      var logo=t.abbreviation?'<img src="https://a.espncdn.com/i/teamlogos/'+lg+'/500/'+esc(String(t.abbreviation).toLowerCase())+'.png" alt="" loading="lazy" onerror="this.style.display=\'none\'">':'';
+      var w=statVal(e,'wins'),l=statVal(e,'losses'),ti=statVal(e,'ties');
+      var rec=w+'-'+l+(ti&&ti!=='0'?'-'+ti:'');
+      return '<button type="button" class="sp-stand-row'+(mine?' me':'')+'" data-team-open data-team-id="'+esc(String(t.id||''))+'" data-league="'+lg+'" data-team-name="'+esc(t.displayName||t.name||'')+'" data-stats="'+esc(rec)+'"><span class="sp-stand-pos">'+(i+1)+'</span><span class="sp-stand-team">'+logo+esc(t.shortDisplayName||t.name||'')+(mine?' <span class="star">★</span>':'')+'</span><span class="sp-stand-num">'+esc(w)+'</span><span class="sp-stand-num">'+esc(l)+'</span><span class="sp-stand-pct">'+esc(pctFmt(statVal(e,'winPercent')))+'</span></button>';
+    }).join('');
+    return '<div class="sp-stand"><h3>'+esc(title)+'</h3><div class="sp-stand-head"><span></span><span>TEAM</span><span>W</span><span>L</span><span>PCT</span></div>'+rows+'</div>';
+  }
+  function loadStandings(lg){
+    var body=document.getElementById('sportsStandBody');if(!body||standLoaded[lg])return;
+    body.innerHTML='<p class="astatus">Loading standings…</p>';
+    var path=lg==='nfl'?'football/nfl':'basketball/nba';
+    var url='https://site.api.espn.com/apis/v2/sports/'+path+'/standings'+(lg==='nfl'?'?level=3':'');
+    fetch(url).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(d){
+      var html='';
+      (d.children||[]).forEach(function(ch){
+        if(lg==='nfl'){(ch.children||[]).forEach(function(dv){var ents=(dv.standings&&dv.standings.entries)||[];if(ents.length)html+=standTable(dv.name||'',ents,lg);});}
+        else{var ents=(ch.standings&&ch.standings.entries)||[];if(ents.length)html+=standTable(ch.name||'',ents,lg);}
+      });
+      standLoaded[lg]=html||'<p class="astatus">Standings unavailable right now.</p>';
+      body.innerHTML=standLoaded[lg];
+    }).catch(function(){body.innerHTML='<p class="astatus">Couldn’t load standings right now — close and reopen More to retry.</p>';});
+  }
+  if(restBtn&&rest){
+    restBtn.addEventListener('click',function(){
+      var open=rest.hidden;rest.hidden=!open;
+      restBtn.setAttribute('aria-expanded',open?'true':'false');
+      var word=restBtn.querySelector('.sp-more-word'),sub=restBtn.querySelector('.sp-more-sub'),chev=restBtn.querySelector('.sp-more-chev');
+      if(word)word.textContent=open?'Less':'More';
+      if(sub)sub.style.display=open?'none':'';
+      if(chev)chev.textContent=open?'⌃':'⌄';
+      if(open){var sel=document.querySelector('[data-spstand][aria-selected="true"]');loadStandings(sel?sel.getAttribute('data-spstand'):'nfl');}
+    });
+    document.querySelectorAll('[data-spstand]').forEach(function(b){
+      b.addEventListener('click',function(){
+        document.querySelectorAll('[data-spstand]').forEach(function(x){x.setAttribute('aria-selected',x===b?'true':'false');});
+        var lg=b.getAttribute('data-spstand');
+        var body=document.getElementById('sportsStandBody');
+        if(standLoaded[lg]&&body)body.innerHTML=standLoaded[lg];else loadStandings(lg);
+      });
+    });
+  }
   /* Favorites big, rest small; scan on DOM changes */
   function tagCards(){
     view.querySelectorAll('.agame-fx').forEach(function(c){
