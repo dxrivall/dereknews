@@ -67,13 +67,19 @@ window.OneSignalDeferred=window.OneSignalDeferred||[];
 (function(){
   var ONESIGNAL_APP_ID="cc53b67c-be8a-4e1c-86fa-7c7abc08f663";
   if(ONESIGNAL_APP_ID==="YOUR-ONESIGNAL-APP-ID")return;
+  /* Dec 20, 2026: no notification slidedown on the very first load of
+     an install — a pending notification prompt can suppress the
+     location prompt when Use my location is tapped first. Prompt
+     starts on the next load; existing subscribers unaffected. */
+  var dnOsFirstLoad=false;
+  try{dnOsFirstLoad=!localStorage.getItem('dn-os-seen');localStorage.setItem('dn-os-seen','1');}catch(e){}
   window.OneSignalDeferred.push(async function(OneSignal){
     await OneSignal.init({
       appId:ONESIGNAL_APP_ID,
       serviceWorkerPath:"dereknews/OneSignalSDKWorker.js",
       serviceWorkerParam:{scope:"/dereknews/"},
       notifyButton:{enable:false},
-      promptOptions:{slidedown:{prompts:[{type:"push",autoPrompt:true,delay:{pageViews:1,timeDelay:3}}]}}
+      promptOptions:{slidedown:{prompts:[{type:"push",autoPrompt:!dnOsFirstLoad,delay:{pageViews:1,timeDelay:3}}]}}
     });
   });
 })();
@@ -126,7 +132,7 @@ window.OneSignalDeferred=window.OneSignalDeferred||[];
 @media(prefers-reduced-motion:reduce){.dn-launch-santa{animation-duration:.01s}#dnLaunch{transition-duration:.15s}}
 </style>
 <link rel="stylesheet" href="dn.css?v=34">
-<script defer src="dn.js?v=24"></script>
+<script defer src="dn.js?v=25"></script>
 <script>if('serviceWorker' in navigator){var dnHadController=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',function(){if(dnHadController&&!sessionStorage.getItem('dn-sw-reloaded')){sessionStorage.setItem('dn-sw-reloaded','1');sessionStorage.setItem('dn-launch-at',String(Date.now()));location.reload();}});navigator.serviceWorker.register('OneSignalSDKWorker.js',{scope:'/dereknews/',updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});}</script>
 <link rel="preload" as="image" href="icon-512.png" fetchpriority="high"></head>
 <body>

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Location Test</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Location Test">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+body{margin:0;font-family:-apple-system,Roboto,Arial,sans-serif;background:#0b2e1a;color:#fff;padding:max(24px,env(safe-area-inset-top)) 20px 24px}
+h1{font-size:24px;margin:0 0 16px}
+button{display:block;width:100%;padding:16px;border:0;border-radius:999px;background:#b42318;color:#fff;font:inherit;font-size:17px;font-weight:700}
+pre{white-space:pre-wrap;word-break:break-word;background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.25);border-radius:16px;padding:14px;font-size:14px;line-height:1.55}
+</style>
+</head>
+<body>
+<h1>Location Test</h1>
+<button id="go" type="button">Use my location</button>
+<pre id="out"></pre>
+<script>
+var out=document.getElementById('out');
+function log(s){out.textContent+=s+'\n';}
+log('standalone: '+(window.navigator.standalone===true||window.matchMedia('(display-mode: standalone)').matches));
+log('secure context: '+window.isSecureContext);
+log('geolocation available: '+!!navigator.geolocation);
+function queryState(label){
+  if(!navigator.permissions||!navigator.permissions.query){log(label+': permissions API unavailable');return;}
+  navigator.permissions.query({name:'geolocation'}).then(function(p){log(label+': '+p.state);}).catch(function(e){log(label+': query failed ('+e.name+')');});
+}
+queryState('permission before tap');
+document.getElementById('go').addEventListener('click',function(){
+  var t0=Date.now();
+  log('tapped, requesting…');
+  navigator.geolocation.getCurrentPosition(function(pos){
+    log('SUCCESS in '+(Date.now()-t0)+'ms');
+    log('lat '+pos.coords.latitude.toFixed(4)+' lon '+pos.coords.longitude.toFixed(4));
+    queryState('permission after');
+  },function(err){
+    log('ERROR code '+err.code+' in '+(Date.now()-t0)+'ms');
+    log(err.message);
+    queryState('permission after');
+  },{timeout:15000,maximumAge:0});
+});
+</script>
+</body>
+</html>

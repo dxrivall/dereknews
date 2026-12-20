@@ -5,8 +5,8 @@ importScripts("https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js");
    Now: cached shell returns immediately, fresh copy caches in
    background for next launch. Assets stale-while-revalidate.
    Data JSON / cross-origin APIs never cached. Push above untouched. */
-var DN_CACHE="dn-shell-v44";
-var SHELL=["/dereknews/","/dereknews/dn.css?v=34","/dereknews/dn.js?v=24","/dereknews/manifest.json","/dereknews/icon-192.png"];
+var DN_CACHE="dn-shell-v45";
+var SHELL=["/dereknews/","/dereknews/dn.css?v=34","/dereknews/dn.js?v=25","/dereknews/manifest.json","/dereknews/icon-192.png"];
 self.addEventListener("install",function(e){
   e.waitUntil(caches.open(DN_CACHE).then(function(c){return c.addAll(SHELL).catch(function(){});}).then(function(){return self.skipWaiting();}));
 });
@@ -20,7 +20,8 @@ self.addEventListener("fetch",function(e){
   var url;try{url=new URL(req.url);}catch(err){return;}
   if(url.origin!==self.location.origin)return;
   if(url.pathname.indexOf("/dereknews/")!==0)return;
-  var isNav=req.mode==="navigate"||/\/dereknews\/(index\.html)?$/.test(url.pathname);
+  var isNav=/\/dereknews\/(index\.html)?$/.test(url.pathname);
+  if(req.mode==="navigate"&&!isNav)return; /* other pages (geo-test, archives) load as themselves, never the cached shell */
   var isStatic=/\.(png|jpe?g|webp|svg|ico|css|js|woff2?)$/i.test(url.pathname)||/manifest\.json$/.test(url.pathname);
   if(!isNav&&!isStatic)return;
   var key=isNav?"/dereknews/":req;
