@@ -9302,7 +9302,8 @@ window.__dnTeams=(function(){
     news:{name:'Sports News',icon:'📰',path:null}};
   var ORDER=['nfl','nba','nhl','mlb','syracuse','ufc','boxing','yours'];
   function isFav(lg,id){ if(lg==='syracuse')return String(id)==='183';
-    return !!(window.__dnTeams&&window.__dnTeams.favs(lg)[String(id)]); }
+    if(['mlb','nba','nfl','nhl'].indexOf(lg)<0)return false; /* __dnTeams has no ufc/boxing defaults; favs() throws there */
+    try{return !!(window.__dnTeams&&window.__dnTeams.favs(lg)[String(id)]);}catch(e){return false;} }
   var GAMES={},NEWS=[],filter='yours';
   function fmtTime(d){return new Date(d).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',timeZone:'America/New_York'}).replace(':00','');}
   function fmtDay(d){return new Date(d).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',timeZone:'America/New_York'});}
@@ -9326,7 +9327,11 @@ window.__dnTeams=(function(){
       away:away,home:home,situation:(c.situation&&(c.situation.shortDownDistanceText||c.situation.possessionText))||'',
       link:(ev.links&&ev.links[0]&&ev.links[0].href)||''};
   }
-  function fetchJSON(u){return fetch(u).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();});}
+  function fetchJSON(u){return new Promise(function(res,rej){var done=false;
+    var t=setTimeout(function(){if(!done){done=true;rej(new Error('timeout'));}},9000);
+    fetch(u).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
+      .then(function(d){if(!done){done=true;clearTimeout(t);res(d);}})
+      .catch(function(e){if(!done){done=true;clearTimeout(t);rej(e);}});});}
   function loadLeague(key){
     if(key==='syracuse'){
       var out=[],jobs=['football/college-football','basketball/mens-college-basketball'].map(function(p){
@@ -9597,9 +9602,16 @@ window.__dnTeams=(function(){
       var ex=$('#sp2SheetExtra'); if(ex)ex.innerHTML='<div class="sp2-card">Detailed sheet unavailable for this game right now.</div>';
     });
   }
+  function paint(){try{renderFeatured();}catch(e){}try{renderTiles();}catch(e){}
+    if(page.classList.contains('on')){try{renderPage();}catch(e){}}}
   function refresh(){
-    return Promise.all(ORDER.filter(function(k){return k!=='yours';}).map(loadLeague).concat([loadNews()]))
-      .then(function(){renderFeatured();renderTiles();if(page.classList.contains('on'))renderPage();});
+    /* Paint tiles immediately and again as each league lands, so one
+       slow/failed ESPN feed can never leave Sports blank. */
+    paint();
+    var jobs=ORDER.filter(function(k){return k!=='yours';}).map(function(k){
+      return loadLeague(k).then(paint,paint);});
+    jobs.push(loadNews().then(paint,paint));
+    return Promise.all(jobs).then(paint);
   }
   refresh();
   setInterval(refresh,60000);
