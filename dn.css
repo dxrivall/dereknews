@@ -2509,3 +2509,9 @@ body.dn-allpage .dn-sec-more-home{display:none!important}
 #homeWxWidget .home-locpop{background:#071f12;border-color:rgba(74,222,128,.45);box-shadow:0 14px 34px rgba(0,0,0,.5)}
 .wx-locpop .wxloc-status,#homeWxWidget .home-locpop .wxloc-status{font-size:13.5px;line-height:1.55;opacity:1}
 .wx-locmanual input::placeholder{font-size:14px}
+
+/* Dec 20, 2026: Moon Phase tile clipped top/bottom — fixed 4/3 aspect
+   + overflow:hidden was shorter than its content (label + icon +
+   two-line phase name + two-line sub). Tiles now size to content with
+   a square-ish floor; grid stretch keeps row mates equal. Fit only. */
+.wxdetails-panel .wdet{aspect-ratio:auto!important;min-height:176px;height:auto;overflow:hidden}
