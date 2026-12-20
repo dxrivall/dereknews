@@ -2846,7 +2846,7 @@ window.__dnTeams=(function(){
   setInterval(function(){__wxTry=0;loadWxTab();},5*60*1000);
   document.addEventListener('visibilitychange',function(){if(!document.hidden){__wxTry=0;loadWxTab();}});
   window.addEventListener('pageshow',function(){__wxTry=0;loadWxTab();});
-  // Live weather alerts — National Weather Service (api.weather.gov), Cicero point. Shown only when active.
+  // Live weather alerts — National Weather Service (api.weather.gov), visitor location point. Shown only when active.
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
   function fmtT(iso){if(!iso)return'';var d=new Date(iso);if(isNaN(d))return'';return d.toLocaleString('en-US',{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZone:'America/New_York'});}
   function sevClass(p){var e=(p.event||'').toLowerCase(),s=(p.severity||'').toLowerCase();if(e.indexOf('warning')>-1||s==='extreme'||s==='severe')return'sev-warning';if(e.indexOf('watch')>-1||s==='moderate')return'sev-watch';if(e.indexOf('advisory')>-1||s==='minor')return'sev-advisory';return'sev-statement';}
@@ -8069,7 +8069,7 @@ window.__dnTeams=(function(){
 
 ;
 
-/* Emergency Home takeover - SEVERE NWS alerts only (Cicero, NY point).
+/* Emergency Home takeover - SEVERE NWS alerts only (visitor location point).
    Fires ONLY when api.weather.gov returns an active alert whose event
    exactly matches the severe list below. Watches, advisories, statements
    and routine storms (including a ~1 inch nor'easter with no alert) do
@@ -8204,7 +8204,7 @@ window.__dnTeams=(function(){
         html+='<p class="brk-active">\uD83D\uDFE2 Still active — this National Weather Service alert is in effect'+(end?(' until '+esc(end)):'')+' · Source: National Weather Service</p>';
         if(p.headline) html+='<p><strong>'+esc(p.headline)+'</strong></p>';
         html+='<h3>What it means</h3>';
-        html+='<p>'+esc(MEANING[evKey]||'A severe weather alert is in effect for Cicero, NY.')+'</p>';
+        html+='<p>'+esc(MEANING[evKey]||'A severe weather alert is in effect for your area.')+'</p>';
         html+='<h3>What this storm is expected to bring</h3>';
         html+=bringHtml(p);
         html+='<h3>How to prepare</h3>';

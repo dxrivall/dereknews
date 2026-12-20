@@ -132,7 +132,7 @@ window.OneSignalDeferred=window.OneSignalDeferred||[];
 @media(prefers-reduced-motion:reduce){.dn-launch-santa{animation-duration:.01s}#dnLaunch{transition-duration:.15s}}
 </style>
 <link rel="stylesheet" href="dn.css?v=37">
-<script defer src="dn.js?v=32"></script>
+<script defer src="dn.js?v=33"></script>
 <script>if('serviceWorker' in navigator){var dnHadController=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',function(){if(dnHadController&&!sessionStorage.getItem('dn-sw-reloaded')){sessionStorage.setItem('dn-sw-reloaded','1');sessionStorage.setItem('dn-launch-at',String(Date.now()));location.reload();}});navigator.serviceWorker.register('OneSignalSDKWorker.js',{scope:'/dereknews/',updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});}</script>
 <link rel="preload" as="image" href="icon-512.png" fetchpriority="high"></head>
 <body>
@@ -153,7 +153,7 @@ window.OneSignalDeferred=window.OneSignalDeferred||[];
 <div class="severe-overlay" id="severeOverlay" role="alertdialog" aria-modal="true" aria-labelledby="severeTitle" aria-hidden="true">
   <div class="severe-box">
     <div class="severe-head">
-      <p class="sev-kicker">&#9888;&#65039; Emergency Weather Warning &mdash; Cicero, NY</p>
+      <p class="sev-kicker">&#9888;&#65039; Emergency Weather Warning</p>
       <h2 id="severeTitle">Severe Weather Warning</h2>
       <button class="severe-x" id="severeClose" type="button" aria-label="Close emergency warning">&times;</button>
     </div>
@@ -219,7 +219,7 @@ window.OneSignalDeferred=window.OneSignalDeferred||[];
 <main class="wrap view active" id="view-home">
 
   <div class="wxalerts" id="homeAlerts" hidden role="alert" aria-live="polite">
-    <button type="button" class="wxalerts-head" aria-expanded="false"><span aria-hidden="true">⚠️</span><span>Weather Alerts — Cicero, NY</span><span class="count" id="homeAlertsCount"></span><span class="wxalerts-chev" aria-hidden="true">▾</span></button>
+    <button type="button" class="wxalerts-head" aria-expanded="false"><span aria-hidden="true">⚠️</span><span>Weather Alerts</span><span class="count" id="homeAlertsCount"></span><span class="wxalerts-chev" aria-hidden="true">▾</span></button>
     <div id="homeAlertsList"></div>
   </div>
   <div class="wxalerts-err" id="homeAlertsErr">Couldn&rsquo;t check for weather alerts right now — check <a href="https://www.weather.gov/" target="_blank" rel="noopener">weather.gov</a> for the latest.</div>
@@ -489,7 +489,7 @@ window.OneSignalDeferred=window.OneSignalDeferred||[];
   </div>
   <script>(function(){var p=document.getElementById('wxLocBar'),pop=document.getElementById('wxLocPop');if(!p||!pop)return;function close(){pop.hidden=true;p.setAttribute('aria-expanded','false');}p.addEventListener('click',function(e){e.stopPropagation();var open=pop.hidden;if(open){pop.hidden=false;p.setAttribute('aria-expanded','true');}else{close();}});pop.addEventListener('click',function(e){e.stopPropagation();});document.addEventListener('click',function(){if(!pop.hidden)close();});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!pop.hidden)close();});})();</script>
   <div class="wxalerts" id="wxAlerts" hidden role="alert" aria-live="polite">
-    <button type="button" class="wxalerts-head" aria-expanded="false"><span aria-hidden="true">⚠️</span><span>Weather Alerts — Cicero, NY</span><span class="count" id="wxAlertsCount"></span><span class="wxalerts-chev" aria-hidden="true">▾</span></button>
+    <button type="button" class="wxalerts-head" aria-expanded="false"><span aria-hidden="true">⚠️</span><span>Weather Alerts</span><span class="count" id="wxAlertsCount"></span><span class="wxalerts-chev" aria-hidden="true">▾</span></button>
     <div id="wxAlertsList"></div>
   </div>
   <div class="wxalerts-err" id="wxAlertsErr">Couldn&rsquo;t check for weather alerts right now — check <a href="https://www.weather.gov/" target="_blank" rel="noopener" style="color:#fff;text-decoration:underline">weather.gov</a> for the latest.</div>
@@ -551,7 +551,7 @@ try{var io=new IntersectionObserver(function(es){for(var i=0;i<es.length;i++){if
   <div class="days" id="wxDays" aria-label="10-day forecast"></div>
   <div class="wxday-detail" id="wxDayDetail" hidden role="region" aria-label="Day detail" aria-live="polite"></div>
   <div id="wxSevereWrap" hidden>
-  <h3 class="wxsec">⚠️ Severe Weather — <span id="wxSevereLoc">Cicero, NY</span></h3>
+  <h3 class="wxsec">⚠️ Severe Weather — <span id="wxSevereLoc">your area</span></h3>
   <div class="storm-list" id="wxSevereCards" aria-label="Severe weather alerts and coverage from the National Weather Service"></div>
   </div>
   <section class="leo-card" id="leoForecast" aria-label="Leonida forecast — GTA VI">
@@ -600,7 +600,7 @@ try{var io=new IntersectionObserver(function(es){for(var i=0;i<es.length;i++){if
 
   <p class="nws-line"><a href="https://www.weather.gov/" target="_blank" rel="noopener">National Weather Service →</a></p>
   
-  <p class="wxstamp" id="wxStamp">Forecast &amp; alerts: <a href="https://www.weather.gov/" target="_blank" rel="noopener">NWS</a> · Data: Open-Meteo · Cicero, NY</p>
+  <p class="wxstamp" id="wxStamp">Forecast &amp; alerts: <a href="https://www.weather.gov/" target="_blank" rel="noopener">NWS</a> · Data: Open-Meteo</p>
   </div>
   </div>
   </div>
