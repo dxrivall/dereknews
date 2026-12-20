@@ -2401,3 +2401,32 @@ html,body{overflow-anchor:none}
 body.dn-allpage .dn-sec-more-home{display:none!important}
 .dn-th-timer{display:block!important;visibility:visible!important;margin:10px auto 14px;max-width:520px;text-align:center;padding:12px 16px;border-radius:18px;background:linear-gradient(160deg,rgba(255,215,130,.22),rgba(255,255,255,.08));border:1px solid rgba(255,215,130,.55);color:#fff;font-size:16px;font-weight:600}
 .dn-th-timer b{color:#ffd782;font-variant-numeric:tabular-nums}
+
+/* Apple Sports layer (Derek, Dec 20, 2026) */
+#view-sports .agame-fx[data-state="in"]{box-shadow:0 0 0 2px rgba(255,90,80,.65),0 0 22px rgba(255,90,80,.45),0 8px 22px rgba(0,0,10,.3)}
+#view-sports .agame-fx.ag-small{padding:8px 12px 9px;border-radius:22px;margin:7px 0}
+#view-sports .agame-fx.ag-small .ag-main img{width:34px;height:34px}
+#view-sports .agame-fx.ag-fav{padding:14px 16px 16px}
+.dn-live-pill{position:sticky;top:10px;z-index:60;display:block;margin:8px auto 2px;padding:9px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(12,16,14,.88);color:#fff;font:inherit;font-size:14px;font-weight:800;letter-spacing:.02em;box-shadow:0 8px 24px rgba(0,0,0,.45);cursor:pointer;-webkit-tap-highlight-color:transparent;max-width:94%}
+.dn-live-pill[hidden]{display:none!important}
+.dn-game-sheet{position:fixed;inset:0;z-index:9999}
+.dn-game-sheet[hidden]{display:none!important}
+.dn-gs-back{position:absolute;inset:0;background:rgba(0,0,0,.62)}
+.dn-gs-card{position:absolute;left:50%;transform:translateX(-50%);bottom:0;width:min(560px,100%);max-height:92dvh;overflow:auto;background:#101613;color:#fff;border-radius:28px 28px 0 0;padding:14px 16px calc(20px + env(safe-area-inset-bottom));box-shadow:0 -12px 40px rgba(0,0,0,.5)}
+.dn-gs-x{position:sticky;top:0;float:right;z-index:2;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);color:#fff;font-size:16px;cursor:pointer}
+.dn-gs-head .agame-fx{margin:0!important;cursor:default}
+.dn-gs-body{margin-top:6px}
+.dn-gs-body h4{margin:16px 0 6px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.85)}
+.dn-gs-body table{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums}
+.dn-gs-body th,.dn-gs-body td{padding:5px 4px;text-align:center;border-bottom:1px solid rgba(255,255,255,.12)}
+.dn-gs-body th:first-child,.dn-gs-body td:first-child{text-align:left;font-weight:700}
+.dn-gs-body .ag-leader{font-size:13.5px;margin:3px 0;line-height:1.45}
+.dn-gs-body .ag-leader span{color:rgba(255,255,255,.75)}
+.dn-gs-body .ag-venue{font-size:13px;color:rgba(255,255,255,.88)}
+.dn-gs-body .ag-espn{display:inline-block;margin-top:14px;font-size:13px;font-weight:700;color:#fff;text-decoration:underline}
+.dn-gs-body .ag-wpbar{height:10px;border-radius:999px;background:rgba(255,255,255,.18);overflow:hidden}
+.dn-gs-body .ag-wpbar i{display:block;height:100%;background:#ffd782}
+.dn-gs-body .ag-wplab{display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-top:4px;color:rgba(255,255,255,.85)}
+.dn-gs-body .ag-wpgraph{width:100%;height:64px;display:block;background:rgba(255,255,255,.06);border-radius:12px}
+.dn-gs-body .ag-play{font-size:13px;line-height:1.45;margin:4px 0;color:rgba(255,255,255,.92)}
+.dn-gs-body .ag-play span{color:#ffd782;font-weight:800;font-variant-numeric:tabular-nums}

@@ -2995,6 +2995,22 @@ window.__dnTeams=(function(){
       });
       if(rows)h+='<h4>Team stats</h4><table><tr><th></th><th>'+esc(awayAb)+'</th><th>'+esc(homeAb)+'</th></tr>'+rows+'</table>';
     }
+    var wpArr=d.winprobability||[];
+    if(wpArr.length>2&&card.getAttribute('data-state')!=='pre'){
+      var pts=wpArr.map(function(p,i){var v=p.homeWinPercentage;if(v>1)v=v/100;var x=(i/(wpArr.length-1)*100).toFixed(1);var y=(34-Math.max(0,Math.min(1,v))*32).toFixed(1);return x+','+y;}).join(' ');
+      h+='<h4>Win probability</h4><svg class="ag-wpgraph" viewBox="0 0 100 36" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="18" x2="100" y2="18" stroke="rgba(255,255,255,.35)" stroke-width=".6" stroke-dasharray="2 2"/><polyline points="'+pts+'" fill="none" stroke="#ffd782" stroke-width="1.6" stroke-linejoin="round"/></svg>'
+        +'<div class="ag-wplab"><span>'+esc(awayAb)+'</span><span>'+esc(homeAb)+' win %</span></div>';
+    }
+    var sps=d.scoringPlays||[];
+    if(sps.length){
+      var sph='';
+      sps.slice(-12).forEach(function(p){
+        var clk=(p.period&&p.period.number?'P'+p.period.number+' ':'')+((p.clock&&p.clock.displayValue)||'');
+        var sc=(p.awayScore!=null&&p.homeScore!=null)?' <b>'+esc(p.awayScore)+'–'+esc(p.homeScore)+'</b>':'';
+        sph+='<p class="ag-play"><span>'+esc(clk)+'</span> '+esc(p.text||'')+sc+'</p>';
+      });
+      if(sph)h+='<h4>Scoring plays</h4>'+sph;
+    }
     var leaders=d.leaders||[];
     if(leaders.length){
       var lh='';
@@ -3023,6 +3039,7 @@ window.__dnTeams=(function(){
     var panel=card.querySelector('.ag-stats');
     if(!open){expanded[key]=false;if(panel)panel.hidden=true;return;}
     expanded[key]=true;
+    if(window.__dnOpenGameSheet){window.__dnOpenGameSheet(card,function(){return fetchSummary(card.getAttribute('data-league'),card.getAttribute('data-game-id'),card.getAttribute('data-state')).then(function(d){return statsHtml(d,card);});});return;}
     if(!panel){panel=document.createElement('div');panel.className='ag-stats';card.appendChild(panel);}
     panel.hidden=false;
     panel.innerHTML='<p class="ag-venue">Loading stats…</p>';
@@ -8879,4 +8896,81 @@ window.__dnTeams=(function(){
       });
     }
   });
+})();
+
+
+/* Apple Sports layer (Derek, Dec 20, 2026): tap a game opens a full
+   game sheet (line score, scoring plays, team stats, win-probability
+   graph — all real ESPN summary data, nothing faked), a live pill
+   pinned at the top of Sports cycling live games, favorites big /
+   rest small, glow only on live games. Standings tap-to-schedule
+   already exists (team sheet). Featured widget, gradients, logos,
+   tiny league labels and favorite-only win % unchanged. */
+(function(){
+  var view=document.getElementById('view-sports');if(!view)return;
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  /* Game sheet */
+  var sheet=document.createElement('div');sheet.className='dn-game-sheet';sheet.hidden=true;
+  sheet.setAttribute('role','dialog');sheet.setAttribute('aria-modal','true');sheet.setAttribute('aria-label','Game details');
+  sheet.innerHTML='<div class="dn-gs-back" data-gs-close></div><div class="dn-gs-card"><button type="button" class="dn-gs-x" data-gs-close aria-label="Close game details">✕</button><div class="dn-gs-head"></div><div class="dn-gs-body ag-stats"></div></div>';
+  document.body.appendChild(sheet);
+  function closeSheet(){sheet.hidden=true;document.body.style.overflow='';}
+  sheet.querySelectorAll('[data-gs-close]').forEach(function(b){b.addEventListener('click',closeSheet);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!sheet.hidden)closeSheet();});
+  window.__dnOpenGameSheet=function(card,loadHtml){
+    var head=sheet.querySelector('.dn-gs-head'),body=sheet.querySelector('.dn-gs-body');
+    var clone=card.cloneNode(true);
+    clone.querySelectorAll('.ag-stats,.ag-chev').forEach(function(el){el.remove();});
+    clone.removeAttribute('role');clone.removeAttribute('tabindex');
+    head.innerHTML='';head.appendChild(clone);
+    body.innerHTML='<p class="ag-venue">Loading game…</p>';
+    sheet.hidden=false;document.body.style.overflow='hidden';
+    sheet.querySelector('.dn-gs-card').scrollTop=0;
+    loadHtml().then(function(h){body.innerHTML=h;}).catch(function(){body.innerHTML='<p class="ag-venue">Stats couldn’t load right now — close and tap again.</p>';});
+  };
+  /* Live pill */
+  var pill=document.createElement('button');pill.type='button';pill.className='dn-live-pill';pill.hidden=true;
+  pill.setAttribute('aria-label','Live games — tap to jump to this game');
+  var hero=view.querySelector('.hero');
+  if(hero&&hero.nextSibling)view.insertBefore(pill,hero.nextSibling);else view.insertBefore(pill,view.firstChild);
+  var pillIdx=0,pillCards=[];
+  function cardScore(card){
+    var sides=card.querySelectorAll('.ag-side .aside.score');
+    var a=card.getAttribute('data-away')||'',h=card.getAttribute('data-home')||'';
+    var top=card.querySelector('.ag-top span');
+    var detail=top?top.textContent.replace(/●\s*LIVE\s*·?\s*/,'').trim():'';
+    var sa=sides[0]?sides[0].textContent.trim():'',sh=sides[1]?sides[1].textContent.trim():'';
+    return '● LIVE · '+a+' '+sa+' – '+sh+' '+h+(detail?' · '+detail:'');
+  }
+  function refreshPill(){
+    var seen={},cards=[];
+    view.querySelectorAll('.agame-fx[data-state="in"]').forEach(function(c){
+      var k=c.getAttribute('data-league')+':'+c.getAttribute('data-game-id');
+      if(seen[k])return;seen[k]=1;cards.push(c);
+    });
+    pillCards=cards;
+    if(!cards.length){pill.hidden=true;return;}
+    if(pillIdx>=cards.length)pillIdx=0;
+    pill.textContent=cardScore(cards[pillIdx])+(cards.length>1?'  ·  '+(pillIdx+1)+'/'+cards.length:'');
+    pill.hidden=false;
+  }
+  pill.addEventListener('click',function(){
+    var c=pillCards[pillIdx];if(!c)return;
+    var panel=c.closest('.sport-panel');
+    if(panel&&panel.hidden){var row=view.querySelector('.sport-row[data-sport]');}
+    c.scrollIntoView({behavior:'smooth',block:'center'});
+  });
+  setInterval(function(){if(pillCards.length>1){pillIdx=(pillIdx+1)%pillCards.length;}refreshPill();},4000);
+  /* Favorites big, rest small; scan on DOM changes */
+  function tagCards(){
+    view.querySelectorAll('.agame-fx').forEach(function(c){
+      var fav=!!c.querySelector('.star')||!!c.closest('#sportsTodayFeatured');
+      c.classList.toggle('ag-fav',fav);
+      c.classList.toggle('ag-small',!fav);
+    });
+    refreshPill();
+  }
+  var t=null;
+  if(window.MutationObserver){new MutationObserver(function(){if(t)return;t=setTimeout(function(){t=null;tagCards();},120);}).observe(view,{childList:true,subtree:true});}
+  setInterval(tagCards,15000);tagCards();
 })();
