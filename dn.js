@@ -7,7 +7,7 @@
    nowhere else. Teams: picks kept in localStorage on their own device. */
 window.__dnLoc=(function(){
   var DEF={lat:43.1713,lon:-76.1250,label:'Cicero, NY',live:false};
-  function get(){try{var s=JSON.parse(localStorage.getItem('dn-location-v1')||'null');if(s&&isFinite(s.lat)&&isFinite(s.lon))return{lat:+s.lat,lon:+s.lon,label:s.label||'Your location',live:true};}catch(e){}return DEF;}
+  function get(){try{var s=JSON.parse(localStorage.getItem('dn-location-v1')||'null');if(s&&isFinite(s.lat)&&isFinite(s.lon))return{lat:+s.lat,lon:+s.lon,label:s.label||'Your location',live:true,approx:!!s.approx};}catch(e){}return DEF;}
   /* Local-news place (Dec 14, 2026): null = no saved place (default
      Cicero -> CNY news as before); {cny:true} = saved place inside
      the Central New York box (keep LocalSYR/CNY Central path);
@@ -8130,13 +8130,29 @@ window.__dnTeams=(function(){
   var radar=document.getElementById('wxRadar');
   if(radar&&isFinite(L.lat)&&isFinite(L.lon)){var radarUrl='https://embed.windy.com/embed2.html?lat='+L.lat+'&lon='+L.lon+'&zoom=7&level=surface&overlay=radar&product=ecmwf';if(radar.getAttribute('src')!==radarUrl)radar.src=radarUrl;}
   function status(msg){setTxt('wxLocStatus',msg);setTxt('homeLocStatus',msg);}
-  if(L.live)status('Showing your location — saved on this device only.');
-  /* Dec 20, 2026: standalone home-screen app has its own permission
-     store with no per-site record, so it falls back to Safari's
-     "Other Websites" default — Deny there = instant PERMISSION_DENIED,
-     no prompt, even when a Safari tab works via its per-site Allow.
-     That default is step 1. */
-  var ALLOW_HELP='Location is blocked for Derek News. iPhone fix: 1) Settings → Safari → Location → Other Websites → Ask or Allow (not Deny). 2) Settings → Privacy & Security → Location Services → Safari Websites → While Using the App, Precise Location on. 3) Settings → Privacy & Security → Location Services → Derek News (if listed) → While Using the App. Then reopen Derek News and tap Use my location and Allow. Or type your city and state or ZIP below and tap Set.';
+  if(L.live)status(L.approx?('Using approximate location for '+L.label+'. Type a city or ZIP for exact.'):'Showing your location — saved on this device only.');
+  var ALLOW_HELP='Location is blocked. Check Settings → Safari → Location, then try again — or type your city and state or ZIP below and tap Set.';
+  /* Dec 20, 2026: iOS home-screen (standalone) apps can return instant
+     PERMISSION_DENIED with no prompt even when Safari settings allow
+     location (verified on device: Safari tab granted, standalone test
+     app denied in 6ms, never prompted). On denial, fall back to an
+     approximate IP-based location — only on this tap, labeled
+     approximate, never presented as GPS. */
+  function ipFallback(){
+    status('Finding your approximate location…');
+    function grab(url){return new Promise(function(res,rej){var done=false;var t=setTimeout(function(){if(!done){done=true;rej(new Error('timeout'));}},8000);fetch(url).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(d){if(!done){done=true;clearTimeout(t);res(d);}}).catch(function(e){if(!done){done=true;clearTimeout(t);rej(e);}});});}
+    function apply(d){
+      var lat=+d.latitude,lon=+d.longitude;
+      if(d.success===false||d.error||!isFinite(lat)||!isFinite(lon)||!d.city)throw new Error('no location');
+      var label=d.city+(d.region_code?', '+d.region_code:'');
+      window.__dnLoc.save({lat:+lat.toFixed(4),lon:+lon.toFixed(4),label:label,approx:true});
+      status('Using approximate location for '+label+'. Type a city or ZIP for exact.');
+      setTimeout(function(){location.reload();},1400);
+    }
+    grab('https://ipwho.is/').then(apply).catch(function(){
+      grab('https://ipapi.co/json/').then(apply).catch(function(){status(ALLOW_HELP);});
+    });
+  }
   function useLoc(){
     if(!navigator.geolocation){status('This browser can’t share location. '+ALLOW_HELP);return;}
     if(window.isSecureContext===false){status('Location needs the secure Derek News address (https). Open https://dxrivall.github.io/dereknews/ and try again, or type your city and state below.');return;}
@@ -8157,7 +8173,7 @@ window.__dnTeams=(function(){
           }).catch(function(){done('Your location');});
       },function(err){
         var code=err&&err.code;
-        if(code===1){status(ALLOW_HELP);return;}
+        if(code===1){ipFallback();return;}
         if(tried<2){status('Still finding your location…');attempt();return;}
         if(code===3)status('Location timed out — move near a window or outdoors and tap Use my location again, or type your city and state or ZIP below and tap Set.');
         else status('Your phone couldn’t determine its location right now. Check Location Services is on, then tap Use my location again — or type your city and state or ZIP below and tap Set.');
