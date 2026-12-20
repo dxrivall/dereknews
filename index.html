@@ -125,8 +125,8 @@ window.OneSignalDeferred=window.OneSignalDeferred||[];
 #dnLaunch.ready img{opacity:1}#dnLaunch.ready .dn-launch-santa{animation-play-state:running}#dnLaunch.done{opacity:0;visibility:hidden;pointer-events:none}
 @media(prefers-reduced-motion:reduce){.dn-launch-santa{animation-duration:.01s}#dnLaunch{transition-duration:.15s}}
 </style>
-<link rel="stylesheet" href="dn.css?v=33">
-<script defer src="dn.js?v=23"></script>
+<link rel="stylesheet" href="dn.css?v=34">
+<script defer src="dn.js?v=24"></script>
 <script>if('serviceWorker' in navigator){var dnHadController=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',function(){if(dnHadController&&!sessionStorage.getItem('dn-sw-reloaded')){sessionStorage.setItem('dn-sw-reloaded','1');sessionStorage.setItem('dn-launch-at',String(Date.now()));location.reload();}});navigator.serviceWorker.register('OneSignalSDKWorker.js',{scope:'/dereknews/',updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});}</script>
 <link rel="preload" as="image" href="icon-512.png" fetchpriority="high"></head>
 <body>
@@ -318,7 +318,7 @@ window.OneSignalDeferred=window.OneSignalDeferred||[];
     <div class="home-locpop" id="homeLocPop" hidden>
     <div class="wxloc-controls"><button type="button" class="wxloc-btn" id="homeUseLoc"><svg class="dn-loc-ic" viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true" focusable="false"><g transform="rotate(45 12 12)"><path d="M12 3l5 18-5-4-5 4 5-18z"/></g></svg> Use my location</button><button type="button" class="wxloc-btn" id="homeUseCicero" hidden>&larr; Back to Cicero, NY</button></div>
     <p class="wxloc-status" id="homeLocStatus" role="status"></p>
-    <div class="wx-locmanual"><input type="text" id="homeLocInput" placeholder="City ST or ZIP (Pulaski NY)" aria-label="Type a city or ZIP code" autocomplete="off"><button type="button" id="homeLocGo">Set</button></div>
+    <div class="wx-locmanual"><input type="text" id="homeLocInput" placeholder="City ST or ZIP" aria-label="Type a city or ZIP code" autocomplete="off"><button type="button" id="homeLocGo">Set</button></div>
     </div>
     <div class="wxd-heromain"><div class="wxd-temp" id="stripTemp">&mdash;&deg;</div><div class="wxd-heroright"><div class="wxd-cond" id="stripCond">Loading live weather&hellip;</div><span class="wxd-hl" id="homeWxHL"></span></div></div>
     <button type="button" class="wxmore-btn hmore-btn" data-hmore="homeWxMore" aria-expanded="false"><span class="wxmore-line" aria-hidden="true"></span><span class="wxmore-mid"><span class="wxmore-word">More</span><svg class="wxmore-chev" width="14" height="8" viewBox="0 0 14 8" aria-hidden="true" focusable="false"><polyline points="1,1 7,7 13,1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="wxmore-line" aria-hidden="true"></span></button><div class="wxmore" id="homeWxMore"><div class="wxmore-inner"><div class="wxd-hourly" id="homeHourly" aria-label="Hourly forecast for the next 6 hours"><p class="wxd-status">Loading hourly…</p></div></div></div>
@@ -478,7 +478,7 @@ window.OneSignalDeferred=window.OneSignalDeferred||[];
   <div class="wx-locpop" id="wxLocPop" hidden>
   <div class="wxloc-controls"><button type="button" class="wxloc-btn" id="wxUseLoc"><svg class="dn-loc-ic" viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true" focusable="false"><g transform="rotate(45 12 12)"><path d="M12 3l5 18-5-4-5 4 5-18z"/></g></svg> Use my location</button><button type="button" class="wxloc-btn" id="wxUseCicero" hidden>&larr; Back to Cicero, NY</button></div>
   <p class="wxloc-status" id="wxLocStatus" role="status"></p>
-  <div class="wx-locmanual"><input type="text" id="wxLocInput" placeholder="City ST or ZIP (Pulaski NY)" aria-label="Type a city or ZIP code" autocomplete="off"><button type="button" id="wxLocGo">Set</button></div>
+  <div class="wx-locmanual"><input type="text" id="wxLocInput" placeholder="City ST or ZIP" aria-label="Type a city or ZIP code" autocomplete="off"><button type="button" id="wxLocGo">Set</button></div>
   </div>
   </div>
   <script>(function(){var p=document.getElementById('wxLocBar'),pop=document.getElementById('wxLocPop');if(!p||!pop)return;function close(){pop.hidden=true;p.setAttribute('aria-expanded','false');}p.addEventListener('click',function(e){e.stopPropagation();var open=pop.hidden;if(open){pop.hidden=false;p.setAttribute('aria-expanded','true');}else{close();}});pop.addEventListener('click',function(e){e.stopPropagation();});document.addEventListener('click',function(){if(!pop.hidden)close();});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!pop.hidden)close();});})();</script>
@@ -817,7 +817,7 @@ window.__logoErr=function(img){
   <div class="props-body" id="mlbPropsBody" hidden>
   <p class="astatus" id="mlbPropsStatus">Loading player props&hellip;</p>
   <div id="mlbPropsList"></div>
-  <p class="asrc">Model hit % from each player&rsquo;s actual game-by-game record (season blended with last-5). Cheat sheet only — no slips, no parlays.</p>
+  <p class="asrc">Model hit % from player game logs.</p>
   </div>
   </section>
 
@@ -861,7 +861,7 @@ window.__logoErr=function(img){
   <div class="props-filters"><label>Team<select id="nbaPropsTeam" aria-label="Filter by team"><option value="">All teams</option></select></label><label>Stat<select id="nbaPropsStat" aria-label="Filter by stat"><option value="">All stats</option></select></label></div>
   <p class="astatus" id="nbaPropsStatus">Loading player props&hellip;</p>
   <div id="nbaPropsList"></div>
-  <p class="asrc">Model hit % from each player&rsquo;s actual game-by-game record (season blended with last-5). Cheat sheet only — no slips, no parlays.</p>
+  <p class="asrc">Model hit % from player game logs.</p>
   </div>
   </section>
 
@@ -905,7 +905,7 @@ window.__logoErr=function(img){
   <div class="props-filters"><label>Team<select id="nflPropsTeam" aria-label="Filter by team"><option value="">All teams</option></select></label><label>Stat<select id="nflPropsStat" aria-label="Filter by stat"><option value="">All stats</option></select></label></div>
   <p class="astatus" id="nflPropsStatus">Loading player props&hellip;</p>
   <div id="nflPropsList"></div>
-  <p class="asrc">Model hit % from each player&rsquo;s actual game-by-game record (season blended with last-5). Cheat sheet only — no slips, no parlays.</p>
+  <p class="asrc">Model hit % from player game logs.</p>
   </div>
   </section>
 
@@ -955,7 +955,7 @@ window.__logoErr=function(img){
   <div class="props-filters"><label>Team<select id="nhlPropsTeam" aria-label="Filter by team"><option value="">All teams</option></select></label><label>Stat<select id="nhlPropsStat" aria-label="Filter by stat"><option value="">All stats</option></select></label></div>
   <p class="astatus" id="nhlPropsStatus">Loading player props&hellip;</p>
   <div id="nhlPropsList"></div>
-  <p class="asrc">Model hit % from each player&rsquo;s actual game-by-game record (season blended with last-5). Cheat sheet only — no slips, no parlays.</p>
+  <p class="asrc">Model hit % from player game logs.</p>
   </div>
   </section>
 
@@ -1495,7 +1495,7 @@ window.__logoErr=function(img){
       <button type="button" id="dnArchClose" aria-label="Close archives">✕</button>
     </div>
     <div id="dnArchList"><p class="dn-arch-status">Loading archives…</p></div>
-    <p class="dn-arch-note">To bring one back, tell Muse its name and I'll put that design back on the home page.</p>
+    <p class="dn-arch-note">Name a design to restore it.</p>
   </div>
 <script>
 /* Design archives — hidden page at #dnarchives (not linked anywhere).

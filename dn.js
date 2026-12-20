@@ -8131,7 +8131,7 @@ window.__dnTeams=(function(){
   if(radar&&isFinite(L.lat)&&isFinite(L.lon)){var radarUrl='https://embed.windy.com/embed2.html?lat='+L.lat+'&lon='+L.lon+'&zoom=7&level=surface&overlay=radar&product=ecmwf';if(radar.getAttribute('src')!==radarUrl)radar.src=radarUrl;}
   function status(msg){setTxt('wxLocStatus',msg);setTxt('homeLocStatus',msg);}
   if(L.live)status('Showing your location — saved on this device only.');
-  var ALLOW_HELP='Location is blocked for Derek News. iPhone fix: 1) Settings → Privacy & Security → Location Services → Derek News (if listed) → While Using the App, Precise Location on. 2) Settings → Safari → Location → Allow. 3) Safari Websites → While Using the App. Then reopen Derek News and tap Use my location and Allow. Still blocked in the home-screen app (but works in a Safari tab)? Delete the Derek News home-screen icon, re-add it from Safari (Share → Add to Home Screen) to reset the app permission, then tap Use my location and Allow. Or type your city below (e.g. Pulaski NY) and tap Set.';
+  var ALLOW_HELP='Location is blocked for Derek News. iPhone fix: 1) Settings → Privacy & Security → Location Services → Derek News (if listed) → While Using the App, Precise Location on. 2) Settings → Safari → Location → Allow. 3) Safari Websites → While Using the App. Then reopen Derek News and tap Use my location and Allow. Still blocked in the home-screen app (but works in a Safari tab)? Delete the Derek News home-screen icon, re-add it from Safari (Share → Add to Home Screen) to reset the app permission, then tap Use my location and Allow. Or type your city and state or ZIP below and tap Set.';
   function useLoc(){
     if(!navigator.geolocation){status('This browser can’t share location. '+ALLOW_HELP);return;}
     if(window.isSecureContext===false){status('Location needs the secure Derek News address (https). Open https://dxrivall.github.io/dereknews/ and try again, or type your city and state below.');return;}
@@ -8154,8 +8154,8 @@ window.__dnTeams=(function(){
         var code=err&&err.code;
         if(code===1){status(ALLOW_HELP);return;}
         if(tried<2){status('Still finding your location…');attempt();return;}
-        if(code===3)status('Location timed out — move near a window or outdoors and tap Use my location again, or type your city and state (e.g. Pulaski NY) below and tap Set.');
-        else status('Your phone couldn’t determine its location right now. Check Location Services is on, then tap Use my location again — or type your city and state (e.g. Pulaski NY) below and tap Set.');
+        if(code===3)status('Location timed out — move near a window or outdoors and tap Use my location again, or type your city and state or ZIP below and tap Set.');
+        else status('Your phone couldn’t determine its location right now. Check Location Services is on, then tap Use my location again — or type your city and state or ZIP below and tap Set.');
       },{timeout:tried<2?10000:20000,maximumAge:tried<2?600000:0,enableHighAccuracy:tried>=2});
     }
     attempt();
@@ -8179,7 +8179,7 @@ window.__dnTeams=(function(){
   }
   function setManual(q){
     q=String(q||'').trim();
-    if(!q){status('Type a city and state (e.g. Pulaski NY) or a ZIP first, then tap Set.');return;}
+    if(!q){status('Type a city and state or a ZIP first, then tap Set.');return;}
     var p=parsePlace(q);
     status('Finding “'+q+'”…');
     var name=p.zip||p.city;
@@ -8195,8 +8195,8 @@ window.__dnTeams=(function(){
           var seen={};var states=[];
           results.forEach(function(r){if(r.admin1&&!seen[r.admin1]){seen[r.admin1]=1;states.push(r.admin1);}});
           status(states.length&&!p.zip
-            ?'Found '+name+' in '+states.slice(0,4).join(', ')+(states.length>4?'…':'')+' — add your state, e.g. “'+name+' NY”, then tap Set.'
-            :'Couldn’t find “'+q+'” — try city and state together (e.g. Pulaski NY) or the ZIP code.');
+            ?'Found '+name+' in '+states.slice(0,4).join(', ')+(states.length>4?'…':'')+' — add your state, then tap Set.'
+            :'Couldn’t find “'+q+'” — try city and state together, or the ZIP code.');
           return;
         }
         var label=hit.name+(hit.admin1?', '+hit.admin1:'');
