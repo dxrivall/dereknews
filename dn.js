@@ -2336,61 +2336,76 @@ window.__dnTeams=(function(){
     var txt=(r%1===0)?String(r.toFixed(0)):String(r);
     return 'About '+txt+(r===1?' inch':' inches')+' expected';
   }
+  /* Snow Day model (Dec 20, 2026): calibrated to Snow Day Risk's
+     published methodology (snowdayrisk.com/how-it-works), checked
+     against real closings there. Snow counts by when it falls
+     (day before 25%, evening 60%, midnight-8 AM 100%, school hours
+     70%), divided by the state's closing line — the overnight inches
+     that make closing a coin flip (NY "used to snow": 6 in, ice
+     0.15 in, wind chill -25F). Ice, bus-hour wind chill, wind with
+     snow to move, and the strongest NWS winter alert add to the
+     score; an S-curve turns score 1 into 50%. Delay = chance of any
+     disruption (score x1.7 on the same curve) minus closure. */
+  function snowDayTier(){
+    var label='';try{label=window.__dnLoc.get().label||'';}catch(e){}
+    var m=String(label).match(/,\s*([A-Za-z ]+)$/);var st=m?m[1].trim().toUpperCase():'';
+    var NAMES={'NEW YORK':'NY','NEW JERSEY':'NJ','PENNSYLVANIA':'PA','CONNECTICUT':'CT','MASSACHUSETTS':'MA','OHIO':'OH','INDIANA':'IN','ILLINOIS':'IL','IOWA':'IA','KANSAS':'KS','NEBRASKA':'NE','COLORADO':'CO','UTAH':'UT','WEST VIRGINIA':'WV','RHODE ISLAND':'RI','IDAHO':'ID','TEXAS':'TX','FLORIDA':'FL','GEORGIA':'GA','ALABAMA':'AL','ARIZONA':'AZ','CALIFORNIA':'CA','HAWAII':'HI','LOUISIANA':'LA','MISSISSIPPI':'MS','NEVADA':'NV','SOUTH CAROLINA':'SC','ARKANSAS':'AR','DELAWARE':'DE','KENTUCKY':'KY','MARYLAND':'MD','MISSOURI':'MO','NORTH CAROLINA':'NC','NEW MEXICO':'NM','OKLAHOMA':'OK','OREGON':'OR','TENNESSEE':'TN','VIRGINIA':'VA','WASHINGTON':'WA','ALASKA':'AK','MAINE':'ME','MICHIGAN':'MI','MINNESOTA':'MN','MONTANA':'MT','NORTH DAKOTA':'ND','NEW HAMPSHIRE':'NH','SOUTH DAKOTA':'SD','VERMONT':'VT','WISCONSIN':'WI','WYOMING':'WY'};
+    if(NAMES[st])st=NAMES[st];
+    if(' AK ME MI MN MT ND NH SD VT WI WY '.indexOf(' '+st+' ')>-1)return{snow:9,ice:0.2,cold:-35};
+    if(' CO CT IA ID IL IN KS MA NE NJ NY OH PA RI UT WV '.indexOf(' '+st+' ')>-1)return{snow:6,ice:0.15,cold:-25};
+    if(' AR DC DE KY MD MO NC NM OK OR TN VA WA '.indexOf(' '+st+' ')>-1)return{snow:3,ice:0.1,cold:-15};
+    if(' AL AZ CA FL GA HI LA MS NV SC TX '.indexOf(' '+st+' ')>-1)return{snow:1,ice:0.05,cold:-5};
+    return{snow:6,ice:0.15,cold:-25};
+  }
   function calcSnowDay(){
     if(!snowWx||!snowWx.daily||!snowWx.daily.time)return null;
     var d=snowWx,ti=-1;
     for(var i=1;i<d.daily.time.length;i++){
       var wd=new Date(d.daily.time[i]+'T12:00:00').getDay();
-      if(wd>=1&&wd<=5){ti=i;break;} // next school day: skip Sat/Sun
+      if(wd>=1&&wd<=5){ti=i;break;}
     }
     if(ti<0)return null;
     var dateStr=d.daily.time[ti],prevStr=d.daily.time[ti-1];
-    // School-relevant window only: snow from the afternoon before
-    // through noon on the school day. Evening snow after school and
-    // low-odds model snow no longer inflate the percent.
-    var rawTotal=snowHours(d,prevStr,15,24)+snowHours(d,dateStr,0,12);
-    var overnight=snowEffHours(d,prevStr,18,24)+snowEffHours(d,dateStr,0,7);
-    var prevTMax=(d.daily.temperature_2m_max&&d.daily.temperature_2m_max[ti-1]!=null)?d.daily.temperature_2m_max[ti-1]:null;
-    if(prevTMax!=null&&prevTMax>=50)overnight*=0.8; // warm ground melts early snow
-    var daySnow=snowEffHours(d,dateStr,7,12);
-    var total=snowEffHours(d,prevStr,15,18)+overnight+daySnow;
-    var tMin=d.daily.temperature_2m_min?d.daily.temperature_2m_min[ti]:null;
-    var tMax=d.daily.temperature_2m_max?d.daily.temperature_2m_max[ti]:null;
-    var wMax=d.daily.wind_speed_10m_max?d.daily.wind_speed_10m_max[ti]:null;
-    var gMax=(d.daily.wind_gusts_10m_max&&d.daily.wind_gusts_10m_max[ti]!=null)?d.daily.wind_gusts_10m_max[ti]:null;
+    var tier=snowDayTier();
+    // Timing-weighted snow (inches), Snow Day Risk weights.
+    var weighted=snowHours(d,prevStr,6,18)*0.25+snowHours(d,prevStr,18,24)*0.6
+      +snowHours(d,dateStr,0,8)+snowHours(d,dateStr,8,15)*0.7;
+    var overnight=snowHours(d,prevStr,18,24)+snowHours(d,dateStr,0,8);
+    var rawTotal=snowHours(d,prevStr,18,24)+snowHours(d,dateStr,0,15);
+    // Ice: freezing-rain hours (codes 66/67), 6 PM before to 10 AM.
+    var iceIn=0,gustMax=null,windChill=null;
+    if(d.hourly&&d.hourly.time){
+      for(var j=0;j<d.hourly.time.length;j++){
+        var t=d.hourly.time[j],ds=t.slice(0,10),h=parseInt(t.slice(11,13),10);
+        var inIce=(ds===prevStr&&h>=18)||(ds===dateStr&&h<10);
+        if(inIce&&d.hourly.weather_code&&(d.hourly.weather_code[j]===66||d.hourly.weather_code[j]===67))
+          iceIn+=((d.hourly.precipitation&&d.hourly.precipitation[j])||0)/25.4;
+        if(((ds===prevStr&&h>=18)||(ds===dateStr&&h<12))&&d.hourly.wind_gusts_10m&&d.hourly.wind_gusts_10m[j]!=null)
+          gustMax=gustMax==null?d.hourly.wind_gusts_10m[j]:Math.max(gustMax,d.hourly.wind_gusts_10m[j]);
+        if(ds===dateStr&&h>=5&&h<9&&d.hourly.apparent_temperature&&d.hourly.apparent_temperature[j]!=null)
+          windChill=windChill==null?d.hourly.apparent_temperature[j]:Math.min(windChill,d.hourly.apparent_temperature[j]);
+      }
+    }
+    var score=weighted/tier.snow+iceIn/tier.ice;
+    if(windChill!=null)score+=Math.max(0,Math.min(1,(tier.cold+20-windChill)/20));
+    if(rawTotal>=2&&gustMax!=null){if(gustMax>=45)score+=0.4;else if(gustMax>=35)score+=0.25;}
     var evts=[];
     if(snowAlerts)snowAlerts.forEach(function(f){evts.push(((f.properties||{}).event||'').toLowerCase());});
     function hasAlert(txt){return evts.some(function(e){return e.indexOf(txt)>-1;});}
-    var pct;
-    if(total<0.05){
-      pct=hasAlert('blizzard warning')?35:hasAlert('winter storm warning')||hasAlert('lake effect snow warning')?30:hasAlert('winter storm watch')||hasAlert('lake effect snow watch')?18:hasAlert('winter weather advisory')?10:0;
-    }else{
-      if(total<0.5)pct=3+total*8;
-      else if(total<1)pct=7+(total-0.5)*16;
-      else if(total<2)pct=15+(total-1)*16;
-      else if(total<4)pct=31+(total-2)*13;
-      else if(total<6)pct=57+(total-4)*8;
-      else if(total<9)pct=73+(total-6)*4;
-      else pct=88;
-      if(total>=0.5&&overnight>=Math.max(0.5,total*0.45))pct+=8; // snow down before the morning buses
-      else if(total>=0.5&&daySnow>=0.5)pct+=3;
-      if(tMin!=null&&tMin<=0)pct+=5;else if(tMin!=null&&tMin<=10)pct+=3;
-      if(tMax!=null&&tMax>=38&&total<1)pct-=4;
-      if(total>=1&&((gMax!=null&&gMax>=40)||(wMax!=null&&wMax>=30)))pct+=8;
-      else if(total>=1&&((gMax!=null&&gMax>=30)||(wMax!=null&&wMax>=22)))pct+=4;
-      if(hasAlert('blizzard warning'))pct=Math.max(pct+10,88);
-      else if(hasAlert('winter storm warning')||hasAlert('lake effect snow warning'))pct+=15;
-      else if(hasAlert('winter storm watch')||hasAlert('lake effect snow watch'))pct+=10;
-      else if(hasAlert('winter weather advisory'))pct+=5;
-    }
-    pct=Math.max(0,Math.min(95,Math.round(pct)));
-    var delayPct;
-    if(total<0.05){delayPct=hasAlert('blizzard warning')?55:hasAlert('winter storm warning')||hasAlert('lake effect snow warning')?48:hasAlert('winter storm watch')||hasAlert('lake effect snow watch')?32:hasAlert('winter weather advisory')?22:pct;delayPct=Math.max(pct,delayPct);}
-    else{var dBase;if(total<0.5)dBase=8+overnight*20+total*8;else if(total<1)dBase=18+overnight*16;else if(total<2)dBase=34+overnight*10;else if(total<4)dBase=54+(total-2)*7;else if(total<6)dBase=72;else dBase=84;if(tMin!=null&&tMin<=0)dBase+=6;else if(tMin!=null&&tMin<=10)dBase+=3;if(hasAlert('blizzard warning'))dBase=Math.max(dBase,92);else if(hasAlert('winter storm warning')||hasAlert('lake effect snow warning'))dBase+=10;else if(hasAlert('winter storm watch')||hasAlert('lake effect snow watch'))dBase+=7;else if(hasAlert('winter weather advisory'))dBase+=5;delayPct=Math.max(pct,Math.round(dBase));}
-    delayPct=Math.max(0,Math.min(95,delayPct));
+    var alertScore=0,alertName='';
+    var ALERTS=[['blizzard warning',1.5,'Blizzard Warning'],['ice storm warning',1.5,'Ice Storm Warning'],['winter storm warning',1.3,'Winter Storm Warning'],['lake effect snow warning',1.3,'Lake Effect Snow Warning'],['extreme cold warning',1.2,'Extreme Cold Warning'],['wind chill warning',1.2,'Wind Chill Warning'],['winter weather advisory',0.45,'Winter Weather Advisory'],['cold weather advisory',0.45,'Cold Weather Advisory'],['wind chill advisory',0.45,'Wind Chill Advisory'],['winter storm watch',0.3,'Winter Storm Watch'],['lake effect snow watch',0.3,'Lake Effect Snow Watch']];
+    for(var a=0;a<ALERTS.length;a++){if(hasAlert(ALERTS[a][0])&&ALERTS[a][1]>alertScore){alertScore=ALERTS[a][1];alertName=ALERTS[a][2];}}
+    score+=alertScore;
+    function curve(s){return s<=0?0:Math.min(99,100/(1+Math.exp(-3.93*(s-1))));}
+    var pct=Math.round(curve(score));
+    var delayPct=Math.max(0,Math.round(curve(score*1.7))-pct);
     var dayName=new Date(dateStr+'T12:00:00').toLocaleDateString('en-US',{weekday:'long'});
     var line=rawTotal<0.05?'No snow expected':snowDayFmtIn(rawTotal);
-    return {pct:pct,delayPct:delayPct,dayName:dayName,line:line};
+    var why='Overnight '+(Math.round(overnight*10)/10)+'\u2033';
+    if(iceIn>=0.01)why+=' \u00B7 Ice '+(Math.round(iceIn*100)/100)+'\u2033';
+    if(windChill!=null)why+=' \u00B7 Wind chill '+Math.round(windChill)+'\u00B0';
+    if(alertName)why+=' \u00B7 '+alertName;
+    return {pct:pct,delayPct:delayPct,dayName:dayName,line:line,why:why};
   }
   /* Snow Day visibility (Derek, Dec 16, 2026): show ONLY when snow is
      forecasted within the next 10 days OR extreme cold is in the
@@ -2438,7 +2453,7 @@ window.__dnTeams=(function(){
     pctEl.textContent=r.pct+'%';
     if(lineEl)lineEl.textContent=r.line;
     if(ring)ring.style.strokeDashoffset=String((552.9*(1-r.pct/100)).toFixed(1));
-    if(delayEl)delayEl.textContent='Delay: '+(r.delayPct!=null?r.delayPct+'%':'\u2014');
+    if(delayEl)delayEl.innerHTML='Delay: '+(r.delayPct!=null?r.delayPct+'%':'\u2014')+(r.why?'<br><span style="opacity:.85">'+r.why+'</span>':'')+'<br><span style="opacity:.65;font-size:10px">Snow Day Risk method</span>';
     /* Gate (above): snow in next 10 days or extreme cold only. */
     if(w){w.hidden=!snowDayApplicable(snowWx);w.style.display='';}
   }
