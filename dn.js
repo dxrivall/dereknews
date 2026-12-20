@@ -9415,7 +9415,7 @@ window.__dnTeams=(function(){
   }
   function renderTiles(){
     var liveCount=liveGames().length;
-    var h=ORDER.map(function(k){
+    var tile=function(k){
       var st=tileStatus(k),fl=favLine(k);
       var icon=k==='syracuse'
         ?'<span class="sp2-ticon sp2-syrRing"><img src="https://a.espncdn.com/i/teamlogos/ncaa/500/183.png" alt=""></span>'
@@ -9427,13 +9427,15 @@ window.__dnTeams=(function(){
       return '<button type="button" class="sp2-tile'+(st.live?' islive':'')+'" data-sp2-open="'+k+'">'
         +'<div class="sp2-thead2">'+icon+'<span class="sp2-tname2">'+LEAGUES[k].name+'</span></div>'
         +'<div class="sp2-tstatus">'+(st.live?'<span class="sp2-livedot"></span><span class="sp2-liveword">LIVE</span> '+esc(st.txt.replace(/^LIVE /,'')):esc(st.txt))+'</div>'+sub+'</button>';
-    }).join('');
+    };
+    var h=ORDER.slice(4).map(tile).join('');
     h+='<button type="button" class="sp2-tile wide'+(liveCount?' islive':'')+'" data-sp2-open="news">'
       +'<div class="sp2-thead2"><span class="sp2-ticon">📰</span><span class="sp2-tname2">Sports News</span>'
       +(liveCount?'<span style="margin-left:auto"><span class="sp2-livedot"></span><span class="sp2-liveword">'+liveCount+' LIVE</span></span>':'')+'</div>'
       +'<div class="sp2-headline">'+esc((NEWS[0]&&NEWS[0].headline)||'Headlines loading…')+'</div>'
       +'<div class="sp2-tsub">'+(liveCount?liveCount+' games live now · ':'')+'headlines from every sport</div></button>';
-    tilesEl.innerHTML=h;
+    tilesEl.innerHTML=ORDER.slice(0,4).map(tile).join('');
+    var moreEl=document.getElementById('sp2TilesMore'); if(moreEl)moreEl.innerHTML=h;
   }
   function row(g){
     var when=g.state==='in'?'<div class="sp2-when live">● '+esc(g.detail)+'</div>'
@@ -9523,6 +9525,13 @@ window.__dnTeams=(function(){
   function openPage(k){filter=k;page.classList.add('on');document.body.style.overflow='hidden';renderPage();}
   function closePage(){page.classList.remove('on');document.body.style.overflow='';}
   $('#sp2OpenBtn').addEventListener('click',function(){openPage('yours');});
+  var sp2MoreBtn=document.getElementById('sp2MoreBtn');
+  if(sp2MoreBtn)sp2MoreBtn.addEventListener('click',function(){
+    var wrap=document.getElementById('sp2More'); if(!wrap)return;
+    var open=wrap.classList.toggle('open');
+    sp2MoreBtn.setAttribute('aria-expanded',open?'true':'false');
+    var w=sp2MoreBtn.querySelector('.wxmore-word'); if(w)w.textContent=open?'Less':'More';
+  });
   $('#sp2BackBtn').addEventListener('click',closePage);
   document.addEventListener('click',function(e){
     var t=e.target;

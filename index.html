@@ -132,7 +132,7 @@ window.OneSignalDeferred=window.OneSignalDeferred||[];
 @media(prefers-reduced-motion:reduce){.dn-launch-santa{animation-duration:.01s}#dnLaunch{transition-duration:.15s}}
 </style>
 <link rel="stylesheet" href="dn.css?v=38">
-<script defer src="dn.js?v=35"></script>
+<script defer src="dn.js?v=36"></script>
 <script>if('serviceWorker' in navigator){var dnHadController=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',function(){if(dnHadController&&!sessionStorage.getItem('dn-sw-reloaded')){sessionStorage.setItem('dn-sw-reloaded','1');sessionStorage.setItem('dn-launch-at',String(Date.now()));location.reload();}});navigator.serviceWorker.register('OneSignalSDKWorker.js',{scope:'/dereknews/',updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});}</script>
 <link rel="preload" as="image" href="icon-512.png" fetchpriority="high"></head>
 <body>
@@ -772,6 +772,8 @@ window.__logoErr=function(img){
   <button type="button" class="sp2-open" id="sp2OpenBtn"><span><b>Open Sports</b><small>Your teams first · pick a sport below</small></span><span class="sp2-chev" aria-hidden="true">›</span></button>
   <p class="sp2-picklabel">PICK A SPORT</p>
   <div class="sp2-tiles" id="sp2Tiles"></div>
+  <button type="button" class="wxmore-btn" id="sp2MoreBtn" aria-expanded="false" aria-controls="sp2More"><span class="wxmore-line" aria-hidden="true"></span><span class="wxmore-mid"><span class="wxmore-word">More</span><svg class="wxmore-chev" width="14" height="8" viewBox="0 0 14 8" aria-hidden="true" focusable="false"><polyline points="1,1 7,7 13,1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="wxmore-line" aria-hidden="true"></span></button>
+  <div class="wxmore" id="sp2More"><div class="wxmore-inner"><div class="sp2-tiles" id="sp2TilesMore"></div></div></div>
   <button type="button" class="sp2-setteams" id="setTeamsBtn">⚙️ Set Teams</button>
   </div>
   <div class="sp2-page" id="sp2Page" role="dialog" aria-modal="true" aria-label="Sports">
