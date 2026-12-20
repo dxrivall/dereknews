@@ -2346,6 +2346,61 @@ window.__dnTeams=(function(){
      snow to move, and the strongest NWS winter alert add to the
      score; an S-curve turns score 1 into 50%. Delay = chance of any
      disruption (score x1.7 on the same curve) minus closure. */
+  /* Snow Day Risk link (Dec 20, 2026): point at the calculator for the
+     visitor's own location — the page that shows the chance around
+     them and how the percent was reached — not the method explainer.
+     Verified URL pattern: /snow-day-calculator/<state>/<town> for
+     towns with their own page (e.g. new-york/syracuse), and
+     /snow-day-calculator/<state>?zip=<zip> for everywhere else
+     (state page verified, ?zip= form verified in search results).
+     Only towns verified on the New York state page get a town URL;
+     other places use their state page with their ZIP resolved from
+     their coordinates, so the link never lands on a 404 town page. */
+  var snowZipCache={};
+  function snowSlug(t){return String(t||'').toLowerCase().replace(/['.]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');}
+  function snowDayLink(){
+    var loc=null;try{loc=window.__dnLoc.get();}catch(e){}
+    var label=String((loc&&loc.label)||'').replace(/,\s*(United States|USA|US)$/i,'').trim();
+    var m=label.match(/^([^,]+),\s*([A-Za-z ]+)$/);
+    var city=m?m[1].trim():'', stRaw=m?m[2].trim():'';
+    var ABBR={AL:'Alabama',AK:'Alaska',AZ:'Arizona',AR:'Arkansas',CA:'California',CO:'Colorado',CT:'Connecticut',DE:'Delaware',DC:'District of Columbia',FL:'Florida',GA:'Georgia',HI:'Hawaii',ID:'Idaho',IL:'Illinois',IN:'Indiana',IA:'Iowa',KS:'Kansas',KY:'Kentucky',LA:'Louisiana',ME:'Maine',MD:'Maryland',MA:'Massachusetts',MI:'Michigan',MN:'Minnesota',MS:'Mississippi',MO:'Missouri',MT:'Montana',NE:'Nebraska',NV:'Nevada',NH:'New Hampshire',NJ:'New Jersey',NM:'New Mexico',NY:'New York',NC:'North Carolina',ND:'North Dakota',OH:'Ohio',OK:'Oklahoma',OR:'Oregon',PA:'Pennsylvania',RI:'Rhode Island',SC:'South Carolina',SD:'South Dakota',TN:'Tennessee',TX:'Texas',UT:'Utah',VT:'Vermont',VA:'Virginia',WA:'Washington',WV:'West Virginia',WI:'Wisconsin',WY:'Wyoming'};
+    var stateName=ABBR[stRaw.toUpperCase()]||'';
+    if(!stateName){for(var k in ABBR){if(ABBR[k].toLowerCase()===stRaw.toLowerCase()){stateName=ABBR[k];break;}}}
+    if(!city||!stateName)return{href:'https://snowdayrisk.com/',text:'Snow Day Risk calculator',key:'home'};
+    var stateSlug=snowSlug(stateName), citySlug=snowSlug(city);
+    var text='Snow Day Risk \u2014 '+city+' calculator';
+    /* Towns verified on snowdayrisk.com's New York page (Dec 20, 2026). */
+    var NY_TOWNS={buffalo:1,rochester:1,syracuse:1,albany:1,'new-york':1,binghamton:1,utica:1,watertown:1,yonkers:1};
+    if(stateSlug==='new-york'&&NY_TOWNS[citySlug])
+      return{href:'https://snowdayrisk.com/snow-day-calculator/new-york/'+citySlug,text:text,key:stateSlug+'/'+citySlug};
+    var key=stateSlug+'/'+citySlug;
+    var href='https://snowdayrisk.com/snow-day-calculator/'+stateSlug;
+    /* Resolve the visitor's ZIP from their coordinates so the state
+       calculator opens on their own percent; cached per place. */
+    if(loc&&isFinite(loc.lat)&&isFinite(loc.lon)){
+      var ck=(+loc.lat).toFixed(2)+','+(+loc.lon).toFixed(2);
+      var zip=snowZipCache[ck];
+      if(zip===undefined){
+        try{var saved=JSON.parse(localStorage.getItem('dn-snow-zip')||'null');zip=(saved&&saved.k===ck)?saved.zip:null;}catch(e){zip=null;}
+        snowZipCache[ck]=zip;
+        if(!zip){
+          snowZipCache[ck]='pending';
+          fetch('https://api.bigdatacloud.net/data/reverse-geocode-client?latitude='+loc.lat+'&longitude='+loc.lon+'&localityLanguage=en')
+            .then(function(r){return r.json();})
+            .then(function(d){
+              var z=String((d&&d.postcode)||'').slice(0,5);
+              snowZipCache[ck]=/^\d{5}$/.test(z)?z:null;
+              if(snowZipCache[ck]){try{localStorage.setItem('dn-snow-zip',JSON.stringify({k:ck,zip:snowZipCache[ck]}));}catch(e){}}
+              var a=document.getElementById('snowDayRiskLink');
+              if(a&&snowZipCache[ck]&&a.getAttribute('data-loc-key')===key)
+                a.href='https://snowdayrisk.com/snow-day-calculator/'+stateSlug+'?zip='+snowZipCache[ck];
+            }).catch(function(){snowZipCache[ck]=null;});
+        }
+      }
+      if(zip&&zip!=='pending')href+='?zip='+zip;
+    }
+    return{href:href,text:text,key:key};
+  }
   function snowDayTier(){
     var label='';try{label=window.__dnLoc.get().label||'';}catch(e){}
     /* Per-visitor tier: state parsed from the saved/auto location label
@@ -2457,7 +2512,7 @@ window.__dnTeams=(function(){
     pctEl.textContent=r.pct+'%';
     if(lineEl)lineEl.textContent=r.line;
     if(ring)ring.style.strokeDashoffset=String((552.9*(1-r.pct/100)).toFixed(1));
-    if(delayEl)delayEl.innerHTML='Delay: '+(r.delayPct!=null?r.delayPct+'%':'\u2014')+(r.why?'<br><span style="opacity:.85">'+r.why+'</span>':'')+'<br><a href="https://snowdayrisk.com/how-it-works" target="_blank" rel="noopener" style="color:inherit;opacity:.75;font-size:10px;text-decoration:underline;text-underline-offset:2px">Snow Day Risk method</a>';
+    if(delayEl){var sdl=snowDayLink();delayEl.innerHTML='Delay: '+(r.delayPct!=null?r.delayPct+'%':'\u2014')+(r.why?'<br><span style="opacity:.85">'+r.why+'</span>':'')+'<br><a id="snowDayRiskLink" data-loc-key="'+sdl.key+'" href="'+sdl.href+'" target="_blank" rel="noopener" style="color:inherit;opacity:.75;font-size:10px;text-decoration:underline;text-underline-offset:2px">'+sdl.text.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</a>';}
     /* Gate (above): snow in next 10 days or extreme cold only. */
     if(w){w.hidden=!snowDayApplicable(snowWx);w.style.display='';}
   }
