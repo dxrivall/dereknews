@@ -9135,7 +9135,7 @@ window.__dnTeams=(function(){
    already exists (team sheet). Featured widget, gradients, logos,
    tiny league labels and favorite-only win % unchanged. */
 (function(){
-  var view=document.getElementById('view-sports');if(!view)return;
+  var view=document.getElementById('view-sports');if(!view||document.getElementById('sp2Tiles'))return;
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
   /* Game sheet */
   var sheet=document.createElement('div');sheet.className='dn-game-sheet';sheet.hidden=true;
@@ -9279,3 +9279,329 @@ window.__dnTeams=(function(){
   if(window.MutationObserver){new MutationObserver(function(){if(t)return;t=setTimeout(function(){t=null;tagCards();},120);}).observe(view,{childList:true,subtree:true});}
   setInterval(tagCards,15000);tagCards();
 })();
+
+/* ===== Sports pick-a-sport (beta preview port, Dec 20 2026) =====
+   Slim entry in the scroll; press any tile = only that sport, full-screen.
+   Real ESPN data only. Favorites from Set Teams (window.__dnTeams). */
+(function(){
+  var tilesEl=document.getElementById('sp2Tiles'); if(!tilesEl)return;
+  var page=document.getElementById('sp2Page'), sheetWrap=document.getElementById('sp2SheetWrap');
+  if(page&&page.parentNode!==document.body)document.body.appendChild(page);
+  if(sheetWrap&&sheetWrap.parentNode!==document.body)document.body.appendChild(sheetWrap);
+  var $=function(s){return document.querySelector(s);};
+  var esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
+  var LEAGUES={
+    nfl:{name:'NFL',icon:'🏈',path:'football/nfl'},
+    nba:{name:'NBA',icon:'🏀',path:'basketball/nba'},
+    nhl:{name:'NHL',icon:'🏒',path:'hockey/nhl'},
+    mlb:{name:'MLB',icon:'⚾',path:'baseball/mlb'},
+    syracuse:{name:'Syracuse',icon:'🍊',path:null},
+    ufc:{name:'UFC',icon:'👊',path:'mma/ufc'},
+    boxing:{name:'Boxing',icon:'🥊',path:null},
+    yours:{name:'Your teams',icon:'⭐',path:null},
+    news:{name:'Sports News',icon:'📰',path:null}};
+  var ORDER=['nfl','nba','nhl','mlb','syracuse','ufc','boxing','yours'];
+  function isFav(lg,id){ if(lg==='syracuse')return String(id)==='183';
+    return !!(window.__dnTeams&&window.__dnTeams.favs(lg)[String(id)]); }
+  var GAMES={},NEWS=[],filter='yours';
+  function fmtTime(d){return new Date(d).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',timeZone:'America/New_York'}).replace(':00','');}
+  function fmtDay(d){return new Date(d).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',timeZone:'America/New_York'});}
+  $('#sp2DatePill').textContent=new Date().toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
+  $('#sp2PageDate').textContent=new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
+  function parseEvent(ev,lg,path){
+    var c=(ev.competitions||[])[0]||{},cs=c.competitors||[];
+    function mk(x){ if(!x)return{id:'',abbr:'',name:'',logo:'',color:'#333333',alt:'#888888',score:'',record:'',lines:[]};
+      var t=x.team||{},ath=x.athlete||{};
+      return{id:x.id||t.id||'',abbr:t.abbreviation||'',name:t.shortDisplayName||t.displayName||ath.shortName||ath.displayName||'',
+        logo:t.logo||(t.logos&&t.logos[0]&&t.logos[0].href)||ath.headshot||'',
+        color:'#'+(t.color||'333333'),alt:'#'+(t.alternateColor||'888888'),
+        score:(x.score&&typeof x.score==='object')?x.score.displayValue:(x.score==null?'':x.score),
+        record:(x.records&&x.records[0]&&x.records[0].summary)||'',winner:x.winner,
+        lines:(x.linescores||[]).map(function(l){return l.value;})};}
+    var away=mk(cs.filter(function(x){return x.homeAway==='away';})[0]||cs[0]);
+    var home=mk(cs.filter(function(x){return x.homeAway==='home';})[0]||cs[1]);
+    var st=ev.status||c.status||{};
+    return{id:ev.id,league:lg,path:path||(LEAGUES[lg]&&LEAGUES[lg].path),date:ev.date,
+      state:(st.type&&st.type.state)||'pre',detail:(st.type&&st.type.shortDetail)||'',
+      away:away,home:home,situation:(c.situation&&(c.situation.shortDownDistanceText||c.situation.possessionText))||'',
+      link:(ev.links&&ev.links[0]&&ev.links[0].href)||''};
+  }
+  function fetchJSON(u){return fetch(u).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();});}
+  function loadLeague(key){
+    if(key==='syracuse'){
+      var out=[],jobs=['football/college-football','basketball/mens-college-basketball'].map(function(p){
+        return fetchJSON('https://site.api.espn.com/apis/site/v2/sports/'+p+'/teams/183/schedule')
+          .then(function(d){(d.events||[]).forEach(function(e){out.push(parseEvent(e,'syracuse',p));});})
+          .catch(function(){});
+      });
+      return Promise.all(jobs).then(function(){
+        var now=Date.now();
+        out.sort(function(a,b){return Math.abs(new Date(a.date)-now)-Math.abs(new Date(b.date)-now);});
+        GAMES.syracuse=out.slice(0,6);
+      });
+    }
+    if(key==='boxing'){GAMES.boxing=[];return Promise.resolve();}
+    return fetchJSON('https://site.api.espn.com/apis/site/v2/sports/'+LEAGUES[key].path+'/scoreboard')
+      .then(function(d){GAMES[key]=(d.events||[]).map(function(e){return parseEvent(e,key);});})
+      .catch(function(){GAMES[key]=[];});
+  }
+  function loadNews(){
+    NEWS=[];
+    return Promise.all(['nfl','nba','nhl','mlb','ufc'].map(function(k){
+      return fetchJSON('https://site.api.espn.com/apis/site/v2/sports/'+LEAGUES[k].path+'/news?limit=6')
+        .then(function(d){(d.articles||[]).forEach(function(a){
+          NEWS.push({league:k,headline:a.headline,published:a.published,link:(a.links&&a.links.web&&a.links.web.href)||''});});})
+        .catch(function(){});
+    })).then(function(){NEWS.sort(function(a,b){return new Date(b.published)-new Date(a.published);});});
+  }
+  function allGames(){var o=[];ORDER.forEach(function(k){o=o.concat(GAMES[k]||[]);});return o;}
+  function liveGames(lg){return (lg?(GAMES[lg]||[]):allGames()).filter(function(g){return g.state==='in';});}
+  function favGame(lg){
+    var gs=(lg?(GAMES[lg]||[]):allGames()).filter(function(g){return isFav(g.league,g.away.id)||isFav(g.league,g.home.id);});
+    return gs.filter(function(g){return g.state==='in';})[0]
+      ||gs.filter(function(g){return g.state==='pre';}).sort(function(a,b){return new Date(a.date)-new Date(b.date);})[0]
+      ||gs.filter(function(g){return g.state==='post';})[0];
+  }
+  function grad(g){return 'background:linear-gradient(100deg,'+g.away.color+' 0%,rgba(10,14,12,.55) 46%,rgba(10,14,12,.55) 54%,'+g.home.color+' 100%)';}
+  function teamCol(t,lg){
+    return '<div class="sp2-team">'+(t.logo?'<img src="'+esc(t.logo)+'" alt="" onerror="this.style.visibility=\'hidden\'">':'')
+      +'<div class="sp2-abbr">'+esc(t.abbr||t.name)+(isFav(lg,t.id)?' <span class="sp2-star">★</span>':'')+'</div>'
+      +'<div class="sp2-tname">'+esc(t.name)+(t.record?' '+esc(t.record):'')+'</div></div>';
+  }
+  function gameCard(g){
+    var mid=g.state==='pre'
+      ?'<div><div class="sp2-score" style="font-size:26px">'+fmtTime(g.date)+'</div><div class="sp2-clock" style="color:#d5e2da">'+fmtDay(g.date)+' ET</div></div>'
+      :'<div><div class="sp2-score">'+esc(g.away.score)+'–'+esc(g.home.score)+'</div><div class="sp2-clock">'+(g.state==='in'?'● '+esc(g.detail):esc(g.detail||'Final'))+'</div></div>';
+    return '<button type="button" class="sp2-gamecard" style="'+grad(g)+'" data-sp2-game="'+g.league+':'+g.id+'">'
+      +'<div class="sp2-gtop"><span>'+LEAGUES[g.league].name+'</span><span class="'+(g.state==='in'?'sp2-liveTxt':'')+'">'+(g.state==='in'?'● LIVE':g.state==='post'?'FINAL':fmtDay(g.date))+'</span></div>'
+      +'<div class="sp2-face">'+teamCol(g.away,g.league)+mid+teamCol(g.home,g.league)+'</div>'
+      +(g.situation?'<div class="sp2-tsub" style="color:#fff;margin-top:8px">'+esc(g.situation)+'</div>':'')+'</button>';
+  }
+  function renderFeatured(){
+    var g=favGame()||liveGames()[0]||allGames().filter(function(x){return x.state==='pre';}).sort(function(a,b){return new Date(a.date)-new Date(b.date);})[0];
+    if(!g){$('#sp2Featured').innerHTML='<p class="sp2-tsub">No games on the board right now.</p>';return;}
+    var fav=[g.away,g.home].filter(function(t){return isFav(g.league,t.id);})[0];
+    $('#sp2TodayTitle').textContent=LEAGUES[g.league].icon+' Today';
+    $('#sp2FeatTag').textContent='⭐ Featured'+(fav?' — '+fav.name+(g.state==='in'?' live':g.state==='post'?' final':' today'):'');
+    $('#sp2Featured').innerHTML=gameCard(g);
+  }
+  function tileStatus(k){
+    var gs=GAMES[k]||[],live=gs.filter(function(g){return g.state==='in';});
+    if(k==='yours'){var f=favGame();
+      if(f&&f.state==='in')return{live:true,txt:'LIVE '+f.away.abbr+' '+f.away.score+'–'+f.home.score+' '+f.home.abbr+' · '+f.detail};
+      if(f&&f.state==='pre')return{txt:fmtTime(f.date)+' · '+f.away.abbr+'–'+f.home.abbr};
+      return{txt:'No favorite games today'};}
+    if(k==='boxing')return{txt:'No event today'};
+    if(live.length>1)return{live:true,txt:'LIVE '+live.length+' games · '+(live[0].detail.split(' - ')[1]||live[0].detail)};
+    if(live.length===1){var g=live[0];return{live:true,txt:'LIVE '+g.away.abbr+' '+g.away.score+'–'+g.home.score+' '+g.home.abbr+' · '+g.detail};}
+    var pre=gs.filter(function(x){return x.state==='pre';}).sort(function(a,b){return new Date(a.date)-new Date(b.date);})[0];
+    if(k==='mlb'&&pre&&new Date(pre.date)>Date.now()+864e5*14)return{txt:'Offseason'};
+    if(pre){var same=gs.filter(function(x){return x.state==='pre'&&Math.abs(new Date(x.date)-new Date(pre.date))<36e5;}).length;
+      return{txt:fmtDay(pre.date)+' '+fmtTime(pre.date)+' · '+(same>1?same+' games':pre.away.abbr+'–'+pre.home.abbr)};}
+    if(gs.some(function(x){return x.state==='post';}))return{txt:'Finals today'};
+    return{txt:'No games today'};
+  }
+  function favLine(k){
+    var f=k==='yours'?favGame():favGame(k); if(!f)return null;
+    var t=[f.away,f.home].filter(function(x){return isFav(f.league,x.id);})[0]; if(!t)return null;
+    if(f.state==='in')return '★ '+t.name.toUpperCase()+' '+f.away.abbr+' '+f.away.score+'–'+f.home.score+' '+f.home.abbr+' · '+f.detail;
+    if(f.state==='pre')return '★ '+t.name.toUpperCase()+' '+fmtDay(f.date)+' '+fmtTime(f.date);
+    return '★ '+t.name.toUpperCase()+' Final '+f.away.score+'–'+f.home.score;
+  }
+  function renderTiles(){
+    var liveCount=liveGames().length;
+    var h=ORDER.map(function(k){
+      var st=tileStatus(k),fl=favLine(k);
+      var icon=k==='syracuse'
+        ?'<span class="sp2-ticon sp2-syrRing"><img src="https://a.espncdn.com/i/teamlogos/ncaa/500/183.png" alt=""></span>'
+        :'<span class="sp2-ticon">'+LEAGUES[k].icon+'</span>';
+      var sub=fl?'<div class="sp2-tfav">'+esc(fl)+'</div>'
+        :k==='mlb'?'<div class="sp2-tsub">Spring training is next</div>'
+        :k==='ufc'?'<div class="sp2-tsub">Main card</div>'
+        :k==='boxing'?'<div class="sp2-tsub">Main event + undercard</div>':'';
+      return '<button type="button" class="sp2-tile'+(st.live?' islive':'')+'" data-sp2-open="'+k+'">'
+        +'<div class="sp2-thead2">'+icon+'<span class="sp2-tname2">'+LEAGUES[k].name+'</span></div>'
+        +'<div class="sp2-tstatus">'+(st.live?'<span class="sp2-livedot"></span><span class="sp2-liveword">LIVE</span> '+esc(st.txt.replace(/^LIVE /,'')):esc(st.txt))+'</div>'+sub+'</button>';
+    }).join('');
+    h+='<button type="button" class="sp2-tile wide'+(liveCount?' islive':'')+'" data-sp2-open="news">'
+      +'<div class="sp2-thead2"><span class="sp2-ticon">📰</span><span class="sp2-tname2">Sports News</span>'
+      +(liveCount?'<span style="margin-left:auto"><span class="sp2-livedot"></span><span class="sp2-liveword">'+liveCount+' LIVE</span></span>':'')+'</div>'
+      +'<div class="sp2-headline">'+esc((NEWS[0]&&NEWS[0].headline)||'Headlines loading…')+'</div>'
+      +'<div class="sp2-tsub">'+(liveCount?liveCount+' games live now · ':'')+'headlines from every sport</div></button>';
+    tilesEl.innerHTML=h;
+  }
+  function row(g){
+    var when=g.state==='in'?'<div class="sp2-when live">● '+esc(g.detail)+'</div>'
+      :g.state==='post'?'<div class="sp2-when">Final<br>'+fmtDay(g.date)+'</div>'
+      :'<div class="sp2-when">'+fmtTime(g.date)+'<br>'+fmtDay(g.date)+'</div>';
+    function line(t){
+      return '<div class="sp2-rteam'+(g.state==='post'&&t.winner===false?' sp2-dim':'')+'">'
+        +(t.logo?'<img src="'+esc(t.logo)+'" alt="" onerror="this.style.visibility=\'hidden\'">':'')
+        +'<b>'+esc(t.name)+(isFav(g.league,t.id)?' <span class="sp2-star">★</span>':'')+'</b><small>'+esc(t.record)+'</small>'
+        +(g.state!=='pre'?'<span class="sp2-rscore">'+esc(t.score)+'</span>':'')+'</div>';
+    }
+    return '<button type="button" class="sp2-row" style="'+grad(g)+'" data-sp2-game="'+g.league+':'+g.id+'">'+when+'<div>'+line(g.away)+line(g.home)+'</div><span>›</span></button>';
+  }
+  function newsList(lg){
+    var items=NEWS.filter(function(n){return !lg||n.league===lg;}).slice(0,12);
+    if(!items.length)return '<div class="sp2-empty">No headlines right now.</div>';
+    return items.map(function(n){
+      return '<a class="sp2-newsitem" href="'+esc(n.link)+'" target="_blank" rel="noopener"><span class="sp2-ticon">'+LEAGUES[n.league].icon+'</span>'
+        +'<span><span class="sp2-meta">'+LEAGUES[n.league].name+' · '+fmtDay(n.published)+'</span><div class="sp2-hl">'+esc(n.headline)+'</div></span></a>';
+    }).join('');
+  }
+  function standingsHTML(k){
+    if(['nfl','nba','nhl','mlb'].indexOf(k)<0)return Promise.resolve('');
+    return fetchJSON('https://site.api.espn.com/apis/v2/sports/'+LEAGUES[k].path+'/standings?level=3').then(function(d){
+      var groups=[];
+      (d.children||[]).forEach(function(c){(c.children||[c]).forEach(function(g){if(g.standings&&g.standings.entries)groups.push(g);});});
+      if(!groups.length&&d.standings&&d.standings.entries)groups=[d];
+      return '<div class="sp2-label"><b>Standings</b><span>'+LEAGUES[k].name+' · tap a team for its schedule</span></div>'
+        +groups.map(function(g){
+          var rows=g.standings.entries.map(function(e,i){
+            var st={};(e.stats||[]).forEach(function(s){st[s.name]=s.displayValue;});
+            var tid=e.team&&e.team.id;
+            return '<button type="button" class="sp2-srow'+(isFav(k,tid)?' sp2-favrow':'')+'" data-sp2-team="'+k+':'+tid+'"><span>'+(i+1)+'</span>'
+              +'<span><img src="'+esc((e.team&&e.team.logos&&e.team.logos[0]&&e.team.logos[0].href)||'')+'" alt="" onerror="this.style.visibility=\'hidden\'"><b>'
+              +esc((e.team&&(e.team.shortDisplayName||e.team.displayName))||'')+(isFav(k,tid)?' <span class="sp2-star">★</span>':'')+'</b></span>'
+              +'<span class="sp2-num">'+esc(st.wins==null?'':st.wins)+'</span><span class="sp2-num">'+esc(st.losses==null?'':st.losses)+'</span>'
+              +'<span class="sp2-num">'+esc(k==='nhl'?(st.points==null?'':st.points):(st.winPercent==null?'':st.winPercent))+'</span></button>';
+          }).join('');
+          return '<div class="sp2-stand"><h3>'+esc(g.name||'Standings')+'</h3>'+rows+'</div>';
+        }).join('');
+    }).catch(function(){return '<div class="sp2-empty">Standings unavailable right now.</div>';});
+  }
+  function renderSwitch(){
+    var chips=[['yours','⭐ Teams']].concat(ORDER.filter(function(k){return k!=='yours';}).map(function(k){return[k,LEAGUES[k].icon+' '+LEAGUES[k].name];})).concat([['news','📰 News']]);
+    $('#sp2Switch').innerHTML=chips.map(function(c){
+      return '<button type="button" class="sp2-chip'+(filter===c[0]?' sel':'')+'" data-sp2-open="'+c[0]+'">'
+        +(liveGames(c[0]).length?'<span class="sp2-livedot"></span>':'')+c[1]+'</button>';
+    }).join('');
+  }
+  function renderPage(){
+    renderSwitch();
+    $('#sp2PageTitle').textContent=filter==='yours'?'⭐ Your teams':LEAGUES[filter].icon+' '+LEAGUES[filter].name;
+    var live=filter==='yours'
+      ?allGames().filter(function(g){return g.state==='in'&&(isFav(g.league,g.away.id)||isFav(g.league,g.home.id));})
+      :liveGames(filter);
+    var pillGame=live[0]||favGame(filter==='news'?null:filter);
+    var h=pillGame
+      ?'<button type="button" class="sp2-pill" data-sp2-game="'+pillGame.league+':'+pillGame.id+'">'
+        +(pillGame.state==='in'?'<span class="sp2-livedot"></span>':'<span style="color:#4ade80">●</span>')
+        +(pillGame.away.logo?'<img src="'+esc(pillGame.away.logo)+'" alt="">':'')
+        +esc(pillGame.away.abbr)+' '+(pillGame.state==='pre'?'vs':esc(pillGame.away.score)+'–'+esc(pillGame.home.score))+' '+esc(pillGame.home.abbr)
+        +(pillGame.home.logo?'<img src="'+esc(pillGame.home.logo)+'" alt="">':'')
+        +'<span class="sp2-clk">'+(pillGame.state==='in'?esc(pillGame.detail):fmtDay(pillGame.date)+' '+fmtTime(pillGame.date))+'</span></button>'
+      :'';
+    if(filter==='news'){
+      h+='<div class="sp2-label"><b>📰 Sports News</b><span>Every sport</span></div>'+newsList(null);
+    }else if(filter==='yours'){
+      var gs=allGames().filter(function(g){return isFav(g.league,g.away.id)||isFav(g.league,g.home.id);});
+      h+='<div class="sp2-label"><b>⭐ Your teams</b><span>Tap a game for the full sheet</span></div>';
+      h+=gs.length?gs.map(gameCard).join('<div style="height:10px"></div>'):'<div class="sp2-empty">No favorite-team games on the board.</div>';
+      h+='<div class="sp2-label"><b>📰 Sports News</b><span>Top headlines</span></div>'+newsList(null);
+    }else{
+      var slate=(GAMES[filter]||[]).slice().sort(function(a,b){
+        return ({in:0,pre:1,post:2}[a.state]-{in:0,pre:1,post:2}[b.state])||(new Date(a.date)-new Date(b.date));});
+      var fg=favGame(filter);
+      if(fg)h+='<div class="sp2-label"><b>⭐ Featured</b><span>'+LEAGUES[filter].name+'</span></div>'+gameCard(fg);
+      h+='<div class="sp2-label"><b>'+LEAGUES[filter].icon+' '+LEAGUES[filter].name+' slate</b><span>'+slate.length+' games</span></div>';
+      h+=slate.length?slate.map(row).join(''):'<div class="sp2-empty">'+(filter==='boxing'?'No event today.':'No games today.')+'</div>';
+      h+='<div class="sp2-label"><b>📰 '+LEAGUES[filter].name+' news</b><span>Headlines</span></div>'+newsList(filter==='syracuse'?null:filter);
+      h+='<div id="sp2StandBox"></div>';
+    }
+    $('#sp2PageBody').innerHTML=h;
+    page.scrollTop=0;
+    var box=$('#sp2StandBox');
+    if(box)standingsHTML(filter).then(function(s){var b=$('#sp2StandBox');if(b)b.innerHTML=s;});
+  }
+  function openPage(k){filter=k;page.classList.add('on');document.body.style.overflow='hidden';renderPage();}
+  function closePage(){page.classList.remove('on');document.body.style.overflow='';}
+  $('#sp2OpenBtn').addEventListener('click',function(){openPage('yours');});
+  $('#sp2BackBtn').addEventListener('click',closePage);
+  document.addEventListener('click',function(e){
+    var t=e.target;
+    var open=t.closest&&t.closest('[data-sp2-open]');
+    if(open){openPage(open.getAttribute('data-sp2-open'));return;}
+    var game=t.closest&&t.closest('[data-sp2-game]');
+    if(game){var p=game.getAttribute('data-sp2-game').split(':');openSheet(p[0],p[1]);return;}
+    var team=t.closest&&t.closest('[data-sp2-team]');
+    if(team){var q=team.getAttribute('data-sp2-team').split(':');openTeam(q[0],q[1]);}
+  });
+  function openTeam(lg,id){
+    var sheet=$('#sp2Sheet');
+    sheetWrap.classList.add('on');
+    sheet.innerHTML='<div class="sp2-grab"></div><div style="display:flex;justify-content:space-between;align-items:center"><small style="color:#9db3a4;font-weight:800">'+LEAGUES[lg].name+' · SCHEDULE</small><button type="button" class="sp2-x" data-sp2-close>✕</button></div><div class="sp2-card">Loading schedule…</div>';
+    fetchJSON('https://site.api.espn.com/apis/site/v2/sports/'+LEAGUES[lg].path+'/teams/'+id+'/schedule').then(function(d){
+      var evs=(d.events||[]).map(function(e){return parseEvent(e,lg);});
+      var now=Date.now();
+      evs.sort(function(a,b){return Math.abs(new Date(a.date)-now)-Math.abs(new Date(b.date)-now);});
+      sheet.innerHTML='<div class="sp2-grab"></div><div style="display:flex;justify-content:space-between;align-items:center"><small style="color:#9db3a4;font-weight:800">'+LEAGUES[lg].name+' · SCHEDULE</small><button type="button" class="sp2-x" data-sp2-close>✕</button></div>'
+        +'<div style="height:12px"></div>'+(evs.length?evs.slice(0,10).map(row).join(''):'<div class="sp2-empty">Schedule unavailable.</div>');
+    }).catch(function(){
+      sheet.innerHTML='<div class="sp2-grab"></div><div style="text-align:right"><button type="button" class="sp2-x" data-sp2-close>✕</button></div><div class="sp2-empty">Schedule unavailable right now.</div>';
+    });
+  }
+  function closeSheet(){sheetWrap.classList.remove('on');}
+  sheetWrap.addEventListener('click',function(e){
+    if(e.target===sheetWrap||(e.target.closest&&e.target.closest('[data-sp2-close]')))closeSheet();
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'){if(sheetWrap.classList.contains('on'))closeSheet();else if(page.classList.contains('on'))closePage();}
+  });
+  function openSheet(lg,id){
+    var g=allGames().filter(function(x){return x.league===lg&&String(x.id)===String(id);})[0];
+    if(!g)return;
+    var sheet=$('#sp2Sheet');
+    sheetWrap.classList.add('on');
+    sheet.innerHTML='<div class="sp2-grab"></div>'
+      +'<div style="display:flex;justify-content:space-between;align-items:center"><small style="color:#9db3a4;font-weight:800">'+LEAGUES[lg].name+' · '+fmtDay(g.date).toUpperCase()+'</small><button type="button" class="sp2-x" data-sp2-close>✕</button></div>'
+      +'<div class="sp2-hero" style="'+grad(g)+';margin-top:12px"><div class="sp2-face">'+teamCol(g.away,lg)
+      +'<div><div class="sp2-score">'+(g.state==='pre'?fmtTime(g.date):esc(g.away.score)+'–'+esc(g.home.score))+'</div>'
+      +'<div class="sp2-clock">'+(g.state==='in'?'● '+esc(g.detail):esc(g.detail||fmtDay(g.date)))+'</div>'
+      +(g.situation?'<div class="sp2-tsub" style="color:#fff">'+esc(g.situation)+'</div>':'')+'</div>'+teamCol(g.home,lg)+'</div>'
+      +((g.away.lines.length||g.home.lines.length)
+        ?'<div class="sp2-linescore"><table><tr><th></th>'+g.away.lines.map(function(_,i){return '<th>'+(i+1)+'</th>';}).join('')+'<th>T</th></tr>'
+          +'<tr><td>'+esc(g.away.abbr)+'</td>'+g.away.lines.map(function(v){return '<td>'+v+'</td>';}).join('')+'<td><b>'+esc(g.away.score)+'</b></td></tr>'
+          +'<tr><td>'+esc(g.home.abbr)+'</td>'+g.home.lines.map(function(v){return '<td>'+v+'</td>';}).join('')+'<td><b>'+esc(g.home.score)+'</b></td></tr></table></div>'
+        :'')
+      +'</div><div id="sp2SheetExtra"><div class="sp2-card">Loading scoring plays &amp; stats…</div></div>';
+    sheet.scrollTop=0;
+    if(!g.path){$('#sp2SheetExtra').innerHTML='<div class="sp2-card">Detailed sheet unavailable for this event.</div>';return;}
+    fetchJSON('https://site.api.espn.com/apis/site/v2/sports/'+g.path+'/summary?event='+id).then(function(d){
+      var h='';
+      var wp=(d.winprobability||[]).slice(-1)[0];
+      if(wp){
+        var favHome=isFav(lg,g.home.id),favAway=isFav(lg,g.away.id);
+        var pct=Math.round((wp.homeWinPercentage||0)*100);
+        var showTeam=favAway&&!favHome?g.away:g.home;
+        var showPct=favAway&&!favHome?100-pct:pct;
+        h+='<div class="sp2-card"><h3>Win probability</h3><div style="font-size:34px;font-weight:800">'+showPct+'%</div>'
+          +'<div class="sp2-tsub">'+esc(showTeam.name)+' to win · live ESPN model</div>'
+          +'<div class="sp2-winbar"><i style="width:'+showPct+'%;background:'+showTeam.alt+'"></i></div></div>';
+      }
+      var plays=d.scoringPlays||[];
+      h+='<div class="sp2-card"><h3>Scoring plays</h3>'+(plays.length
+        ?plays.map(function(p){return '<div class="sp2-play"><small>'+esc((p.period&&p.period.displayValue)||'')+' '+esc((p.clock&&p.clock.displayValue)||'')+'</small><span>'+esc(p.text||'')+'</span><b>'+p.awayScore+'–'+p.homeScore+'</b></div>';}).join('')
+        :'<p class="sp2-tsub">No scoring plays yet.</p>')+'</div>';
+      var teams=(d.boxscore&&d.boxscore.teams)||[];
+      if(teams.length===2){
+        var stats=(teams[0].statistics||[]).slice(0,8);
+        h+='<div class="sp2-card"><h3>Team stats</h3>'+stats.map(function(s,i){
+          return '<div class="sp2-stat"><span>'+esc(s.displayValue)+'</span><label>'+esc(s.label||s.name)+'</label><span style="text-align:right">'+esc((teams[1].statistics[i]&&teams[1].statistics[i].displayValue)||'')+'</span></div>';
+        }).join('')+'</div>';
+      }
+      if(g.link)h+='<p style="text-align:center"><a href="'+esc(g.link)+'" target="_blank" rel="noopener" style="color:#7ee2a8;font-weight:800">Full box score on ESPN →</a></p>';
+      var ex=$('#sp2SheetExtra'); if(ex)ex.innerHTML=h;
+    }).catch(function(){
+      var ex=$('#sp2SheetExtra'); if(ex)ex.innerHTML='<div class="sp2-card">Detailed sheet unavailable for this game right now.</div>';
+    });
+  }
+  function refresh(){
+    return Promise.all(ORDER.filter(function(k){return k!=='yours';}).map(loadLeague).concat([loadNews()]))
+      .then(function(){renderFeatured();renderTiles();if(page.classList.contains('on'))renderPage();});
+  }
+  refresh();
+  setInterval(refresh,60000);
+})();
+

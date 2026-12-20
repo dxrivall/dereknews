@@ -131,8 +131,8 @@ window.OneSignalDeferred=window.OneSignalDeferred||[];
 #dnLaunch.ready img{opacity:1}#dnLaunch.ready .dn-launch-santa{animation-play-state:running}#dnLaunch.done{opacity:0;visibility:hidden;pointer-events:none}
 @media(prefers-reduced-motion:reduce){.dn-launch-santa{animation-duration:.01s}#dnLaunch{transition-duration:.15s}}
 </style>
-<link rel="stylesheet" href="dn.css?v=37">
-<script defer src="dn.js?v=33"></script>
+<link rel="stylesheet" href="dn.css?v=38">
+<script defer src="dn.js?v=34"></script>
 <script>if('serviceWorker' in navigator){var dnHadController=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',function(){if(dnHadController&&!sessionStorage.getItem('dn-sw-reloaded')){sessionStorage.setItem('dn-sw-reloaded','1');sessionStorage.setItem('dn-launch-at',String(Date.now()));location.reload();}});navigator.serviceWorker.register('OneSignalSDKWorker.js',{scope:'/dereknews/',updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});}</script>
 <link rel="preload" as="image" href="icon-512.png" fetchpriority="high"></head>
 <body>
@@ -764,36 +764,24 @@ window.__logoErr=function(img){
       <div class="teams-actions"><button type="button" id="teamsCancel">Cancel</button><button type="button" id="teamsReset" hidden>Reset to defaults</button><button type="button" id="teamsSave">Save my teams</button></div>
     </div>
   </div>
-  <div id="sportsHome">
-  <section class="acard stoday" id="sportsTodayWidget" aria-label="Today's featured game">
-    <div class="ahead"><h2><span id="todaySportEmoji" aria-hidden="true">⚾</span> Today</h2><span class="league-pill" id="sportsTodayDate">Today</span></div>
-    <div id="sportsTodayFeatured"></div>
+  <div id="sportsHome" class="sp2">
+  <section class="sp2-today" aria-label="Today's featured game">
+    <div class="sp2-thead"><b id="sp2TodayTitle">🏀 Today</b><span class="sp2-datepill" id="sp2DatePill"></span></div>
+    <div class="sp2-featframe"><span class="sp2-feattag" id="sp2FeatTag">⭐ Featured</span><div id="sp2Featured"><p class="sp2-tsub">Loading live games…</p></div></div>
   </section>
-  <div class="sp-label"><span>⭐ Your teams</span><span class="sp-hint">Tap a game for the full sheet</span></div>
-  <p class="astatus" id="sportsTodayStatus">Loading today&rsquo;s games…</p>
-  <div id="sportsTodayGames"></div>
-  <div id="sportsOffToday" class="sp-offgrid"></div>
-  <button type="button" class="sp-morebar" id="sportsRestBtn" aria-expanded="false" aria-controls="sportsRest"><span class="sp-more-line" aria-hidden="true"></span><span class="sp-more-mid"><span class="sp-more-word">More</span><span class="sp-more-sub">Full slate · standings &amp; schedule · browse</span><span class="sp-more-chev" aria-hidden="true">⌄</span></span><span class="sp-more-line" aria-hidden="true"></span></button>
-  <div id="sportsRest" hidden>
-  <div class="sp-label"><span id="sportsSlateTitle">Today&rsquo;s slate</span><span class="sp-hint" id="sportsSlateHint">everyone else</span></div>
-  <div id="sportsSlateGames"><p class="astatus">Loading today&rsquo;s slate…</p></div>
-  <div class="sp-label"><span>Standings &amp; schedule</span><span class="sp-hint">Tap any team for its next games</span></div>
-  <div class="sp-seg" role="tablist" aria-label="Standings league"><button type="button" role="tab" data-spstand="nfl" aria-selected="true">🏈 NFL</button><button type="button" role="tab" data-spstand="nba" aria-selected="false">🏀 NBA</button></div>
-  <div id="sportsStandBody"><p class="astatus">Loading standings…</p></div>
-  <p class="sp-winhead">BROWSE SPORTS</p>
-  <div class="sport-list" role="group" aria-label="Browse sports">
-    <button type="button" class="sport-row" data-sport="football" aria-pressed="false" aria-label="NFL football — Jaguars, Patriots, Saints, Eagles"><span class="emoji" aria-hidden="true">🏈</span><b>NFL</b><span class="sport-live" data-live="nfl"></span><span class="dn-dot" data-sportdot="football" aria-hidden="true"></span></button>
-    <button type="button" class="sport-row" data-sport="basketball" aria-pressed="false" aria-label="NBA basketball — Lakers, Suns"><span class="emoji" aria-hidden="true">🏀</span><b>NBA</b><span class="sport-live" data-live="nba"></span><span class="dn-dot" data-sportdot="basketball" aria-hidden="true"></span></button>
-    <button type="button" class="sport-row sport-row-syracuse" data-sport="syracuse" aria-pressed="false" aria-label="Syracuse — featured college football and basketball"><span class="emoji syr-circle" aria-hidden="true"><img src="https://a.espncdn.com/i/teamlogos/ncaa/500/183.png" alt="" loading="eager" onerror="this.style.display='none'"></span><b>Syracuse</b><span class="sport-live" data-live="syracuse"></span><span class="dn-dot" data-sportdot="syracuse" aria-hidden="true"></span></button>
-    <button type="button" class="sport-row" data-sport="hockey" aria-pressed="false" aria-label="NHL hockey — all NHL teams"><span class="emoji" aria-hidden="true">🏒</span><b>NHL</b><span class="sport-live" data-live="nhl"></span><span class="dn-dot" data-sportdot="hockey" aria-hidden="true"></span></button>
-    <button type="button" class="sport-row" data-sport="baseball" aria-pressed="false" aria-label="MLB baseball — Yankees"><span class="emoji" aria-hidden="true">⚾</span><b>MLB</b><span class="sport-live" data-live="mlb"></span><span class="dn-dot" data-sportdot="baseball" aria-hidden="true"></span></button>
-    <button type="button" class="sport-row" data-sport="ufc" aria-pressed="false" aria-label="UFC — weekend fights"><span class="emoji" aria-hidden="true">👊</span><b>UFC</b><span class="dn-dot" data-sportdot="ufc" aria-hidden="true"></span></button>
-    <button type="button" class="sport-row" data-sport="boxing" aria-pressed="false" aria-label="Boxing — weekend fights"><span class="emoji" aria-hidden="true">🥊</span><b>Boxing</b><span class="dn-dot" data-sportdot="boxing" aria-hidden="true"></span></button>
-    <button type="button" class="sport-row" data-sport-news aria-label="Sports news — opens News with the Sports section selected"><span class="emoji" aria-hidden="true">📰</span><b>News</b></button>
+  <button type="button" class="sp2-open" id="sp2OpenBtn"><span><b>Open Sports</b><small>Your teams first · pick a sport below</small></span><span class="sp2-chev" aria-hidden="true">›</span></button>
+  <p class="sp2-picklabel">PICK A SPORT</p>
+  <div class="sp2-tiles" id="sp2Tiles"></div>
+  <button type="button" class="sp2-setteams" id="setTeamsBtn">⚙️ Set Teams</button>
   </div>
-  <p style="text-align:center;margin:20px 0 6px"><button type="button" class="sette-btn sette-btn-small" id="setTeamsBtn">⚙️ Set Teams</button></p>
+  <div class="sp2-page" id="sp2Page" role="dialog" aria-modal="true" aria-label="Sports">
+    <div class="sp2-phead">
+      <div class="sp2-prow"><button type="button" class="sp2-back" id="sp2BackBtn">‹ Back</button><div class="sp2-ptitle"><b id="sp2PageTitle">🏟️ Sports</b><small id="sp2PageDate"></small></div><span style="width:86px"></span></div>
+      <div class="sp2-switch" id="sp2Switch"></div>
+    </div>
+    <div class="sp2-pbody" id="sp2PageBody"></div>
   </div>
-  </div>
+  <div class="sp2-sheetwrap" id="sp2SheetWrap"><div class="sp2-sheet" id="sp2Sheet" role="dialog" aria-modal="true" aria-label="Game details"></div></div>
   <div class="sport-panel" id="sport-baseball" hidden>
   <button type="button" class="back-btn" data-sport-back>&larr; Back to Sports</button>
   <section class="acard" id="springTrainingCard" aria-label="Countdown to Spring Training">
