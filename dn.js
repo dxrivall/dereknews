@@ -6421,11 +6421,12 @@ window.__dnTeams=(function(){
       var st=document.getElementById('sportsTodayStatus'),fBox=document.getElementById('sportsTodayFeatured'),box=document.getElementById('sportsTodayGames');
       if(!box)return;
       if(res.every(function(r){return !r.d;})){if(st)st.textContent='Couldn’t load today’s games right now — open a sport below for live scores.';return;}
-      var seen={},all=[],counts={},seenC={},seenS={},slate=[];
+      var seen={},all=[],counts={},seenC={},seenS={},slate=[],todayAll=[],seenT={};
       res.forEach(function(r){((r.d&&r.d.events)||[]).forEach(function(ev){
         var g=norm(ev,r.league);if(!g||!g.id)return;
         var isToday=etKey(g.date)===tk;
         if(isToday){var college=(r.league==='ncaaf'||r.league==='ncaam');var syrGame=g.teams.some(function(t){return t.id==='183';});if(!college||syrGame){var ck=r.league+':'+g.id;if(!seenC[ck]){seenC[ck]=1;var cc=counts[r.league]=counts[r.league]||{today:0,live:0};cc.today++;if(g.state==='in')cc.live++;if(college){var sc=counts.syracuse=counts.syracuse||{today:0,live:0};sc.today++;if(g.state==='in')sc.live++;}}}}
+        if(isToday){var tk2=g.league+':'+g.id;if(!seenT[tk2]){seenT[tk2]=1;todayAll.push(g);}}
         var fav=FAVS[g.league];
         var isFav=!!(fav&&g.teams.some(function(t){return fav[t.id];}));
         if(isToday&&!isFav&&r.league!=='ncaaf'&&r.league!=='ncaam'){var sk=g.league+':'+g.id;if(!seenS[sk]){seenS[sk]=1;slate.push(g);}}
@@ -6433,7 +6434,7 @@ window.__dnTeams=(function(){
         if(!isFav)return;
         var k=g.league+':'+g.id;if(seen[k])return;seen[k]=1;all.push(g);
       });});
-      window.__dnTodayCounts=counts;
+      window.__dnTodayCounts=counts;window.__dnTodayAll=todayAll;window.__dnFavGames=all;if(window.__dnRenderTiles)window.__dnRenderTiles();
       if(window.__dnUpdatePickerCounts)window.__dnUpdatePickerCounts();
       function rank(g){
         if(g.state==='in')return 0;
@@ -6457,7 +6458,7 @@ window.__dnTeams=(function(){
   function updatePickerCounts(){
     var c=window.__dnTodayCounts||{};
     document.querySelectorAll('[data-league-dot]').forEach(function(el){var v=c[el.getAttribute('data-league-dot')];el.classList.toggle('on',!!(v&&v.live>0));});
-    document.querySelectorAll('#sportsHome [data-live]').forEach(function(el){
+    document.querySelectorAll('#view-sports [data-live]').forEach(function(el){
       var v=c[el.getAttribute('data-live')];
       if(!v||!v.today){el.textContent='';el.classList.remove('is-live');return;}
       if(v.live>0){el.textContent='● '+v.live+' LIVE';el.classList.add('is-live');}
@@ -9176,7 +9177,7 @@ window.__dnTeams=(function(){
   function loadStandings(lg){
     var body=document.getElementById('sportsStandBody');if(!body||standLoaded[lg])return;
     body.innerHTML='<p class="astatus">Loading standings…</p>';
-    var path=lg==='nfl'?'football/nfl':'basketball/nba';
+    var path={nfl:'football/nfl',nba:'basketball/nba',nhl:'hockey/nhl',mlb:'baseball/mlb'}[lg]||'football/nfl';
     var url='https://site.api.espn.com/apis/v2/sports/'+path+'/standings'+(lg==='nfl'?'?level=3':'');
     fetch(url).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(d){
       var html='';
@@ -9186,8 +9187,10 @@ window.__dnTeams=(function(){
       });
       standLoaded[lg]=html||'<p class="astatus">Standings unavailable right now.</p>';
       body.innerHTML=standLoaded[lg];
-    }).catch(function(){body.innerHTML='<p class="astatus">Couldn’t load standings right now — close and reopen More to retry.</p>';});
+    }).catch(function(){body.innerHTML='<p class="astatus">Couldn’t load standings right now.</p>';});
   }
+  window.__dnLoadStandings=function(lg){if(standLoaded[lg]){var b=document.getElementById('sportsStandBody');if(b)b.innerHTML=standLoaded[lg];}else loadStandings(lg);};
+  document.querySelectorAll('[data-spstand]').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('[data-spstand]').forEach(function(x){x.setAttribute('aria-selected',x===b?'true':'false');});window.__dnLoadStandings(b.getAttribute('data-spstand'));});});
   if(restBtn&&rest){
     restBtn.addEventListener('click',function(){
       var open=rest.hidden;rest.hidden=!open;
@@ -9219,4 +9222,156 @@ window.__dnTeams=(function(){
   var t=null;
   if(window.MutationObserver){new MutationObserver(function(){if(t)return;t=setTimeout(function(){t=null;tagCards();},120);}).observe(view,{childList:true,subtree:true});}
   setInterval(tagCards,15000);tagCards();
+})();
+
+/* Beta Sports launched live (Derek, Dec 20, 2026): slim entry
+   (featured + Open Sports + pick-a-sport rectangle tiles) opening a
+   full-screen Sports page filtered by sport. Real ESPN data only. */
+(function(){
+  var page=document.getElementById('sportsPage');if(!page)return;
+  var view=document.getElementById('view-sports');
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function timeStr(d){var t=new Date(d);return isNaN(t)?'':t.toLocaleTimeString('en-US',{timeZone:'America/New_York',hour:'numeric',minute:'2-digit'}).replace(':00','');}
+  var LGKEY={nfl:['nfl'],nba:['nba'],nhl:['nhl'],mlb:['mlb'],syracuse:['ncaaf','ncaam']};
+  function gamesFor(key){var all=window.__dnTodayAll||[];if(key==='your')return window.__dnFavGames||[];var ks=LGKEY[key];if(!ks)return all;return all.filter(function(g){return ks.indexOf(g.league)>-1;});}
+  function favGame(key){var favs=window.__dnFavGames||[];var ks=LGKEY[key];var list=ks?favs.filter(function(g){return ks.indexOf(g.league)>-1;}):favs;return list[0]||null;}
+  function scoreLine(g){var a=g.teams.filter(function(t){return t.homeAway==='away';})[0]||g.teams[0]||{},h=g.teams.filter(function(t){return t.homeAway==='home';})[0]||g.teams[1]||{};return (a.abbr||'')+' '+(a.score||'')+'–'+(h.score||'')+' '+(h.abbr||'');}
+  function favLine(key){
+    if(key==='syracuse'){var sg=favGame('syracuse');if(!sg)return '★ SYRACUSE Off today';}
+    var g=favGame(key);if(!g)return '';
+    var favs=(window.__dnTeams&&window.__dnTeams.favs(g.league))||{};
+    var ft=g.teams.filter(function(t){return favs[t.id];})[0]||g.teams[0]||{};
+    var name=String(ft.abbr||ft.name||'').toUpperCase();
+    if(g.state==='in')return '★ '+name+' '+(g.detail||'LIVE')+' '+scoreLine(g);
+    if(g.state==='post')return '★ '+name+' Final '+scoreLine(g);
+    return '★ '+name+' '+timeStr(g.date);
+  }
+  var fightInfo={};
+  function loadFights(){
+    [['ufc','mma/ufc'],['boxing','boxing']].forEach(function(p){
+      fetch('https://site.api.espn.com/apis/site/v2/sports/'+p[1]+'/scoreboard').then(function(r){return r.json();}).then(function(d){
+        var evs=(d&&d.events)||[];var now=Date.now();
+        var live=evs.filter(function(e){return e.status&&e.status.type&&e.status.type.state==='in';})[0];
+        var next=evs.filter(function(e){return new Date(e.date).getTime()>now-6*3600000;}).sort(function(a,b){return new Date(a.date)-new Date(b.date);})[0];
+        fightInfo[p[0]]={live:live||null,next:next||null};renderTiles();
+      }).catch(function(){});
+    });
+  }
+  function renderTiles(){
+    ['nfl','nba','nhl','mlb','syracuse','your','ufc','boxing'].forEach(function(key){
+      var sub=document.querySelector('[data-tile-sub="'+key+'"]'),fav=document.querySelector('[data-tile-fav="'+key+'"]'),dot=document.querySelector('[data-tile-dot="'+key+'"]');
+      if(!sub)return;
+      var live=false,text='';
+      if(key==='ufc'||key==='boxing'){
+        var f=fightInfo[key];
+        if(f&&f.live){live=true;text='LIVE · '+(f.live.shortName||f.live.name||'');}
+        else if(f&&f.next){var d=new Date(f.next.date);text=d.toLocaleDateString('en-US',{timeZone:'America/New_York',weekday:'short'})+' '+timeStr(f.next.date)+' · '+(f.next.shortName||'');}
+        else text='No event today';
+        if(fav)fav.textContent='';
+      }else{
+        var games=gamesFor(key),liveGames=games.filter(function(g){return g.state==='in';});
+        if(liveGames.length){live=true;text=liveGames.length>1?('LIVE '+liveGames.length+' games · '+(liveGames[0].detail||'')):('LIVE '+scoreLine(liveGames[0])+' · '+(liveGames[0].detail||''));}
+        else{
+          var pre=games.filter(function(g){return g.state==='pre';}).sort(function(a,b){return new Date(a.date)-new Date(b.date);});
+          if(pre.length)text=timeStr(pre[0].date)+' · '+pre.length+(pre.length===1?' game':' games');
+          else if(key==='mlb')text='Offseason';
+          else if(games.length)text='Finals in';
+          else text=key==='syracuse'?'Off today':'No games today';
+        }
+        if(fav)fav.textContent=favLine(key)||(key==='mlb'?'Spring training is next':'');
+      }
+      sub.textContent=text;sub.classList.toggle('is-live',live);
+      if(dot)dot.classList.toggle('on',live);
+      var tile=document.querySelector('[data-sp-tile="'+key+'"]');if(tile)tile.classList.toggle('islive',live);
+      var chip=document.querySelector('[data-sp-switch="'+key+'"]');
+      if(chip){var d=chip.querySelector('.sp-chip-dot');if(live&&!d){d=document.createElement('span');d.className='sp-chip-dot';chip.insertBefore(d,chip.firstChild);}if(!live&&d)d.remove();}
+    });
+    var all=window.__dnTodayAll||[],liveN=all.filter(function(g){return g.state==='in';}).length;
+    var nsub=document.querySelector('[data-tile-sub="news"]');
+    if(nsub&&!nsub.dataset.headline)nsub.textContent=liveN?(liveN+' live now · headlines from every sport'):'Headlines from every sport';
+    var ndot=document.querySelector('[data-tile-dot="news"]');if(ndot)ndot.classList.toggle('on',liveN>0);
+  }
+  window.__dnRenderTiles=renderTiles;
+  /* Sports News headlines (real ESPN) */
+  var NEWS_PATH={all:null,your:null,news:null,nfl:'football/nfl',nba:'basketball/nba',nhl:'hockey/nhl',mlb:'baseball/mlb',syracuse:'football/college-football',ufc:'mma/ufc',boxing:'boxing'};
+  var newsCache={};
+  function loadNews(key){
+    var box=document.getElementById('sportsNewsList');if(!box)return;
+    var path=NEWS_PATH[key];
+    var paths=path?[path]:['football/nfl','basketball/nba','hockey/nhl'];
+    var ck=paths.join(',');
+    function render(items){
+      if(!items.length){box.innerHTML='<p class="astatus">No headlines right now.</p>';return;}
+      box.innerHTML=items.slice(0,10).map(function(a){
+        var link=(a.links&&a.links.web&&a.links.web.href)||'';
+        return '<a class="sp-news-row" href="'+esc(link)+'" target="_blank" rel="noopener"><span class="sp-news-main"><b>'+esc(a.headline||'')+'</b>'+(a.description?'<span>'+esc(a.description)+'</span>':'')+'</span><span aria-hidden="true">›</span></a>';
+      }).join('');
+      var top=items[0],nsub=document.querySelector('[data-tile-sub="news"]');
+      if(top&&nsub&&!path){nsub.textContent=top.headline||nsub.textContent;nsub.dataset.headline='1';}
+    }
+    if(newsCache[ck]){render(newsCache[ck]);return;}
+    box.innerHTML='<p class="astatus">Loading headlines…</p>';
+    Promise.all(paths.map(function(p){return fetch('https://site.api.espn.com/apis/site/v2/sports/'+p+'/news?limit=8').then(function(r){return r.json();}).then(function(d){return d.articles||[];}).catch(function(){return[];});}))
+      .then(function(lists){var items=[];lists.forEach(function(l){items=items.concat(l);});items.sort(function(a,b){return new Date(b.published||0)-new Date(a.published||0);});newsCache[ck]=items;render(items);});
+  }
+  /* Page open/filter */
+  var current='all',panelHome=null,panelNode=null;
+  function filterCards(key){
+    var ks=LGKEY[key];
+    document.querySelectorAll('#spSecYour .agame,#spSecSlate .agame').forEach(function(c){
+      var lg=c.getAttribute('data-league');
+      var show=!ks||ks.indexOf(lg)>-1;
+      if(key==='your'&&c.closest('#spSecSlate'))show=false;
+      c.style.display=show?'':'none';
+    });
+    document.querySelectorAll('#spSecSlate .sp-winhead,#spSecSlate .sp-rows').forEach(function(el){el.style.display='';});
+  }
+  function setFilter(key){
+    current=key;
+    document.querySelectorAll('[data-sp-switch]').forEach(function(c){c.setAttribute('aria-pressed',c.getAttribute('data-sp-switch')===key?'true':'false');});
+    var your=document.getElementById('spSecYour'),slate=document.getElementById('spSecSlate'),stand=document.getElementById('spSecStand'),news=document.getElementById('spSecNews'),browse=document.getElementById('spSecBrowse'),slot=document.getElementById('spPanelSlot');
+    /* return embedded panel */
+    if(panelNode&&panelHome){panelNode.hidden=true;panelHome.appendChild(panelNode);panelNode=null;}
+    var fight=(key==='ufc'||key==='boxing'),syr=(key==='syracuse');
+    your.style.display=(fight||key==='news')?'none':'';
+    slate.style.display=(fight||key==='news'||key==='your')?'none':'';
+    stand.style.display=(['nfl','nba','nhl','mlb'].indexOf(key)>-1)?'':'none';
+    news.style.display='';
+    browse.style.display=(key==='all')?'':'none';
+    if(stand.style.display!=='none'){
+      document.querySelectorAll('[data-spstand]').forEach(function(x){x.setAttribute('aria-selected',x.getAttribute('data-spstand')===key?'true':'false');});
+      if(window.__dnLoadStandings)window.__dnLoadStandings(key);
+    }
+    if(fight||syr){
+      var panel=document.getElementById('sport-'+(key==='syracuse'?'syracuse':key));
+      if(panel){panelHome=panel.parentNode;panelNode=panel;slot.appendChild(panel);panel.hidden=false;
+        panel.querySelectorAll('[data-sport-back]').forEach(function(b){b.style.display='none';});}
+    }
+    filterCards(key);loadNews(key);
+    page.scrollTop=0;
+  }
+  function openPage(key){
+    page.hidden=false;document.body.style.overflow='hidden';
+    var pill=view.querySelector('.dn-live-pill'),slot=document.getElementById('spPillSlot');
+    if(pill&&slot&&pill.parentNode!==slot)slot.appendChild(pill);
+    setFilter(key||'all');
+  }
+  function closePage(){
+    if(panelNode&&panelHome){panelNode.hidden=true;panelHome.appendChild(panelNode);panelNode=null;}
+    page.hidden=true;document.body.style.overflow='';
+    var pill=document.querySelector('#spPillSlot .dn-live-pill'),hero=view.querySelector('.hero');
+    if(pill&&hero&&hero.nextSibling)view.insertBefore(pill,hero.nextSibling);
+  }
+  window.__dnOpenSportsPage=openPage;
+  var openBtn=document.getElementById('sportsOpenBtn');if(openBtn)openBtn.addEventListener('click',function(){openPage('all');});
+  document.querySelectorAll('[data-sp-tile]').forEach(function(t){t.addEventListener('click',function(){openPage(t.getAttribute('data-sp-tile'));});});
+  document.querySelectorAll('[data-sp-switch]').forEach(function(c){c.addEventListener('click',function(){setFilter(c.getAttribute('data-sp-switch'));});});
+  var back=document.getElementById('sportsPageBack');if(back)back.addEventListener('click',closePage);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!page.hidden)closePage();});
+  var featured=document.getElementById('sportsTodayFeatured');
+  if(featured)featured.addEventListener('click',function(e){e.stopPropagation();e.preventDefault();var card=featured.querySelector('.agame');openPage(card?card.getAttribute('data-league'):'all');},true);
+  /* Browse rows inside page: close overlay so panel shows in scroll */
+  page.querySelectorAll('[data-sport]').forEach(function(b){b.addEventListener('click',function(){closePage();});});
+  var newsRow=page.querySelector('[data-sport-news]');if(newsRow)newsRow.addEventListener('click',function(){closePage();});
+  renderTiles();loadFights();setInterval(loadFights,120000);
 })();

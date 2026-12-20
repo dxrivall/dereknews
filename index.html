@@ -131,8 +131,8 @@ window.OneSignalDeferred=window.OneSignalDeferred||[];
 #dnLaunch.ready img{opacity:1}#dnLaunch.ready .dn-launch-santa{animation-play-state:running}#dnLaunch.done{opacity:0;visibility:hidden;pointer-events:none}
 @media(prefers-reduced-motion:reduce){.dn-launch-santa{animation-duration:.01s}#dnLaunch{transition-duration:.15s}}
 </style>
-<link rel="stylesheet" href="dn.css?v=35">
-<script defer src="dn.js?v=28"></script>
+<link rel="stylesheet" href="dn.css?v=36">
+<script defer src="dn.js?v=29"></script>
 <script>if('serviceWorker' in navigator){var dnHadController=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',function(){if(dnHadController&&!sessionStorage.getItem('dn-sw-reloaded')){sessionStorage.setItem('dn-sw-reloaded','1');sessionStorage.setItem('dn-launch-at',String(Date.now()));location.reload();}});navigator.serviceWorker.register('OneSignalSDKWorker.js',{scope:'/dereknews/',updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});}</script>
 <link rel="preload" as="image" href="icon-512.png" fetchpriority="high"></head>
 <body>
@@ -769,17 +769,46 @@ window.__logoErr=function(img){
     <div class="ahead"><h2><span id="todaySportEmoji" aria-hidden="true">⚾</span> Today</h2><span class="league-pill" id="sportsTodayDate">Today</span></div>
     <div id="sportsTodayFeatured"></div>
   </section>
+  <button type="button" class="sp-open" id="sportsOpenBtn"><span class="sp-open-main"><b>Open Sports</b><span>All sports · your teams · news · standings</span></span><span class="sp-open-chev" aria-hidden="true">›</span></button>
+  <p class="sp-pickhead">PICK A SPORT</p>
+  <div class="sp-tiles">
+    <button type="button" class="sp-tile" data-sp-tile="nfl"><span class="sp-tile-ic" aria-hidden="true">🏈</span><span class="sp-tile-main"><b>NFL</b><span class="sp-tile-sub" data-tile-sub="nfl"></span><span class="sp-tile-fav" data-tile-fav="nfl"></span></span><span class="sp-tile-dot" data-tile-dot="nfl" aria-hidden="true"></span></button>
+    <button type="button" class="sp-tile" data-sp-tile="nba"><span class="sp-tile-ic" aria-hidden="true">🏀</span><span class="sp-tile-main"><b>NBA</b><span class="sp-tile-sub" data-tile-sub="nba"></span><span class="sp-tile-fav" data-tile-fav="nba"></span></span><span class="sp-tile-dot" data-tile-dot="nba" aria-hidden="true"></span></button>
+    <button type="button" class="sp-tile" data-sp-tile="nhl"><span class="sp-tile-ic" aria-hidden="true">🏒</span><span class="sp-tile-main"><b>NHL</b><span class="sp-tile-sub" data-tile-sub="nhl"></span><span class="sp-tile-fav" data-tile-fav="nhl"></span></span><span class="sp-tile-dot" data-tile-dot="nhl" aria-hidden="true"></span></button>
+    <button type="button" class="sp-tile" data-sp-tile="mlb"><span class="sp-tile-ic" aria-hidden="true">⚾</span><span class="sp-tile-main"><b>MLB</b><span class="sp-tile-sub" data-tile-sub="mlb"></span><span class="sp-tile-fav" data-tile-fav="mlb"></span></span><span class="sp-tile-dot" data-tile-dot="mlb" aria-hidden="true"></span></button>
+    <button type="button" class="sp-tile" data-sp-tile="syracuse"><span class="sp-tile-ic" aria-hidden="true">🍊</span><span class="sp-tile-main"><b>Syracuse</b><span class="sp-tile-sub" data-tile-sub="syracuse"></span><span class="sp-tile-fav" data-tile-fav="syracuse"></span></span><span class="sp-tile-dot" data-tile-dot="syracuse" aria-hidden="true"></span></button>
+    <button type="button" class="sp-tile" data-sp-tile="ufc"><span class="sp-tile-ic" aria-hidden="true">👊</span><span class="sp-tile-main"><b>UFC</b><span class="sp-tile-sub" data-tile-sub="ufc"></span><span class="sp-tile-fav" data-tile-fav="ufc"></span></span><span class="sp-tile-dot" data-tile-dot="ufc" aria-hidden="true"></span></button>
+    <button type="button" class="sp-tile" data-sp-tile="boxing"><span class="sp-tile-ic" aria-hidden="true">🥊</span><span class="sp-tile-main"><b>Boxing</b><span class="sp-tile-sub" data-tile-sub="boxing"></span><span class="sp-tile-fav" data-tile-fav="boxing"></span></span><span class="sp-tile-dot" data-tile-dot="boxing" aria-hidden="true"></span></button>
+    <button type="button" class="sp-tile" data-sp-tile="your"><span class="sp-tile-ic" aria-hidden="true">⭐</span><span class="sp-tile-main"><b>Your teams</b><span class="sp-tile-sub" data-tile-sub="your"></span><span class="sp-tile-fav" data-tile-fav="your"></span></span><span class="sp-tile-dot" data-tile-dot="your" aria-hidden="true"></span></button>
+    <button type="button" class="sp-tile sp-tile-wide" data-sp-tile="news"><span class="sp-tile-ic" aria-hidden="true">📰</span><span class="sp-tile-main"><b>Sports News</b><span class="sp-tile-sub" data-tile-sub="news">Headlines</span><span class="sp-tile-fav" data-tile-fav="news"></span></span><span class="sp-tile-dot" data-tile-dot="news" aria-hidden="true"></span></button>
+  </div>
+  </div>
+  <div class="sp-page" id="sportsPage" hidden role="dialog" aria-modal="true" aria-label="Sports">
+    <div class="sp-page-head"><button type="button" class="sp-page-back" id="sportsPageBack">‹ Back</button><b>🏟️ Sports</b><span class="sp-page-head-sp"></span></div>
+    <div class="sp-switch" role="group" aria-label="Choose sport"><button type="button" class="sp-switch-chip" data-sp-switch="all" aria-pressed="true">All</button><button type="button" class="sp-switch-chip" data-sp-switch="your" aria-pressed="false">⭐ Your teams</button><button type="button" class="sp-switch-chip" data-sp-switch="nfl" aria-pressed="false">NFL</button><button type="button" class="sp-switch-chip" data-sp-switch="nba" aria-pressed="false">NBA</button><button type="button" class="sp-switch-chip" data-sp-switch="nhl" aria-pressed="false">NHL</button><button type="button" class="sp-switch-chip" data-sp-switch="mlb" aria-pressed="false">MLB</button><button type="button" class="sp-switch-chip" data-sp-switch="syracuse" aria-pressed="false">Syracuse</button><button type="button" class="sp-switch-chip" data-sp-switch="ufc" aria-pressed="false">UFC</button><button type="button" class="sp-switch-chip" data-sp-switch="boxing" aria-pressed="false">Boxing</button><button type="button" class="sp-switch-chip" data-sp-switch="news" aria-pressed="false">📰 News</button></div>
+    <div id="spPillSlot"></div>
+    <div class="sp-page-body" id="sportsPageBody">
+    <div id="spSecYour">
   <div class="sp-label"><span>⭐ Your teams</span><span class="sp-hint">Tap a game for the full sheet</span></div>
   <p class="astatus" id="sportsTodayStatus">Loading today&rsquo;s games…</p>
   <div id="sportsTodayGames"></div>
   <div id="sportsOffToday" class="sp-offgrid"></div>
-  <button type="button" class="sp-morebar" id="sportsRestBtn" aria-expanded="false" aria-controls="sportsRest"><span class="sp-more-line" aria-hidden="true"></span><span class="sp-more-mid"><span class="sp-more-word">More</span><span class="sp-more-sub">Full slate · standings &amp; schedule · browse</span><span class="sp-more-chev" aria-hidden="true">⌄</span></span><span class="sp-more-line" aria-hidden="true"></span></button>
-  <div id="sportsRest" hidden>
+    </div>
+    <div id="spSecSlate">
   <div class="sp-label"><span id="sportsSlateTitle">Today&rsquo;s slate</span><span class="sp-hint" id="sportsSlateHint">everyone else</span></div>
   <div id="sportsSlateGames"><p class="astatus">Loading today&rsquo;s slate…</p></div>
+    </div>
+    <div id="spSecStand">
   <div class="sp-label"><span>Standings &amp; schedule</span><span class="sp-hint">Tap any team for its next games</span></div>
-  <div class="sp-seg" role="tablist" aria-label="Standings league"><button type="button" role="tab" data-spstand="nfl" aria-selected="true">🏈 NFL</button><button type="button" role="tab" data-spstand="nba" aria-selected="false">🏀 NBA</button></div>
+  <div class="sp-seg" role="tablist" aria-label="Standings league"><button type="button" role="tab" data-spstand="nfl" aria-selected="true">🏈 NFL</button><button type="button" role="tab" data-spstand="nba" aria-selected="false">🏀 NBA</button><button type="button" role="tab" data-spstand="nhl" aria-selected="false">🏒 NHL</button><button type="button" role="tab" data-spstand="mlb" aria-selected="false">⚾ MLB</button></div>
   <div id="sportsStandBody"><p class="astatus">Loading standings…</p></div>
+    </div>
+    <div id="spSecNews">
+  <div class="sp-label"><span>📰 Sports News</span><span class="sp-hint">ESPN</span></div>
+  <div id="sportsNewsList"><p class="astatus">Loading headlines…</p></div>
+    </div>
+    <div id="spPanelSlot"></div>
+    <div id="spSecBrowse">
   <p class="sp-winhead">BROWSE SPORTS</p>
   <div class="sport-list" role="group" aria-label="Browse sports">
     <button type="button" class="sport-row" data-sport="football" aria-pressed="false" aria-label="NFL football — Jaguars, Patriots, Saints, Eagles"><span class="emoji" aria-hidden="true">🏈</span><b>NFL</b><span class="sport-live" data-live="nfl"></span><span class="dn-dot" data-sportdot="football" aria-hidden="true"></span></button>
@@ -792,7 +821,8 @@ window.__logoErr=function(img){
     <button type="button" class="sport-row" data-sport-news aria-label="Sports news — opens News with the Sports section selected"><span class="emoji" aria-hidden="true">📰</span><b>News</b></button>
   </div>
   <p style="text-align:center;margin:20px 0 6px"><button type="button" class="sette-btn sette-btn-small" id="setTeamsBtn">⚙️ Set Teams</button></p>
-  </div>
+    </div>
+    </div>
   </div>
   <div class="sport-panel" id="sport-baseball" hidden>
   <button type="button" class="back-btn" data-sport-back>&larr; Back to Sports</button>
