@@ -1,13 +1,49 @@
 
 /* Derek News — visitor location + favorite teams (stored ONLY on this device).
-   Location: Cicero, NY by default. If the visitor taps "Use my location" and
-   allows it, their coordinates are kept in localStorage on their own device
-   and sent only to the weather services (Open-Meteo, National Weather
-   Service, Windy radar) and a reverse-geocode lookup to name the place —
+   Location: the visitor's current location is the starting point.
+   A place they chose (typed city/ZIP, GPS via "Use my location", or
+   Back to Cicero, NY) is saved in localStorage on their own device and
+   always wins. With no chosen place, an approximate IP-based location
+   is fetched automatically on load (no GPS prompt on load) and used as
+   the starting location, refreshed on later loads; Cicero, NY is only
+   the fallback while that lookup runs or if it fails. Coordinates go
+   only to the weather services (Open-Meteo, National Weather Service,
+   Windy radar) and a reverse-geocode lookup to name the place —
    nowhere else. Teams: picks kept in localStorage on their own device. */
 window.__dnLoc=(function(){
   var DEF={lat:43.1713,lon:-76.1250,label:'Cicero, NY',live:false};
-  function get(){try{var s=JSON.parse(localStorage.getItem('dn-location-v1')||'null');if(s&&isFinite(s.lat)&&isFinite(s.lon))return{lat:+s.lat,lon:+s.lon,label:s.label||'Your location',live:true,approx:!!s.approx};}catch(e){}return DEF;}
+  function raw(){try{var s=JSON.parse(localStorage.getItem('dn-location-v1')||'null');if(s&&isFinite(s.lat)&&isFinite(s.lon))return s;}catch(e){}return null;}
+  function get(){var s=raw();if(s)return{lat:+s.lat,lon:+s.lon,label:s.label||'Your location',live:true,approx:!!s.approx,auto:!!s.auto};return DEF;}
+  /* Auto current location (Dec 20, 2026): no chosen place saved (or
+     only a previous auto place) -> fetch approximate IP location in
+     the background. Weather paints instantly with the fallback/saved
+     place; when the lookup lands somewhere materially different the
+     place is saved as auto and the page reloads once so every
+     location-aware widget starts from current location. A chosen
+     place (no auto flag) is never overridden. */
+  (function autoLocate(){
+    var s=raw();
+    if(s&&!s.auto)return;
+    function grab(url){return new Promise(function(res,rej){var done=false;var t=setTimeout(function(){if(!done){done=true;rej(new Error('timeout'));}},4000);fetch(url).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(d){if(!done){done=true;clearTimeout(t);res(d);}}).catch(function(e){if(!done){done=true;clearTimeout(t);rej(e);}});});}
+    function apply(d){
+      var lat=+d.latitude,lon=+d.longitude;
+      if(d.success===false||d.error||!isFinite(lat)||!isFinite(lon)||!d.city)throw new Error('no location');
+      var label=d.city+(d.region_code?', '+d.region_code:'');
+      var cur=raw();
+      if(cur&&!cur.auto)return;
+      var base=cur||DEF;
+      var dist=Math.max(Math.abs(lat-base.lat),Math.abs(lon-base.lon));
+      try{localStorage.setItem('dn-location-v1',JSON.stringify({lat:+lat.toFixed(4),lon:+lon.toFixed(4),label:label,approx:true,auto:true}));}catch(e){}
+      var materiallyDifferent=cur?dist>0.35:(dist>0.08||label!==DEF.label);
+      if(!materiallyDifferent)return;
+      var reloaded=false;
+      try{reloaded=sessionStorage.getItem('dn-auto-loc-reloaded')==='1';if(!reloaded)sessionStorage.setItem('dn-auto-loc-reloaded','1');}catch(e){}
+      if(!reloaded)location.reload();
+    }
+    grab('https://ipwho.is/').then(apply).catch(function(){
+      grab('https://ipapi.co/json/').then(apply).catch(function(){/* Lookup failed — Cicero, NY fallback stays. */});
+    });
+  })();
   /* Local-news place (Dec 14, 2026): null = no saved place (default
      Cicero -> CNY news as before); {cny:true} = saved place inside
      the Central New York box (keep LocalSYR/CNY Central path);
@@ -8230,7 +8266,9 @@ window.__dnTeams=(function(){
     var b=document.getElementById(pair[0]),inp=document.getElementById(pair[1]);
     if(b&&inp){b.addEventListener('click',function(){setManual(inp.value);});inp.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();setManual(inp.value);}});}
   });
-  function useCicero(){window.__dnLoc.clear();location.reload();}
+  /* Back to Cicero is a chosen place: save it explicitly so the auto
+     current-location fetch does not immediately override it. */
+  function useCicero(){window.__dnLoc.save({lat:43.1713,lon:-76.1250,label:'Cicero, NY'});location.reload();}
   [['wxUseLoc',useLoc],['wxUseCicero',useCicero],['homeUseLoc',useLoc],['homeUseCicero',useCicero]].forEach(function(pair){
     var b=document.getElementById(pair[0]);if(b)b.addEventListener('click',pair[1]);
   });
