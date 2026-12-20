@@ -9367,6 +9367,29 @@ window.__dnTeams=(function(){
       ||gs.filter(function(g){return g.state==='pre';}).sort(function(a,b){return new Date(a.date)-new Date(b.date);})[0]
       ||gs.filter(function(g){return g.state==='post';})[0];
   }
+  /* One widget per favorite team: best game per team (live > next > latest final).
+     Syracuse loads a 6-game schedule, so without this it stacked ~5 cards. */
+  function favTeamGames(){
+    var byTeam={},order=[];
+    allGames().forEach(function(g){
+      [g.away,g.home].forEach(function(t){
+        if(!isFav(g.league,t.id))return;
+        var k=g.league+':'+t.id;
+        if(!byTeam[k]){byTeam[k]=[];order.push(k);}
+        if(byTeam[k].indexOf(g)<0)byTeam[k].push(g);
+      });
+    });
+    var seenGame={},out=[];
+    order.forEach(function(k){
+      var gs=byTeam[k].filter(function(g){return !seenGame[g.league+':'+g.id];});
+      var pick=gs.filter(function(g){return g.state==='in';})[0]
+        ||gs.filter(function(g){return g.state==='pre';}).sort(function(a,b){return new Date(a.date)-new Date(b.date);})[0]
+        ||gs.filter(function(g){return g.state==='post';}).sort(function(a,b){return new Date(b.date)-new Date(a.date);})[0];
+      if(pick){seenGame[pick.league+':'+pick.id]=1;out.push(pick);}
+    });
+    return out.sort(function(a,b){
+      return ({in:0,pre:1,post:2}[a.state]-{in:0,pre:1,post:2}[b.state])||(new Date(a.date)-new Date(b.date));});
+  }
   function grad(g){return 'background:linear-gradient(100deg,'+g.away.color+' 0%,rgba(10,14,12,.55) 46%,rgba(10,14,12,.55) 54%,'+g.home.color+' 100%)';}
   function teamCol(t,lg){
     return '<div class="sp2-team">'+(t.logo?'<img src="'+esc(t.logo)+'" alt="" onerror="this.style.visibility=\'hidden\'">':'')
@@ -9503,7 +9526,7 @@ window.__dnTeams=(function(){
     if(filter==='news'){
       h+='<div class="sp2-label"><b>📰 Sports News</b><span>Every sport</span></div>'+newsList(null);
     }else if(filter==='yours'){
-      var gs=allGames().filter(function(g){return isFav(g.league,g.away.id)||isFav(g.league,g.home.id);});
+      var gs=favTeamGames();
       h+='<div class="sp2-label"><b>⭐ Your teams</b><span>Tap a game for the full sheet</span></div>';
       h+=gs.length?gs.map(gameCard).join('<div style="height:10px"></div>'):'<div class="sp2-empty">No favorite-team games on the board.</div>';
       h+='<div class="sp2-label"><b>📰 Sports News</b><span>Top headlines</span></div>'+newsList(null);
@@ -9512,8 +9535,14 @@ window.__dnTeams=(function(){
         return ({in:0,pre:1,post:2}[a.state]-{in:0,pre:1,post:2}[b.state])||(new Date(a.date)-new Date(b.date));});
       var fg=favGame(filter);
       if(fg)h+='<div class="sp2-label"><b>⭐ Featured</b><span>'+LEAGUES[filter].name+'</span></div>'+gameCard(fg);
-      h+='<div class="sp2-label"><b>'+LEAGUES[filter].icon+' '+LEAGUES[filter].name+' slate</b><span>'+slate.length+' games</span></div>';
-      h+=slate.length?slate.map(row).join(''):'<div class="sp2-empty">'+(filter==='boxing'?'No event today.':'No games today.')+'</div>';
+      /* Featured game never repeats in the slate; Syracuse is one team, one widget. */
+      slate=filter==='syracuse'?[]:slate.filter(function(g){return !fg||String(g.id)!==String(fg.id);});
+      if(filter!=='syracuse'){
+        h+='<div class="sp2-label"><b>'+LEAGUES[filter].icon+' '+LEAGUES[filter].name+' slate</b><span>'+slate.length+' games</span></div>';
+        h+=slate.length?slate.map(row).join(''):'<div class="sp2-empty">'+(filter==='boxing'?'No event today.':'No games today.')+'</div>';
+      }else if(!fg){
+        h+='<div class="sp2-empty">No games today.</div>';
+      }
       h+='<div class="sp2-label"><b>📰 '+LEAGUES[filter].name+' news</b><span>Headlines</span></div>'+newsList(filter==='syracuse'?null:filter);
       h+='<div id="sp2StandBox"></div>';
     }
