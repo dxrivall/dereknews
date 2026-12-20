@@ -2296,8 +2296,8 @@ window.__dnTeams=(function(){
   }
   // Snow Day Calculator — built in, no outside site. The percent is figured
   // right here from the same live data this page already loads: the
-  // Open-Meteo forecast for Cicero (snowfall amount + timing, temps, wind)
-  // and any active National Weather Service winter alerts for Cicero.
+  // Open-Meteo forecast for the visitor's location (snowfall amount +
+  // timing, temps, wind) and any active NWS winter alerts there.
   // If the live forecast cannot load, the widget shows a dash, never a guess.
   var snowWx=null,snowAlerts=null,snowWxFailed=false;
   function snowHours(d,dateStr,hFrom,hTo){
@@ -2348,7 +2348,11 @@ window.__dnTeams=(function(){
      disruption (score x1.7 on the same curve) minus closure. */
   function snowDayTier(){
     var label='';try{label=window.__dnLoc.get().label||'';}catch(e){}
-    var m=String(label).match(/,\s*([A-Za-z ]+)$/);var st=m?m[1].trim().toUpperCase():'';
+    /* Per-visitor tier: state parsed from the saved/auto location label
+       ("City, ST", "City, State Name", or a state name alone from a GPS
+       reverse-geocode). Forecast + alerts use that location's coords. */
+    var clean=String(label).replace(/,\s*(United States|USA|US)$/i,'').trim();
+    var m=clean.match(/,\s*([A-Za-z ]+)$/);var st=(m?m[1]:clean).trim().toUpperCase();
     var NAMES={'NEW YORK':'NY','NEW JERSEY':'NJ','PENNSYLVANIA':'PA','CONNECTICUT':'CT','MASSACHUSETTS':'MA','OHIO':'OH','INDIANA':'IN','ILLINOIS':'IL','IOWA':'IA','KANSAS':'KS','NEBRASKA':'NE','COLORADO':'CO','UTAH':'UT','WEST VIRGINIA':'WV','RHODE ISLAND':'RI','IDAHO':'ID','TEXAS':'TX','FLORIDA':'FL','GEORGIA':'GA','ALABAMA':'AL','ARIZONA':'AZ','CALIFORNIA':'CA','HAWAII':'HI','LOUISIANA':'LA','MISSISSIPPI':'MS','NEVADA':'NV','SOUTH CAROLINA':'SC','ARKANSAS':'AR','DELAWARE':'DE','KENTUCKY':'KY','MARYLAND':'MD','MISSOURI':'MO','NORTH CAROLINA':'NC','NEW MEXICO':'NM','OKLAHOMA':'OK','OREGON':'OR','TENNESSEE':'TN','VIRGINIA':'VA','WASHINGTON':'WA','ALASKA':'AK','MAINE':'ME','MICHIGAN':'MI','MINNESOTA':'MN','MONTANA':'MT','NORTH DAKOTA':'ND','NEW HAMPSHIRE':'NH','SOUTH DAKOTA':'SD','VERMONT':'VT','WISCONSIN':'WI','WYOMING':'WY'};
     if(NAMES[st])st=NAMES[st];
     if(' AK ME MI MN MT ND NH SD VT WI WY '.indexOf(' '+st+' ')>-1)return{snow:9,ice:0.2,cold:-35};
@@ -2453,7 +2457,7 @@ window.__dnTeams=(function(){
     pctEl.textContent=r.pct+'%';
     if(lineEl)lineEl.textContent=r.line;
     if(ring)ring.style.strokeDashoffset=String((552.9*(1-r.pct/100)).toFixed(1));
-    if(delayEl)delayEl.innerHTML='Delay: '+(r.delayPct!=null?r.delayPct+'%':'\u2014')+(r.why?'<br><span style="opacity:.85">'+r.why+'</span>':'')+'<br><span style="opacity:.65;font-size:10px">Snow Day Risk method</span>';
+    if(delayEl)delayEl.innerHTML='Delay: '+(r.delayPct!=null?r.delayPct+'%':'\u2014')+(r.why?'<br><span style="opacity:.85">'+r.why+'</span>':'')+'<br><a href="https://snowdayrisk.com/how-it-works" target="_blank" rel="noopener" style="color:inherit;opacity:.75;font-size:10px;text-decoration:underline;text-underline-offset:2px">Snow Day Risk method</a>';
     /* Gate (above): snow in next 10 days or extreme cold only. */
     if(w){w.hidden=!snowDayApplicable(snowWx);w.style.display='';}
   }
