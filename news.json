@@ -1,7 +1,14 @@
 {
-  "updated_at": "2026-12-20T00:34:52.842861Z",
+  "updated_at": "2026-12-20T00:39:56.769240Z",
   "sections": {
     "topnews": [
+      {
+        "title": "Home affairs, Aldi, Kmart among latest affected by cyber-attacks as Australia braces for more",
+        "source": "The Guardian",
+        "link": "https://www.theguardian.com/australia-news/2026/dec/20/home-affairs-aldi-kmart-among-latest-affected-by-cyber-attacks-as-australia-braces-for-more",
+        "published": "2026-12-20T00:29:45Z",
+        "thumb": "https://i.guim.co.uk/img/media/5eaf1544f02bd8ec45b5f4b2624afa6699f028c9/583_580_2043_1634/master/2043.jpg?width=140&quality=85&auto=format&fit=max&s=3837d168f9b5ffdc13fe246fb6a7c43f"
+      },
       {
         "title": "India's Kumar extends Asia record as Aspinall shines",
         "source": "BBC News",
@@ -17,11 +24,25 @@
         "thumb": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/f7d4/live/8eabfb90-fa41-11f1-857b-116d6e26972c.jpg"
       },
       {
+        "title": "Cuban president warns of ‘Hell on Earth’ if US invades",
+        "source": "Al Jazeera",
+        "link": "https://www.aljazeera.com/video/newsfeed/2026/12/20/cuban-president-warns-of-hell-on-earth-if-us-invades?traffic_source=rss",
+        "published": "2026-12-20T00:05:33Z",
+        "thumb": ""
+      },
+      {
         "title": "Police officers injured as Israel anti-government protests turn violent",
         "source": "BBC News",
         "link": "https://www.bbc.co.uk/news/articles/cqp9d9l7lxr5o?at_medium=RSS&at_campaign=rss",
         "published": "2026-12-20T00:05:23Z",
         "thumb": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/78c9/live/fbda0080-fbfa-11f1-a6a6-97f6d8dcd804.jpg"
+      },
+      {
+        "title": "Anti-govt protests erupt in Israel",
+        "source": "Al Jazeera",
+        "link": "https://www.aljazeera.com/video/newsfeed/2026/12/20/anti-govt-protests-erupt-in-israel?traffic_source=rss",
+        "published": "2026-12-20T00:04:24Z",
+        "thumb": ""
       },
       {
         "title": "ICE prepares for nationwide arrests of Somali refugees following Rubio directive",
@@ -85,27 +106,6 @@
         "link": "https://www.aljazeera.com/news/2026/12/19/un-set-for-caretaker-leader-heres-what-we-know?traffic_source=rss",
         "published": "2026-12-19T23:11:19Z",
         "thumb": ""
-      },
-      {
-        "title": "Thousands of anti-government protesters rally in Tel Aviv",
-        "source": "CBS News",
-        "link": "https://www.cbsnews.com/news/israel-anti-government-protest-tel-aviv-netanyahu-eisenkot/",
-        "published": "2026-12-19T23:09:39Z",
-        "thumb": ""
-      },
-      {
-        "title": "His stunning exam results sparked suspicions of AI cheating - then he was found dead",
-        "source": "BBC News",
-        "link": "https://www.bbc.co.uk/news/articles/cwgklldrp8lko?at_medium=RSS&at_campaign=rss",
-        "published": "2026-12-19T23:05:29Z",
-        "thumb": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/5530/live/e48956f0-fa11-11f1-9bd3-41cc38a77406.jpg"
-      },
-      {
-        "title": "US strike on alleged drug vessel in Pacific Ocean leaves three survivors",
-        "source": "The Guardian",
-        "link": "https://www.theguardian.com/us-news/2026/dec/19/us-strike-alleged-drug-vessel-survivors",
-        "published": "2026-12-19T22:47:05Z",
-        "thumb": "https://i.guim.co.uk/img/media/70490da989c7b82acc4fce94e7a1c942e39275ff/296_180_2394_1917/master/2394.jpg?width=140&quality=85&auto=format&fit=max&s=2669cc66ce74f0c810fcbe99fa8ae67e"
       }
     ],
     "local": [
@@ -196,6 +196,13 @@
     ],
     "politics": [
       {
+        "title": "Cuban president warns of ‘Hell on Earth’ if US invades",
+        "source": "Al Jazeera",
+        "link": "https://www.aljazeera.com/video/newsfeed/2026/12/20/cuban-president-warns-of-hell-on-earth-if-us-invades?traffic_source=rss",
+        "published": "2026-12-20T00:05:33Z",
+        "thumb": ""
+      },
+      {
         "title": "US strike on alleged drug vessel in Pacific Ocean leaves three survivors",
         "source": "The Guardian",
         "link": "https://www.theguardian.com/us-news/2026/dec/19/us-strike-alleged-drug-vessel-survivors",
@@ -271,13 +278,6 @@
         "link": "https://abcnews.com/International/wireStory/romanian-president-blames-russia-drone-attacks-3-ships-139059914",
         "published": "2026-12-19T18:02:27Z",
         "thumb": "https://s.abcnews.com/images/International/wirestory_1f1bd3bebc6cd421f1bbafe7d17d3b2b_4x3_384.jpg"
-      },
-      {
-        "title": "Trump's D.C. National Guard mission is poised to rely on fewer Republican-run states for troops",
-        "source": "PBS NewsHour",
-        "link": "https://www.pbs.org/newshour/politics/trumps-d-c-national-guard-mission-is-poised-to-rely-on-fewer-republican-run-states-for-troops",
-        "published": "2026-12-19T17:26:33Z",
-        "thumb": "https://d3i6fh83elv35t.cloudfront.net/static/2026/12/2026-11-03T145916Z_173502276_RC29GOAJPIYO_RTRMADP_3_USA-ELECTION-WASHINGTON-DC-1024x683.jpg"
       }
     ],
     "entertainment": [
