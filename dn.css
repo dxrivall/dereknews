@@ -2499,3 +2499,13 @@ body.dn-allpage .dn-sec-more-home{display:none!important}
 .dn-pill-clock{font-size:12.5px;font-weight:800;color:#ff6b5e;white-space:nowrap}
 .dn-pill-count{font-size:11px;font-weight:700;color:#93a69a;white-space:nowrap}
 .dn-pill-chev{margin-left:auto;flex:none;width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.13);display:flex;align-items:center;justify-content:center;font-size:15px}
+
+/* Location panel full-width + opaque (Derek, Dec 20, 2026): the pop
+   was capped at 320px, left-aligned, and translucent enough that the
+   big temp bled through behind the blocked-location text. Now it
+   spans the hero content width like the cards below it, on a solid
+   deep-green background. Weather blend/design otherwise untouched. */
+#view-weather .wx-locpop,body.dn-allpage #view-weather .wx-locpop,body.on-weather #view-weather .wx-locpop{left:0;right:0;width:auto;max-width:none;transform:none;background:#071f12;border:1px solid rgba(74,222,128,.45);border-radius:18px;padding:14px;box-shadow:0 14px 34px rgba(0,0,0,.5)}
+#homeWxWidget .home-locpop{background:#071f12;border-color:rgba(74,222,128,.45);box-shadow:0 14px 34px rgba(0,0,0,.5)}
+.wx-locpop .wxloc-status,#homeWxWidget .home-locpop .wxloc-status{font-size:13.5px;line-height:1.55;opacity:1}
+.wx-locmanual input::placeholder{font-size:14px}
