@@ -9092,12 +9092,12 @@ window.__dnTeams=(function(){
    about half by default with a quiet More button (same look as the
    Weather More) expanding the rest in place; Less collapses.
    Weather and News keep their existing More. Faith is already one
-   compact swipe row. Haircut form untouched. */
+   compact swipe row. Haircut form untouched. CoC has no More
+   (Derek, Dec 20): section + Town Hall countdown show directly. */
 (function(){
   var configs=[
     {view:'view-home',cls:'dn-sec-more-home',extras:['#homeNewsWidget','#homeSportsWidget','.faith-widget']},
-    {view:'view-christmas',extras:['.pool-bracket','.xmas-panel']},
-    {view:'view-coc',extras:['.cs-tabs','.cs-panel','#view-coc > .card']}
+    {view:'view-christmas',extras:['.pool-bracket','.xmas-panel']}
   ];
   configs.forEach(function(cfg){
     var view=document.getElementById(cfg.view);if(!view)return;
