@@ -6731,7 +6731,7 @@ window.__dnTeams=(function(){
     P.textContent='Merry Christmas! \uD83C\uDF84';P.classList.add('xp-wc-msg');
     return;
   }
-  function show(v){var t=(v==null?'\u2014':Math.round(v)+'%');P.textContent=t;var a=document.getElementById('dnArticleOdds');if(a)a.textContent=t;}
+  function show(v){var t=(v==null?'\u2014':Math.round(v)+'%');P.textContent=t;document.querySelectorAll('.dn-article-odds').forEach(function(a){a.textContent=t;});}
   show(null);
   fetch('https://api.open-meteo.com/v1/forecast?latitude=43.1713&longitude=-76.1250&hourly=temperature_2m,snowfall,rain,precipitation_probability,weather_code,wind_gusts_10m&temperature_unit=fahrenheit&precipitation_unit=inch&timezone=America%2FNew_York&forecast_days=16')
   .then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
@@ -9810,5 +9810,28 @@ window.__dnTeams=(function(){
       }
     }catch(e){}
     if(arch)arch.appendChild(el);else el.hidden=true;
+  });
+  /* Pinned DN article: visible only under Top Stories chip; tap opens
+     full article overlay, Back/Esc closes (Derek, Dec 21 2026). */
+  document.querySelectorAll('[data-dn-article]').forEach(function(el){
+    if(el.closest('#dnArticleArchive'))return;
+    var card=el.querySelector('.dn-pin-card'),ov=el.querySelector('.dn-article-overlay');
+    function syncPin(){
+      var active=document.querySelector('#newsFeedCard .nchip.is-active');
+      el.hidden=!(active&&active.getAttribute('data-nfeed')==='topnews');
+    }
+    document.querySelectorAll('#newsFeedCard .nchip').forEach(function(ch){
+      ch.addEventListener('click',function(){setTimeout(syncPin,0);});
+    });
+    syncPin();
+    if(!card||!ov)return;
+    function open(){ov.hidden=false;document.body.style.overflow='hidden';var b=ov.querySelector('.dn-article-back');if(b)b.focus();}
+    function close(){ov.hidden=true;document.body.style.overflow='';card.focus();}
+    card.addEventListener('click',open);
+    card.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}});
+    var back=ov.querySelector('.dn-article-back');
+    if(back)back.addEventListener('click',close);
+    ov.addEventListener('click',function(e){if(e.target===ov)close();});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!ov.hidden)close();});
   });
 })();
