@@ -9080,14 +9080,14 @@ window.__dnTeams=(function(){
    visitor-location ETA, gifts counter. Takeoff Dec 24 6:00 AM ET
    (11:00 UTC); westward with midnight; Cicero ETA 11:55 PM ET
    calibrates the longitude model so every visitor gets ~11:55 PM
-   local. Honest label: DN simulated route. External Google/NORAD/
+   local. South America covered (Sao Paulo/Buenos Aires/Santiago/Lima) on the Atlantic-to-Pacific leg before Cicero. Honest label: DN simulated route. External Google/NORAD/
    Claus Spotter links below stay as the official trackers. */
 (function(){
   var status=document.getElementById('santaStatus');if(!status)return;
   var badge=document.getElementById('santaLiveBadge'),next=document.getElementById('santaNext'),cicero=document.getElementById('santaCicero'),presents=document.getElementById('santaPresents'),cookies=document.getElementById('santaCookies'),fill=document.getElementById('santaRouteFill'),sleigh=document.getElementById('santaSleigh');
   var etaEl=document.getElementById('santaEta'),etaLabel=document.getElementById('santaEtaLabel'),where=document.getElementById('santaMapWhere');
   /* [hours after takeoff, name, lat, lon] */
-  var stops=[[0,'North Pole',84,-40],[0.4,'Apia, Samoa',-13.8,171.8],[1.6,'Auckland, New Zealand',-36.8,174.8],[3.4,'Sydney, Australia',-33.9,151.2],[5.2,'Tokyo, Japan',35.7,139.7],[6.8,'Beijing, China',39.9,116.4],[8.6,'Bangkok, Thailand',13.8,100.5],[10.4,'Delhi, India',28.6,77.2],[12.2,'Dubai, UAE',25.2,55.3],[13.8,'Moscow, Russia',55.8,37.6],[15.2,'London, England',51.5,-0.1],[16,'Reykjav\u00edk, Iceland',64.1,-21.9],[16.8,'Nuuk, Greenland',64.2,-51.7],[17.5,'Atlantic Canada',46.5,-63],[17.92,'Cicero, NY',43.17,-76.13],[19,'Chicago, Illinois',41.9,-87.6],[20.2,'Denver, Colorado',39.7,-105],[21.8,'Los Angeles, California',34.1,-118.2],[23,'Anchorage, Alaska',61.2,-149.9],[24,'Honolulu, Hawaii',21.3,-157.8],[25.2,'North Pole',84,-40]];
+  var stops=[[0,'North Pole',84,-40],[0.4,'Apia, Samoa',-13.8,171.8],[1.6,'Auckland, New Zealand',-36.8,174.8],[3.4,'Sydney, Australia',-33.9,151.2],[5.2,'Tokyo, Japan',35.7,139.7],[6.8,'Beijing, China',39.9,116.4],[8.6,'Bangkok, Thailand',13.8,100.5],[10.4,'Delhi, India',28.6,77.2],[12.2,'Dubai, UAE',25.2,55.3],[13.8,'Moscow, Russia',55.8,37.6],[15.2,'London, England',51.5,-0.1],[15.55,'Reykjav\u00edk, Iceland',64.1,-21.9],[15.9,'Nuuk, Greenland',64.2,-51.7],[16.2,'Atlantic Canada',46.5,-63],[16.55,'S\u00e3o Paulo, Brazil',-23.5,-46.6],[16.95,'Buenos Aires, Argentina',-34.6,-58.4],[17.3,'Santiago, Chile',-33.4,-70.7],[17.6,'Lima, Peru',-12,-77],[17.92,'Cicero, NY',43.17,-76.13],[19,'Chicago, Illinois',41.9,-87.6],[20.2,'Denver, Colorado',39.7,-105],[21.8,'Los Angeles, California',34.1,-118.2],[23,'Anchorage, Alaska',61.2,-149.9],[24,'Honolulu, Hawaii',21.3,-157.8],[25.2,'North Pole',84,-40]];
   var ROUTE_H=25.2;
   function fmt(n){return Math.round(n).toLocaleString('en-US');}
   function px(lat,lon){return[((lon+180)/360*720).toFixed(1),((90-lat)/180*360).toFixed(1)];}
