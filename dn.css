@@ -2751,3 +2751,29 @@ body.dn-dark #wxLiveSky::before{background:linear-gradient(180deg,rgba(2,8,5,.98
 #homeChristmasWidget .xb-tile{padding:6px 2px 5px;border-radius:10px}
 #homeChristmasWidget .xb-tile b,#homeChristmasWidget #homeXDays{font-size:19px!important}
 #homeChristmasWidget .xb-tile span{margin-top:2px;font-size:8.5px}
+
+/* Santa live widget polish (Dec 21 2026, Derek): Google-quality live
+   card in DN design — flag medallion, now/next, gifts/progress/
+   countries stat strip. Mirrors to Track Santa page via clone sync
+   (all dynamic values are leaf ids). Card still hidden until Dec 24. */
+.st-live{display:block;position:relative;overflow:hidden;margin-top:14px;padding:16px;border-radius:22px;border:2px solid rgba(255,215,130,.8);background:radial-gradient(circle at 88% -10%,rgba(255,215,130,.38),transparent 46%),radial-gradient(circle at 8% 112%,rgba(74,222,128,.30),transparent 52%),linear-gradient(150deg,rgba(143,15,22,.94),rgba(90,10,24,.92) 46%,rgba(10,54,32,.94));box-shadow:0 16px 36px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.22)}
+.st-live::before{content:"❄  ·  ❄     ·    ❄";position:absolute;top:8px;right:14px;font-size:11px;letter-spacing:6px;opacity:.45;pointer-events:none}
+.st-live-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.st-live-kicker{background:#e11d2e;color:#fff;border:1px solid rgba(255,255,255,.65);border-radius:999px;padding:5px 11px;font-size:11px;font-weight:1000;letter-spacing:.1em;box-shadow:0 0 0 4px rgba(225,29,46,.22),0 6px 16px rgba(0,0,0,.3);animation:stLivePulse 1.6s ease-in-out infinite}
+@keyframes stLivePulse{0%,100%{box-shadow:0 0 0 3px rgba(225,29,46,.28),0 6px 16px rgba(0,0,0,.3)}50%{box-shadow:0 0 0 7px rgba(225,29,46,.10),0 6px 16px rgba(0,0,0,.3)}}
+.st-live-route{font-size:11px;font-weight:900;letter-spacing:.07em;text-transform:uppercase;color:#ffe9a8;opacity:.92;text-align:right}
+.st-live-hero{display:flex;gap:14px;align-items:center;margin-top:14px}
+.st-live-flag{width:76px;height:76px;flex:none;display:flex;align-items:center;justify-content:center;font-size:46px;line-height:1;background:radial-gradient(circle at 35% 30%,#fff,#ffe9c9);border:3px solid #ffd782;border-radius:50%;box-shadow:0 0 0 6px rgba(255,215,130,.22),0 12px 26px rgba(0,0,0,.4)}
+.st-live-main{min-width:0}
+.st-live-main b{font-size:clamp(22px,6vw,30px);line-height:1.12;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.35);overflow-wrap:anywhere}
+.st-live-main span{margin-top:6px;font-size:14px;line-height:1.45;color:#fff3d6;opacity:.96}
+.st-live-next{margin-top:14px;background:rgba(255,255,255,.14);border:1px solid rgba(255,233,168,.55);border-radius:999px;padding:10px 14px;font-size:14px;font-weight:1000;color:#ffe9a8;text-align:center;font-variant-numeric:tabular-nums;box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+.st-live-stats{display:grid;grid-template-columns:1.35fr .8fr 1fr;gap:8px;margin-top:10px}
+.st-live-stats div{background:rgba(0,0,0,.30);border:1px solid rgba(255,255,255,.22);border-radius:16px;padding:11px 8px;text-align:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
+.st-live-stats b{display:block;font-size:clamp(15px,4.4vw,20px);line-height:1.15;color:#fff;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.st-live-stats span{display:block;margin-top:4px;font-size:10px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:#ffe9a8;opacity:.92}
+.st-live-times{margin-top:11px;text-align:center;font-size:13px;font-weight:900;color:#ffd782;font-variant-numeric:tabular-nums}
+.st-eta{text-align:center}
+.st-grid div{border-radius:18px;background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(0,0,0,.26));box-shadow:inset 0 1px 0 rgba(255,255,255,.16)}
+body.dn-dark .st-live{border-color:rgba(255,215,130,.65);box-shadow:0 16px 36px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.16)}
+@media (prefers-reduced-motion:reduce){.st-live-kicker{animation:none}}

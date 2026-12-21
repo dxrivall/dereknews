@@ -9166,6 +9166,7 @@ window.__dnTeams=(function(){
   var etaEl=document.getElementById('santaEta'),etaLabel=document.getElementById('santaEtaLabel'),where=document.getElementById('santaMapWhere');
   var liveCard=document.getElementById('santaLiveCard');
   var liveFlag=document.getElementById('santaLiveFlag'),liveTitle=document.getElementById('santaLiveTitle'),liveFact=document.getElementById('santaLiveFact'),liveTimes=document.getElementById('santaLiveTimes');
+  var liveKicker=document.getElementById('santaLiveKicker'),liveNext=document.getElementById('santaLiveNext'),liveGifts=document.getElementById('santaLiveGifts'),livePct=document.getElementById('santaLivePct'),liveCountries=document.getElementById('santaLiveCountries');
   /* Mirror into Track Santa page too (Derek, Dec 21, 2026): clone the
      Christmas card into #santaPage, strip ids (no duplicates), remove its
      Track Santa button, and sync it from the same tick every second. */
@@ -9211,7 +9212,12 @@ window.__dnTeams=(function(){
       liveFlag.textContent=t<start?'🎅':(cs[4]||'🎅');
       liveTitle.textContent=t<start?'Next: '+ns[1]:(t<=end?'Now: '+cs[1]:'Delivered everywhere 🎄');
       liveFact.textContent=t<start?'195 countries on tonight\u2019s route — every single one.':(country?([city+' is the capital stop for '+country+' — cookies out, chimneys checked.',country+' is one of 195 countries Santa hits tonight.','Santa swings through '+city+' around local midnight.'][curIdx%3]):'Home sweet home — Santa\u2019s 11:55 PM stop.');
-      liveTimes.textContent=t<start?'Takeoff in '+countdown(start-t)+' \u00b7 '+ns[1]+' '+stopTime(nextIdx):(t<=end?'Arrived '+stopTime(curIdx)+' \u00b7 Next: '+ns[1]+' '+stopTime(nextIdx)+' (in '+countdown(start+ns[0]*3600000-t)+')':'195 countries, every gift delivered.');}
+      liveTimes.textContent=t<start?'Takeoff in '+countdown(start-t)+' \u00b7 '+ns[1]+' '+stopTime(nextIdx):(t<=end?'Arrived '+stopTime(curIdx)+' \u00b7 Next: '+ns[1]+' '+stopTime(nextIdx)+' (in '+countdown(start+ns[0]*3600000-t)+')':'195 countries, every gift delivered.');
+      if(liveKicker)liveKicker.textContent=t<start?'\u25cf TAKING OFF SOON':(t<=end?'\u25cf LIVE NOW':'\u2713 DELIVERED');
+      if(liveNext)liveNext.textContent=t>end?'\uD83C\uDF84 Home at the North Pole \u00b7 Merry Christmas!':'Next: '+(ns[4]||'\uD83C\uDF85')+' '+ns[1]+' \u00b7 in '+countdown(start+ns[0]*3600000-t)+' \u00b7 '+stopTime(nextIdx);
+      if(liveGifts)liveGifts.textContent=fmt(7700000000*progress);
+      if(livePct)livePct.textContent=Math.round(progress*100)+'%';
+      if(liveCountries){var seen={},visited=0;for(var vi=1;vi<=curIdx&&vi<stops.length-1;vi++){var vc=String(stops[vi][1]).split(', ').slice(1).join(', ');if(vc&&vc!=='NY'&&!seen[vc]){seen[vc]=1;visited++;}}liveCountries.textContent=Math.min(195,visited)+' / 195';}}
     /* Visitor ETA from longitude, calibrated: Cicero (-76.13) = +17.92h = Dec 24 11:55 PM ET */
     var v=visitor(),frac=((180-v.lon)%360+360)%360/360,eta=start+frac*ROUTE_H*3600000;
     var place=String(v.label||'you').split(',')[0];

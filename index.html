@@ -132,9 +132,9 @@ window.OneSignalDeferred=window.OneSignalDeferred||[];
 @media(prefers-reduced-motion:reduce){.dn-launch-santa{animation-duration:.01s}#dnLaunch{transition-duration:.15s}}
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="dn.css?v=60">
+<link rel="stylesheet" href="dn.css?v=61">
 <script defer src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
-<script defer src="dn.js?v=60"></script>
+<script defer src="dn.js?v=61"></script>
 <script>if('serviceWorker' in navigator){var dnHadController=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',function(){if(dnHadController&&!sessionStorage.getItem('dn-sw-reloaded')){sessionStorage.setItem('dn-sw-reloaded','1');sessionStorage.setItem('dn-launch-at',String(Date.now()));location.reload();}});navigator.serviceWorker.register('OneSignalSDKWorker.js',{scope:'/dereknews/',updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});}</script>
 <link rel="preload" as="image" href="icon-512.png" fetchpriority="high"></head>
 <body>
@@ -1163,7 +1163,17 @@ window.__logoErr=function(img){
         <div class="st-leaflet-wrap" hidden><div id="santaLeaflet" class="st-leaflet" aria-label="Live map of Santa's route — drag to pan, pinch to zoom"></div><button type="button" id="santaFollow" class="st-follow">🎯 Follow Santa</button></div>
         <div class="st-map-note"><span id="santaMapWhere">North Pole</span><span>DN simulated route</span></div>
       </div>
-      <div class="st-live" id="santaLiveCard" style="display:none"><div class="st-live-flag" id="santaLiveFlag">🎅</div><div class="st-live-main"><b id="santaLiveTitle">Santa is getting ready</b><span id="santaLiveFact">195 countries on tonight's route — every single one.</span><span id="santaLiveTimes">Takeoff Dec 24, 6:00 AM ET</span></div></div>
+      <div class="st-live" id="santaLiveCard" style="display:none" aria-label="Santa live now">
+        <div class="st-live-top"><span class="st-live-kicker" id="santaLiveKicker">● LIVE NOW</span><span class="st-live-route">195 countries · one night</span></div>
+        <div class="st-live-hero"><div class="st-live-flag" id="santaLiveFlag">🎅</div><div class="st-live-main"><b id="santaLiveTitle">Santa is getting ready</b><span id="santaLiveFact">195 countries on tonight's route — every single one.</span></div></div>
+        <div class="st-live-next" id="santaLiveNext">Next stop coming up…</div>
+        <div class="st-live-stats">
+          <div><b id="santaLiveGifts">0</b><span>🎁 Gifts delivered</span></div>
+          <div><b id="santaLivePct">0%</b><span>Route complete</span></div>
+          <div><b id="santaLiveCountries">0 / 195</b><span>Countries visited</span></div>
+        </div>
+        <div class="st-live-times" id="santaLiveTimes">Takeoff Dec 24, 6:00 AM ET</div>
+      </div>
       <p class="st-eta" id="santaEta">🎅 Santa reaches you in —</p>
       <div class="st-progress-label"><span>🎅 Santa's route</span><b id="santaRoutePct">0%</b></div><div class="st-route" role="progressbar" aria-label="Santa route progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="santaRouteBar"><span class="st-route-fill" id="santaRouteFill"></span><span class="st-sleigh" id="santaSleigh">🛷</span></div><div class="st-progress-ends"><span>North Pole</span><span>🏠 Home</span></div>
       <div class="st-grid">
