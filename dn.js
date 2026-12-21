@@ -9374,11 +9374,20 @@ window.__dnTeams=(function(){
     var days=(g.league==='mlb'||g.league==='nba'||g.league==='nhl')?4:7;
     return t>=now-12*36e5&&t<=now+days*864e5;
   }
+  var etDayFmt=new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'});
+  function etDay(d){return etDayFmt.format(new Date(d));}
+  function isTodayET(g){return etDay(g.date)===etDay(Date.now());}
   function favGame(lg){
     var gs=(lg?(GAMES[lg]||[]):allGames()).filter(relevant).filter(function(g){return isFav(g.league,g.away.id)||isFav(g.league,g.home.id);});
+    /* Today's games outrank future ones: a favorite final today (e.g.
+       Suns) must beat another favorite playing days out (e.g. Syracuse
+       Dec 22). Live > upcoming today > final today > next upcoming >
+       recent final. */
     return gs.filter(function(g){return g.state==='in';})[0]
+      ||gs.filter(function(g){return g.state==='pre'&&isTodayET(g);}).sort(function(a,b){return new Date(a.date)-new Date(b.date);})[0]
+      ||gs.filter(function(g){return g.state==='post'&&isTodayET(g);}).sort(function(a,b){return new Date(b.date)-new Date(a.date);})[0]
       ||gs.filter(function(g){return g.state==='pre';}).sort(function(a,b){return new Date(a.date)-new Date(b.date);})[0]
-      ||gs.filter(function(g){return g.state==='post';})[0];
+      ||gs.filter(function(g){return g.state==='post';}).sort(function(a,b){return new Date(b.date)-new Date(a.date);})[0];
   }
   /* One widget per favorite team: best game per team (live > next > latest final).
      Syracuse loads a 6-game schedule, so without this it stacked ~5 cards. */
@@ -9401,7 +9410,8 @@ window.__dnTeams=(function(){
       if(pick){seenGame[pick.league+':'+pick.id]=1;out.push(pick);}
     });
     return out.sort(function(a,b){
-      return ({in:0,pre:1,post:2}[a.state]-{in:0,pre:1,post:2}[b.state])||(new Date(a.date)-new Date(b.date));});
+      var ra=a.state==='in'?0:(isTodayET(a)?1:2),rb=b.state==='in'?0:(isTodayET(b)?1:2);
+      return (ra-rb)||(new Date(a.date)-new Date(b.date));});
   }
   function grad(g){return 'background:linear-gradient(100deg,'+g.away.color+' 0%,rgba(10,14,12,.55) 46%,rgba(10,14,12,.55) 54%,'+g.home.color+' 100%)';}
   function teamCol(t,lg){
@@ -9422,8 +9432,11 @@ window.__dnTeams=(function(){
     var g=favGame()||liveGames()[0]||allGames().filter(relevant).filter(function(x){return x.state==='pre';}).sort(function(a,b){return new Date(a.date)-new Date(b.date);})[0];
     if(!g){$('#sp2Featured').innerHTML='<p class="sp2-tsub">No games on the board right now.</p>';return;}
     var fav=[g.away,g.home].filter(function(t){return isFav(g.league,t.id);})[0];
-    $('#sp2TodayTitle').textContent=LEAGUES[g.league].icon+' Today';
-    $('#sp2FeatTag').textContent='⭐ Featured'+(fav?' — '+fav.name+(g.state==='in'?' live':g.state==='post'?' final':' today'):'');
+    /* Header/tag name the game's actual ET day — never 'Today' for a
+       game days out. */
+    var dayLbl=isTodayET(g)?'Today':(etDay(g.date)===etDay(Date.now()+864e5)?'Tomorrow':fmtDay(g.date));
+    $('#sp2TodayTitle').textContent=LEAGUES[g.league].icon+' '+dayLbl;
+    $('#sp2FeatTag').textContent='⭐ Featured'+(fav?' — '+fav.name+(g.state==='in'?' live':g.state==='post'?' final':' '+dayLbl.toLowerCase()):'');
     $('#sp2Featured').innerHTML=gameCard(g);
   }
   function tileStatus(k){
@@ -9431,6 +9444,7 @@ window.__dnTeams=(function(){
     if(k==='yours'){var f=favGame();
       if(f&&f.state==='in')return{live:true,txt:'LIVE '+f.away.abbr+' '+f.away.score+'–'+f.home.score+' '+f.home.abbr+' · '+f.detail};
       if(f&&f.state==='pre')return{txt:fmtTime(f.date)+' · '+f.away.abbr+'–'+f.home.abbr};
+      if(f&&f.state==='post')return{txt:'Final '+f.away.abbr+' '+f.away.score+'–'+f.home.score+' '+f.home.abbr};
       return{txt:'No favorite games today'};}
     if(k==='boxing')return{txt:'No event today'};
     if(live.length>1)return{live:true,txt:'LIVE '+live.length+' games · '+(live[0].detail.split(' - ')[1]||live[0].detail)};
