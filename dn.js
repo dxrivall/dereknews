@@ -9361,8 +9361,21 @@ window.__dnTeams=(function(){
   }
   function allGames(){var o=[];ORDER.forEach(function(k){o=o.concat(GAMES[k]||[]);});return o;}
   function liveGames(lg){return (lg?(GAMES[lg]||[]):allGames()).filter(function(g){return g.state==='in';});}
+  /* Relevance filter (Derek, Dec 20 2026): far-away games don't display.
+     Live always; finals <24h; upcoming within 4 days (MLB/NBA/NHL) or
+     7 days (NFL/Syracuse/UFC). Out-of-season teams (e.g. Yankees in
+     winter) simply never appear. */
+  function relevant(g){
+    if(!g)return false;
+    if(g.state==='in')return true;
+    var t=new Date(g.date).getTime(); if(isNaN(t))return false;
+    var now=Date.now();
+    if(g.state==='post')return now-t<864e5;
+    var days=(g.league==='mlb'||g.league==='nba'||g.league==='nhl')?4:7;
+    return t>=now-12*36e5&&t<=now+days*864e5;
+  }
   function favGame(lg){
-    var gs=(lg?(GAMES[lg]||[]):allGames()).filter(function(g){return isFav(g.league,g.away.id)||isFav(g.league,g.home.id);});
+    var gs=(lg?(GAMES[lg]||[]):allGames()).filter(relevant).filter(function(g){return isFav(g.league,g.away.id)||isFav(g.league,g.home.id);});
     return gs.filter(function(g){return g.state==='in';})[0]
       ||gs.filter(function(g){return g.state==='pre';}).sort(function(a,b){return new Date(a.date)-new Date(b.date);})[0]
       ||gs.filter(function(g){return g.state==='post';})[0];
@@ -9371,7 +9384,7 @@ window.__dnTeams=(function(){
      Syracuse loads a 6-game schedule, so without this it stacked ~5 cards. */
   function favTeamGames(){
     var byTeam={},order=[];
-    allGames().forEach(function(g){
+    allGames().filter(relevant).forEach(function(g){
       [g.away,g.home].forEach(function(t){
         if(!isFav(g.league,t.id))return;
         var k=g.league+':'+t.id;
@@ -9406,7 +9419,7 @@ window.__dnTeams=(function(){
       +(g.situation?'<div class="sp2-tsub" style="color:#fff;margin-top:8px">'+esc(g.situation)+'</div>':'')+'</button>';
   }
   function renderFeatured(){
-    var g=favGame()||liveGames()[0]||allGames().filter(function(x){return x.state==='pre';}).sort(function(a,b){return new Date(a.date)-new Date(b.date);})[0];
+    var g=favGame()||liveGames()[0]||allGames().filter(relevant).filter(function(x){return x.state==='pre';}).sort(function(a,b){return new Date(a.date)-new Date(b.date);})[0];
     if(!g){$('#sp2Featured').innerHTML='<p class="sp2-tsub">No games on the board right now.</p>';return;}
     var fav=[g.away,g.home].filter(function(t){return isFav(g.league,t.id);})[0];
     $('#sp2TodayTitle').textContent=LEAGUES[g.league].icon+' Today';
@@ -9414,7 +9427,7 @@ window.__dnTeams=(function(){
     $('#sp2Featured').innerHTML=gameCard(g);
   }
   function tileStatus(k){
-    var gs=GAMES[k]||[],live=gs.filter(function(g){return g.state==='in';});
+    var gs=(GAMES[k]||[]).filter(relevant),live=gs.filter(function(g){return g.state==='in';});
     if(k==='yours'){var f=favGame();
       if(f&&f.state==='in')return{live:true,txt:'LIVE '+f.away.abbr+' '+f.away.score+'–'+f.home.score+' '+f.home.abbr+' · '+f.detail};
       if(f&&f.state==='pre')return{txt:fmtTime(f.date)+' · '+f.away.abbr+'–'+f.home.abbr};
@@ -9423,7 +9436,7 @@ window.__dnTeams=(function(){
     if(live.length>1)return{live:true,txt:'LIVE '+live.length+' games · '+(live[0].detail.split(' - ')[1]||live[0].detail)};
     if(live.length===1){var g=live[0];return{live:true,txt:'LIVE '+g.away.abbr+' '+g.away.score+'–'+g.home.score+' '+g.home.abbr+' · '+g.detail};}
     var pre=gs.filter(function(x){return x.state==='pre';}).sort(function(a,b){return new Date(a.date)-new Date(b.date);})[0];
-    if(k==='mlb'&&pre&&new Date(pre.date)>Date.now()+864e5*14)return{txt:'Offseason'};
+    if(k==='mlb'&&!pre&&!live.length)return{txt:'Offseason'};
     if(pre){var same=gs.filter(function(x){return x.state==='pre'&&Math.abs(new Date(x.date)-new Date(pre.date))<36e5;}).length;
       return{txt:fmtDay(pre.date)+' '+fmtTime(pre.date)+' · '+(same>1?same+' games':pre.away.abbr+'–'+pre.home.abbr)};}
     if(gs.some(function(x){return x.state==='post';}))return{txt:'Finals today'};
@@ -9480,24 +9493,127 @@ window.__dnTeams=(function(){
         +'<span><span class="sp2-meta">'+LEAGUES[n.league].name+' · '+fmtDay(n.published)+'</span><div class="sp2-hl">'+esc(n.headline)+'</div></span></a>';
     }).join('');
   }
+  /* Playoff % + Super Bowl projection (Derek, Dec 20 2026): real ESPN
+     FPI (NFL) / BPI (NBA) model chances, fetched live; same-origin
+     fpi.json/bpi.json only as fallback AND only if refreshed within
+     7 days — stale numbers are never shown. No data = no column/card,
+     never a guess. NHL/MLB have no honest source here, so no %. */
+  var PROJ={};
+  function projParse(d){
+    var pn=[];((d&&d.categories)||[]).forEach(function(c){if(c&&c.name==='projections')pn=c.names||[];});
+    var KM={probmakeplayoffs:'playoff',probmaketitlegame:'makeSB',probwintitle:'winTitle'};
+    var out={};
+    ((d&&d.teams)||[]).forEach(function(e){
+      var tm=(e&&e.team)||{};var rec={name:tm.displayName||tm.shortDisplayName||'',abbr:tm.abbreviation||''};
+      ((e&&e.categories)||[]).forEach(function(cat){
+        if(!cat||cat.name!=='projections')return;
+        (cat.values||[]).forEach(function(v,i){var key=KM[pn[i]];if(key&&v!=null)rec[key]=parseFloat(v);});
+      });
+      if(rec.playoff!=null||rec.winTitle!=null)out[String(tm.id||'')]=rec;
+    });
+    return out;
+  }
+  function loadProj(k){
+    if(PROJ[k])return Promise.resolve(PROJ[k]);
+    if(k!=='nfl'&&k!=='nba')return Promise.resolve(null);
+    var path=k==='nfl'?'football/nfl':'basketball/nba';
+    var file=k==='nfl'?'fpi.json':'bpi.json';
+    var urls=['https://site.web.api.espn.com/apis/fitt/v3/sports/'+path+'/powerindex?region=us&lang=en',
+              'https://site.api.espn.com/apis/fitt/v3/sports/'+path+'/powerindex?region=us&lang=en'];
+    function tryUrl(i){
+      if(i>=urls.length)return Promise.reject(new Error('proj'));
+      return fetchJSON(urls[i]).then(function(d){
+        var m=projParse(d);
+        if(!Object.keys(m).length)throw new Error('empty');
+        return m;
+      }).catch(function(){return tryUrl(i+1);});
+    }
+    return tryUrl(0).catch(function(){
+      return fetch(file,{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(d){
+        var upd=new Date(d.updated_at||0).getTime();
+        if(!upd||Date.now()-upd>7*864e5)throw new Error('stale');
+        var m={};(d.teams||[]).forEach(function(r){
+          if(r&&(r.playoff!=null||r.winTitle!=null))m[String(r.id||'')]={name:r.name||'',abbr:r.abbr||'',playoff:r.playoff,makeSB:r.makeSB,winTitle:r.winTitle};
+        });
+        if(!Object.keys(m).length)throw new Error('empty');
+        return m;
+      });
+    }).then(function(m){PROJ[k]=m;return m;}).catch(function(){return null;});
+  }
+  function fmtPct1(v){
+    if(v==null||isNaN(v))return '—';
+    var x=Math.round(v*10)/10;
+    return (x%1===0?String(Math.round(x)):String(x))+'%';
+  }
+  function sbProjectionHTML(proj,confOf,logoOf){
+    if(!proj)return '';
+    var rows=Object.keys(proj).map(function(id){var r=proj[id];r.id=id;return r;})
+      .filter(function(r){return r.winTitle!=null;})
+      .sort(function(a,b){return b.winTitle-a.winTitle;});
+    if(!rows.length)return '';
+    var top=rows.slice(0,6);
+    var afc=rows.filter(function(r){return confOf[r.id]==='AFC'&&r.makeSB!=null;})
+      .sort(function(a,b){return b.makeSB-a.makeSB;})[0];
+    var nfc=rows.filter(function(r){return confOf[r.id]==='NFC'&&r.makeSB!=null;})
+      .sort(function(a,b){return b.makeSB-a.makeSB;})[0];
+    var matchup=(afc&&nfc)
+      ?'<div class="sp2-sb-match">'
+        +'<span>'+logoOf(afc)+'<b>'+esc(afc.abbr||afc.name)+'</b><small>'+fmtPct1(afc.makeSB)+' to reach it</small></span>'
+        +'<i>vs</i>'
+        +'<span>'+logoOf(nfc)+'<b>'+esc(nfc.abbr||nfc.name)+'</b><small>'+fmtPct1(nfc.makeSB)+' to reach it</small></span></div>'
+      :'';
+    var max=top[0].winTitle||1;
+    var list=top.map(function(r){
+      return '<div class="sp2-sb-row">'+logoOf(r)+'<b>'+esc(r.name||r.abbr)+'</b>'
+        +'<span class="sp2-sb-bar"><i style="width:'+Math.max(3,Math.round(r.winTitle/max*100))+'%"></i></span>'
+        +'<span class="sp2-sb-pct">'+fmtPct1(r.winTitle)+'</span></div>';
+    }).join('');
+    return '<div class="sp2-label"><b>🏆 Super Bowl projection</b><span>ESPN FPI model</span></div>'
+      +'<div class="sp2-stand sp2-sb">'+matchup+list
+      +'<p class="sp2-sb-note">Projected matchup and title chances from ESPN’s FPI model.</p></div>';
+  }
   function standingsHTML(k){
     if(['nfl','nba','nhl','mlb'].indexOf(k)<0)return Promise.resolve('');
-    return fetchJSON('https://site.api.espn.com/apis/v2/sports/'+LEAGUES[k].path+'/standings?level=3').then(function(d){
+    return Promise.all([
+      fetchJSON('https://site.api.espn.com/apis/v2/sports/'+LEAGUES[k].path+'/standings?level=3'),
+      loadProj(k)
+    ]).then(function(res){
+      var d=res[0],proj=res[1];
       var groups=[];
       (d.children||[]).forEach(function(c){(c.children||[c]).forEach(function(g){if(g.standings&&g.standings.entries)groups.push(g);});});
       if(!groups.length&&d.standings&&d.standings.entries)groups=[d];
-      return '<div class="sp2-label"><b>Standings</b><span>'+LEAGUES[k].name+' · tap a team for its schedule</span></div>'
+      var confOf={},logoById={};
+      groups.forEach(function(g){
+        var conf=/AFC|American Football/.test(g.name||'')?'AFC':/NFC|National Football/.test(g.name||'')?'NFC':'';
+        (g.standings.entries||[]).forEach(function(e){
+          var tid=String((e.team&&e.team.id)||'');
+          if(conf)confOf[tid]=conf;
+          logoById[tid]=(e.team&&e.team.logos&&e.team.logos[0]&&e.team.logos[0].href)||'';
+        });
+      });
+      function logoOf(r){
+        var src=logoById[r.id]||'';
+        return src?'<img src="'+esc(src)+'" alt="" onerror="this.style.visibility=\'hidden\'">':'';
+      }
+      var hasProj=!!proj;
+      var sb=(k==='nfl')?sbProjectionHTML(proj,confOf,logoOf):'';
+      return sb
+        +'<div class="sp2-label"><b>Standings</b><span>'+LEAGUES[k].name+(hasProj?' · playoff %: ESPN '+(k==='nfl'?'FPI':'BPI'):'')+' · tap a team</span></div>'
         +groups.map(function(g){
           var rows=g.standings.entries.map(function(e,i){
             var st={};(e.stats||[]).forEach(function(s){st[s.name]=s.displayValue;});
             var tid=e.team&&e.team.id;
-            return '<button type="button" class="sp2-srow'+(isFav(k,tid)?' sp2-favrow':'')+'" data-sp2-team="'+k+':'+tid+'"><span>'+(i+1)+'</span>'
+            var pr=proj?proj[String(tid||'')]:null;
+            return '<button type="button" class="sp2-srow'+(hasProj?' sp2-srow-proj':'')+(isFav(k,tid)?' sp2-favrow':'')+'" data-sp2-team="'+k+':'+tid+'"><span>'+(i+1)+'</span>'
               +'<span><img src="'+esc((e.team&&e.team.logos&&e.team.logos[0]&&e.team.logos[0].href)||'')+'" alt="" onerror="this.style.visibility=\'hidden\'"><b>'
               +esc((e.team&&(e.team.shortDisplayName||e.team.displayName))||'')+(isFav(k,tid)?' <span class="sp2-star">★</span>':'')+'</b></span>'
               +'<span class="sp2-num">'+esc(st.wins==null?'':st.wins)+'</span><span class="sp2-num">'+esc(st.losses==null?'':st.losses)+'</span>'
-              +'<span class="sp2-num">'+esc(k==='nhl'?(st.points==null?'':st.points):(st.winPercent==null?'':st.winPercent))+'</span></button>';
+              +'<span class="sp2-num">'+esc(k==='nhl'?(st.points==null?'':st.points):(st.winPercent==null?'':st.winPercent))+'</span>'
+              +(hasProj?'<span class="sp2-num sp2-ply">'+fmtPct1(pr?pr.playoff:null)+'</span>':'')
+              +'</button>';
           }).join('');
-          return '<div class="sp2-stand"><h3>'+esc(g.name||'Standings')+'</h3>'+rows+'</div>';
+          var head='<div class="sp2-shead'+(hasProj?' sp2-srow-proj':'')+'"><span></span><span>TEAM</span><span>W</span><span>L</span><span>'+(k==='nhl'?'PTS':'PCT')+'</span>'+(hasProj?'<span>PLAYOFF %</span>':'')+'</div>';
+          return '<div class="sp2-stand"><h3>'+esc(g.name||'Standings')+'</h3>'+head+rows+'</div>';
         }).join('');
     }).catch(function(){return '<div class="sp2-empty">Standings unavailable right now.</div>';});
   }
@@ -9531,7 +9647,7 @@ window.__dnTeams=(function(){
       h+=gs.length?gs.map(gameCard).join('<div style="height:10px"></div>'):'<div class="sp2-empty">No favorite-team games on the board.</div>';
       h+='<div class="sp2-label"><b>📰 Sports News</b><span>Top headlines</span></div>'+newsList(null);
     }else{
-      var slate=(GAMES[filter]||[]).slice().sort(function(a,b){
+      var slate=(GAMES[filter]||[]).filter(relevant).slice().sort(function(a,b){
         return ({in:0,pre:1,post:2}[a.state]-{in:0,pre:1,post:2}[b.state])||(new Date(a.date)-new Date(b.date));});
       var fg=favGame(filter);
       if(fg)h+='<div class="sp2-label"><b>⭐ Featured</b><span>'+LEAGUES[filter].name+'</span></div>'+gameCard(fg);

@@ -2590,3 +2590,24 @@ body.dn-allpage .dn-sec-more-home{display:none!important}
 .sp2-stat{display:grid;grid-template-columns:52px 1fr 52px;gap:10px;align-items:center;padding:7px 0;font-size:16px;font-weight:700}
 .sp2-stat label{font-size:11.5px;font-weight:800;color:#93a69a;text-align:center;text-transform:uppercase}
 .sp2-winbar{height:5px;background:rgba(255,255,255,.2);border-radius:5px;margin:12px 4px 6px;overflow:hidden;text-align:left}.sp2-winbar i{display:block;height:100%}
+
+/* Standings playoff % + Super Bowl projection (Dec 20 2026) */
+.sp2-srow-proj{grid-template-columns:26px 1fr 32px 32px 48px 64px}
+.sp2-shead{display:grid;grid-template-columns:26px 1fr 36px 36px 52px;gap:0;padding:2px 15px 6px;font-size:11px;font-weight:800;letter-spacing:.06em;color:#93a69a}
+.sp2-shead span:nth-child(n+3){text-align:right}
+.sp2-shead.sp2-srow-proj{grid-template-columns:26px 1fr 32px 32px 48px 64px}
+.sp2-ply{color:#7ee2a8;font-weight:800}
+.sp2-sb{padding:14px 15px 10px}
+.sp2-sb-match{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 2px 14px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:10px}
+.sp2-sb-match span{display:flex;flex-direction:column;align-items:center;gap:2px;flex:1;text-align:center}
+.sp2-sb-match img{width:52px;height:52px;object-fit:contain}
+.sp2-sb-match b{font-size:20px}
+.sp2-sb-match small{color:#93a69a;font-weight:700;font-size:12px}
+.sp2-sb-match i{font-style:normal;color:#93a69a;font-weight:800}
+.sp2-sb-row{display:grid;grid-template-columns:30px 1fr 90px 52px;align-items:center;gap:10px;padding:6px 0}
+.sp2-sb-row img{width:30px;height:30px;object-fit:contain}
+.sp2-sb-row b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sp2-sb-bar{background:rgba(255,255,255,.08);border-radius:99px;height:8px;overflow:hidden}
+.sp2-sb-bar i{display:block;height:100%;background:linear-gradient(90deg,#d4af37,#f5d76e);border-radius:99px}
+.sp2-sb-pct{text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
+.sp2-sb-note{color:#93a69a;font-size:12px;font-weight:600;margin:10px 0 4px}
