@@ -2391,9 +2391,7 @@ window.__dnTeams=(function(){
               var z=String((d&&d.postcode)||'').slice(0,5);
               snowZipCache[ck]=/^\d{5}$/.test(z)?z:null;
               if(snowZipCache[ck]){try{localStorage.setItem('dn-snow-zip',JSON.stringify({k:ck,zip:snowZipCache[ck]}));}catch(e){}}
-              var a=document.getElementById('snowDayRiskLink');
-              if(a&&snowZipCache[ck]&&a.getAttribute('data-loc-key')===key)
-                a.href='https://snowdayrisk.com/snow-day-calculator/'+stateSlug+'?zip='+snowZipCache[ck];
+              if(snowZipCache[ck]){var links=document.querySelectorAll('.snowday-risk-link');for(var li=0;li<links.length;li++){if(links[li].getAttribute('data-loc-key')===key)links[li].href='https://snowdayrisk.com/snow-day-calculator/'+stateSlug+'?zip='+snowZipCache[ck];}}
             }).catch(function(){snowZipCache[ck]=null;});
         }
       }
@@ -2501,20 +2499,27 @@ window.__dnTeams=(function(){
     }
     return false;
   }
-  function updateSnowDay(){
-    var pctEl=document.getElementById('snowDayPct'),labEl=document.getElementById('snowDayLabel'),lineEl=document.getElementById('snowDayLine');
-    var ring=document.getElementById('snowDayDialRing'),delayEl=document.getElementById('snowDayDelay');
-    var w=document.getElementById('snowDayWidget');
-    if(!pctEl)return;
-    var r=calcSnowDay();
-    if(!r){pctEl.textContent='\u2014';if(labEl)labEl.textContent='Snow Day Chance';if(lineEl)lineEl.textContent=snowWxFailed?'Live forecast unavailable':'Checking the live forecast\u2026';if(ring)ring.style.strokeDashoffset='552.9';if(delayEl)delayEl.textContent='';if(w)w.hidden=true;return;}
+  function renderSnowDay(prefix,r,sdl){
+    var pctEl=document.getElementById(prefix+'SnowDayPct'),labEl=document.getElementById(prefix+'SnowDayLabel'),lineEl=document.getElementById(prefix+'SnowDayLine');
+    var ring=document.getElementById(prefix+'SnowDayDialRing'),delayEl=document.getElementById(prefix+'SnowDayDelay');
+    var w=document.getElementById(prefix+'SnowDayWidget');
+    if(!pctEl||!w)return;
+    if(!r){pctEl.textContent='\u2014';if(labEl)labEl.textContent='Snow Day Chance';if(lineEl)lineEl.textContent=snowWxFailed?'Live forecast unavailable':'Checking the live forecast\u2026';if(ring)ring.style.strokeDashoffset='552.9';if(delayEl)delayEl.textContent='';w.hidden=true;return;}
     if(labEl)labEl.textContent='\u2744\uFE0F Snow Day? \u2022 '+({Thursday:'Thurs',Friday:'Fri',Monday:'Mon',Tuesday:'Tues',Wednesday:'Wed',Saturday:'Sat',Sunday:'Sun'}[r.dayName]||r.dayName);
     pctEl.textContent=r.pct+'%';
     if(lineEl)lineEl.textContent=r.line;
     if(ring)ring.style.strokeDashoffset=String((552.9*(1-r.pct/100)).toFixed(1));
-    if(delayEl){var sdl=snowDayLink();delayEl.innerHTML='Delay: '+(r.delayPct!=null?r.delayPct+'%':'\u2014')+(r.why?'<br><span style="opacity:.85">'+r.why+'</span>':'')+'<br><a id="snowDayRiskLink" data-loc-key="'+sdl.key+'" href="'+sdl.href+'" target="_blank" rel="noopener" style="color:inherit;opacity:.75;font-size:10px;text-decoration:underline;text-underline-offset:2px">'+sdl.text.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</a>';}
+    if(delayEl&&sdl){delayEl.innerHTML='Delay: '+(r.delayPct!=null?r.delayPct+'%':'\u2014')+(r.why?'<br><span style="opacity:.85">'+r.why+'</span>':'')+'<br><a class="snowday-risk-link" data-loc-key="'+sdl.key+'" href="'+sdl.href+'" target="_blank" rel="noopener" style="color:inherit;opacity:.75;font-size:10px;text-decoration:underline;text-underline-offset:2px">'+sdl.text.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</a>';}
     /* Gate (above): snow in next 10 days or extreme cold only. */
-    if(w){w.hidden=!snowDayApplicable(snowWx);w.style.display='';}
+    w.hidden=!snowDayApplicable(snowWx);w.style.display='';
+  }
+  function updateSnowDay(){
+    var r=calcSnowDay();
+    var sdl=r?snowDayLink():null;
+    /* Weather Today's Details widget + Home widget (Dec 21, 2026),
+       both from the visitor's weather location. */
+    renderSnowDay('',r,sdl);
+    renderSnowDay('home',r,sdl);
   }
   // ---- Tappable 7-day detail (Weather tab only) ----
   var wxData=null, wxOpenDay=-1, wxDragDist=0, wxDragX=null, wxDragY=null;
@@ -9089,7 +9094,7 @@ window.__dnTeams=(function(){
     cicero.textContent=t>=ciceroEta?'Santa has visited 🎄':'Dec 24 · 11:55 PM ET';
     presents.textContent=fmt(7700000000*progress);
     cookies.textContent=fmt(420000000*progress)+' 🍪 · '+fmt(310000000*progress)+' 🥛';
-    fill.style.width=(progress*100)+'%';sleigh.style.left=(3+progress*94)+'%';
+    fill.style.width=(progress*100)+'%';sleigh.style.left=(progress*100)+'%';var pct=document.getElementById('santaRoutePct'),bar=document.getElementById('santaRouteBar');if(pct)pct.textContent=Math.round(progress*100)+'%';if(bar)bar.setAttribute('aria-valuenow',String(Math.round(progress*100)));
   }
   tick();setInterval(tick,1000);
 })();
@@ -9835,3 +9840,6 @@ window.__dnTeams=(function(){
     document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!ov.hidden)close();});
   });
 })();
+
+/* Cookies for Santa (Dec 21) */
+(function(){var b=document.getElementById('cookieBtn'),c=document.getElementById('cookieCount'),l=document.getElementById('cookieLine');if(!b)return;var n=0;try{n=+localStorage.getItem('dn-cookies')||0;}catch(e){}function r(){c.textContent=n;l.textContent=n===0?'Tap to leave a cookie on the plate for Christmas Eve.':n<5?'Santa is going to love these. Keep going!':'That plate is loaded — Santa might need a bigger sleigh! 🎅';}b.addEventListener('click',function(){n++;try{localStorage.setItem('dn-cookies',String(n));}catch(e){}r();});r();})();

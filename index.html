@@ -131,8 +131,8 @@ window.OneSignalDeferred=window.OneSignalDeferred||[];
 #dnLaunch.ready img{opacity:1}#dnLaunch.ready .dn-launch-santa{animation-play-state:running}#dnLaunch.done{opacity:0;visibility:hidden;pointer-events:none}
 @media(prefers-reduced-motion:reduce){.dn-launch-santa{animation-duration:.01s}#dnLaunch{transition-duration:.15s}}
 </style>
-<link rel="stylesheet" href="dn.css?v=43">
-<script defer src="dn.js?v=43"></script>
+<link rel="stylesheet" href="dn.css?v=45">
+<script defer src="dn.js?v=45"></script>
 <script>if('serviceWorker' in navigator){var dnHadController=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',function(){if(dnHadController&&!sessionStorage.getItem('dn-sw-reloaded')){sessionStorage.setItem('dn-sw-reloaded','1');sessionStorage.setItem('dn-launch-at',String(Date.now()));location.reload();}});navigator.serviceWorker.register('OneSignalSDKWorker.js',{scope:'/dereknews/',updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});}</script>
 <link rel="preload" as="image" href="icon-512.png" fetchpriority="high"></head>
 <body>
@@ -330,6 +330,14 @@ window.OneSignalDeferred=window.OneSignalDeferred||[];
     <button type="button" class="wxmore-btn hmore-btn" data-hmore="homeWxMore" aria-expanded="false"><span class="wxmore-line" aria-hidden="true"></span><span class="wxmore-mid"><span class="wxmore-word">More</span><svg class="wxmore-chev" width="14" height="8" viewBox="0 0 14 8" aria-hidden="true" focusable="false"><polyline points="1,1 7,7 13,1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="wxmore-line" aria-hidden="true"></span></button><div class="wxmore" id="homeWxMore"><div class="wxmore-inner"><div class="wxd-hourly" id="homeHourly" aria-label="Hourly forecast for the next 6 hours"><p class="wxd-status">Loading hourly…</p></div></div></div>
   </section>
   <script>(function(){var p=document.getElementById('homeLocBar'),pop=document.getElementById('homeLocPop');if(!p||!pop)return;function close(){pop.hidden=true;p.setAttribute('aria-expanded','false');}p.addEventListener('click',function(e){e.stopPropagation();if(pop.hidden){pop.hidden=false;p.setAttribute('aria-expanded','true');}else{close();}});p.addEventListener('keydown',function(e){e.stopPropagation();});pop.addEventListener('click',function(e){e.stopPropagation();});pop.addEventListener('keydown',function(e){e.stopPropagation();});document.addEventListener('click',function(){if(!pop.hidden)close();});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!pop.hidden)close();});})();</script>
+  <!-- Snow Day calculator on Home (Derek, Dec 21, 2026): same
+       location-aware Snow Day Risk method as Weather Today's Details;
+       updates with the visitor's weather location. -->
+  <section class="snowday slim home-snowday" id="homeSnowDayWidget" aria-label="Snow day calculator" hidden>
+    <div class="snowday-dialrow"><div class="snowday-dial"><svg viewBox="0 0 200 200" role="presentation" aria-hidden="true"><defs><linearGradient id="homeSnowDialGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#38bdf8"/><stop offset="55%" stop-color="#a5f3fc"/><stop offset="100%" stop-color="#ffffff"/></linearGradient></defs><circle class="ring-bg" cx="100" cy="100" r="88"></circle><circle class="ring-fg" id="homeSnowDayDialRing" cx="100" cy="100" r="88" stroke="url(#homeSnowDialGrad)" stroke-dasharray="552.9" stroke-dashoffset="552.9"></circle></svg><div class="snowday-pct" id="homeSnowDayPct">&mdash;</div></div></div>
+    <div class="snowday-text"><div class="snowday-label" id="homeSnowDayLabel">Snow Day Chance</div><p class="snowday-line" id="homeSnowDayLine">Checking the live forecast&hellip;</p>
+    <p class="snowday-delay" id="homeSnowDayDelay"></p>
+  </div></section>
   <!-- Clan War widget: the CoC tab's live war scoreboard, on Home
        (Derek, Nov 24, 2026) — matches #cocFeaturedWar; the CoC tab
        is deactivated, so this is where the live war lives now. -->
@@ -1107,7 +1115,7 @@ window.__logoErr=function(img){
     <section class="santa-tracker" aria-label="Derek News Santa Tracker">
       <div class="st-head"><h2>🎅 Derek News Santa Tracker</h2><span id="santaLiveBadge">NORTH POLE</span></div>
       <p class="st-status" id="santaStatus">Santa is preparing at the North Pole.</p>
-      <div class="st-route" aria-hidden="true"><span class="st-route-fill" id="santaRouteFill"></span><span class="st-sleigh" id="santaSleigh"></span></div>
+      <div class="st-progress-label"><span>🎅 Santa's route</span><b id="santaRoutePct">0%</b></div><div class="st-route" role="progressbar" aria-label="Santa route progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="santaRouteBar"><span class="st-route-fill" id="santaRouteFill"></span><span class="st-sleigh" id="santaSleigh">🛷</span></div><div class="st-progress-ends"><span>North Pole</span><span>🏠 Home</span></div>
       <div class="st-grid">
         <div><b id="santaNext">Takeoff</b><span>Next stop</span></div>
         <div><b id="santaCicero">Dec 24 · 11:55 PM</b><span>Cicero ETA</span></div>
@@ -1144,6 +1152,8 @@ window.__logoErr=function(img){
     <div class="sm-track" role="meter" aria-label="Christmas spirit" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="spiritTrack"><div class="sm-fill" id="spiritFill"></div><span class="sm-santa" id="spiritSanta">🎅</span></div>
     <div class="sm-row"><span id="spiritLabel">Warming up…</span><button type="button" id="spiritBoost">✨ Add spirit</button></div>
   </section>
+  <section class="cookie-plate" aria-label="Cookies for Santa"><div class="cp-head"><h2>🍪 Cookies for Santa</h2><b id="cookieCount">0</b></div><p id="cookieLine">Tap to leave a cookie on the plate for Christmas Eve.</p><button type="button" id="cookieBtn">Leave a cookie 🍪</button></section>
+  
     <div class="xp-row xp-white">
       <div class="xp-ic" aria-hidden="true">❄️</div>
       <div class="xp-main xp-white-main"><p class="xp-wc" id="xWhiteCombined">—</p><p class="xp-wc-note">White Christmas odds</p></div>
