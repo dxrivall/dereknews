@@ -2686,6 +2686,6 @@ body.dn-allpage .dn-sec-more-home{display:none!important}
 .st-live-main{min-width:0}.st-live-main b{display:block;font-size:17px;color:#ffe9a8;line-height:1.25}
 .st-live-main span{display:block;margin-top:3px;font-size:13px;line-height:1.4;opacity:.95}
 .st-live-main span:last-child{font-weight:900;color:#ffd782;font-variant-numeric:tabular-nums}
-.st-route-path{stroke-width:1.6;stroke-dasharray:1.5 5;opacity:.8}
+.st-route-path{stroke-width:2.2;stroke-dasharray:.1 6;opacity:.9}
 .st-route-done{stroke-width:2.6}
 .st-sleigh{transition:left .25s linear}

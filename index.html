@@ -131,8 +131,8 @@ window.OneSignalDeferred=window.OneSignalDeferred||[];
 #dnLaunch.ready img{opacity:1}#dnLaunch.ready .dn-launch-santa{animation-play-state:running}#dnLaunch.done{opacity:0;visibility:hidden;pointer-events:none}
 @media(prefers-reduced-motion:reduce){.dn-launch-santa{animation-duration:.01s}#dnLaunch{transition-duration:.15s}}
 </style>
-<link rel="stylesheet" href="dn.css?v=56">
-<script defer src="dn.js?v=56"></script>
+<link rel="stylesheet" href="dn.css?v=57">
+<script defer src="dn.js?v=57"></script>
 <script>if('serviceWorker' in navigator){var dnHadController=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',function(){if(dnHadController&&!sessionStorage.getItem('dn-sw-reloaded')){sessionStorage.setItem('dn-sw-reloaded','1');sessionStorage.setItem('dn-launch-at',String(Date.now()));location.reload();}});navigator.serviceWorker.register('OneSignalSDKWorker.js',{scope:'/dereknews/',updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});}</script>
 <link rel="preload" as="image" href="icon-512.png" fetchpriority="high"></head>
 <body>
@@ -1143,8 +1143,8 @@ window.__logoErr=function(img){
             <path d="M190 134 L200 134 L210 140 L212 140 L202 136 L192 136 Z"/>
             <path d="M370 64 L370 58 L376 54 L386 46 L396 42 L410 38 L416 38 L410 48 L406 52 L402 58 L396 66 L392 68 L384 68 L376 66 Z"/>
           </g>
-          <polyline id="santaRoutePath" class="st-route-path" points=""/>
-          <polyline id="santaRouteDone" class="st-route-done" points=""/>
+          <path id="santaRoutePath" class="st-route-path" d=""/>
+          <path id="santaRouteDone" class="st-route-done" d=""/>
           <g id="santaStops"></g>
           <circle id="santaYouDot" class="st-you" r="6" cx="-20" cy="-20"/>
           <text id="santaYouLabel" class="st-you-label" x="-20" y="-20">🏠</text>
@@ -1152,7 +1152,7 @@ window.__logoErr=function(img){
         </svg>
         <div class="st-map-note"><span id="santaMapWhere">North Pole</span><span>DN simulated route</span></div>
       </div>
-      <div class="st-live"><div class="st-live-flag" id="santaLiveFlag">🎅</div><div class="st-live-main"><b id="santaLiveTitle">Santa is getting ready</b><span id="santaLiveFact">195 countries on tonight's route — every single one.</span><span id="santaLiveTimes">Takeoff Dec 24, 6:00 AM ET</span></div></div>
+      <div class="st-live" id="santaLiveCard" style="display:none"><div class="st-live-flag" id="santaLiveFlag">🎅</div><div class="st-live-main"><b id="santaLiveTitle">Santa is getting ready</b><span id="santaLiveFact">195 countries on tonight's route — every single one.</span><span id="santaLiveTimes">Takeoff Dec 24, 6:00 AM ET</span></div></div>
       <p class="st-eta" id="santaEta">🎅 Santa reaches you in —</p>
       <div class="st-progress-label"><span>🎅 Santa's route</span><b id="santaRoutePct">0%</b></div><div class="st-route" role="progressbar" aria-label="Santa route progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="santaRouteBar"><span class="st-route-fill" id="santaRouteFill"></span><span class="st-sleigh" id="santaSleigh">🛷</span></div><div class="st-progress-ends"><span>North Pole</span><span>🏠 Home</span></div>
       <div class="st-grid">
