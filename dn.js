@@ -2992,7 +2992,7 @@ window.__dnTeams=(function(){
   function grad(away,home){
     return 'background:linear-gradient(100deg,'+col(away,'#14532d')+' 0%,rgba(10,14,12,.45) 46%,rgba(10,14,12,.45) 54%,'+col(home,'#1f2937')+' 100%)';
   }
-  function implied(o){o=parseInt(o,10);if(isNaN(o)||o===0)return null;return o<0?(-o)/((-o)+100):100/(o+100);}
+  function implied(o){if(String(o).toUpperCase()==='EVEN')o=100;o=parseInt(o,10);if(isNaN(o)||o===0)return null;return o<0?(-o)/((-o)+100):100/(o+100);}
   function winLine(g,away,home){
     if(!g||g.state==='post')return '';
     var live=g.state==='in';
@@ -3008,9 +3008,15 @@ window.__dnTeams=(function(){
       if(Math.abs(ph2-.5)<.005)return '<span class="winpct"'+slot+'>50/50</span>';
       return '<span class="winpct"'+slot+'>'+esc((ph2>.5?home:away).abbr||'')+' '+Math.round(Math.max(ph2,1-ph2)*100)+'% to win</span>';
     }
-    if(!g.ml)return '';
+    if(!g.ml||implied(g.ml.away)==null||implied(g.ml.home)==null){
+      /* No ESPN line (far-out games): Polymarket % if fresh, else blank — never guessed. */
+      if(!live&&g.league&&window.__kalshiPct){var kp=window.__kalshiPct(g.league,away,home);
+        if(kp!=null){if(kp===50)return '<span class="winpct">50/50</span>';
+          return '<span class="winpct">'+esc((kp>50?away:home).abbr||'')+' '+Math.max(kp,100-kp)+'% to win</span>';}}
+      return '';
+    }
     var pa=implied(g.ml.away),ph=implied(g.ml.home);
-    if(pa==null||ph==null)return '';
+    pa=pa/(pa+ph);ph=1-pa; /* strip the vig so the two sides sum to 100% */
     if(Math.abs(pa-ph)<0.005)return '<span class="winpct"'+slot+'>50/50</span>';
     var fav=pa>ph?away:home,p=Math.max(pa,ph);
     return '<span class="winpct"'+slot+'>'+esc(fav.abbr||fav.name||'')+' '+Math.round(p*100)+'% to win</span>';
@@ -3045,6 +3051,8 @@ window.__dnTeams=(function(){
       (function(job){
         fetchSummary(job.lg,job.id,'in').then(function(d){
           var hw=homeWP(d);
+    if(hw==null&&card.getAttribute('data-state')==='pre'&&d.predictor&&d.predictor.homeTeam&&d.predictor.homeTeam.gameProjection!=null){
+      var gp=parseFloat(d.predictor.homeTeam.gameProjection);if(!isNaN(gp))hw=Math.max(0,Math.min(1,gp>1?gp/100:gp));}
           document.querySelectorAll('#view-sports .agame-fx[data-game-id="'+job.id+'"][data-league="'+job.lg+'"] [data-live-wp]').forEach(function(slot){
             var card=slot.closest('.agame-fx');
             var away=card.getAttribute('data-away')||'',home=card.getAttribute('data-home')||'';
@@ -3265,7 +3273,7 @@ window.__dnTeams=(function(){
     var st=(comp.status&&comp.status.type)||{};
     var spread='';
     if(comp.odds&&comp.odds.length){spread=comp.odds[0].details||comp.odds[0].summary||'';}
-    var ml=null;if(comp.odds&&comp.odds.length){var od=comp.odds[0];if(od.moneyline){var ho=od.moneyline.home&&od.moneyline.home.close&&od.moneyline.home.close.odds;var ao=od.moneyline.away&&od.moneyline.away.close&&od.moneyline.away.close.odds;if(ho!=null&&ao!=null)ml={home:String(ho),away:String(ao)};}}
+    var ml=null;(comp.odds||[]).forEach(function(od){if(ml||!od)return;function pk(side,to){var m=od.moneyline&&od.moneyline[side];var v=null;if(m){['close','current','open'].forEach(function(k){if(v==null&&m[k]&&m[k].odds!=null)v=m[k].odds;});}if(v==null&&to&&to.moneyLine!=null)v=to.moneyLine;return v;}var ho=pk('home',od.homeTeamOdds),ao=pk('away',od.awayTeamOdds);if(ho!=null&&ao!=null&&String(ho)!=='0'&&String(ao)!=='0')ml={home:String(ho),away:String(ao)};});
     var teams=(comp.competitors||[]).map(function(c){
       var s=c.score,sv=null;
       if(s!=null){sv=(typeof s==='object')?(s.displayValue||(s.value!=null?String(Math.round(s.value)):'')):String(s);}
@@ -3445,7 +3453,7 @@ window.__dnTeams=(function(){
     var st=(comp.status&&comp.status.type)||{};
     var spread='';
     if(comp.odds&&comp.odds.length){spread=comp.odds[0].details||comp.odds[0].summary||'';}
-    var ml=null;if(comp.odds&&comp.odds.length){var od=comp.odds[0];var ho=null,ao=null;if(od.moneyline){ho=od.moneyline.home&&od.moneyline.home.close&&od.moneyline.home.close.odds;ao=od.moneyline.away&&od.moneyline.away.close&&od.moneyline.away.close.odds;}if(ho==null&&od.homeTeamOdds)ho=od.homeTeamOdds.moneyLine;if(ao==null&&od.awayTeamOdds)ao=od.awayTeamOdds.moneyLine;if(ho!=null&&ao!=null)ml={home:String(ho),away:String(ao)};}
+    var ml=null;(comp.odds||[]).forEach(function(od){if(ml||!od)return;function pk(side,to){var m=od.moneyline&&od.moneyline[side];var v=null;if(m){['close','current','open'].forEach(function(k){if(v==null&&m[k]&&m[k].odds!=null)v=m[k].odds;});}if(v==null&&to&&to.moneyLine!=null)v=to.moneyLine;return v;}var ho=pk('home',od.homeTeamOdds),ao=pk('away',od.awayTeamOdds);if(ho!=null&&ao!=null&&String(ho)!=='0'&&String(ao)!=='0')ml={home:String(ho),away:String(ao)};});
     var teams=(comp.competitors||[]).map(function(c){
       var s=c.score,sv=null;
       if(s!=null){sv=(typeof s==='object')?(s.displayValue||(s.value!=null?String(Math.round(s.value)):'')):String(s);}
@@ -4022,13 +4030,7 @@ window.__dnTeams=(function(){
     if(teams.length<2)return null;
     var away=teams.filter(function(x){return x.homeAway==='away';})[0]||teams[0];
     var home=teams.filter(function(x){return x.homeAway==='home';})[0]||teams[1];
-    var ml=null;
-    var odds=(comp.odds||[])[0];
-    if(odds&&odds.moneyline){
-      var ho=odds.moneyline.home&&odds.moneyline.home.close&&odds.moneyline.home.close.odds;
-      var ao=odds.moneyline.away&&odds.moneyline.away.close&&odds.moneyline.away.close.odds;
-      if(ho!=null&&ao!=null)ml={home:String(ho),away:String(ao)};
-    }
+    var ml=null;(comp.odds||[]).forEach(function(od){if(ml||!od)return;function pk(side,to){var m=od.moneyline&&od.moneyline[side];var v=null;if(m){['close','current','open'].forEach(function(k){if(v==null&&m[k]&&m[k].odds!=null)v=m[k].odds;});}if(v==null&&to&&to.moneyLine!=null)v=to.moneyLine;return v;}var ho=pk('home',od.homeTeamOdds),ao=pk('away',od.awayTeamOdds);if(ho!=null&&ao!=null&&String(ho)!=='0'&&String(ao)!=='0')ml={home:String(ho),away:String(ao)};});
     return{id:String(ev.id||''),date:ev.date||comp.date||'',away:away,home:home,ml:ml,props:[]};
   }
   function simLine(avg){
@@ -6370,7 +6372,7 @@ window.__dnTeams=(function(){
     });
     var linkPath={ncaaf:'college-football',ncaam:'mens-college-basketball'}[league]||league;
     var link='';(ev.links||[]).forEach(function(l){if(!link&&l.href&&l.href.indexOf('https://www.espn.com/'+linkPath+'/game/')===0)link=l.href;});
-    var ml=null;if(comp.odds&&comp.odds.length){var od=comp.odds[0];var ho=null,ao=null;if(od.moneyline){ho=od.moneyline.home&&od.moneyline.home.close&&od.moneyline.home.close.odds;ao=od.moneyline.away&&od.moneyline.away.close&&od.moneyline.away.close.odds;}if(ho==null&&od.homeTeamOdds)ho=od.homeTeamOdds.moneyLine;if(ao==null&&od.awayTeamOdds)ao=od.awayTeamOdds.moneyLine;if(ho!=null&&ao!=null)ml={home:String(ho),away:String(ao)};}
+    var ml=null;(comp.odds||[]).forEach(function(od){if(ml||!od)return;function pk(side,to){var m=od.moneyline&&od.moneyline[side];var v=null;if(m){['close','current','open'].forEach(function(k){if(v==null&&m[k]&&m[k].odds!=null)v=m[k].odds;});}if(v==null&&to&&to.moneyLine!=null)v=to.moneyLine;return v;}var ho=pk('home',od.homeTeamOdds),ao=pk('away',od.awayTeamOdds);if(ho!=null&&ao!=null&&String(ho)!=='0'&&String(ao)!=='0')ml={home:String(ho),away:String(ao)};});
     return{id:String(ev.id||''),league:league,date:ev.date||comp.date||'',state:st.state||'',detail:st.detail||st.shortDetail||'',displayClock:(comp.status&&comp.status.displayClock)||'',period:(comp.status&&comp.status.period)||0,teams:teams,link:link,ml:ml};
   }
   function teamCell(t,league,opp,g){var fav=g&&FAVS[g.league]&&FAVS[g.league][t.id];return '<div class="ateam">'+logo(league,t.abbr,t.id)+(t.abbr?'<span class="abbr">'+esc(t.abbr)+(fav?' <span class="star" aria-label="favorite">★</span>':'')+'</span>':'')+'<span class="an">'+esc(t.name)+'</span></div>';}
@@ -8516,7 +8518,7 @@ window.__dnTeams=(function(){
     var st=(comp.status&&comp.status.type)||{};
     var spread='';
     if(comp.odds&&comp.odds.length){spread=comp.odds[0].details||comp.odds[0].summary||'';}
-    var ml=null;if(comp.odds&&comp.odds.length){var od=comp.odds[0];if(od.moneyline){var ho=od.moneyline.home&&od.moneyline.home.close&&od.moneyline.home.close.odds;var ao=od.moneyline.away&&od.moneyline.away.close&&od.moneyline.away.close.odds;if(ho!=null&&ao!=null)ml={home:String(ho),away:String(ao)};}}
+    var ml=null;(comp.odds||[]).forEach(function(od){if(ml||!od)return;function pk(side,to){var m=od.moneyline&&od.moneyline[side];var v=null;if(m){['close','current','open'].forEach(function(k){if(v==null&&m[k]&&m[k].odds!=null)v=m[k].odds;});}if(v==null&&to&&to.moneyLine!=null)v=to.moneyLine;return v;}var ho=pk('home',od.homeTeamOdds),ao=pk('away',od.awayTeamOdds);if(ho!=null&&ao!=null&&String(ho)!=='0'&&String(ao)!=='0')ml={home:String(ho),away:String(ao)};});
     var teams=(comp.competitors||[]).map(function(c){
       var s=c.score,sv=null;
       if(s!=null){sv=(typeof s==='object')?(s.displayValue||(s.value!=null?String(Math.round(s.value)):'')):String(s);}
