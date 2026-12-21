@@ -1,7 +1,28 @@
 {
-  "updated_at": "2026-12-21T00:21:40.848719Z",
+  "updated_at": "2026-12-21T00:26:45.425971Z",
   "sections": {
     "topnews": [
+      {
+        "title": "Senate approves spy authority while defense bill falls short",
+        "source": "CBS News",
+        "link": "https://www.cbsnews.com/news/senate-fisa-ndaa-iran-war/",
+        "published": "2026-12-21T00:21:43Z",
+        "thumb": ""
+      },
+      {
+        "title": "Dozens of Trump nominees confirmed before GOP loses Senate majority",
+        "source": "CBS News",
+        "link": "https://www.cbsnews.com/news/trump-nominees-confirmed-senate-republicans-lose-majority/",
+        "published": "2026-12-21T00:20:59Z",
+        "thumb": ""
+      },
+      {
+        "title": "US Senate passes export-control bill amid Nvidia concerns",
+        "source": "The Guardian",
+        "link": "https://www.theguardian.com/us-news/2026/dec/20/senate-passes-chip-export-control-bill-nvidia",
+        "published": "2026-12-21T00:19:42Z",
+        "thumb": "https://i.guim.co.uk/img/media/ad3ba3a683f5fbb4b9e6cc29e5bddcace08680ac/205_0_4655_3724/master/4655.jpg?width=140&quality=85&auto=format&fit=max&s=7102d49f307366955474cc6e67f33602"
+      },
       {
         "title": "Cross-country storm threatens holiday travel ahead of Christmas",
         "source": "CBS News",
@@ -17,11 +38,11 @@
         "thumb": ""
       },
       {
-        "title": "Why Mahamid Arabs are fleeing Niger for Nigeria",
-        "source": "Al Jazeera",
-        "link": "https://www.aljazeera.com/news/2026/12/21/why-mahamid-arabs-are-fleeing-niger-for-nigeria?traffic_source=rss",
-        "published": "2026-12-21T00:10:26Z",
-        "thumb": ""
+        "title": "Pre-Christmas heatwave warnings for five Australian states, with temperatures set to climb past 40C",
+        "source": "The Guardian",
+        "link": "https://www.theguardian.com/australia-news/2026/dec/21/pre-christmas-heatwave-warnings-for-five-australian-states-with-temperatures-set-to-climb-past-40c",
+        "published": "2026-12-21T00:09:06Z",
+        "thumb": "https://i.guim.co.uk/img/media/7ce6bed6a28b6d2bb136fd69fe1bb22058d02830/668_0_3332_2666/master/3332.jpg?width=140&quality=85&auto=format&fit=max&s=6baace4542e52ef290614bd7498f6d14"
       },
       {
         "title": "Many Americans balk at AI in a new poll; Timothée Chalamet is right there with them",
@@ -85,27 +106,6 @@
         "link": "https://www.aljazeera.com/news/2026/12/20/lula-names-close-adviser-audo-faleiro-as-brazils-next-foreign-minister?traffic_source=rss",
         "published": "2026-12-20T23:31:06Z",
         "thumb": ""
-      },
-      {
-        "title": "Trump sued over renaming Lake Ontario ‘Lake America’ in a fit of pique",
-        "source": "The Guardian",
-        "link": "https://www.theguardian.com/us-news/2026/dec/20/new-york-trump-lawsuit-lake-ontario-america-rename-order",
-        "published": "2026-12-20T23:07:02Z",
-        "thumb": "https://i.guim.co.uk/img/media/e44905997f5cadb38f09f93a87fc8f2f8d371861/74_0_4006_3207/master/4006.jpg?width=140&quality=85&auto=format&fit=max&s=b6a2b12afea94fdfae2d6bbc2e3d77ac"
-      },
-      {
-        "title": "Ipswich sack manager O'Neil after just six months",
-        "source": "BBC News",
-        "link": "https://www.bbc.co.uk/sport/football/articles/cx8dvz2yeprdo?at_medium=RSS&at_campaign=rss",
-        "published": "2026-12-20T22:54:58Z",
-        "thumb": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/2927/live/85424d60-fcae-11f1-83aa-1be806eb3ef7.jpg"
-      },
-      {
-        "title": "Why is Christmas celebrated on Dec. 25?",
-        "source": "PBS NewsHour",
-        "link": "https://www.pbs.org/newshour/world/why-is-christmas-celebrated-on-dec-25",
-        "published": "2026-12-20T22:40:10Z",
-        "thumb": "https://d3i6fh83elv35t.cloudfront.net/static/2026/12/2026-12-07T182251Z_1524448451_RC243PA5S8PF_RTRMADP_3_CHRISTMAS-SEASON-VATICAN-1024x683.jpg"
       }
     ],
     "local": [
@@ -196,6 +196,27 @@
     ],
     "politics": [
       {
+        "title": "Senate approves spy authority while defense bill falls short",
+        "source": "CBS News",
+        "link": "https://www.cbsnews.com/news/senate-fisa-ndaa-iran-war/",
+        "published": "2026-12-21T00:21:43Z",
+        "thumb": ""
+      },
+      {
+        "title": "Dozens of Trump nominees confirmed before GOP loses Senate majority",
+        "source": "CBS News",
+        "link": "https://www.cbsnews.com/news/trump-nominees-confirmed-senate-republicans-lose-majority/",
+        "published": "2026-12-21T00:20:59Z",
+        "thumb": ""
+      },
+      {
+        "title": "US Senate passes export-control bill amid Nvidia concerns",
+        "source": "The Guardian",
+        "link": "https://www.theguardian.com/us-news/2026/dec/20/senate-passes-chip-export-control-bill-nvidia",
+        "published": "2026-12-21T00:19:42Z",
+        "thumb": "https://i.guim.co.uk/img/media/ad3ba3a683f5fbb4b9e6cc29e5bddcace08680ac/205_0_4655_3724/master/4655.jpg?width=140&quality=85&auto=format&fit=max&s=7102d49f307366955474cc6e67f33602"
+      },
+      {
         "title": "Top U.S. posts at U.N. about to be vacant amid turmoil, harassment allegations",
         "source": "CBS News",
         "link": "https://www.cbsnews.com/news/us-posts-united-nations-vacant-turmoil-racist-sexist-harassment-diplomat/",
@@ -257,27 +278,6 @@
         "link": "https://www.pbs.org/newshour/world/neither-at-war-nor-at-peace-nato-weighs-security-needs-on-eastern-flank-as-new-challenges-loom",
         "published": "2026-12-20T19:44:19Z",
         "thumb": "https://d3i6fh83elv35t.cloudfront.net/static/2026/12/2026-12-02T161824Z_2128732814_RC2SZOAGUVHW_RTRMADP_3_NATO-DIPLOMACY-1024x683.jpg"
-      },
-      {
-        "title": "Fears England’s ‘world-first’ plan to force retailers to sell healthier food could be scrapped",
-        "source": "The Guardian",
-        "link": "https://www.theguardian.com/society/2026/dec/20/fears-plan-force-retailers-sell-healthier-food-england-faces-axe",
-        "published": "2026-12-20T19:24:32Z",
-        "thumb": "https://i.guim.co.uk/img/media/335571effe043b851ee7d6ca47aea83283876be8/71_0_2859_2287/master/2859.jpg?width=140&quality=85&auto=format&fit=max&s=9caeda3ed080f2998ab1621444dce922"
-      },
-      {
-        "title": "Can Andy Burnham’s House of Lords reforms succeed where others have failed?",
-        "source": "The Guardian",
-        "link": "https://www.theguardian.com/politics/2026/dec/20/can-andy-burnhams-house-of-lords-reforms-succeed-where-others-have-failed",
-        "published": "2026-12-20T19:09:32Z",
-        "thumb": "https://i.guim.co.uk/img/media/c2c09a9afa586e194921595ec42c51258026009b/0_804_1575_1260/master/1575.jpg?width=140&quality=85&auto=format&fit=max&s=69a3f54336a6a1852dad70a0c9b715fc"
-      },
-      {
-        "title": "Transcript: Virginia Gov. Abigail Spanberger on \"Face the Nation with Margaret Brennan,\" Dec. 20, 2026",
-        "source": "CBS News",
-        "link": "https://www.cbsnews.com/news/abigail-spanberger-virginia-governor-face-the-nation-transcript-12-20-2026/",
-        "published": "2026-12-20T19:08:53Z",
-        "thumb": ""
       }
     ],
     "entertainment": [
@@ -368,6 +368,13 @@
     ],
     "weather": [
       {
+        "title": "STORM WATCH: Sunny and windy Monday before wet weather for Christmas Eve across Long Island",
+        "source": "News12 | Long Island",
+        "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQd1NjdzM3dGJMTFJFeENYSnVfd0U1akswUURnald2WV9SVG1BVTNfdWVLUzZ1WndTczI4a2hVajFqalZRQnZPeks0UWNKNzBTMG9FeDR2Y2NWRWRwSlBscjlvTWtGaGdvcXZidUxFeFdwaWdXYmRHYjEtLXFFUVg2V0tGbjhSNXBFTTQ5RzU2TFgtQ09mTjZxaU1xbEQtZVFQcVhvWQ?oc=5",
+        "published": "2026-12-21T00:21:28Z",
+        "thumb": ""
+      },
+      {
         "title": "Where will the Christmas week storm (tormenta) hit? A day-by-day guide, December 21 to 25",
         "source": "Nacionale",
         "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPbHdkTHMxNnNoRVJZcDl0VlYybEJ5SDBibjlKcE9RVHpMQ0ZmS21WdDJ1NzV2TFkxXzdKRTVQSlNxYVc3Y1kyQ3ozVmNBeEE2TFFSczIzcnZkRldJbHRObUZuVGJFRlVMM3dEbDVoek5MX2RxQVVRMzRFbTFaY0lodGNYM1MxWVRxYXRIWjUxX25adWZIY2RMQkgwWmdNQUxrTVlGV3AzZXMwd0Zp?oc=5",
@@ -382,10 +389,24 @@
         "thumb": ""
       },
       {
+        "title": "UPDATED: Winter storm warnings issued as powerful system approaches",
+        "source": "WestCentralOnline",
+        "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNRmZUV2J1aHM1MGptODVORmozX0dxU2RPVmdhejNSSzRtOTltcEh0TjF5b1QzRU1FcmRWRGhvbDhfNlRWTzNLWWFUZXo1bWxkVkFsdExKQ1hJVDVJT0k0NXJZUlFpQ1dEQUpWSnhFaU94VnBlaU1YUTZEUDVWMmw4dTFXQ3pXTWtEV2pIeTNKaXFvSkRVNE85dHJwQXBuN0Z0WXZWSg?oc=5",
+        "published": "2026-12-20T23:55:10Z",
+        "thumb": ""
+      },
+      {
+        "title": "Snow sweeps over Seattle metro area during winter storm, impacting traffic, Sea-Tac travel",
+        "source": "KOMO",
+        "link": "https://news.google.com/rss/articles/CBMimgJBVV95cUxPRVVfdUR0Z2NkZmZFSV84LWNpTUtEdllkWmVBZjdQWEt5NVl3cXhhckI0LXlSa3I2VkxYUWgzc2lINmtGT2JUdHR4c3ZJZjJLcFhicDhvbkdEczl6ZzJMcm1OSXpOakRvWmloQXFsbWI5X2ZNeTFSZEJDU1VsR19iOFFOaVRIVU1lRjV2RU5QTkdsVDYzOGR0WGVJOFJfVjBVYXF0ejRNeXBPZlRCekw0S0M2UVhmdGhfZjVDcDFqSmNhVDN6RHRNMkZWVXBuLThnQTZKQ1VHUmVCWW5XclNpRGxxeEJBejVMX3dmUmZKbzhKWG9temQ5SWtrRDhPbG84cmtrckdnVkNvbTRDLURnTjZOUkJHeTgyUmc?oc=5",
+        "published": "2026-12-20T23:48:45Z",
+        "thumb": ""
+      },
+      {
         "title": "Winter storm with blizzard conditions in the forecast",
-        "source": "620 CKRM",
-        "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPN2VKSzhFTEs3N2x3NThDU19kVzI2QnFEcldQTTkzWEsxMTJYZ3ZEYjVKODE4WnZqcHlXaHRlN1ZWOHVXVHZOdXZNWTY5OE5lNTdlMDZheW5nclVnSHhBS1Axc0I3RVFOZ1M1RzM3bk4tWUJqb3lIb29Sd2ktbmsxQVYxVXljSTRUNG1LQzYzRmRPMW8?oc=5",
-        "published": "2026-12-20T23:31:00Z",
+        "source": "MooseJawToday.com",
+        "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQN2k1SzFoOWNXbVl5VC1ucnhZZDdRUDNnMDltV21BZlU5WGJlRThsYU1yYlowQ1JLXzAwNGZLT3lBYTY1ZGZhT3h5dGEzLVpzSGR5TC1veUFQX20yZTNEYVV4elotcHM1UUZvNm9FN00wUGw5amdXT1F5ZjkyNkxOamkwWDYxdlpyQ0FVekc1RGp2V1RDWTdkRC1tQ2VDd05rcG9qbXZn?oc=5",
+        "published": "2026-12-20T23:31:15Z",
         "thumb": ""
       },
       {
@@ -424,31 +445,10 @@
         "thumb": ""
       },
       {
-        "title": "STORM WATCH: The latest update on wet & windy weather for Christmas Eve",
-        "source": "News12 | Long Island",
-        "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQd1NjdzM3dGJMTFJFeENYSnVfd0U1akswUURnald2WV9SVG1BVTNfdWVLUzZ1WndTczI4a2hVajFqalZRQnZPeks0UWNKNzBTMG9FeDR2Y2NWRWRwSlBscjlvTWtGaGdvcXZidUxFeFdwaWdXYmRHYjEtLXFFUVg2V0tGbjhSNXBFTTQ5RzU2TFgtQ09mTjZxaU1xbEQtZVFQcVhvWQ?oc=5",
-        "published": "2026-12-20T21:21:23Z",
-        "thumb": ""
-      },
-      {
         "title": "Road closures likely as blizzard threatens Sask. highways",
         "source": "980 CJME",
         "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPMlVFTEtOb0ZhOFlPNkJwQWUxU2ZpcTdNc2tlX2VydDhRbWxkVjJyVVprRkFxWE5Jd3ZfdlJKVGdWNVVnSXV2Rl9pWC0wNldMWmhmZVJFQWhyX2ZRTDluSjNTQTlZNmRuWUJfcm1YeW0wQ09OcTZ2aW1rVlY0WG5Sdld1QVdTZk9FRV9hdVZ6SGRKRnM?oc=5",
         "published": "2026-12-20T20:40:00Z",
-        "thumb": ""
-      },
-      {
-        "title": "Christmas week storm begins in West with feet of snow possible as 35+ states brace for impacts",
-        "source": "FOX Weather",
-        "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNRkpSb3BITkd2Z0JHMndUSHRkbERsQi05dTBxVGU3TnYyM3NqSDk0OV8wNFMtdVlLTFBvSkt6MWxoaEE4ME1ueTNSLXJ2ZldaUmlpZEUtMUtrallyS09iWVhOU1ZfZ2l3Q2RIZjZzZ0plM1Fzd0lMelNtTl9mbkdvT3MyMFI5VFlZTnhaZVlQcktUbGUxZ2Y4XzZrQ2jSAaIBQVVfeXFMT013TTJRdjJNcTljWGpSWVRWZ1ZVQ2FzREZHdE9yOEwtOXZNVlpXRW9CQjduSExxemVLOTNwZkVLRnc4N09zc28xQTJRcUlqazFGTzR3N0plQ1lvakpVMlVtX3lOOHlBcjhsLTdMeThNRmkzR3VOb2Z2ZkxOOEFuN2dKRU9lSWNEYXh3N2VKdy02SFNHYXlTalpkUGxWVHNMYlVB?oc=5",
-        "published": "2026-12-20T20:34:00Z",
-        "thumb": ""
-      },
-      {
-        "title": "Winter storm warnings starting to roll out ahead of winter storm",
-        "source": "SwiftCurrentOnline",
-        "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOWUFrd1NQR0E0dTJtbm9HOHJKVWNJbm0zRDd2blBVUmtNWjB6a09pX0c3NFlHeXlkaDBBdHRHQlEzdHl2Rk52MTdHbmh6TW5VVW5vTk9xazhqUmNQNDFSbGdvMmJVT2ZEbTZobnZHNmFXZTZ3MjJ4X0s0NEl1UVZILXpFUUg3N2cwZzJ5cmloNzd0MHJsQnZ6MEI4LVoxdVNwTElWRUplWQ?oc=5",
-        "published": "2026-12-20T19:48:51Z",
         "thumb": ""
       }
     ]
