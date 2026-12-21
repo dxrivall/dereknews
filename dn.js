@@ -1922,7 +1922,7 @@ window.__dnTeams=(function(){
   // passes. On the day itself it says so; a week or less out it shows
   // the exact time left, like the Christmas countdown.
   function updateEveCountdown(){
-    var daysEl=document.getElementById('xEveDays');if(!daysEl)return;
+    var daysEl=document.getElementById('xEveDays');
     var suffixEl=document.getElementById('xEveSuffix');
     var bigEl=document.getElementById('xEveBig');
     var subEl=document.getElementById('xEveSub');
@@ -1930,6 +1930,15 @@ window.__dnTeams=(function(){
     var year=now.getFullYear();var eve=new Date(year,11,24);
     if(now>eve&&now.toDateString()!==eve.toDateString()){year+=1;eve=new Date(year,11,24);}
     var isEveDay=(now.toDateString()===eve.toDateString());
+    // Compact Home Eve tiles tick with the Christmas ones (Dec 21 2026).
+    var heMs=Math.max(0,eve.getTime()-now.getTime());
+    var heSecs=Math.floor(heMs/1000);
+    var heD=document.getElementById('homeEveDays');if(heD)heD.textContent=isEveDay?'0':Math.floor(heSecs/86400);
+    var heH=document.getElementById('homeEveHours');if(heH)heH.textContent=isEveDay?'0':Math.floor((heSecs%86400)/3600);
+    var heM=document.getElementById('homeEveMins');if(heM)heM.textContent=isEveDay?'0':String(Math.floor((heSecs%3600)/60)).padStart(2,'0');
+    var heS=document.getElementById('homeEveSecs');if(heS)heS.textContent=isEveDay?'0':String(heSecs%60).padStart(2,'0');
+    var heSuffix=document.getElementById('homeEveSuffix');if(heSuffix)heSuffix.textContent=isEveDay?'MERRY CHRISTMAS EVE!':'UNTIL CHRISTMAS EVE';
+    if(!daysEl)return;
     if(isEveDay){
       daysEl.textContent='It\u2019s Christmas Eve! \uD83C\uDF84';
       if(suffixEl)suffixEl.textContent='';
@@ -1994,7 +2003,8 @@ window.__dnTeams=(function(){
   updateTGCountdown();
   // Countdowns tick live (minutes) while the page is open.
   setInterval(updateXmasCountdown,1000);
-  setInterval(function(){updateTGCountdown();updateTreeCountdown();updateSchoolDays();updateEveCountdown();},30000);
+  setInterval(updateEveCountdown,1000);
+  setInterval(function(){updateTGCountdown();updateTreeCountdown();updateSchoolDays();},30000);
   if(location.hash && tabOrder.indexOf(location.hash.slice(1))>=0) show(location.hash.slice(1));
   // Live weather — Open-Meteo, no API key, Cicero NY (43.1713, -76.1250)
   var codes={0:['☀️','Clear sky'],1:['🌤️','Mainly clear'],2:['⛅','Partly cloudy'],3:['☁️','Overcast'],45:[wxFogSvg(),'Fog'],48:[wxFogSvg(),'Fog'],51:['🌦️','Light drizzle'],53:['🌦️','Drizzle'],55:['🌦️','Drizzle'],56:['🌦️','Freezing drizzle'],57:['🌦️','Freezing drizzle'],61:['🌧️','Light rain'],63:['🌧️','Rain'],65:['🌧️','Heavy rain'],66:['🌧️','Freezing rain'],67:['🌧️','Freezing rain'],71:['🌨️','Light snow'],73:['🌨️','Snow'],75:['❄️','Heavy snow'],77:['🌨️','Snow grains'],80:['🌦️','Light showers'],81:['🌧️','Showers'],82:['🌧️','Heavy showers'],85:['🌨️','Snow showers'],86:['🌨️','Snow showers'],95:['⛈️','Thunderstorm'],96:['⛈️','Thunderstorm with hail'],99:['⛈️','Thunderstorm with hail']};

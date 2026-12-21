@@ -2738,3 +2738,16 @@ body.dn-dark .st-leaflet .leaflet-tile-pane{filter:brightness(.8) saturate(.85)}
 #wxLiveSky::before{background:linear-gradient(180deg,rgba(7,54,32,.97) 0,rgba(7,54,32,.82) 280px,rgba(7,54,32,.48) 560px,rgba(7,54,32,.2) 820px,rgba(7,54,32,.13) 1040px,rgba(7,54,32,.13) calc(100% - 1040px),rgba(7,54,32,.22) calc(100% - 820px),rgba(7,54,32,.52) calc(100% - 560px),rgba(7,54,32,.85) calc(100% - 280px),rgba(7,54,32,.98) 100%)}
 body.dn-dark #wxLiveSky{filter:brightness(.68) saturate(.82)}
 body.dn-dark #wxLiveSky::before{background:linear-gradient(180deg,rgba(2,8,5,.98) 0,rgba(2,8,5,.88) 300px,rgba(2,8,5,.62) 600px,rgba(2,8,5,.42) 880px,rgba(2,8,5,.36) 1080px,rgba(2,8,5,.36) calc(100% - 1080px),rgba(2,8,5,.46) calc(100% - 880px),rgba(2,8,5,.66) calc(100% - 600px),rgba(2,8,5,.9) calc(100% - 300px),rgba(2,8,5,.99) 100%)}
+
+/* Compact Christmas + Christmas Eve countdowns (Dec 21 2026, Derek):
+   same festive tile design, much smaller, Eve row added under it. */
+#homeChristmasWidget.xmas-tiles{padding:10px 12px 11px;border-radius:18px;margin-bottom:8px}
+#homeChristmasWidget.xmas-tiles:before{top:3px;font-size:7px;letter-spacing:11px}
+#homeChristmasWidget .xb-head{margin-top:5px}
+#homeChristmasWidget .xb-head-eve{margin-top:9px}
+#homeChristmasWidget .xb-text{font-size:12px;letter-spacing:.07em}
+#homeChristmasWidget .yc-plus{width:26px;height:26px;min-height:26px;font-size:16px}
+#homeChristmasWidget .xb-tiles{gap:5px;margin-top:6px}
+#homeChristmasWidget .xb-tile{padding:6px 2px 5px;border-radius:10px}
+#homeChristmasWidget .xb-tile b,#homeChristmasWidget #homeXDays{font-size:19px!important}
+#homeChristmasWidget .xb-tile span{margin-top:2px;font-size:8.5px}
