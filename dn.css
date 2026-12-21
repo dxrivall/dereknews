@@ -2659,3 +2659,6 @@ body.dn-allpage .dn-sec-more-home{display:none!important}
 .st-land path{fill:#237a4b;stroke:rgba(255,240,200,.55);stroke-width:1.1;stroke-linejoin:round}
 .st-graticule line{stroke:rgba(255,255,255,.10);stroke-width:1}
 .st-ocean{fill:#0a2e52}
+
+/* DN tracker mirrored into Track Santa page (Dec 21, 2026) */
+.santa-page .santa-tracker--page{margin:14px 0}

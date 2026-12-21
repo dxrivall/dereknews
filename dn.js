@@ -9086,6 +9086,12 @@ window.__dnTeams=(function(){
   var status=document.getElementById('santaStatus');if(!status)return;
   var badge=document.getElementById('santaLiveBadge'),next=document.getElementById('santaNext'),cicero=document.getElementById('santaCicero'),presents=document.getElementById('santaPresents'),cookies=document.getElementById('santaCookies'),fill=document.getElementById('santaRouteFill'),sleigh=document.getElementById('santaSleigh');
   var etaEl=document.getElementById('santaEta'),etaLabel=document.getElementById('santaEtaLabel'),where=document.getElementById('santaMapWhere');
+  /* Mirror into Track Santa page too (Derek, Dec 21, 2026): clone the
+     Christmas card into #santaPage, strip ids (no duplicates), remove its
+     Track Santa button, and sync it from the same tick every second. */
+  var syncPairs=[];
+  (function(){try{var card=status.closest('.santa-tracker'),page=document.getElementById('santaPage');if(!card||!page)return;var clone=card.cloneNode(true);clone.classList.add('santa-tracker--page');var btn=clone.querySelector('#santaTrackOpen');if(btn)btn.remove();clone.querySelectorAll('[id]').forEach(function(el){var orig=document.getElementById(el.id);el.removeAttribute('id');if(orig)syncPairs.push([orig,el]);});var inner=page.querySelector('.santa-page-inner'),h2=inner&&inner.querySelector('h2');if(h2&&h2.nextSibling)inner.insertBefore(clone,h2.nextSibling);else if(inner)inner.appendChild(clone);}catch(e){}})();
+  function syncClone(){syncPairs.forEach(function(pr){var a=pr[0],b=pr[1];if(a.children.length===0)b.textContent=a.textContent;else if(a.id==='santaStops')b.innerHTML=a.innerHTML;['points','transform','cx','cy','x','y','aria-valuenow'].forEach(function(at){var v=a.getAttribute(at);if(v!==null)b.setAttribute(at,v);});if(a.style&&a.style.cssText)b.style.cssText=a.style.cssText;});}
   /* [hours after takeoff, name, lat, lon] */
   var stops=[[0,'North Pole',84,-40],[0.4,'Apia, Samoa',-13.8,171.8],[1.6,'Auckland, New Zealand',-36.8,174.8],[3.4,'Sydney, Australia',-33.9,151.2],[5.2,'Tokyo, Japan',35.7,139.7],[6.8,'Beijing, China',39.9,116.4],[8.6,'Bangkok, Thailand',13.8,100.5],[10.4,'Delhi, India',28.6,77.2],[12.2,'Dubai, UAE',25.2,55.3],[13.8,'Moscow, Russia',55.8,37.6],[15.2,'London, England',51.5,-0.1],[15.55,'Reykjav\u00edk, Iceland',64.1,-21.9],[15.9,'Nuuk, Greenland',64.2,-51.7],[16.2,'Atlantic Canada',46.5,-63],[16.55,'S\u00e3o Paulo, Brazil',-23.5,-46.6],[16.95,'Buenos Aires, Argentina',-34.6,-58.4],[17.3,'Santiago, Chile',-33.4,-70.7],[17.6,'Lima, Peru',-12,-77],[17.92,'Cicero, NY',43.17,-76.13],[19,'Chicago, Illinois',41.9,-87.6],[20.2,'Denver, Colorado',39.7,-105],[21.8,'Los Angeles, California',34.1,-118.2],[23,'Anchorage, Alaska',61.2,-149.9],[24,'Honolulu, Hawaii',21.3,-157.8],[25.2,'North Pole',84,-40]];
   var ROUTE_H=25.2;
@@ -9139,6 +9145,7 @@ window.__dnTeams=(function(){
     var you=document.getElementById('santaYouDot'),youL=document.getElementById('santaYouLabel'),yp=px(Math.max(-60,Math.min(84,v.lat)),v.lon);
     if(you){you.setAttribute('cx',yp[0]);you.setAttribute('cy',yp[1]);}
     if(youL){youL.setAttribute('x',Math.min(690,+yp[0]+9));youL.setAttribute('y',+yp[1]-8);}
+    syncClone();
   }
   tick();setInterval(tick,1000);
 })();
