@@ -2619,12 +2619,12 @@ body.dn-allpage .dn-sec-more-home{display:none!important}
 #view-news .dn-pin-card img{width:100%;height:auto;border-radius:14px;margin:0 0 10px;display:block}
 #view-news .dn-pin-card p{margin:0 0 8px;line-height:1.5}
 #view-news .dn-pin-read{font-weight:800;color:#b42318}
-.dn-article-overlay{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.55);overflow-y:auto;-webkit-overflow-scrolling:touch}
-.dn-article-sheet{max-width:640px;margin:0 auto;min-height:100%;background:var(--panel,#fff);color:inherit;padding:calc(env(safe-area-inset-top,0px) + 14px) 20px calc(env(safe-area-inset-bottom,0px) + 28px);box-sizing:border-box;text-align:left}
+.dn-article-overlay{position:fixed;inset:0;z-index:10050;background:#07200f;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.dn-article-sheet{max-width:640px;margin:0 auto;min-height:100%;background:#0b2e1a;color:#eafff0;padding:calc(max(env(safe-area-inset-top,0px),54px) + 16px) 20px calc(env(safe-area-inset-bottom,0px) + 28px);box-sizing:border-box;text-align:left}
 .dn-article-sheet h2{font-size:26px;font-weight:800;line-height:1.2;margin:0 0 12px}
 .dn-article-sheet img{width:100%;height:auto;border-radius:16px;margin:0 0 14px;display:block}
 .dn-article-sheet p{line-height:1.6;margin:0 0 12px;font-size:17px}
-.dn-article-back{display:inline-block;border:0;background:none;font:inherit;font-weight:800;font-size:17px;color:#b42318;padding:6px 0 14px;cursor:pointer}
+.dn-article-back{position:sticky;top:calc(max(env(safe-area-inset-top,0px),54px) + 10px);z-index:2;display:inline-flex;align-items:center;min-height:44px;border:1px solid rgba(255,255,255,.35);background:#14532d;font:inherit;font-weight:800;font-size:17px;color:#fff;padding:8px 16px;margin:0 0 14px;border-radius:999px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.35)}
 
 /* Home snow day calculator (Dec 21, 2026): slim card on Home,
    blends with Home green; Weather blend untouched. */
