@@ -6717,11 +6717,12 @@ window.__dnTeams=(function(){
    Percent + "White Christmas odds" — nothing more. Realistic model
    (Dec 19, 2026): a white Christmas means 1+ inch ON THE GROUND
    Christmas morning, so this tracks a snowpack, not falling snow.
-   Each day Dec 19-25 adds forecast snowfall (scaled by precip
-   chance) and warm days/rain melt the pack down. Ground inches
-   convert to odds with an uncertainty floor — a 6-day forecast
-   never reads 0% or 90%. Warm rain Dec 23-24 therefore kills the
-   odds the way it kills the snow, instead of the old 47% base. */
+   Hourly Dec 19 to Christmas noon (Dec 21, 2026): warm-front rain
+   melts the old pack hour by hour, but snow falling AFTER the front
+   passes — Christmas Eve night into Christmas morning, incl. lake
+   effect showers — lands on cold ground and counts in full toward
+   the morning test instead of being diluted by that day's warmth.
+   Ground inches convert to odds with an uncertainty floor. */
 (function(){
   var P=document.getElementById('xWhiteCombined');
   if(!P)return;
@@ -6732,26 +6733,33 @@ window.__dnTeams=(function(){
   }
   function show(v){P.textContent=(v==null?'\u2014':Math.round(v)+'%');}
   show(null);
-  fetch('https://api.open-meteo.com/v1/forecast?latitude=43.1713&longitude=-76.1250&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,snowfall_sum,rain_sum&temperature_unit=fahrenheit&precipitation_unit=inch&timezone=America%2FNew_York&forecast_days=16')
+  fetch('https://api.open-meteo.com/v1/forecast?latitude=43.1713&longitude=-76.1250&hourly=temperature_2m,snowfall,rain,precipitation_probability,weather_code,wind_gusts_10m&temperature_unit=fahrenheit&precipitation_unit=inch&timezone=America%2FNew_York&forecast_days=16')
   .then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
   .then(function(d){
-    var dd=d&&d.daily;
-    if(!dd||!dd.time){show(15);return;}
+    var hh=d&&d.hourly;
+    if(!hh||!hh.time){show(15);return;}
     var pack=0,seen=false;
-    for(var i=0;i<dd.time.length;i++){
-      var iso=dd.time[i];
-      if(iso<'2026-12-19'||iso>'2026-12-25')continue;
+    for(var i=0;i<hh.time.length;i++){
+      var iso=hh.time[i];
+      if(iso<'2026-12-19'||iso>'2026-12-25T12:00')continue;
       seen=true;
-      var tMax=dd.temperature_2m_max?dd.temperature_2m_max[i]:null;
-      var rain=dd.rain_sum?(dd.rain_sum[i]||0):0;
-      /* Melt first: warm air and rain eat the existing pack. */
-      var melt=tMax==null?0.1:tMax>=55?0.75:tMax>=50?0.6:tMax>=45?0.45:tMax>=40?0.3:tMax>=35?0.15:0.05;
-      pack*=Math.max(0,1-melt-Math.min(0.5,rain*1.2));
-      /* Then add the day's snow, weighted by its own precip chance;
-         Christmas Day snow only counts half — morning is the test. */
-      var prob=dd.precipitation_probability_max&&dd.precipitation_probability_max[i]!=null?dd.precipitation_probability_max[i]/100:0.7;
-      var add=(dd.snowfall_sum?(dd.snowfall_sum[i]||0):0)*(0.4+0.6*prob);
-      if(iso==='2026-12-25')add*=0.5;
+      var temp=hh.temperature_2m?hh.temperature_2m[i]:null;
+      var rain=hh.rain?(hh.rain[i]||0):0;
+      /* Melt first, hour by hour: warm air and rain eat the pack.
+         A 60-degree rainy Thursday therefore wipes the old snow —
+         but only the snow that fell before it. */
+      var melt=temp==null?0.01:temp>=55?0.06:temp>=45?0.04:temp>=40?0.025:temp>=35?0.012:temp>=33?0.006:0;
+      pack*=Math.max(0,1-melt-Math.min(0.08,rain*2));
+      /* Then add the hour's snow. Post-frontal snow (cold air) sticks
+         and counts nearly in full; warm marginal snow only partly.
+         Lake-effect shower bands (codes 85/86, gusty, cold) are
+         under-resolved by the model grid, so credit them modestly. */
+      var prob=hh.precipitation_probability&&hh.precipitation_probability[i]!=null?hh.precipitation_probability[i]/100:0.7;
+      var stick=temp==null?0.8:temp<=32?0.95:temp<=34?0.85:temp<=36?0.65:0.45;
+      var add=(hh.snowfall?(hh.snowfall[i]||0):0)*stick*(0.7+0.3*prob);
+      var code=hh.weather_code?hh.weather_code[i]:null;
+      var gust=hh.wind_gusts_10m?(hh.wind_gusts_10m[i]||0):0;
+      if((code===85||code===86)&&temp!=null&&temp<=34&&gust>=40)add*=1.2;
       pack+=add;
     }
     if(!seen){show(15);return;}
