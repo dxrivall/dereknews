@@ -6731,7 +6731,7 @@ window.__dnTeams=(function(){
     P.textContent='Merry Christmas! \uD83C\uDF84';P.classList.add('xp-wc-msg');
     return;
   }
-  function show(v){P.textContent=(v==null?'\u2014':Math.round(v)+'%');}
+  function show(v){var t=(v==null?'\u2014':Math.round(v)+'%');P.textContent=t;var a=document.getElementById('dnArticleOdds');if(a)a.textContent=t;}
   show(null);
   fetch('https://api.open-meteo.com/v1/forecast?latitude=43.1713&longitude=-76.1250&hourly=temperature_2m,snowfall,rain,precipitation_probability,weather_code,wind_gusts_10m&temperature_unit=fahrenheit&precipitation_unit=inch&timezone=America%2FNew_York&forecast_days=16')
   .then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
@@ -9793,3 +9793,22 @@ window.__dnTeams=(function(){
   setInterval(refresh,60000);
 })();
 
+/* DN articles auto-expire 48h after publish (Derek, Dec 21 2026):
+   expired articles move to the hidden archive (not deleted).
+   Derek extends or dismisses earlier by telling Muse, who edits
+   data-dn-expires / removes the article in a push. */
+(function(){
+  var now=Date.now();
+  document.querySelectorAll('[data-dn-article][data-dn-expires]').forEach(function(el){
+    if(now<new Date(el.getAttribute('data-dn-expires')).getTime())return;
+    var arch=document.getElementById('dnArticleArchive');
+    try{
+      var saved=JSON.parse(localStorage.getItem('dn-article-archive')||'[]');
+      if(!saved.some(function(x){return x.id===el.getAttribute('data-dn-article');})){
+        saved.push({id:el.getAttribute('data-dn-article'),published:el.getAttribute('data-dn-published'),expired:el.getAttribute('data-dn-expires'),html:el.outerHTML});
+        localStorage.setItem('dn-article-archive',JSON.stringify(saved));
+      }
+    }catch(e){}
+    if(arch)arch.appendChild(el);else el.hidden=true;
+  });
+})();
