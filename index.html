@@ -131,8 +131,8 @@ window.OneSignalDeferred=window.OneSignalDeferred||[];
 #dnLaunch.ready img{opacity:1}#dnLaunch.ready .dn-launch-santa{animation-play-state:running}#dnLaunch.done{opacity:0;visibility:hidden;pointer-events:none}
 @media(prefers-reduced-motion:reduce){.dn-launch-santa{animation-duration:.01s}#dnLaunch{transition-duration:.15s}}
 </style>
-<link rel="stylesheet" href="dn.css?v=55">
-<script defer src="dn.js?v=55"></script>
+<link rel="stylesheet" href="dn.css?v=56">
+<script defer src="dn.js?v=56"></script>
 <script>if('serviceWorker' in navigator){var dnHadController=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',function(){if(dnHadController&&!sessionStorage.getItem('dn-sw-reloaded')){sessionStorage.setItem('dn-sw-reloaded','1');sessionStorage.setItem('dn-launch-at',String(Date.now()));location.reload();}});navigator.serviceWorker.register('OneSignalSDKWorker.js',{scope:'/dereknews/',updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});}</script>
 <link rel="preload" as="image" href="icon-512.png" fetchpriority="high"></head>
 <body>
@@ -1152,6 +1152,7 @@ window.__logoErr=function(img){
         </svg>
         <div class="st-map-note"><span id="santaMapWhere">North Pole</span><span>DN simulated route</span></div>
       </div>
+      <div class="st-live"><div class="st-live-flag" id="santaLiveFlag">🎅</div><div class="st-live-main"><b id="santaLiveTitle">Santa is getting ready</b><span id="santaLiveFact">195 countries on tonight's route — every single one.</span><span id="santaLiveTimes">Takeoff Dec 24, 6:00 AM ET</span></div></div>
       <p class="st-eta" id="santaEta">🎅 Santa reaches you in —</p>
       <div class="st-progress-label"><span>🎅 Santa's route</span><b id="santaRoutePct">0%</b></div><div class="st-route" role="progressbar" aria-label="Santa route progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="santaRouteBar"><span class="st-route-fill" id="santaRouteFill"></span><span class="st-sleigh" id="santaSleigh">🛷</span></div><div class="st-progress-ends"><span>North Pole</span><span>🏠 Home</span></div>
       <div class="st-grid">

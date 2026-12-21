@@ -2679,3 +2679,13 @@ body.dn-allpage .dn-sec-more-home{display:none!important}
 .sp2-tstatus{margin-top:5px;font-size:11.5px}
 .sp2-tfav,.sp2-tsub{font-size:11px;margin-top:2px}
 .sp2-headline{font-size:12.5px;margin-top:5px}
+
+/* DN Santa live card + every-country route (Dec 21 2026) */
+.st-live{display:flex;gap:12px;align-items:center;margin-top:12px;background:rgba(0,0,0,.28);border:1px solid rgba(255,215,130,.55);border-radius:16px;padding:12px}
+.st-live-flag{font-size:40px;line-height:1;flex:none}
+.st-live-main{min-width:0}.st-live-main b{display:block;font-size:17px;color:#ffe9a8;line-height:1.25}
+.st-live-main span{display:block;margin-top:3px;font-size:13px;line-height:1.4;opacity:.95}
+.st-live-main span:last-child{font-weight:900;color:#ffd782;font-variant-numeric:tabular-nums}
+.st-route-path{stroke-width:1.6;stroke-dasharray:1.5 5;opacity:.8}
+.st-route-done{stroke-width:2.6}
+.st-sleigh{transition:left .25s linear}
