@@ -2689,3 +2689,24 @@ body.dn-allpage .dn-sec-more-home{display:none!important}
 .st-route-path{stroke-width:2.2;stroke-dasharray:.1 6;opacity:.9}
 .st-route-done{stroke-width:2.6}
 .st-sleigh{transition:left .25s linear}
+
+/* Full dark mode (Derek, Dec 21 2026): triple-tap the Derek News
+   name up top. True-black version of the whole site, saved per
+   phone (localStorage dn-dark). */
+#dnTopName{cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+body.dn-dark{color-scheme:dark;--sky1:#020604;--sky2:#04100a;--sky3:#06150d;--ink:#eafff0;--soft:#b9d6c4;--link:#4ade80;--panel:rgba(6,18,11,.78);--border:rgba(74,222,128,.30);--nav:rgba(4,12,7,.92);--green:#4ade80;background:#020604!important;color:#eafff0}
+body.dn-dark::before{opacity:.25}
+body.dn-dark.dn-allpage #view-home{background:radial-gradient(ellipse 110% 36% at 50% -6%,rgba(120,20,14,.35),transparent 62%),linear-gradient(180deg,#020604 0%,#04120a 100%)}
+body.dn-dark.dn-allpage #view-weather{background:linear-gradient(180deg,#04120a 0%,#061a0f 26%,#04120a 62%,#020805 100%)}
+body.dn-dark.dn-allpage #view-news,body.dn-dark.dn-allpage #view-sports{--ink:#eafff0;--soft:#b9d6c4;--link:#4ade80;--panel:rgba(6,18,11,.78);--border:rgba(74,222,128,.30)}
+body.dn-dark.dn-allpage #view-faith{background:radial-gradient(ellipse 110% 26% at 50% -4%,rgba(120,20,14,.35),transparent 60%),linear-gradient(180deg,#020604 0%,#061a0f 30%,#04120a 62%,#010402 100%)}
+body.dn-dark.dn-allpage #view-christmas{background:linear-gradient(160deg,#061a0f 0%,#04140b 46%,#2a0d08 80%,#1c0805 100%);--ink:#eafff0;--soft:#c8e6d4;--link:#4ade80;--panel:rgba(6,18,11,.78);--border:rgba(74,222,128,.30)}
+body.dn-dark.on-home,body.dn-dark.on-weather,body.dn-dark.on-news{background:radial-gradient(ellipse 110% 46% at 50% -8%,rgba(120,20,14,.35),transparent 60%),linear-gradient(180deg,#020604 0%,#061a0f 30%,#04120a 62%,#010402 100%)!important;color:#fff}
+body.dn-dark.on-sports{background:linear-gradient(180deg,#160807 0,#200b08 32%,#050303 100%)!important;color:#fff}
+body.dn-dark.on-faith{background:linear-gradient(180deg,#140b05 0%,#1d0f07 26%,#120a0e 58%,#080504 100%)!important;color:#fff7e8}
+body.dn-dark.on-christmas{background:linear-gradient(160deg,#061a0f 0%,#04140b 46%,#2a0d08 80%,#1c0805 100%)!important;--ink:#eafff0;--soft:#c8e6d4;--link:#4ade80;--panel:rgba(6,18,11,.78);--border:rgba(74,222,128,.30);--nav:rgba(4,12,7,.92);color-scheme:dark}
+body.dn-dark .bottomnav{background:rgba(4,12,7,.72);border-color:rgba(74,222,128,.30)}
+body.dn-dark .dn-jump{background:rgba(4,12,7,.55);border-color:rgba(74,222,128,.35)}
+body.dn-dark img{filter:brightness(.94)}
+.dn-dark-toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(8px);z-index:99998;background:rgba(4,12,7,.92);color:#eafff0;border:1px solid rgba(74,222,128,.45);border-radius:999px;padding:9px 16px;font:700 14px Roboto,Arial,sans-serif;opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;white-space:nowrap}
+.dn-dark-toast.on{opacity:1;transform:translateX(-50%) translateY(0)}

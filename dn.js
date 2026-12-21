@@ -9920,3 +9920,37 @@ window.__dnTeams=(function(){
 
 /* Cookies for Santa (Dec 21) */
 (function(){var b=document.getElementById('cookieBtn'),c=document.getElementById('cookieCount'),l=document.getElementById('cookieLine');if(!b)return;var n=0;try{n=+localStorage.getItem('dn-cookies')||0;}catch(e){}function r(){c.textContent=n;l.textContent=n===0?'Tap to leave a cookie on the plate for Christmas Eve.':n<5?'Santa is going to love these. Keep going!':'That plate is loaded — Santa might need a bigger sleigh! 🎅';}b.addEventListener('click',function(){n++;try{localStorage.setItem('dn-cookies',String(n));}catch(e){}r();});r();})();
+
+/* Full dark mode (Derek, Dec 21 2026): press the Derek News name
+   up top 3 times quick to toggle. Saved per phone (dn-dark);
+   applied before paint by the inline script in index.html. */
+(function(){
+  var name=document.getElementById('dnTopName');
+  function apply(on,announce){
+    document.body.classList.toggle('dn-dark',on);
+    document.documentElement.style.background=on?'#020604':'';
+    var meta=document.querySelector('meta[name="theme-color"]');
+    if(meta)meta.setAttribute('content',on?'#020604':'#a80f18');
+    try{localStorage.setItem('dn-dark',on?'1':'0');}catch(e){}
+    if(announce){
+      var t=document.querySelector('.dn-dark-toast');
+      if(!t){t=document.createElement('div');t.className='dn-dark-toast';t.setAttribute('role','status');document.body.appendChild(t);}
+      t.textContent=on?'🌙 Dark mode on':'☀️ Dark mode off';
+      t.classList.add('on');
+      clearTimeout(t._dnTimer);
+      t._dnTimer=setTimeout(function(){t.classList.remove('on');},1600);
+      if(navigator.vibrate)try{navigator.vibrate(12);}catch(e){}
+    }
+  }
+  var saved=false;
+  try{saved=localStorage.getItem('dn-dark')==='1';}catch(e){}
+  if(saved)apply(true,false);
+  if(!name)return;
+  var taps=0,timer=null;
+  name.addEventListener('click',function(){
+    taps++;
+    if(timer)clearTimeout(timer);
+    if(taps>=3){taps=0;apply(!document.body.classList.contains('dn-dark'),true);return;}
+    timer=setTimeout(function(){taps=0;},900);
+  });
+})();
