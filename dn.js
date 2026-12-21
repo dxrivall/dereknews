@@ -2510,14 +2510,22 @@ window.__dnTeams=(function(){
     if(lineEl)lineEl.textContent=r.line;
     if(ring)ring.style.strokeDashoffset=String((552.9*(1-r.pct/100)).toFixed(1));
     if(delayEl&&sdl){delayEl.innerHTML='Delay: '+(r.delayPct!=null?r.delayPct+'%':'\u2014')+(r.why?'<br><span style="opacity:.85">'+r.why+'</span>':'')+'<br><a class="snowday-risk-link" data-loc-key="'+sdl.key+'" href="'+sdl.href+'" target="_blank" rel="noopener" style="color:inherit;opacity:.75;font-size:10px;text-decoration:underline;text-underline-offset:2px">'+sdl.text.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</a>';}
-    /* Gate (above): snow in next 10 days or extreme cold only. */
-    w.hidden=!snowDayApplicable(snowWx);w.style.display='';
+    /* Gate (above): snow in next 10 days or extreme cold only.
+       Placement (Derek, Dec 21, 2026): Weather Today's Details is the
+       calculator's main home. The Home/top copy only pops up when
+       chances are high: snow day >= 30%, or snow-day + delay >= 50%
+       (delayPct is the extra chance beyond a full snow day, so the
+       sum is the chance school is disrupted at all). Both copies use
+       the visitor's weather location. */
+    var highChance=r.pct>=30||(r.pct+(r.delayPct||0))>=50;
+    w.hidden=!snowDayApplicable(snowWx)||(prefix==='home'&&!highChance);w.style.display='';
   }
   function updateSnowDay(){
     var r=calcSnowDay();
     var sdl=r?snowDayLink():null;
-    /* Weather Today's Details widget + Home widget (Dec 21, 2026),
-       both from the visitor's weather location. */
+    /* Weather Today's Details widget (main home) + Home widget
+       (high-chance pop-up only, gate in renderSnowDay), both from
+       the visitor's weather location. */
     renderSnowDay('',r,sdl);
     renderSnowDay('home',r,sdl);
   }

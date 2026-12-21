@@ -131,8 +131,8 @@ window.OneSignalDeferred=window.OneSignalDeferred||[];
 #dnLaunch.ready img{opacity:1}#dnLaunch.ready .dn-launch-santa{animation-play-state:running}#dnLaunch.done{opacity:0;visibility:hidden;pointer-events:none}
 @media(prefers-reduced-motion:reduce){.dn-launch-santa{animation-duration:.01s}#dnLaunch{transition-duration:.15s}}
 </style>
-<link rel="stylesheet" href="dn.css?v=47">
-<script defer src="dn.js?v=47"></script>
+<link rel="stylesheet" href="dn.css?v=48">
+<script defer src="dn.js?v=48"></script>
 <script>if('serviceWorker' in navigator){var dnHadController=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',function(){if(dnHadController&&!sessionStorage.getItem('dn-sw-reloaded')){sessionStorage.setItem('dn-sw-reloaded','1');sessionStorage.setItem('dn-launch-at',String(Date.now()));location.reload();}});navigator.serviceWorker.register('OneSignalSDKWorker.js',{scope:'/dereknews/',updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});}</script>
 <link rel="preload" as="image" href="icon-512.png" fetchpriority="high"></head>
 <body>
@@ -330,9 +330,11 @@ window.OneSignalDeferred=window.OneSignalDeferred||[];
     <button type="button" class="wxmore-btn hmore-btn" data-hmore="homeWxMore" aria-expanded="false"><span class="wxmore-line" aria-hidden="true"></span><span class="wxmore-mid"><span class="wxmore-word">More</span><svg class="wxmore-chev" width="14" height="8" viewBox="0 0 14 8" aria-hidden="true" focusable="false"><polyline points="1,1 7,7 13,1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="wxmore-line" aria-hidden="true"></span></button><div class="wxmore" id="homeWxMore"><div class="wxmore-inner"><div class="wxd-hourly" id="homeHourly" aria-label="Hourly forecast for the next 6 hours"><p class="wxd-status">Loading hourly…</p></div></div></div>
   </section>
   <script>(function(){var p=document.getElementById('homeLocBar'),pop=document.getElementById('homeLocPop');if(!p||!pop)return;function close(){pop.hidden=true;p.setAttribute('aria-expanded','false');}p.addEventListener('click',function(e){e.stopPropagation();if(pop.hidden){pop.hidden=false;p.setAttribute('aria-expanded','true');}else{close();}});p.addEventListener('keydown',function(e){e.stopPropagation();});pop.addEventListener('click',function(e){e.stopPropagation();});pop.addEventListener('keydown',function(e){e.stopPropagation();});document.addEventListener('click',function(){if(!pop.hidden)close();});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!pop.hidden)close();});})();</script>
-  <!-- Snow Day calculator on Home (Derek, Dec 21, 2026): same
-       location-aware Snow Day Risk method as Weather Today's Details;
-       updates with the visitor's weather location. -->
+  <!-- Snow Day calculator pop-up on Home (Derek, Dec 21, 2026): main
+       home is Weather Today's Details; this top copy only shows when
+       chances are high (snow day >= 30% or snow day + delay >= 50%,
+       gate in dn.js renderSnowDay). Same location-aware Snow Day Risk
+       method; updates with the visitor's weather location. -->
   <section class="snowday slim home-snowday" id="homeSnowDayWidget" aria-label="Snow day calculator" hidden>
     <div class="snowday-dialrow"><div class="snowday-dial"><svg viewBox="0 0 200 200" role="presentation" aria-hidden="true"><defs><linearGradient id="homeSnowDialGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#38bdf8"/><stop offset="55%" stop-color="#a5f3fc"/><stop offset="100%" stop-color="#ffffff"/></linearGradient></defs><circle class="ring-bg" cx="100" cy="100" r="88"></circle><circle class="ring-fg" id="homeSnowDayDialRing" cx="100" cy="100" r="88" stroke="url(#homeSnowDialGrad)" stroke-dasharray="552.9" stroke-dashoffset="552.9"></circle></svg><div class="snowday-pct" id="homeSnowDayPct">&mdash;</div></div></div>
     <div class="snowday-text"><div class="snowday-label" id="homeSnowDayLabel">Snow Day Chance</div><p class="snowday-line" id="homeSnowDayLine">Checking the live forecast&hellip;</p>
