@@ -7988,7 +7988,70 @@ window.__dnTeams=(function(){
     var target=new Date('2028-11-07T00:00:00-05:00').getTime();
     var ny27=new Date('2027-11-02T00:00:00-05:00').getTime();
     function pad(n){return (n<10?'0':'')+n;}
-    function tick(){
+    /* Google-style live map (Derek, Dec 21, 2026): Leaflet + CARTO
+     Voyager tiles (OSM data), zoom/pan, moving Santa marker, route
+     + gold completed line, stop dots with popups, visitor home.
+     Follow-Santa toggle; dragging the map turns follow off. If the
+     Leaflet/tile CDN is blocked, the SVG map above stays as fallback.
+     A second map is built in the Track Santa page clone. */
+  var dnMaps=[],followSanta=false,lastLeafletPan=0,lastDoneDraw=0,lastPos=[84,-40],lastVisitor=null,lastLive=false;
+  function setFollow(on){followSanta=on;document.querySelectorAll('.st-follow').forEach(function(b){b.classList.toggle('on',on);b.textContent=on?'🎯 Following Santa':'🎯 Follow Santa';});if(on)dnMaps.forEach(function(m){try{m.map.invalidateSize();m.map.setView(lastPos,Math.max(m.map.getZoom(),lastLive?4:2),{animate:true});}catch(e){}});}
+  function routeSegments(){var segs=[],cur=[],prev=null;dense(stops.map(function(s){return[s[2],s[3]];})).forEach(function(pt){if(prev&&Math.abs(pt[1]-prev[1])>180){segs.push(cur);cur=[];}cur.push(pt);prev=pt;});if(cur.length)segs.push(cur);return segs;}
+  function initLeaflet(container){
+    if(!container||container._dnMap||typeof L==='undefined')return false;
+    var wrap=container.closest('.st-leaflet-wrap'),mapBox=container.closest('.st-map');
+    try{
+      wrap.hidden=false;
+      var map=L.map(container,{worldCopyJump:true,scrollWheelZoom:false,minZoom:1,maxZoom:12,zoomControl:true,attributionControl:true});
+      map.attributionControl.setPrefix(false);
+      var tiles=L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{subdomains:'abcd',maxZoom:19,attribution:'© OpenStreetMap contributors © CARTO'});
+      var loaded=0,errors=0;
+      tiles.on('tileload',function(){loaded++;});
+      tiles.on('tileerror',function(){errors++;if(errors>=6&&loaded===0){try{map.remove();}catch(e){}wrap.hidden=true;if(mapBox)mapBox.classList.remove('leaflet-on');dnMaps=dnMaps.filter(function(m){return m.map!==map;});}});
+      tiles.addTo(map);
+      var renderer=L.canvas({padding:.5});
+      routeSegments().forEach(function(seg){L.polyline(seg,{renderer:renderer,color:'#8f0f16',weight:2.5,opacity:.55,dashArray:'2 7',lineCap:'round'}).addTo(map);});
+      var doneLine=L.polyline([],{renderer:renderer,color:'#f5b301',weight:4,opacity:.95,lineCap:'round'}).addTo(map);
+      stops.slice(1,-1).forEach(function(s){L.circleMarker([s[2],s[3]],{renderer:renderer,radius:3,color:'#fff',weight:1,fillColor:'#b42318',fillOpacity:.9}).bindPopup((s[4]?s[4]+' ':'')+s[1]).addTo(map);});
+      var home=L.marker([43.17,-76.13],{icon:L.divIcon({className:'st-santa-icon',html:'<div class="st-home-pin">🏠</div>',iconSize:[34,34],iconAnchor:[17,17]}),zIndexOffset:500}).addTo(map);
+      var santa=L.marker(lastPos,{icon:L.divIcon({className:'st-santa-icon',html:'<div class="st-santa-pin">🎅</div>',iconSize:[44,44],iconAnchor:[22,22]}),zIndexOffset:1000}).addTo(map);
+      map.fitBounds([[-52,-168],[72,192]],{padding:[6,6]});
+      map.on('dragstart',function(){if(followSanta)setFollow(false);});
+      var btn=wrap.querySelector('.st-follow');
+      if(btn)btn.addEventListener('click',function(){setFollow(!followSanta);});
+      container._dnMap=map;
+      dnMaps.push({map:map,santa:santa,home:home,doneLine:doneLine,wrap:wrap});
+      if(mapBox)mapBox.classList.add('leaflet-on');
+      setTimeout(function(){try{map.invalidateSize();}catch(e){}},350);
+      if('IntersectionObserver' in window)new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting)setTimeout(function(){try{map.invalidateSize();}catch(e){}},60);});}).observe(container);
+      return true;
+    }catch(e){wrap.hidden=true;if(mapBox)mapBox.classList.remove('leaflet-on');return false;}
+  }
+  function initAllLeaflet(){
+    var ok=initLeaflet(document.getElementById('santaLeaflet'));
+    document.querySelectorAll('.santa-tracker--page .st-leaflet').forEach(function(c){ok=initLeaflet(c)||ok;});
+    return ok;
+  }
+  if(!initAllLeaflet()){var leafletTries=0,leafletTimer=setInterval(function(){if(initAllLeaflet()||++leafletTries>20)clearInterval(leafletTimer);},500);}
+  var trackBtn=document.getElementById('santaTrackOpen');
+  if(trackBtn)trackBtn.addEventListener('click',function(){setTimeout(function(){initAllLeaflet();dnMaps.forEach(function(m){try{m.map.invalidateSize();}catch(e){}});},80);});
+  function updateLeaflet(pos,v,hours,live,current){
+    lastPos=pos;lastVisitor=v;lastLive=live;
+    if(!dnMaps.length)return;
+    var nowMs=Date.now(),doPan=followSanta&&live&&nowMs-lastLeafletPan>2000,doDone=nowMs-lastDoneDraw>2000;
+    if(doPan)lastLeafletPan=nowMs;if(doDone)lastDoneDraw=nowMs;
+    var donePts=null;
+    if(doDone){donePts=[];for(var k=0;k<stops.length;k++){if(stops[k][0]<=hours)donePts.push([stops[k][2],stops[k][3]]);}donePts.push(pos);if(hours<0)donePts=[];}
+    dnMaps.forEach(function(m){
+      try{
+        m.santa.setLatLng(pos);
+        if(v)m.home.setLatLng([Math.max(-60,Math.min(84,v.lat)),v.lon]);
+        if(donePts)m.doneLine.setLatLngs(donePts);
+        if(doPan&&m.wrap.offsetParent!==null)m.map.panTo(pos,{animate:true,duration:.6});
+      }catch(e){}
+    });
+  }
+  function tick(){
       var now=Date.now();
       var diff=Math.max(0,target-now);
       var d=Math.floor(diff/86400000);
@@ -9097,7 +9160,7 @@ window.__dnTeams=(function(){
      Christmas card into #santaPage, strip ids (no duplicates), remove its
      Track Santa button, and sync it from the same tick every second. */
   var syncPairs=[];
-  (function(){try{var card=status.closest('.santa-tracker'),page=document.getElementById('santaPage');if(!card||!page)return;var clone=card.cloneNode(true);clone.classList.add('santa-tracker--page');var btn=clone.querySelector('#santaTrackOpen');if(btn)btn.remove();clone.querySelectorAll('[id]').forEach(function(el){var orig=document.getElementById(el.id);el.removeAttribute('id');if(orig)syncPairs.push([orig,el]);});var inner=page.querySelector('.santa-page-inner'),h2=inner&&inner.querySelector('h2');if(h2&&h2.nextSibling)inner.insertBefore(clone,h2.nextSibling);else if(inner)inner.appendChild(clone);}catch(e){}})();
+  (function(){try{var card=status.closest('.santa-tracker'),page=document.getElementById('santaPage');if(!card||!page)return;var clone=card.cloneNode(true);clone.classList.add('santa-tracker--page');var btn=clone.querySelector('#santaTrackOpen');if(btn)btn.remove();clone.querySelectorAll('[id]').forEach(function(el){var orig=document.getElementById(el.id);el.removeAttribute('id');if(orig&&!el.closest('.st-leaflet-wrap'))syncPairs.push([orig,el]);});var inner=page.querySelector('.santa-page-inner'),h2=inner&&inner.querySelector('h2');if(h2&&h2.nextSibling)inner.insertBefore(clone,h2.nextSibling);else if(inner)inner.appendChild(clone);}catch(e){}})();
   function syncClone(){syncPairs.forEach(function(pr){var a=pr[0],b=pr[1];if(a.children.length===0)b.textContent=a.textContent;else if(a.id==='santaStops')b.innerHTML=a.innerHTML;['points','d','transform','cx','cy','x','y','aria-valuenow'].forEach(function(at){var v=a.getAttribute(at);if(v!==null)b.setAttribute(at,v);});if(a.style)b.style.cssText=a.style.cssText;});}
   /* [hours after takeoff, name, lat, lon] */
   var stops=[[0,"North Pole",84,-40,"🎅"],[0.095,"Apia, Samoa",-13.83,-171.77,"🇼🇸"],[0.595,"Nuku'alofa, Tonga",-21.14,-175.2,"🇹🇴"],[0.916,"Wellington, New Zealand",-41.29,174.78,"🇳🇿"],[1.059,"Suva, Fiji",-18.14,178.44,"🇫🇯"],[1.202,"Port Vila, Vanuatu",-17.74,168.31,"🇻🇺"],[1.345,"Funafuti, Tuvalu",-8.52,179.2,"🇹🇻"],[1.488,"Yaren, Nauru",-0.55,166.92,"🇳🇷"],[1.63,"Tarawa, Kiribati",1.43,173.0,"🇰🇮"],[1.773,"Majuro, Marshall Islands",7.12,171.27,"🇲🇭"],[2.095,"Palikir, Micronesia",6.92,158.16,"🇫🇲"],[2.595,"Honiara, Solomon Islands",-9.43,159.95,"🇸🇧"],[3.011,"Canberra, Australia",-35.28,149.13,"🇦🇺"],[3.345,"Port Moresby, Papua New Guinea",-9.48,147.15,"🇵🇬"],[3.678,"Tokyo, Japan",35.65,139.74,"🇯🇵"],[3.945,"Pyongyang, North Korea",39.02,125.75,"🇰🇵"],[4.145,"Seoul, South Korea",37.55,126.97,"🇰🇷"],[4.345,"Manila, Philippines",14.59,120.97,"🇵🇭"],[4.545,"Ngerulmud, Palau",7.5,134.58,"🇵🇼"],[4.745,"Dili, Timor-Leste",-8.56,125.57,"🇹🇱"],[4.945,"Jakarta, Indonesia",-6.17,106.8,"🇮🇩"],[5.145,"Bandar Seri Begawan, Brunei",4.89,114.94,"🇧🇳"],[5.345,"Hanoi, Vietnam",21.03,105.85,"🇻🇳"],[5.545,"Beijing, China",39.9,116.4,"🇨🇳"],[5.745,"Ulaanbaatar, Mongolia",47.92,106.88,"🇲🇳"],[5.916,"Dhaka, Bangladesh",23.72,90.42,"🇧🇩"],[6.059,"Naypyidaw, Myanmar (Burma)",19.76,96.17,"🇲🇲"],[6.202,"Vientiane, Laos",17.97,102.63,"🇱🇦"],[6.345,"Bangkok, Thailand",13.75,100.52,"🇹🇭"],[6.488,"Phnom Penh, Cambodia",11.54,104.92,"🇰🇭"],[6.63,"Kuala Lumpur, Malaysia",3.14,101.69,"🇲🇾"],[6.773,"Singapore, Singapore",1.28,103.85,"🇸🇬"],[6.97,"Sri Jayawardenepura Kotte, Sri Lanka",6.89,79.92,"🇱🇰"],[7.22,"Thimphu, Bhutan",27.47,89.65,"🇧🇹"],[7.47,"Kathmandu, Nepal",27.72,85.32,"🇳🇵"],[7.72,"New Delhi, India",28.61,77.21,"🇮🇳"],[7.916,"Astana, Kazakhstan",51.13,71.43,"🇰🇿"],[8.059,"Bishkek, Kyrgyzstan",42.9,74.6,"🇰🇬"],[8.202,"Tashkent, Uzbekistan",41.33,69.3,"🇺🇿"],[8.345,"Dushanbe, Tajikistan",38.58,68.8,"🇹🇯"],[8.488,"Kabul, Afghanistan",34.52,69.2,"🇦🇫"],[8.63,"Islamabad, Pakistan",33.73,73.09,"🇵🇰"],[8.773,"Malé, Maldives",4.18,73.51,"🇲🇻"],[8.883,"Port Louis, Mauritius",-20.16,57.5,"🇲🇺"],[8.96,"Antananarivo, Madagascar",-18.91,47.54,"🇲🇬"],[9.037,"Victoria, Seychelles",-4.62,55.45,"🇸🇨"],[9.114,"Mogadishu, Somalia",2.05,45.32,"🇸🇴"],[9.191,"Muscat, Oman",23.59,58.41,"🇴🇲"],[9.268,"Abu Dhabi, United Arab Emirates",24.45,54.38,"🇦🇪"],[9.345,"Riyadh, Saudi Arabia",24.63,46.72,"🇸🇦"],[9.422,"Doha, Qatar",25.29,51.53,"🇶🇦"],[9.499,"Manama, Bahrain",26.23,50.59,"🇧🇭"],[9.575,"Kuwait City, Kuwait",29.38,47.99,"🇰🇼"],[9.652,"Tehran, Iran",35.67,51.43,"🇮🇷"],[9.729,"Ashgabat, Turkmenistan",37.95,58.38,"🇹🇲"],[9.806,"Baku, Azerbaijan",40.38,49.85,"🇦🇿"],[9.863,"Moscow, Russia",55.76,37.62,"🇷🇺"],[9.898,"Kyiv, Ukraine",50.43,30.52,"🇺🇦"],[9.934,"Tbilisi, Georgia",41.72,44.82,"🇬🇪"],[9.97,"Yerevan, Armenia",40.18,44.5,"🇦🇲"],[10.005,"Ankara, Türkiye",39.93,32.86,"🇹🇷"],[10.041,"Nicosia, Cyprus",35.17,33.37,"🇨🇾"],[10.077,"Beirut, Lebanon",33.88,35.5,"🇱🇧"],[10.113,"Damascus, Syria",33.5,36.3,"🇸🇾"],[10.148,"Baghdad, Iraq",33.35,44.42,"🇮🇶"],[10.184,"Amman, Jordan",31.95,35.93,"🇯🇴"],[10.22,"Ramallah, Palestinian Territories",31.9,35.2,"🇵🇸"],[10.255,"Jerusalem, Israel",31.78,35.22,"🇮🇱"],[10.291,"Cairo, Egypt",30.05,31.25,"🇪🇬"],[10.327,"Khartoum, Sudan",15.6,32.53,"🇸🇩"],[10.363,"Sanaa, Yemen",15.37,44.19,"🇾🇪"],[10.398,"Asmara, Eritrea",15.32,38.93,"🇪🇷"],[10.434,"Djibouti City, Djibouti",11.59,43.15,"🇩🇯"],[10.47,"Addis Ababa, Ethiopia",9.03,38.74,"🇪🇹"],[10.505,"Juba, South Sudan",4.85,31.62,"🇸🇸"],[10.541,"Kampala, Uganda",0.35,32.58,"🇺🇬"],[10.577,"Nairobi, Kenya",-1.28,36.82,"🇰🇪"],[10.613,"Kigali, Rwanda",-1.94,30.06,"🇷🇼"],[10.648,"Dodoma, Tanzania",-6.16,35.75,"🇹🇿"],[10.684,"Moroni, Comoros",-11.7,43.87,"🇰🇲"],[10.72,"Lilongwe, Malawi",-13.96,33.77,"🇲🇼"],[10.755,"Harare, Zimbabwe",-17.83,31.05,"🇿🇼"],[10.791,"Maputo, Mozambique",-25.97,32.58,"🇲🇿"],[10.827,"Mbabane, Eswatini",-26.31,31.13,"🇸🇿"],[10.861,"Maseru, Lesotho",-29.31,27.48,"🇱🇸"],[10.895,"Pretoria, South Africa",-25.75,28.19,"🇿🇦"],[10.928,"Gaborone, Botswana",-24.63,25.92,"🇧🇼"],[10.961,"Windhoek, Namibia",-22.57,17.1,"🇳🇦"],[10.995,"Lusaka, Zambia",-15.39,28.32,"🇿🇲"],[11.028,"Kinshasa, Congo - Kinshasa",-4.32,15.31,"🇨🇩"],[11.061,"Brazzaville, Congo - Brazzaville",-4.26,15.24,"🇨🇬"],[11.095,"Gitega, Burundi",-3.43,29.92,"🇧🇮"],[11.128,"Bangui, Central African Republic",4.39,18.56,"🇨🇫"],[11.161,"Ndjamena, Chad",12.12,15.05,"🇹🇩"],[11.195,"Athens, Greece",37.97,23.72,"🇬🇷"],[11.228,"Tirane, Albania",41.33,19.83,"🇦🇱"],[11.261,"Skopje, North Macedonia",41.99,21.43,"🇲🇰"],[11.295,"Podgorica, Montenegro",42.44,19.26,"🇲🇪"],[11.328,"Sofia, Bulgaria",42.68,23.32,"🇧🇬"],[11.361,"Sarajevo, Bosnia & Herzegovina",43.86,18.41,"🇧🇦"],[11.395,"Bucharest, Romania",44.43,26.1,"🇷🇴"],[11.428,"Belgrade, Serbia",44.82,20.46,"🇷🇸"],[11.461,"Zagreb, Croatia",45.81,15.98,"🇭🇷"],[11.495,"Chișinău, Moldova",47.01,28.86,"🇲🇩"],[11.528,"Budapest, Hungary",47.5,19.08,"🇭🇺"],[11.561,"Bratislava, Slovakia",48.15,17.11,"🇸🇰"],[11.595,"Vienna, Austria",48.22,16.33,"🇦🇹"],[11.628,"Warsaw, Poland",52.25,21.0,"🇵🇱"],[11.661,"Minsk, Belarus",53.9,27.56,"🇧🇾"],[11.695,"Vilnius, Lithuania",54.69,25.28,"🇱🇹"],[11.728,"Riga, Latvia",56.95,24.11,"🇱🇻"],[11.761,"Stockholm, Sweden",59.33,18.07,"🇸🇪"],[11.795,"Tallinn, Estonia",59.44,24.75,"🇪🇪"],[11.828,"Helsinki, Finland",60.17,24.97,"🇫🇮"],[11.862,"Oslo, Norway",59.91,10.75,"🇳🇴"],[11.896,"Copenhagen, Denmark",55.68,12.57,"🇩🇰"],[11.931,"Berlin, Germany",52.5,13.37,"🇩🇪"],[11.965,"Amsterdam, Netherlands",52.37,4.9,"🇳🇱"],[12.0,"Brussels, Belgium",50.83,4.33,"🇧🇪"],[12.034,"Prague, Czechia",50.08,14.43,"🇨🇿"],[12.069,"Luxembourg City, Luxembourg",49.61,6.13,"🇱🇺"],[12.103,"Paris, France",48.87,2.33,"🇫🇷"],[12.138,"Vaduz, Liechtenstein",47.14,9.52,"🇱🇮"],[12.172,"Bern, Switzerland",46.95,7.45,"🇨🇭"],[12.207,"Ljubljana, Slovenia",46.05,14.51,"🇸🇮"],[12.241,"San Marino, San Marino",43.94,12.45,"🇸🇲"],[12.276,"Monaco, Monaco",43.74,7.42,"🇲🇨"],[12.31,"Andorra la Vella, Andorra",42.51,1.52,"🇦🇩"],[12.345,"Rome, Italy",41.9,12.48,"🇮🇹"],[12.379,"Vatican City, Vatican City",41.9,12.45,"🇻🇦"],[12.414,"Tunis, Tunisia",36.8,10.18,"🇹🇳"],[12.448,"Algiers, Algeria",36.78,3.05,"🇩🇿"],[12.483,"Valletta, Malta",35.9,14.51,"🇲🇹"],[12.517,"Tripoli, Libya",32.9,13.18,"🇱🇾"],[12.552,"Niamey, Niger",13.51,2.11,"🇳🇪"],[12.586,"Abuja, Nigeria",9.06,7.49,"🇳🇬"],[12.621,"Porto-Novo, Benin",6.5,2.62,"🇧🇯"],[12.655,"Lomé, Togo",6.14,1.22,"🇹🇬"],[12.689,"Yaoundé, Cameroon",3.85,11.5,"🇨🇲"],[12.724,"Malabo, Equatorial Guinea",3.75,8.77,"🇬🇶"],[12.758,"Libreville, Gabon",0.42,9.47,"🇬🇦"],[12.793,"São Tomé, São Tomé & Príncipe",0.34,6.73,"🇸🇹"],[12.827,"Luanda, Angola",-8.81,13.23,"🇦🇴"],[12.886,"Accra, Ghana",5.6,-0.19,"🇬🇭"],[12.97,"Monrovia, Liberia",6.3,-10.78,"🇱🇷"],[13.053,"Yamoussoukro, Côte d’Ivoire",6.83,-5.29,"🇨🇮"],[13.136,"Freetown, Sierra Leone",8.48,-13.23,"🇸🇱"],[13.22,"Conakry, Guinea",9.51,-13.71,"🇬🇳"],[13.303,"Ouagadougou, Burkina Faso",12.37,-1.52,"🇧🇫"],[13.386,"Bamako, Mali",12.64,-8.0,"🇲🇱"],[13.47,"Rabat, Morocco",34.02,-6.84,"🇲🇦"],[13.553,"Lisbon, Portugal",38.72,-9.13,"🇵🇹"],[13.636,"Madrid, Spain",40.4,-3.68,"🇪🇸"],[13.72,"London, United Kingdom",51.51,-0.13,"🇬🇧"],[13.803,"Dublin, Ireland",53.35,-6.26,"🇮🇪"],[13.928,"Reykjavík, Iceland",64.15,-21.94,"🇮🇸"],[14.095,"Nouakchott, Mauritania",18.09,-15.98,"🇲🇷"],[14.261,"Praia, Cape Verde",14.92,-23.51,"🇨🇻"],[14.428,"Dakar, Senegal",14.72,-17.47,"🇸🇳"],[14.595,"Banjul, Gambia",13.45,-16.58,"🇬🇲"],[14.761,"Bissau, Guinea-Bissau",11.85,-15.58,"🇬🇼"],[15.916,"Montevideo, Uruguay",-34.9,-56.16,"🇺🇾"],[16.059,"Buenos Aires, Argentina",-34.6,-58.38,"🇦🇷"],[16.202,"Asunción, Paraguay",-25.26,-57.58,"🇵🇾"],[16.345,"Brasília, Brazil",-15.79,-47.88,"🇧🇷"],[16.488,"Paramaribo, Suriname",5.85,-55.2,"🇸🇷"],[16.63,"Georgetown, Guyana",6.8,-58.16,"🇬🇾"],[16.773,"Bridgetown, Barbados",13.1,-59.6,"🇧🇧"],[16.883,"Port-au-Prince, Haiti",18.54,-72.34,"🇭🇹"],[16.96,"Santo Domingo, Dominican Republic",18.49,-69.93,"🇩🇴"],[17.037,"Basseterre, St. Kitts & Nevis",17.3,-62.72,"🇰🇳"],[17.114,"St. John's, Antigua & Barbuda",17.12,-61.85,"🇦🇬"],[17.191,"Roseau, Dominica",15.3,-61.39,"🇩🇲"],[17.268,"Castries, St. Lucia",14.01,-60.99,"🇱🇨"],[17.345,"Kingstown, St. Vincent & Grenadines",13.16,-61.22,"🇻🇨"],[17.422,"St. George's, Grenada",12.06,-61.75,"🇬🇩"],[17.499,"Port of Spain, Trinidad & Tobago",10.65,-61.52,"🇹🇹"],[17.575,"Caracas, Venezuela",10.48,-66.9,"🇻🇪"],[17.652,"Bogotá, Colombia",4.71,-74.07,"🇨🇴"],[17.729,"Sucre, Bolivia",-19.02,-65.26,"🇧🇴"],[17.806,"Santiago, Chile",-33.45,-70.67,"🇨🇱"],[17.877,"Ottawa, Canada",45.42,-75.7,"🇨🇦"],[17.92,"Cicero, NY",43.17,-76.13,"🏠"],[18.0,"Washington DC, United States",38.9,-77.04,"🇺🇸"],[18.069,"Nassau, Bahamas",25.04,-77.35,"🇧🇸"],[18.139,"Havana, Cuba",23.11,-82.37,"🇨🇺"],[18.208,"Kingston, Jamaica",17.99,-76.79,"🇯🇲"],[18.278,"Belmopan, Belize",17.25,-88.77,"🇧🇿"],[18.348,"Tegucigalpa, Honduras",14.07,-87.21,"🇭🇳"],[18.417,"San Salvador, El Salvador",13.69,-89.22,"🇸🇻"],[18.487,"Managua, Nicaragua",12.11,-86.24,"🇳🇮"],[18.556,"San José, Costa Rica",9.93,-84.09,"🇨🇷"],[18.626,"Panama City, Panama",8.98,-79.52,"🇵🇦"],[18.695,"Quito, Ecuador",-0.18,-78.47,"🇪🇨"],[18.765,"Lima, Peru",-12.05,-77.04,"🇵🇪"],[19.095,"Mexico City, Mexico",19.4,-99.15,"🇲🇽"],[19.595,"Guatemala City, Guatemala",14.63,-90.55,"🇬🇹"],[20.6,"Denver, United States",39.74,-104.99,"🇺🇸"],[21.9,"Los Angeles, United States",34.05,-118.24,"🇺🇸"],[23.0,"Anchorage, United States",61.22,-149.9,"🇺🇸"],[23.9,"Honolulu, United States",21.31,-157.86,"🇺🇸"],[25.2,"North Pole",84,-40,"🎅"]];
@@ -9171,6 +9234,7 @@ window.__dnTeams=(function(){
     var you=document.getElementById('santaYouDot'),youL=document.getElementById('santaYouLabel'),yp=px(Math.max(-60,Math.min(84,v.lat)),v.lon);
     if(you){you.setAttribute('cx',yp[0]);you.setAttribute('cy',yp[1]);}
     if(youL){youL.setAttribute('x',Math.min(690,+yp[0]+9));youL.setAttribute('y',+yp[1]-8);}
+    updateLeaflet(pos,v,hours,t>=start&&t<=end,current);
     syncClone();
   }
   tick();setInterval(tick,200);

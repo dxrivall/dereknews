@@ -2710,3 +2710,31 @@ body.dn-dark .dn-jump{background:rgba(4,12,7,.55);border-color:rgba(74,222,128,.
 body.dn-dark img{filter:brightness(.94)}
 .dn-dark-toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(8px);z-index:99998;background:rgba(4,12,7,.92);color:#eafff0;border:1px solid rgba(74,222,128,.45);border-radius:999px;padding:9px 16px;font:700 14px Roboto,Arial,sans-serif;opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;white-space:nowrap}
 .dn-dark-toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+
+/* Google-style Santa map (Dec 21 2026, Derek): real Leaflet/CARTO
+   tiles, zoom/pan, Santa + home markers, route + stops. SVG map
+   stays as fallback if the tile CDN is blocked. */
+.st-map{position:relative}
+.st-leaflet-wrap{position:relative}
+.st-leaflet{height:min(72vw,340px);min-height:250px;width:100%;background:#aad3df;font:inherit;z-index:0}
+.st-map.leaflet-on>svg{display:none}
+.st-follow{position:absolute;right:10px;bottom:24px;z-index:600;border:2px solid #ffd782;background:#b42318;color:#fff;border-radius:999px;padding:8px 13px;font:inherit;font-size:13px;font-weight:1000;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.st-follow.on{background:#14532d}
+.st-santa-icon{background:transparent;border:0}
+.st-santa-pin{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.92);border:3px solid #ffd782;box-shadow:0 0 0 6px rgba(255,215,130,.35),0 6px 16px rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;font-size:26px}
+.st-home-pin{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.92);border:3px solid #b42318;box-shadow:0 4px 12px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;font-size:18px}
+.st-leaflet .leaflet-control-attribution{font-size:9px;background:rgba(255,255,255,.75)}
+.st-leaflet .leaflet-bar a{color:#14532d}
+body.dn-dark .st-leaflet .leaflet-tile-pane{filter:brightness(.8) saturate(.85)}
+
+/* Weather blend v4 (Dec 21 2026, Derek): hard vertical edges around
+   the sky gradient, harsh in dark mode, slightly light in light.
+   Fix: drop the horizontal side-fade mask entirely (full-bleed sky,
+   no vertical seam), longer smoother vertical melt, a touch more
+   green veil through the middle in light mode, and a darker,
+   dimmer sky in dark mode. Same design he liked. */
+#wxLiveSky{-webkit-mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.07) 150px,rgba(0,0,0,.2) 320px,rgba(0,0,0,.42) 500px,rgba(0,0,0,.68) 680px,rgba(0,0,0,.9) 860px,#000 1040px,#000 calc(100% - 1040px),rgba(0,0,0,.9) calc(100% - 860px),rgba(0,0,0,.68) calc(100% - 680px),rgba(0,0,0,.42) calc(100% - 500px),rgba(0,0,0,.2) calc(100% - 320px),rgba(0,0,0,.07) calc(100% - 150px),transparent 100%);mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.07) 150px,rgba(0,0,0,.2) 320px,rgba(0,0,0,.42) 500px,rgba(0,0,0,.68) 680px,rgba(0,0,0,.9) 860px,#000 1040px,#000 calc(100% - 1040px),rgba(0,0,0,.9) calc(100% - 860px),rgba(0,0,0,.68) calc(100% - 680px),rgba(0,0,0,.42) calc(100% - 500px),rgba(0,0,0,.2) calc(100% - 320px),rgba(0,0,0,.07) calc(100% - 150px),transparent 100%)}
+#wxLiveSky::before{background:linear-gradient(180deg,rgba(7,54,32,.97) 0,rgba(7,54,32,.82) 280px,rgba(7,54,32,.48) 560px,rgba(7,54,32,.2) 820px,rgba(7,54,32,.13) 1040px,rgba(7,54,32,.13) calc(100% - 1040px),rgba(7,54,32,.22) calc(100% - 820px),rgba(7,54,32,.52) calc(100% - 560px),rgba(7,54,32,.85) calc(100% - 280px),rgba(7,54,32,.98) 100%)}
+body.dn-dark #wxLiveSky{filter:brightness(.68) saturate(.82)}
+body.dn-dark #wxLiveSky::before{background:linear-gradient(180deg,rgba(2,8,5,.98) 0,rgba(2,8,5,.88) 300px,rgba(2,8,5,.62) 600px,rgba(2,8,5,.42) 880px,rgba(2,8,5,.36) 1080px,rgba(2,8,5,.36) calc(100% - 1080px),rgba(2,8,5,.46) calc(100% - 880px),rgba(2,8,5,.66) calc(100% - 600px),rgba(2,8,5,.9) calc(100% - 300px),rgba(2,8,5,.99) 100%)}
