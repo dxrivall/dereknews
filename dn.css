@@ -2640,3 +2640,17 @@ body.dn-allpage .dn-sec-more-home{display:none!important}
 .st-sleigh{width:34px!important;height:34px!important;bottom:50%!important;transform:translate(-50%,50%);background:#fff;border:3px solid #ffd782;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:19px;box-shadow:0 0 18px #ffd782;z-index:2}
 .st-progress-ends{display:flex;justify-content:space-between;margin:6px 2px 0;font-size:11px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;opacity:.85}
 .cookie-plate{background:linear-gradient(145deg,#8f0f16,#14532d);border:2px solid #ffd782;border-radius:22px;margin:14px;padding:18px;color:#fff}.cp-head{display:flex;justify-content:space-between;align-items:center}.cp-head h2{margin:0;font-size:22px;color:#ffe9a8}.cp-head b{font-size:26px}.cookie-plate button{display:block;width:100%;margin-top:12px;border:2px solid #ffd782;background:#b42318;color:#fff;border-radius:999px;padding:14px;font:inherit;font-weight:1000;cursor:pointer}.cookie-plate button:active{transform:scale(.98)}
+
+/* DN own Santa tracker map/ETA/gifts (Dec 21 2026) */
+.st-map{margin-top:12px;border:2px solid rgba(255,215,130,.75);border-radius:18px;overflow:hidden;background:#0b2a4a}
+.st-map svg{display:block;width:100%;height:auto}
+.st-ocean{fill:#0b2a4a}.st-land path{fill:#1d6b45;stroke:rgba(255,255,255,.35);stroke-width:1.5}
+.st-route-path{fill:none;stroke:rgba(255,255,255,.45);stroke-width:2.5;stroke-dasharray:2 7;stroke-linecap:round}
+.st-route-done{fill:none;stroke:#ffd782;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 5px #ffd782)}
+.st-stop{fill:#fff;opacity:.85}.st-you{fill:#ffdf6b;stroke:#8f0f16;stroke-width:2.5}
+.st-you-label{font-size:17px}.st-santa-halo{fill:rgba(255,215,130,.35);stroke:#ffd782;stroke-width:2}
+.st-santa-face{font-size:22px}
+.st-map-note{display:flex;justify-content:space-between;gap:10px;padding:8px 12px;background:rgba(0,0,0,.32);font-size:12px;font-weight:900;color:#ffe9a8}
+.st-map-note span:last-child{opacity:.75;text-transform:uppercase;letter-spacing:.06em;font-size:10px}
+.st-eta{margin:12px 2px 0;font-size:19px;font-weight:1000;color:#ffe9a8;line-height:1.3}
+#santaPresents{font-variant-numeric:tabular-nums}

@@ -9068,33 +9068,69 @@ window.__dnTeams=(function(){
   render();setInterval(render,60000);
 })();
 
-/* Derek News Santa Tracker (Dec 18, 2026): own Christmas Eve status
-   plus Google/NORAD/Flightradar24/FlightAware/Claus.com/SantaUpdate
-   source links. Route follows midnight westward from Dec 24 11:00 UTC. */
+/* Derek News own Santa Tracker (Dec 21, 2026): simulated route map,
+   visitor-location ETA, gifts counter. Takeoff Dec 24 6:00 AM ET
+   (11:00 UTC); westward with midnight; Cicero ETA 11:55 PM ET
+   calibrates the longitude model so every visitor gets ~11:55 PM
+   local. Honest label: DN simulated route. External Google/NORAD/
+   Claus Spotter links below stay as the official trackers. */
 (function(){
   var status=document.getElementById('santaStatus');if(!status)return;
   var badge=document.getElementById('santaLiveBadge'),next=document.getElementById('santaNext'),cicero=document.getElementById('santaCicero'),presents=document.getElementById('santaPresents'),cookies=document.getElementById('santaCookies'),fill=document.getElementById('santaRouteFill'),sleigh=document.getElementById('santaSleigh');
-  var stops=[[0,'Apia, Samoa'],[1,'Auckland, New Zealand'],[3,'Sydney, Australia'],[5,'Tokyo, Japan'],[7,'Beijing, China'],[9,'Bangkok, Thailand'],[11,'Delhi, India'],[13,'Dubai, UAE'],[15,'Moscow, Russia'],[17,'London, England'],[18,'Reykjavík, Iceland'],[19,'Nuuk, Greenland'],[20,'Atlantic Canada'],[21,'Cicero, NY'],[22,'Chicago, Illinois'],[23,'Denver, Colorado'],[24,'Los Angeles, California'],[25,'Anchorage, Alaska'],[26,'Honolulu, Hawaii'],[28,'North Pole']];
+  var etaEl=document.getElementById('santaEta'),etaLabel=document.getElementById('santaEtaLabel'),where=document.getElementById('santaMapWhere');
+  /* [hours after takeoff, name, lat, lon] */
+  var stops=[[0,'North Pole',84,-40],[0.4,'Apia, Samoa',-13.8,171.8],[1.6,'Auckland, New Zealand',-36.8,174.8],[3.4,'Sydney, Australia',-33.9,151.2],[5.2,'Tokyo, Japan',35.7,139.7],[6.8,'Beijing, China',39.9,116.4],[8.6,'Bangkok, Thailand',13.8,100.5],[10.4,'Delhi, India',28.6,77.2],[12.2,'Dubai, UAE',25.2,55.3],[13.8,'Moscow, Russia',55.8,37.6],[15.2,'London, England',51.5,-0.1],[16,'Reykjav\u00edk, Iceland',64.1,-21.9],[16.8,'Nuuk, Greenland',64.2,-51.7],[17.5,'Atlantic Canada',46.5,-63],[17.92,'Cicero, NY',43.17,-76.13],[19,'Chicago, Illinois',41.9,-87.6],[20.2,'Denver, Colorado',39.7,-105],[21.8,'Los Angeles, California',34.1,-118.2],[23,'Anchorage, Alaska',61.2,-149.9],[24,'Honolulu, Hawaii',21.3,-157.8],[25.2,'North Pole',84,-40]];
+  var ROUTE_H=25.2;
   function fmt(n){return Math.round(n).toLocaleString('en-US');}
+  function px(lat,lon){return[((lon+180)/360*720).toFixed(1),((90-lat)/180*360).toFixed(1)];}
+  var pathEl=document.getElementById('santaRoutePath'),doneEl=document.getElementById('santaRouteDone'),dot=document.getElementById('santaDot'),stopsEl=document.getElementById('santaStops');
+  var pts=stops.map(function(s){return px(s[2],s[3]).join(',');}).join(' ');
+  if(pathEl)pathEl.setAttribute('points',pts);
+  if(stopsEl)stopsEl.innerHTML=stops.slice(1,-1).map(function(s){var p=px(s[2],s[3]);return '<circle class="st-stop" r="3.2" cx="'+p[0]+'" cy="'+p[1]+'"/>';}).join('');
+  function posAt(hours){
+    if(hours<=0)return[stops[0][2],stops[0][3]];
+    for(var i=1;i<stops.length;i++){if(hours<=stops[i][0]){var a=stops[i-1],b=stops[i],f=(hours-a[0])/(b[0]-a[0]);var dlon=b[3]-a[3];if(dlon>180)dlon-=360;if(dlon<-180)dlon+=360;var lon=a[3]+dlon*f;if(lon>180)lon-=360;if(lon<-180)lon+=360;return[a[2]+(b[2]-a[2])*f,lon];}}
+    return[stops[stops.length-1][2],stops[stops.length-1][3]];
+  }
+  function visitor(){try{var l=window.__dnLoc&&window.__dnLoc.get();if(l&&isFinite(l.lat)&&isFinite(l.lon))return l;}catch(e){}return{lat:43.1713,lon:-76.125,label:'Cicero, NY'};}
   function tick(){
-    var now=new Date(),year=now.getFullYear(),start=Date.UTC(year,11,24,11,0,0),end=start+28*3600000;
-    if(now.getTime()>end&&now.getMonth()===11&&now.getDate()>25){start=Date.UTC(year+1,11,24,11,0,0);end=start+28*3600000;}
+    var now=new Date(),year=now.getFullYear(),start=Date.UTC(year,11,24,11,0,0),end=start+ROUTE_H*3600000;
+    if(now.getTime()>end&&now.getMonth()===11&&now.getDate()>25){start=Date.UTC(year+1,11,24,11,0,0);end=start+ROUTE_H*3600000;}
     var t=now.getTime(),progress=Math.max(0,Math.min(1,(t-start)/(end-start))),hours=(t-start)/3600000;
     var current='North Pole',nextStop='Apia, Samoa';
     for(var i=0;i<stops.length;i++){if(hours>=stops[i][0])current=stops[i][1];if(hours<stops[i][0]){nextStop=stops[i][1];break;}}
+    /* Visitor ETA from longitude, calibrated: Cicero (-76.13) = +17.92h = Dec 24 11:55 PM ET */
+    var v=visitor(),frac=((180-v.lon)%360+360)%360/360,eta=start+frac*ROUTE_H*3600000;
+    var place=String(v.label||'you').split(',')[0];
+    if(etaLabel)etaLabel.textContent='Santa reaches '+place;
+    var etaDate=new Date(eta),etaStr=etaDate.toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
     if(t<start){
       var ms=start-t,d=Math.floor(ms/86400000),h=Math.floor(ms%86400000/3600000),m=Math.floor(ms%3600000/60000),sec=Math.floor(ms%60000/1000);
       badge.textContent='NORTH POLE';status.textContent='Santa takes off in '+d+'d '+h+'h '+m+'m '+sec+'s.';next.textContent='Apia, Samoa';
     }else if(t<=end){
-      badge.textContent='● LIVE';status.textContent='Santa is delivering around '+current+'.';next.textContent=nextStop;
+      badge.textContent='\u25cf LIVE';status.textContent='Santa is delivering around '+current+'.';next.textContent=nextStop;
     }else{
       badge.textContent='DELIVERED';status.textContent='Santa is home at the North Pole. Merry Christmas!';next.textContent='North Pole';
     }
-    var ciceroEta=start+21*3600000+55*60000;
-    cicero.textContent=t>=ciceroEta?'Santa has visited 🎄':'Dec 24 · 11:55 PM ET';
+    if(t>=eta){cicero.textContent='Santa has visited \uD83C\uDF84';if(etaEl)etaEl.textContent='\uD83C\uDF84 Santa has visited '+place+'!';}
+    else{
+      cicero.textContent=etaStr;
+      var left=eta-t,ld=Math.floor(left/86400000),lh=Math.floor(left%86400000/3600000),lm=Math.floor(left%3600000/60000),ls=Math.floor(left%60000/1000);
+      if(etaEl)etaEl.textContent='\uD83C\uDF85 Santa reaches '+place+' in '+(ld?ld+'d ':'')+lh+'h '+lm+'m '+ls+'s';
+    }
     presents.textContent=fmt(7700000000*progress);
-    cookies.textContent=fmt(420000000*progress)+' 🍪 · '+fmt(310000000*progress)+' 🥛';
-    fill.style.width=(progress*100)+'%';sleigh.style.left=(progress*100)+'%';var pct=document.getElementById('santaRoutePct'),bar=document.getElementById('santaRouteBar');if(pct)pct.textContent=Math.round(progress*100)+'%';if(bar)bar.setAttribute('aria-valuenow',String(Math.round(progress*100)));
+    cookies.textContent=fmt(420000000*progress)+' \uD83C\uDF6A \u00b7 '+fmt(310000000*progress)+' \uD83E\uDD5B';
+    fill.style.width=(progress*100)+'%';sleigh.style.left=(progress*100)+'%';
+    var pct=document.getElementById('santaRoutePct'),bar=document.getElementById('santaRouteBar');
+    if(pct)pct.textContent=Math.round(progress*100)+'%';if(bar)bar.setAttribute('aria-valuenow',String(Math.round(progress*100)));
+    /* Map dot + completed route + visitor home */
+    var pos=posAt(Math.max(0,Math.min(ROUTE_H,hours))),pp=px(pos[0],pos[1]);
+    if(dot)dot.setAttribute('transform','translate('+pp[0]+','+pp[1]+')');
+    if(where)where.textContent=t<start?'North Pole \u00b7 takeoff Dec 24, 6:00 AM ET':(t<=end?'Near '+current:'Home at the North Pole');
+    if(doneEl){var done=[];for(var k=0;k<stops.length;k++){if(stops[k][0]<=hours)done.push(px(stops[k][2],stops[k][3]).join(','));}done.push(pp.join(','));doneEl.setAttribute('points',t<start?'':done.join(' '));}
+    var you=document.getElementById('santaYouDot'),youL=document.getElementById('santaYouLabel'),yp=px(Math.max(-60,Math.min(84,v.lat)),v.lon);
+    if(you){you.setAttribute('cx',yp[0]);you.setAttribute('cy',yp[1]);}
+    if(youL){youL.setAttribute('x',Math.min(690,+yp[0]+9));youL.setAttribute('y',+yp[1]-8);}
   }
   tick();setInterval(tick,1000);
 })();
