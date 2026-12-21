@@ -2500,9 +2500,12 @@ window.__dnTeams=(function(){
     return false;
   }
   function renderSnowDay(prefix,r,sdl){
-    var pctEl=document.getElementById(prefix+'SnowDayPct'),labEl=document.getElementById(prefix+'SnowDayLabel'),lineEl=document.getElementById(prefix+'SnowDayLine');
-    var ring=document.getElementById(prefix+'SnowDayDialRing'),delayEl=document.getElementById(prefix+'SnowDayDelay');
-    var w=document.getElementById(prefix+'SnowDayWidget');
+    /* Weather copy IDs are snowDay* (lowercase s), Home copy homeSnowDay* —
+       prefix '' must map to 'snowDay', not 'SnowDay' (case bug hid Weather). */
+    var base=prefix?prefix+'SnowDay':'snowDay';
+    var pctEl=document.getElementById(base+'Pct'),labEl=document.getElementById(base+'Label'),lineEl=document.getElementById(base+'Line');
+    var ring=document.getElementById(base+'DialRing'),delayEl=document.getElementById(base+'Delay');
+    var w=document.getElementById(base+'Widget');
     if(!pctEl||!w)return;
     if(!r){pctEl.textContent='\u2014';if(labEl)labEl.textContent='Snow Day Chance';if(lineEl)lineEl.textContent=snowWxFailed?'Live forecast unavailable':'Checking the live forecast\u2026';if(ring)ring.style.strokeDashoffset='552.9';if(delayEl)delayEl.textContent='';w.hidden=true;return;}
     if(labEl)labEl.textContent='\u2744\uFE0F Snow Day? \u2022 '+({Thursday:'Thurs',Friday:'Fri',Monday:'Mon',Tuesday:'Tues',Wednesday:'Wed',Saturday:'Sat',Sunday:'Sun'}[r.dayName]||r.dayName);
