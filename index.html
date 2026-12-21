@@ -131,7 +131,7 @@ window.OneSignalDeferred=window.OneSignalDeferred||[];
 #dnLaunch.ready img{opacity:1}#dnLaunch.ready .dn-launch-santa{animation-play-state:running}#dnLaunch.done{opacity:0;visibility:hidden;pointer-events:none}
 @media(prefers-reduced-motion:reduce){.dn-launch-santa{animation-duration:.01s}#dnLaunch{transition-duration:.15s}}
 </style>
-<link rel="stylesheet" href="dn.css?v=40">
+<link rel="stylesheet" href="dn.css?v=41">
 <script defer src="dn.js?v=41"></script>
 <script>if('serviceWorker' in navigator){var dnHadController=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',function(){if(dnHadController&&!sessionStorage.getItem('dn-sw-reloaded')){sessionStorage.setItem('dn-sw-reloaded','1');sessionStorage.setItem('dn-launch-at',String(Date.now()));location.reload();}});navigator.serviceWorker.register('OneSignalSDKWorker.js',{scope:'/dereknews/',updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});}</script>
 <link rel="preload" as="image" href="icon-512.png" fetchpriority="high"></head>
@@ -625,6 +625,14 @@ try{var io=new IntersectionObserver(function(es){for(var i=0;i<es.length;i++){if
 <main class="wrap view" id="view-news">
 
   <div class="nhero"><div class="garland" aria-hidden="true"><svg viewBox="0 0 600 78" role="presentation" focusable="false"><path d="M12 12 Q300 74 588 12" fill="none" stroke="#123b24" stroke-width="11" stroke-linecap="round"/><path d="M12 9 Q300 71 588 9" fill="none" stroke="#1c5a35" stroke-width="6" stroke-linecap="round" opacity=".9"/><use href="#ptn" transform="translate(12 10)"/><use href="#ptn" transform="translate(70 21)"/><use href="#ptn" transform="translate(128 29)"/><use href="#ptn" transform="translate(186 35)"/><use href="#ptn" transform="translate(244 39)"/><use href="#ptn" transform="translate(300 40)"/><use href="#ptn" transform="translate(356 39)"/><use href="#ptn" transform="translate(414 35)"/><use href="#ptn" transform="translate(472 29)"/><use href="#ptn" transform="translate(530 21)"/><use href="#ptn" transform="translate(588 10)"/><use href="#ornn" transform="translate(180 33)"/><use href="#ornn" transform="translate(420 33)"/><use href="#brn" transform="translate(100 25)"/><use href="#brn" transform="translate(300 40)"/><use href="#brn" transform="translate(500 22)"/><use href="#ltn" class="tw" transform="translate(50 15)"/><use href="#ltn" class="tw d1" transform="translate(240 38)"/><use href="#ltn" class="tw d2" transform="translate(460 28)"/></svg></div><h1 class="an-logo">News</h1><div class="an-date" id="anDate"></div></div>
+  <article class="ncard dn-article" aria-label="Derek News article: Christmas winter storm miracle">
+    <span class="nkick">Derek News · Weather</span>
+    <h2>❄️ A Christmas Winter Storm Miracle?</h2>
+    <img src="images/family-tree.jpg" alt="A Christmas tree lit up with colourful lights" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:14px;margin:6px 0 10px;display:block">
+    <p style="margin:0 0 8px;line-height:1.5">DN is closely monitoring a possible Christmas miracle. A warm front brings rain and highs near 60° on Christmas Eve — the kind of warmth that usually melts any hope of a white Christmas.</p>
+    <p style="margin:0 0 8px;line-height:1.5">But behind that front, colder air crashes in. The National Weather Service expects rain changing to snow late Thursday, with snow showers and lake-effect snow likely on Christmas Day and highs only in the upper 20s to mid-30s.</p>
+    <p style="margin:0;line-height:1.5">That timing matters: snow falling after the warmth passes can stick. DN's White Christmas odds have climbed to about <b>50%</b> — a coin flip for waking up to snow on Christmas morning. Stay tuned. 🎄</p>
+  </article>
   <section class="ncard" id="breakingSection" aria-label="Breaking news" hidden>
     <span class="nkick">News · Breaking</span><h2>🚨 Breaking News</h2>
     <div id="breakingSectionBody"><p class="lstatus">Checking for breaking news…</p></div>
