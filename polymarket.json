@@ -1,121 +1,13 @@
 {
-  "updated_at": "2026-12-20T22:09:11.591828+00:00",
+  "updated_at": "2026-12-21T01:16:32.941367+00:00",
   "games": [
-    {
-      "series": "KXNFLGAME",
-      "event": "nfl-bal-pit-2026-12-20",
-      "title": "Ravens vs. Steelers",
-      "teams": {
-        "Ravens": 50,
-        "Steelers": 50
-      }
-    },
-    {
-      "series": "KXNBAGAME",
-      "event": "nba-was-bkn-2026-12-20",
-      "title": "Wizards vs. Nets",
-      "teams": {
-        "Wizards": 32,
-        "Nets": 68
-      }
-    },
-    {
-      "series": "KXNBAGAME",
-      "event": "nba-hou-tor-2026-12-20",
-      "title": "Rockets vs. Raptors",
-      "teams": {
-        "Rockets": 90,
-        "Raptors": 10
-      }
-    },
-    {
-      "series": "KXNBAGAME",
-      "event": "nba-phx-mem-2026-12-20",
-      "title": "Suns vs. Grizzlies",
-      "teams": {
-        "Suns": 36,
-        "Grizzlies": 64
-      }
-    },
-    {
-      "series": "KXNFLGAME",
-      "event": "nfl-nyj-ari-2026-12-20",
-      "title": "Jets vs. Cardinals",
-      "teams": {
-        "Jets": 94,
-        "Cardinals": 6
-      }
-    },
-    {
-      "series": "KXNFLGAME",
-      "event": "nfl-dal-la-2026-12-20",
-      "title": "Cowboys vs. Rams",
-      "teams": {
-        "Cowboys": 46,
-        "Rams": 54
-      }
-    },
-    {
-      "series": "KXNFLGAME",
-      "event": "nfl-den-lv-2026-12-20",
-      "title": "Broncos vs. Raiders",
-      "teams": {
-        "Broncos": 72,
-        "Raiders": 28
-      }
-    },
-    {
-      "series": "KXNHLGAME",
-      "event": "nhl-tb-det-2026-12-20",
-      "title": "Tampa Bay Lightning vs. Detroit Red Wings",
-      "teams": {
-        "Tampa Bay Lightning": 48,
-        "Detroit Red Wings": 52
-      }
-    },
-    {
-      "series": "KXNHLGAME",
-      "event": "nhl-dal-wpg-2026-12-20",
-      "title": "Dallas Stars vs. Winnipeg Jets",
-      "teams": {
-        "Dallas Stars": 55,
-        "Winnipeg Jets": 46
-      }
-    },
-    {
-      "series": "KXNBAGAME",
-      "event": "nba-uta-cle-2026-12-20",
-      "title": "Jazz vs. Cavaliers",
-      "teams": {
-        "Jazz": 28,
-        "Cavaliers": 72
-      }
-    },
-    {
-      "series": "KXNBAGAME",
-      "event": "nba-sac-mia-2026-12-20",
-      "title": "Kings vs. Heat",
-      "teams": {
-        "Kings": 14,
-        "Heat": 86
-      }
-    },
-    {
-      "series": "KXNHLGAME",
-      "event": "nhl-lak-buf-2026-12-20",
-      "title": "Los Angeles Kings vs. Buffalo Sabres",
-      "teams": {
-        "Los Angeles Kings": 40,
-        "Buffalo Sabres": 60
-      }
-    },
     {
       "series": "KXNBAGAME",
       "event": "nba-okc-atl-2026-12-20",
       "title": "Thunder vs. Hawks",
       "teams": {
-        "Thunder": 50,
-        "Hawks": 50
+        "Thunder": 55,
+        "Hawks": 46
       }
     },
     {
@@ -123,8 +15,8 @@
       "event": "nba-sas-nop-2026-12-20",
       "title": "Spurs vs. Pelicans",
       "teams": {
-        "Spurs": 80,
-        "Pelicans": 20
+        "Spurs": 84,
+        "Pelicans": 16
       }
     },
     {
@@ -132,8 +24,8 @@
       "event": "nhl-nyr-nyi-2026-12-20",
       "title": "New York Rangers vs. New York Islanders",
       "teams": {
-        "New York Rangers": 48,
-        "New York Islanders": 52
+        "New York Rangers": 68,
+        "New York Islanders": 32
       }
     },
     {
@@ -141,8 +33,8 @@
       "event": "nhl-nsh-nj-2026-12-20",
       "title": "Nashville Predators vs. New Jersey Devils",
       "teams": {
-        "Nashville Predators": 42,
-        "New Jersey Devils": 58
+        "Nashville Predators": 37,
+        "New Jersey Devils": 63
       }
     },
     {
@@ -150,8 +42,8 @@
       "event": "nhl-ana-edm-2026-12-20",
       "title": "Anaheim Ducks vs. Edmonton Oilers",
       "teams": {
-        "Anaheim Ducks": 42,
-        "Edmonton Oilers": 57
+        "Anaheim Ducks": 44,
+        "Edmonton Oilers": 56
       }
     },
     {
@@ -159,8 +51,8 @@
       "event": "nba-det-bos-2026-12-20",
       "title": "Pistons vs. Celtics",
       "teams": {
-        "Pistons": 24,
-        "Celtics": 76
+        "Pistons": 32,
+        "Celtics": 68
       }
     },
     {
@@ -168,8 +60,8 @@
       "event": "nba-gsw-mil-2026-12-20",
       "title": "Warriors vs. Bucks",
       "teams": {
-        "Warriors": 60,
-        "Bucks": 40
+        "Warriors": 70,
+        "Bucks": 30
       }
     },
     {
@@ -177,8 +69,8 @@
       "event": "nhl-sea-col-2026-12-20",
       "title": "Seattle Kraken vs. Colorado Avalanche",
       "teams": {
-        "Seattle Kraken": 22,
-        "Colorado Avalanche": 78
+        "Seattle Kraken": 24,
+        "Colorado Avalanche": 76
       }
     },
     {
@@ -195,8 +87,8 @@
       "event": "nba-ind-lac-2026-12-20",
       "title": "Pacers vs. Clippers",
       "teams": {
-        "Pacers": 64,
-        "Clippers": 36
+        "Pacers": 62,
+        "Clippers": 38
       }
     },
     {
@@ -213,8 +105,8 @@
       "event": "nba-phi-cha-2026-12-21",
       "title": "76ers vs. Hornets",
       "teams": {
-        "76ers": 48,
-        "Hornets": 52
+        "76ers": 50,
+        "Hornets": 50
       }
     },
     {
@@ -222,8 +114,8 @@
       "event": "nba-nyk-cle-2026-12-21",
       "title": "Knicks vs. Cavaliers",
       "teams": {
-        "Knicks": 57,
-        "Cavaliers": 42
+        "Knicks": 46,
+        "Cavaliers": 55
       }
     },
     {
@@ -294,8 +186,8 @@
       "event": "nba-mil-sas-2026-12-21",
       "title": "Bucks vs. Spurs",
       "teams": {
-        "Bucks": 14,
-        "Spurs": 86
+        "Bucks": 16,
+        "Spurs": 84
       }
     },
     {
@@ -321,8 +213,8 @@
       "event": "nba-ind-lal-2026-12-21",
       "title": "Pacers vs. Lakers",
       "teams": {
-        "Pacers": 26,
-        "Lakers": 74
+        "Pacers": 18,
+        "Lakers": 82
       }
     },
     {
@@ -339,8 +231,8 @@
       "event": "nba-den-lac-2026-12-21",
       "title": "Nuggets vs. Clippers",
       "teams": {
-        "Nuggets": 70,
-        "Clippers": 30
+        "Nuggets": 72,
+        "Clippers": 28
       }
     },
     {
@@ -348,8 +240,8 @@
       "event": "nba-tor-was-2026-12-22",
       "title": "Raptors vs. Wizards",
       "teams": {
-        "Raptors": 57,
-        "Wizards": 43
+        "Raptors": 56,
+        "Wizards": 44
       }
     },
     {
@@ -393,8 +285,8 @@
       "event": "nhl-bos-nyi-2026-12-22",
       "title": "Boston Bruins vs. New York Islanders",
       "teams": {
-        "Boston Bruins": 50,
-        "New York Islanders": 50
+        "Boston Bruins": 49,
+        "New York Islanders": 51
       }
     },
     {
@@ -411,8 +303,8 @@
       "event": "nba-det-okc-2026-12-22",
       "title": "Pistons vs. Thunder",
       "teams": {
-        "Pistons": 44,
-        "Thunder": 56
+        "Pistons": 43,
+        "Thunder": 57
       }
     },
     {
@@ -430,7 +322,7 @@
       "title": "Winnipeg Jets vs. Nashville Predators",
       "teams": {
         "Winnipeg Jets": 42,
-        "Nashville Predators": 58
+        "Nashville Predators": 57
       }
     },
     {
@@ -438,8 +330,8 @@
       "event": "nhl-cal-dal-2026-12-22",
       "title": "Calgary Flames vs. Dallas Stars",
       "teams": {
-        "Calgary Flames": 33,
-        "Dallas Stars": 67
+        "Calgary Flames": 32,
+        "Dallas Stars": 68
       }
     },
     {
@@ -474,8 +366,8 @@
       "event": "nba-det-atl-2026-12-23",
       "title": "Pistons vs. Hawks",
       "teams": {
-        "Pistons": 44,
-        "Hawks": 56
+        "Pistons": 43,
+        "Hawks": 57
       }
     },
     {
@@ -492,8 +384,8 @@
       "event": "nba-cle-was-2026-12-23",
       "title": "Cavaliers vs. Wizards",
       "teams": {
-        "Cavaliers": 69,
-        "Wizards": 31
+        "Cavaliers": 68,
+        "Wizards": 32
       }
     },
     {
@@ -528,8 +420,8 @@
       "event": "nba-hou-phi-2026-12-23",
       "title": "Rockets vs. 76ers",
       "teams": {
-        "Rockets": 60,
-        "76ers": 40
+        "Rockets": 64,
+        "76ers": 36
       }
     },
     {
@@ -537,8 +429,8 @@
       "event": "nba-tor-mem-2026-12-23",
       "title": "Raptors vs. Grizzlies",
       "teams": {
-        "Raptors": 33,
-        "Grizzlies": 67
+        "Raptors": 32,
+        "Grizzlies": 68
       }
     },
     {
@@ -546,8 +438,8 @@
       "event": "nba-min-mil-2026-12-23",
       "title": "Timberwolves vs. Bucks",
       "teams": {
-        "Timberwolves": 74,
-        "Bucks": 26
+        "Timberwolves": 76,
+        "Bucks": 24
       }
     },
     {
@@ -555,8 +447,8 @@
       "event": "nba-okc-nop-2026-12-23",
       "title": "Thunder vs. Pelicans",
       "teams": {
-        "Thunder": 60,
-        "Pelicans": 40
+        "Thunder": 59,
+        "Pelicans": 41
       }
     },
     {
@@ -582,8 +474,8 @@
       "event": "nba-dal-sac-2026-12-23",
       "title": "Mavericks vs. Kings",
       "teams": {
-        "Mavericks": 68,
-        "Kings": 32
+        "Mavericks": 70,
+        "Kings": 30
       }
     },
     {
@@ -591,8 +483,8 @@
       "event": "nba-gsw-lac-2026-12-23",
       "title": "Warriors vs. Clippers",
       "teams": {
-        "Warriors": 50,
-        "Clippers": 50
+        "Warriors": 52,
+        "Clippers": 48
       }
     },
     {
@@ -600,8 +492,8 @@
       "event": "nfl-hou-phi-2026-12-25",
       "title": "Texans vs. Eagles",
       "teams": {
-        "Texans": 73,
-        "Eagles": 27
+        "Texans": 76,
+        "Eagles": 24
       }
     },
     {
@@ -618,8 +510,8 @@
       "event": "nfl-gb-chi-2026-12-25",
       "title": "Packers vs. Bears",
       "teams": {
-        "Packers": 34,
-        "Bears": 66
+        "Packers": 33,
+        "Bears": 67
       }
     },
     {
@@ -627,8 +519,8 @@
       "event": "nba-mia-bos-2026-12-25",
       "title": "Heat vs. Celtics",
       "teams": {
-        "Heat": 33,
-        "Celtics": 67
+        "Heat": 34,
+        "Celtics": 66
       }
     },
     {
@@ -636,8 +528,8 @@
       "event": "nfl-buf-den-2026-12-25",
       "title": "Bills vs. Broncos",
       "teams": {
-        "Bills": 63,
-        "Broncos": 37
+        "Bills": 60,
+        "Broncos": 40
       }
     },
     {
@@ -645,8 +537,8 @@
       "event": "nba-phi-lal-2026-12-25",
       "title": "76ers vs. Lakers",
       "teams": {
-        "76ers": 43,
-        "Lakers": 57
+        "76ers": 38,
+        "Lakers": 62
       }
     },
     {
@@ -654,8 +546,8 @@
       "event": "nba-okc-min-2026-12-25",
       "title": "Thunder vs. Timberwolves",
       "teams": {
-        "Thunder": 48,
-        "Timberwolves": 52
+        "Thunder": 49,
+        "Timberwolves": 51
       }
     },
     {
@@ -663,8 +555,8 @@
       "event": "nfl-la-sea-2026-12-26",
       "title": "Rams vs. Seahawks",
       "teams": {
-        "Rams": 30,
-        "Seahawks": 70
+        "Rams": 32,
+        "Seahawks": 68
       }
     },
     {
@@ -681,8 +573,8 @@
       "event": "nba-por-was-2026-12-26",
       "title": "Trail Blazers vs. Wizards",
       "teams": {
-        "Trail Blazers": 64,
-        "Wizards": 36
+        "Trail Blazers": 62,
+        "Wizards": 38
       }
     },
     {
@@ -726,8 +618,8 @@
       "event": "nba-det-chi-2026-12-26",
       "title": "Pistons vs. Bulls",
       "teams": {
-        "Pistons": 60,
-        "Bulls": 40
+        "Pistons": 56,
+        "Bulls": 44
       }
     },
     {
@@ -753,8 +645,8 @@
       "event": "nfl-tb-atl-2026-12-27",
       "title": "Buccaneers vs. Falcons",
       "teams": {
-        "Buccaneers": 59,
-        "Falcons": 41
+        "Buccaneers": 56,
+        "Falcons": 44
       }
     },
     {
@@ -762,8 +654,8 @@
       "event": "nfl-cin-ind-2026-12-27",
       "title": "Bengals vs. Colts",
       "teams": {
-        "Bengals": 78,
-        "Colts": 22
+        "Bengals": 76,
+        "Colts": 24
       }
     },
     {
@@ -780,8 +672,8 @@
       "event": "nfl-car-pit-2026-12-27",
       "title": "Panthers vs. Steelers",
       "teams": {
-        "Panthers": 53,
-        "Steelers": 47
+        "Panthers": 56,
+        "Steelers": 44
       }
     },
     {
@@ -789,8 +681,8 @@
       "event": "nfl-cle-bal-2026-12-27",
       "title": "Browns vs. Ravens",
       "teams": {
-        "Browns": 50,
-        "Ravens": 50
+        "Browns": 48,
+        "Ravens": 52
       }
     },
     {
@@ -798,8 +690,8 @@
       "event": "nfl-ne-nyj-2026-12-27",
       "title": "Patriots vs. Jets",
       "teams": {
-        "Patriots": 44,
-        "Jets": 56
+        "Patriots": 40,
+        "Jets": 60
       }
     },
     {
@@ -834,8 +726,8 @@
       "event": "nfl-ten-lv-2026-12-27",
       "title": "Titans vs. Raiders",
       "teams": {
-        "Titans": 48,
-        "Raiders": 52
+        "Titans": 44,
+        "Raiders": 56
       }
     },
     {
@@ -843,8 +735,8 @@
       "event": "nfl-sf-kc-2026-12-27",
       "title": "49ers vs. Chiefs",
       "teams": {
-        "49ers": 60,
-        "Chiefs": 40
+        "49ers": 57,
+        "Chiefs": 43
       }
     },
     {
@@ -890,6 +782,69 @@
       "teams": {
         "Jazz": 49,
         "Kings": 51
+      }
+    },
+    {
+      "series": "KXNBAGAME",
+      "event": "nba-por-det-2026-12-27",
+      "title": "Trail Blazers vs. Pistons",
+      "teams": {
+        "Trail Blazers": 44,
+        "Pistons": 56
+      }
+    },
+    {
+      "series": "KXNBAGAME",
+      "event": "nba-atl-sas-2026-12-27",
+      "title": "Hawks vs. Spurs",
+      "teams": {
+        "Hawks": 26,
+        "Spurs": 74
+      }
+    },
+    {
+      "series": "KXNBAGAME",
+      "event": "nba-ind-den-2026-12-27",
+      "title": "Pacers vs. Nuggets",
+      "teams": {
+        "Pacers": 29,
+        "Nuggets": 71
+      }
+    },
+    {
+      "series": "KXNFLGAME",
+      "event": "nfl-jax-dal-2026-12-28",
+      "title": "Jaguars vs. Cowboys",
+      "teams": {
+        "Jaguars": 65,
+        "Cowboys": 35
+      }
+    },
+    {
+      "series": "KXNBAGAME",
+      "event": "nba-min-gsw-2026-12-27",
+      "title": "Timberwolves vs. Warriors",
+      "teams": {
+        "Timberwolves": 55,
+        "Warriors": 45
+      }
+    },
+    {
+      "series": "KXNBAGAME",
+      "event": "nba-phi-lac-2026-12-27",
+      "title": "76ers vs. Clippers",
+      "teams": {
+        "76ers": 65,
+        "Clippers": 35
+      }
+    },
+    {
+      "series": "KXNBAGAME",
+      "event": "nba-mem-lal-2026-12-27",
+      "title": "Grizzlies vs. Lakers",
+      "teams": {
+        "Grizzlies": 31,
+        "Lakers": 69
       }
     }
   ]
