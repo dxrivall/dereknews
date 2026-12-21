@@ -7998,69 +7998,6 @@ window.__dnTeams=(function(){
     var target=new Date('2028-11-07T00:00:00-05:00').getTime();
     var ny27=new Date('2027-11-02T00:00:00-05:00').getTime();
     function pad(n){return (n<10?'0':'')+n;}
-    /* Google-style live map (Derek, Dec 21, 2026): Leaflet + CARTO
-     Voyager tiles (OSM data), zoom/pan, moving Santa marker, route
-     + gold completed line, stop dots with popups, visitor home.
-     Follow-Santa toggle; dragging the map turns follow off. If the
-     Leaflet/tile CDN is blocked, the SVG map above stays as fallback.
-     A second map is built in the Track Santa page clone. */
-  var dnMaps=[],followSanta=false,lastLeafletPan=0,lastDoneDraw=0,lastPos=[84,-40],lastVisitor=null,lastLive=false;
-  function setFollow(on){followSanta=on;document.querySelectorAll('.st-follow').forEach(function(b){b.classList.toggle('on',on);b.textContent=on?'🎯 Following Santa':'🎯 Follow Santa';});if(on)dnMaps.forEach(function(m){try{m.map.invalidateSize();m.map.setView(lastPos,Math.max(m.map.getZoom(),lastLive?4:2),{animate:true});}catch(e){}});}
-  function routeSegments(){var segs=[],cur=[],prev=null;dense(stops.map(function(s){return[s[2],s[3]];})).forEach(function(pt){if(prev&&Math.abs(pt[1]-prev[1])>180){segs.push(cur);cur=[];}cur.push(pt);prev=pt;});if(cur.length)segs.push(cur);return segs;}
-  function initLeaflet(container){
-    if(!container||container._dnMap||typeof L==='undefined')return false;
-    var wrap=container.closest('.st-leaflet-wrap'),mapBox=container.closest('.st-map');
-    try{
-      wrap.hidden=false;
-      var map=L.map(container,{worldCopyJump:true,scrollWheelZoom:false,minZoom:1,maxZoom:12,zoomControl:true,attributionControl:true});
-      map.attributionControl.setPrefix(false);
-      var tiles=L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{subdomains:'abcd',maxZoom:19,attribution:'© OpenStreetMap contributors © CARTO'});
-      var loaded=0,errors=0;
-      tiles.on('tileload',function(){loaded++;});
-      tiles.on('tileerror',function(){errors++;if(errors>=6&&loaded===0){try{map.remove();}catch(e){}wrap.hidden=true;if(mapBox)mapBox.classList.remove('leaflet-on');dnMaps=dnMaps.filter(function(m){return m.map!==map;});}});
-      tiles.addTo(map);
-      var renderer=L.canvas({padding:.5});
-      routeSegments().forEach(function(seg){L.polyline(seg,{renderer:renderer,color:'#8f0f16',weight:2.5,opacity:.55,dashArray:'2 7',lineCap:'round'}).addTo(map);});
-      var doneLine=L.polyline([],{renderer:renderer,color:'#f5b301',weight:4,opacity:.95,lineCap:'round'}).addTo(map);
-      stops.slice(1,-1).forEach(function(s){L.circleMarker([s[2],s[3]],{renderer:renderer,radius:3,color:'#fff',weight:1,fillColor:'#b42318',fillOpacity:.9}).bindPopup((s[4]?s[4]+' ':'')+s[1]).addTo(map);});
-      var home=L.marker([43.17,-76.13],{icon:L.divIcon({className:'st-santa-icon',html:'<div class="st-home-pin">🏠</div>',iconSize:[34,34],iconAnchor:[17,17]}),zIndexOffset:500}).addTo(map);
-      var santa=L.marker(lastPos,{icon:L.divIcon({className:'st-santa-icon',html:'<div class="st-santa-pin">🎅</div>',iconSize:[44,44],iconAnchor:[22,22]}),zIndexOffset:1000}).addTo(map);
-      map.fitBounds([[-52,-168],[72,192]],{padding:[6,6]});
-      map.on('dragstart',function(){if(followSanta)setFollow(false);});
-      var btn=wrap.querySelector('.st-follow');
-      if(btn)btn.addEventListener('click',function(){setFollow(!followSanta);});
-      container._dnMap=map;
-      dnMaps.push({map:map,santa:santa,home:home,doneLine:doneLine,wrap:wrap});
-      if(mapBox)mapBox.classList.add('leaflet-on');
-      setTimeout(function(){try{map.invalidateSize();}catch(e){}},350);
-      if('IntersectionObserver' in window)new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting)setTimeout(function(){try{map.invalidateSize();}catch(e){}},60);});}).observe(container);
-      return true;
-    }catch(e){wrap.hidden=true;if(mapBox)mapBox.classList.remove('leaflet-on');return false;}
-  }
-  function initAllLeaflet(){
-    var ok=initLeaflet(document.getElementById('santaLeaflet'));
-    document.querySelectorAll('.santa-tracker--page .st-leaflet').forEach(function(c){ok=initLeaflet(c)||ok;});
-    return ok;
-  }
-  if(!initAllLeaflet()){var leafletTries=0,leafletTimer=setInterval(function(){if(initAllLeaflet()||++leafletTries>20)clearInterval(leafletTimer);},500);}
-  var trackBtn=document.getElementById('santaTrackOpen');
-  if(trackBtn)trackBtn.addEventListener('click',function(){setTimeout(function(){initAllLeaflet();dnMaps.forEach(function(m){try{m.map.invalidateSize();}catch(e){}});},80);});
-  function updateLeaflet(pos,v,hours,live,current){
-    lastPos=pos;lastVisitor=v;lastLive=live;
-    if(!dnMaps.length)return;
-    var nowMs=Date.now(),doPan=followSanta&&live&&nowMs-lastLeafletPan>2000,doDone=nowMs-lastDoneDraw>2000;
-    if(doPan)lastLeafletPan=nowMs;if(doDone)lastDoneDraw=nowMs;
-    var donePts=null;
-    if(doDone){donePts=[];for(var k=0;k<stops.length;k++){if(stops[k][0]<=hours)donePts.push([stops[k][2],stops[k][3]]);}donePts.push(pos);if(hours<0)donePts=[];}
-    dnMaps.forEach(function(m){
-      try{
-        m.santa.setLatLng(pos);
-        if(v)m.home.setLatLng([Math.max(-60,Math.min(84,v.lat)),v.lon]);
-        if(donePts)m.doneLine.setLatLngs(donePts);
-        if(doPan&&m.wrap.offsetParent!==null)m.map.panTo(pos,{animate:true,duration:.6});
-      }catch(e){}
-    });
-  }
   function tick(){
       var now=Date.now();
       var diff=Math.max(0,target-now);
@@ -9197,6 +9134,73 @@ window.__dnTeams=(function(){
     return[stops[stops.length-1][2],stops[stops.length-1][3]];
   }
   function visitor(){try{var l=window.__dnLoc&&window.__dnLoc.get();if(l&&isFinite(l.lat)&&isFinite(l.lon))return l;}catch(e){}return{lat:43.1713,lon:-76.125,label:'Cicero, NY'};}
+    /* Google-style live map (Derek, Dec 21, 2026): Leaflet + CARTO
+     Voyager tiles (OSM data), zoom/pan, moving Santa marker, route
+     + gold completed line, stop dots with popups, visitor home.
+     Follow-Santa toggle; dragging the map turns follow off. If the
+     Leaflet/tile CDN is blocked, the SVG map above stays as fallback.
+     A second map is built in the Track Santa page clone. */
+  var dnMaps=[],followSanta=false,lastLeafletPan=0,lastDoneDraw=0,lastPos=[84,-40],lastVisitor=null,lastLive=false;
+  function setFollow(on){followSanta=on;document.querySelectorAll('.st-follow').forEach(function(b){b.classList.toggle('on',on);b.textContent=on?'🎯 Following Santa':'🎯 Follow Santa';});if(on)dnMaps.forEach(function(m){try{m.map.invalidateSize();m.map.setView(lastPos,Math.max(m.map.getZoom(),lastLive?4:2),{animate:true});}catch(e){}});}
+  function routeSegments(){var segs=[],cur=[],prev=null;dense(stops.map(function(s){return[s[2],s[3]];})).forEach(function(pt){if(prev&&Math.abs(pt[1]-prev[1])>180){segs.push(cur);cur=[];}cur.push(pt);prev=pt;});if(cur.length)segs.push(cur);return segs;}
+  function initLeaflet(container){
+    if(!container||container._dnMap||typeof L==='undefined')return false;
+    var wrap=container.closest('.st-leaflet-wrap'),mapBox=container.closest('.st-map');
+    /* Hidden container (clone inside hidden Track Santa page): Leaflet
+       would size to 0 — wait until visible, init on open instead.
+       Check mapBox, not container: the leaflet wrap starts hidden. */
+    if(mapBox&&!mapBox.offsetWidth){if(!container._dnWait&&'IntersectionObserver' in window){container._dnWait=1;new IntersectionObserver(function(es,ob){es.forEach(function(en){if(en.isIntersecting){ob.disconnect();container._dnWait=0;initAllLeaflet();}});}).observe(container);}return false;}
+    try{
+      wrap.hidden=false;
+      var map=L.map(container,{worldCopyJump:true,scrollWheelZoom:false,minZoom:1,maxZoom:12,zoomControl:true,attributionControl:true});
+      map.attributionControl.setPrefix(false);
+      var tiles=L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{subdomains:'abcd',maxZoom:19,attribution:'© OpenStreetMap contributors © CARTO'});
+      var loaded=0,errors=0;
+      tiles.on('tileload',function(){loaded++;});
+      tiles.on('tileerror',function(){errors++;if(errors>=6&&loaded===0){try{map.remove();}catch(e){}wrap.hidden=true;if(mapBox)mapBox.classList.remove('leaflet-on');dnMaps=dnMaps.filter(function(m){return m.map!==map;});}});
+      tiles.addTo(map);
+      var renderer=L.canvas({padding:.5});
+      routeSegments().forEach(function(seg){L.polyline(seg,{renderer:renderer,color:'#8f0f16',weight:2.5,opacity:.55,dashArray:'2 7',lineCap:'round'}).addTo(map);});
+      var doneLine=L.polyline([],{renderer:renderer,color:'#f5b301',weight:4,opacity:.95,lineCap:'round'}).addTo(map);
+      stops.slice(1,-1).forEach(function(s){L.circleMarker([s[2],s[3]],{renderer:renderer,radius:3,color:'#fff',weight:1,fillColor:'#b42318',fillOpacity:.9}).bindPopup((s[4]?s[4]+' ':'')+s[1]).addTo(map);});
+      var home=L.marker([43.17,-76.13],{icon:L.divIcon({className:'st-santa-icon',html:'<div class="st-home-pin">🏠</div>',iconSize:[34,34],iconAnchor:[17,17]}),zIndexOffset:500}).addTo(map);
+      var santa=L.marker(lastPos,{icon:L.divIcon({className:'st-santa-icon',html:'<div class="st-santa-pin">🎅</div>',iconSize:[44,44],iconAnchor:[22,22]}),zIndexOffset:1000}).addTo(map);
+      map.fitBounds([[-52,-168],[72,192]],{padding:[6,6]});
+      map.on('dragstart',function(){if(followSanta)setFollow(false);});
+      var btn=wrap.querySelector('.st-follow');
+      if(btn)btn.addEventListener('click',function(){setFollow(!followSanta);});
+      container._dnMap=map;
+      dnMaps.push({map:map,santa:santa,home:home,doneLine:doneLine,wrap:wrap});
+      if(mapBox)mapBox.classList.add('leaflet-on');
+      setTimeout(function(){try{map.invalidateSize();}catch(e){}},350);
+      if('IntersectionObserver' in window)new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting)setTimeout(function(){try{map.invalidateSize();}catch(e){}},60);});}).observe(container);
+      return true;
+    }catch(e){wrap.hidden=true;if(mapBox)mapBox.classList.remove('leaflet-on');return false;}
+  }
+  function initAllLeaflet(){
+    var ok=initLeaflet(document.getElementById('santaLeaflet'));
+    document.querySelectorAll('.santa-tracker--page .st-leaflet').forEach(function(c){ok=initLeaflet(c)||ok;});
+    return ok;
+  }
+  if(!initAllLeaflet()){var leafletTries=0,leafletTimer=setInterval(function(){if(initAllLeaflet()||++leafletTries>20)clearInterval(leafletTimer);},500);}
+  var trackBtn=document.getElementById('santaTrackOpen');
+  if(trackBtn)trackBtn.addEventListener('click',function(){setTimeout(function(){initAllLeaflet();dnMaps.forEach(function(m){try{m.map.invalidateSize();}catch(e){}});},80);});
+  function updateLeaflet(pos,v,hours,live,current){
+    lastPos=pos;lastVisitor=v;lastLive=live;
+    if(!dnMaps.length)return;
+    var nowMs=Date.now(),doPan=followSanta&&live&&nowMs-lastLeafletPan>2000,doDone=nowMs-lastDoneDraw>2000;
+    if(doPan)lastLeafletPan=nowMs;if(doDone)lastDoneDraw=nowMs;
+    var donePts=null;
+    if(doDone){donePts=[];for(var k=0;k<stops.length;k++){if(stops[k][0]<=hours)donePts.push([stops[k][2],stops[k][3]]);}donePts.push(pos);if(hours<0)donePts=[];}
+    dnMaps.forEach(function(m){
+      try{
+        m.santa.setLatLng(pos);
+        if(v)m.home.setLatLng([Math.max(-60,Math.min(84,v.lat)),v.lon]);
+        if(donePts)m.doneLine.setLatLngs(donePts);
+        if(doPan&&m.wrap.offsetParent!==null)m.map.panTo(pos,{animate:true,duration:.6});
+      }catch(e){}
+    });
+  }
   function tick(){
     var now=new Date(),year=now.getFullYear(),start=Date.UTC(year,11,24,11,0,0),end=start+ROUTE_H*3600000;
     if(now.getTime()>end&&now.getMonth()===11&&now.getDate()>25){start=Date.UTC(year+1,11,24,11,0,0);end=start+ROUTE_H*3600000;}
@@ -9250,10 +9254,10 @@ window.__dnTeams=(function(){
     var you=document.getElementById('santaYouDot'),youL=document.getElementById('santaYouLabel'),yp=px(Math.max(-60,Math.min(84,v.lat)),v.lon);
     if(you){you.setAttribute('cx',yp[0]);you.setAttribute('cy',yp[1]);}
     if(youL){youL.setAttribute('x',Math.min(690,+yp[0]+9));youL.setAttribute('y',+yp[1]-8);}
-    updateLeaflet(pos,v,hours,t>=start&&t<=end,current);
+    try{updateLeaflet(pos,v,hours,t>=start&&t<=end,current);}catch(e){}
     syncClone();
   }
-  tick();setInterval(tick,200);
+  try{tick();}catch(e){}setInterval(tick,200);
 })();
 
 (function(){var o=document.getElementById('santaTrackOpen'),p=document.getElementById('santaPage'),c=document.getElementById('santaPageClose');if(!o||!p)return;document.body.appendChild(p);o.addEventListener('click',function(){p.hidden=false;p.scrollTop=0;var now=new Date(),live=(now.getMonth()===11&&(now.getDate()===24||now.getDate()===25));p.querySelectorAll('.santa-visit[data-live-href]').forEach(function(a){if(live){a.href=a.dataset.liveHref;a.textContent='Live tracker';}});var frames=p.querySelectorAll('iframe[data-src]');frames.forEach(function(f,i){setTimeout(function(){if(!p.hidden&&!f.src)f.src=(live&&f.dataset.liveSrc)?f.dataset.liveSrc:f.dataset.src;},i*700);});});if(c)c.addEventListener('click',function(){p.hidden=true;});})();
