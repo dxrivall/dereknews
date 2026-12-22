@@ -81,6 +81,32 @@ window.OneSignalDeferred=window.OneSignalDeferred||[];
       notifyButton:{enable:false},
       promptOptions:{slidedown:{prompts:[{type:"push",autoPrompt:!dnOsFirstLoad,delay:{pageViews:1,timeDelay:3}}]}}
     });
+    /* Weather-alert targeting (Dec 22, 2026): tag this subscriber with
+       their saved weather place (typed/GPS/IP-approx, else Cicero) so
+       auto alert pushes go only to people in the alert area. Coords
+       rounded to ~7 miles; NWS forecast zone + county are the match
+       keys. Tags refresh on every load, so changing city re-tags. */
+    try{
+      var dnWxLoc=null;
+      try{dnWxLoc=JSON.parse(localStorage.getItem('dn-location-v1')||'null');}catch(e){}
+      if(!dnWxLoc||!isFinite(dnWxLoc.lat)||!isFinite(dnWxLoc.lon))dnWxLoc={lat:43.1713,lon:-76.125,label:'Cicero, NY'};
+      var dnWxLabel=String(dnWxLoc.label||'');
+      var dnWxM=dnWxLabel.match(/^([^,]+),\s*([A-Za-z]{2})\b/);
+      var dnWxTags={wx_alerts:'1',wx_lat:(+dnWxLoc.lat).toFixed(1),wx_lon:(+dnWxLoc.lon).toFixed(1)};
+      if(dnWxM){dnWxTags.wx_city=dnWxM[1].trim().slice(0,40);dnWxTags.wx_state=dnWxM[2].toUpperCase();}
+      fetch('https://api.weather.gov/points/'+(+dnWxLoc.lat).toFixed(4)+','+(+dnWxLoc.lon).toFixed(4))
+        .then(function(r){return r.ok?r.json():null;})
+        .then(function(d){
+          var p=(d&&d.properties)||{};
+          var zone=String(p.forecastZone||'').split('/').pop();
+          var county=String(p.county||'').split('/').pop();
+          if(/^[A-Z]{2}[CZ]\d{3}$/.test(zone))dnWxTags.wx_zone=zone;
+          if(/^[A-Z]{2}C\d{3}$/.test(county))dnWxTags.wx_county=county;
+          if(p.cwa)dnWxTags.wx_cwa=String(p.cwa).slice(0,8);
+          return OneSignal.User.addTags(dnWxTags);
+        })
+        .catch(function(){try{OneSignal.User.addTags(dnWxTags);}catch(e){}});
+    }catch(e){}
   });
 })();
 </script>
