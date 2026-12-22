@@ -9134,8 +9134,8 @@ window.__dnTeams=(function(){
     return[stops[stops.length-1][2],stops[stops.length-1][3]];
   }
   function visitor(){try{var l=window.__dnLoc&&window.__dnLoc.get();if(l&&isFinite(l.lat)&&isFinite(l.lon))return l;}catch(e){}return{lat:43.1713,lon:-76.125,label:'Cicero, NY'};}
-    /* Google-style live map (Derek, Dec 21, 2026): Leaflet + CARTO
-     Voyager tiles (OSM data), zoom/pan, moving Santa marker, route
+    /* Google-style live map (Derek, Dec 21, 2026): Leaflet + OpenStreetMap standard tiles (no API key;
+     CARTO tiles showed API-key error text on Derek's phone Dec 21), zoom/pan, moving Santa marker, route
      + gold completed line, stop dots with popups, visitor home.
      Follow-Santa toggle; dragging the map turns follow off. If the
      Leaflet/tile CDN is blocked, the SVG map above stays as fallback.
@@ -9154,10 +9154,10 @@ window.__dnTeams=(function(){
       wrap.hidden=false;
       var map=L.map(container,{worldCopyJump:true,scrollWheelZoom:false,minZoom:1,maxZoom:12,zoomControl:true,attributionControl:true});
       map.attributionControl.setPrefix(false);
-      var tiles=L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{subdomains:'abcd',maxZoom:19,attribution:'© OpenStreetMap contributors © CARTO'});
+      var tiles=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',errorTileUrl:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8Xw8AAwMCAO+ip1sAAAAASUVORK5CYII='});
       var loaded=0,errors=0;
       tiles.on('tileload',function(){loaded++;});
-      tiles.on('tileerror',function(){errors++;if(errors>=6&&loaded===0){try{map.remove();}catch(e){}wrap.hidden=true;if(mapBox)mapBox.classList.remove('leaflet-on');dnMaps=dnMaps.filter(function(m){return m.map!==map;});}});
+      tiles.on('tileerror',function(){errors++;if(errors>=4&&loaded<2){try{map.remove();}catch(e){}wrap.hidden=true;if(mapBox)mapBox.classList.remove('leaflet-on');dnMaps=dnMaps.filter(function(m){return m.map!==map;});}});
       tiles.addTo(map);
       var renderer=L.canvas({padding:.5});
       routeSegments().forEach(function(seg){L.polyline(seg,{renderer:renderer,color:'#8f0f16',weight:2.5,opacity:.55,dashArray:'2 7',lineCap:'round'}).addTo(map);});
