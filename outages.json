@@ -1,54 +1,48 @@
 {
- "updated_at": "2026-12-21T23:38:11.532918+00:00",
+ "updated_at": "2026-12-22T04:09:11.197052+00:00",
  "source": "PowerOutage (poweroutage.com), fetched server-side",
  "state": {
-  "tracked": 8390709,
-  "out": 2993,
-  "pct": 0.04,
-  "source_updated": "2026-12-21T23:34:27+00:00",
+  "tracked": 8390839,
+  "out": 1467,
+  "pct": 0.02,
+  "source_updated": "2026-12-22T04:04:11+00:00",
   "name": "New York",
   "utilities": [
    {
-    "name": "Rochester Gas & Electric Corp",
-    "tracked": 392643,
-    "out": 2306,
-    "pct": 0.59
+    "name": "Central Hudson Gas & Electric Corp",
+    "tracked": 316630,
+    "out": 1296,
+    "pct": 0.41
    },
    {
     "name": "National Grid",
     "tracked": 1702769,
-    "out": 583,
-    "pct": 0.03
+    "out": 114,
+    "pct": 0.01
+   },
+   {
+    "name": "New York State Electric & Gas",
+    "tracked": 919838,
+    "out": 30,
+    "pct": 0.0
    },
    {
     "name": "Con Edison",
     "tracked": 3626606,
-    "out": 48,
-    "pct": 0.0
-   },
-   {
-    "name": "New York State Electric & Gas",
-    "tracked": 919742,
-    "out": 34,
+    "out": 24,
     "pct": 0.0
    },
    {
     "name": "PSEG Long Island",
     "tracked": 1159827,
-    "out": 20,
+    "out": 2,
     "pct": 0.0
    },
    {
-    "name": "Central Hudson Gas & Electric Corp",
-    "tracked": 316630,
+    "name": "Orange & Rockland Utilities Inc",
+    "tracked": 242447,
     "out": 1,
     "pct": 0.0
-   },
-   {
-    "name": "Tri-County Rural Electric Coop",
-    "tracked": 59,
-    "out": 1,
-    "pct": 1.69
    },
    {
     "name": "Delaware County Electric Coop",
@@ -63,14 +57,14 @@
     "pct": 0.0
    },
    {
-    "name": "Orange & Rockland Utilities Inc",
-    "tracked": 242447,
+    "name": "Otsego Electric Coop",
+    "tracked": 5169,
     "out": 0,
     "pct": 0.0
    },
    {
-    "name": "Otsego Electric Coop",
-    "tracked": 5169,
+    "name": "Rochester Gas & Electric Corp",
+    "tracked": 392677,
     "out": 0,
     "pct": 0.0
    },
@@ -87,6 +81,12 @@
     "pct": 0.0
    },
    {
+    "name": "Tri-County Rural Electric Coop",
+    "tracked": 59,
+    "out": 0,
+    "pct": 0.0
+   },
+   {
     "name": "Warren Electric Coop",
     "tracked": 8730,
     "out": 0,
@@ -97,7 +97,7 @@
  "county": {
   "tracked": 213356,
   "out": 0,
-  "source_updated": "2026-12-21T23:34:26+00:00",
+  "source_updated": "2026-12-22T04:04:10+00:00",
   "pct": 0.0,
   "name": "Onondaga County",
   "utilities": [
