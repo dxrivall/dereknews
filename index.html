@@ -671,7 +671,28 @@ try{var io=new IntersectionObserver(function(es){for(var i=0;i<es.length;i++){if
 <main class="wrap view" id="view-news">
 
   <div class="nhero"><div class="garland" aria-hidden="true"><svg viewBox="0 0 600 78" role="presentation" focusable="false"><path d="M12 12 Q300 74 588 12" fill="none" stroke="#123b24" stroke-width="11" stroke-linecap="round"/><path d="M12 9 Q300 71 588 9" fill="none" stroke="#1c5a35" stroke-width="6" stroke-linecap="round" opacity=".9"/><use href="#ptn" transform="translate(12 10)"/><use href="#ptn" transform="translate(70 21)"/><use href="#ptn" transform="translate(128 29)"/><use href="#ptn" transform="translate(186 35)"/><use href="#ptn" transform="translate(244 39)"/><use href="#ptn" transform="translate(300 40)"/><use href="#ptn" transform="translate(356 39)"/><use href="#ptn" transform="translate(414 35)"/><use href="#ptn" transform="translate(472 29)"/><use href="#ptn" transform="translate(530 21)"/><use href="#ptn" transform="translate(588 10)"/><use href="#ornn" transform="translate(180 33)"/><use href="#ornn" transform="translate(420 33)"/><use href="#brn" transform="translate(100 25)"/><use href="#brn" transform="translate(300 40)"/><use href="#brn" transform="translate(500 22)"/><use href="#ltn" class="tw" transform="translate(50 15)"/><use href="#ltn" class="tw d1" transform="translate(240 38)"/><use href="#ltn" class="tw d2" transform="translate(460 28)"/></svg></div><h1 class="an-logo">News</h1><div class="an-date" id="anDate"></div></div>
-  <div id="dnArticleArchive" hidden aria-hidden="true"></div>
+  <div id="dnArticleArchive" hidden aria-hidden="true">
+    <article class="dn-article" data-dn-article="christmas-miracle" data-dn-published="2026-12-21T15:06:00-05:00" data-dn-expires="2026-12-23T15:06:00-05:00">
+      <div class="dn-pin-card" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Archived Derek News article: A Christmas Winter Storm Miracle? Tap to read">
+        <span class="nkick">⭐ Featured · Derek News · Weather</span>
+        <h3>❄️ A Christmas Winter Storm Miracle?</h3>
+        <img src="https://onehockey.com/photos/villes/syracuse-nov-1600.jpg" alt="Snow-covered Clinton Square and ice rink in downtown Syracuse" loading="lazy" decoding="async">
+        <p>DN is closely monitoring a possible Christmas miracle — near-60° rain Christmas Eve, then colder air crashing in behind it.</p>
+        <span class="dn-pin-read">Tap to read →</span>
+      </div>
+      <div class="dn-article-overlay" role="dialog" aria-modal="true" aria-label="A Christmas Winter Storm Miracle?" hidden>
+        <div class="dn-article-sheet">
+          <button type="button" class="dn-article-back" aria-label="Back to Top Stories">‹ Back</button>
+          <span class="nkick">⭐ Featured · Derek News · Weather</span>
+          <h2>❄️ A Christmas Winter Storm Miracle?</h2>
+          <img src="https://onehockey.com/photos/villes/syracuse-nov-1600.jpg" alt="Snow-covered Clinton Square and ice rink in downtown Syracuse" loading="lazy" decoding="async">
+          <p>DN is closely monitoring a possible Christmas miracle. A warm front brings rain and highs near 60° on Christmas Eve — the kind of warmth that usually melts any hope of a white Christmas.</p>
+          <p>But behind that front, colder air crashes in. The National Weather Service expects rain changing to snow late Thursday, with snow showers and lake-effect snow likely on Christmas Day and highs only in the upper 20s to mid-30s.</p>
+          <p>That timing matters: snow falling after the warmth passes can stick. DN's White Christmas odds are currently about <b class="dn-article-odds">—%</b> for waking up to snow on Christmas morning, and they update live with the forecast. Stay tuned. 🎄</p>
+        </div>
+      </div>
+    </article>
+  </div>
   <section class="ncard" id="breakingSection" aria-label="Breaking news" hidden>
     <span class="nkick">News · Breaking</span><h2>🚨 Breaking News</h2>
     <div id="breakingSectionBody"><p class="lstatus">Checking for breaking news…</p></div>
@@ -738,23 +759,26 @@ try{var io=new IntersectionObserver(function(es){for(var i=0;i<es.length;i++){if
       <button type="button" class="nchip" data-nfeed="entertainment" role="tab" aria-selected="false">Entertainment</button>
     </div>
   <!-- DN article rule: auto-expires 48h after publish, then hidden archive (not deleted). Derek extends/dismisses earlier by telling Muse. Pinned first in Top Stories only; tap opens full article. -->
-    <article class="dn-article dn-pinned" data-dn-article="christmas-miracle" data-dn-published="2026-12-21T15:06:00-05:00" data-dn-expires="2026-12-23T15:06:00-05:00">
-      <div class="dn-pin-card" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Pinned featured Derek News article: A Christmas Winter Storm Miracle? Tap to read">
+    <article class="dn-article dn-pinned" data-dn-article="white-christmas-74" data-dn-published="2026-12-22T13:19:00-05:00" data-dn-expires="2026-12-24T13:19:00-05:00">
+      <div class="dn-pin-card" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Pinned featured Derek News article: White Christmas odds jump to 74%. Tap to read">
         <span class="nkick">📌 Pinned · ⭐ Featured · Derek News · Weather</span>
-        <h3>❄️ A Christmas Winter Storm Miracle?</h3>
+        <h3>❄️ White Christmas Odds Jump to <span class="dn-article-odds">74%</span></h3>
         <img src="https://onehockey.com/photos/villes/syracuse-nov-1600.jpg" alt="Snow-covered Clinton Square and ice rink in downtown Syracuse" loading="lazy" decoding="async">
-        <p>DN is closely monitoring a possible Christmas miracle — near-60° rain Christmas Eve, then colder air crashing in behind it.</p>
+        <p>Thursday warmth melts the snowpack — then cold air crashes in with Christmas Eve night snow. Here's the timing.</p>
         <span class="dn-pin-read">Tap to read →</span>
       </div>
-      <div class="dn-article-overlay" role="dialog" aria-modal="true" aria-label="A Christmas Winter Storm Miracle?" hidden>
+      <div class="dn-article-overlay" role="dialog" aria-modal="true" aria-label="White Christmas odds jump to 74%" hidden>
         <div class="dn-article-sheet">
           <button type="button" class="dn-article-back" aria-label="Back to Top Stories">‹ Back</button>
           <span class="nkick">⭐ Featured · Derek News · Weather</span>
-          <h2>❄️ A Christmas Winter Storm Miracle?</h2>
+          <h2>❄️ White Christmas Odds Jump to <span class="dn-article-odds">74%</span></h2>
           <img src="https://onehockey.com/photos/villes/syracuse-nov-1600.jpg" alt="Snow-covered Clinton Square and ice rink in downtown Syracuse" loading="lazy" decoding="async">
-          <p>DN is closely monitoring a possible Christmas miracle. A warm front brings rain and highs near 60° on Christmas Eve — the kind of warmth that usually melts any hope of a white Christmas.</p>
-          <p>But behind that front, colder air crashes in. The National Weather Service expects rain changing to snow late Thursday, with snow showers and lake-effect snow likely on Christmas Day and highs only in the upper 20s to mid-30s.</p>
-          <p>That timing matters: snow falling after the warmth passes can stick. DN's White Christmas odds are currently about <b class="dn-article-odds">—%</b> for waking up to snow on Christmas morning, and they update live with the forecast. Stay tuned. 🎄</p>
+          <p>DN's White Christmas odds for the Syracuse area are now about <b class="dn-article-odds">74%</b> for waking up to 1+ inch of snow on Christmas morning — and they update live with the forecast.</p>
+          <p><b>Thursday (Christmas Eve):</b> a warm front brings rain and highs near 63°, melting the existing snowpack down to nothing.</p>
+          <p><b>Thursday evening:</b> cold air crashes in behind the front and rain changes to snow.</p>
+          <p><b>Midnight–3 AM Christmas:</b> the heaviest snow of the storm, around 1.7 inches, with temperatures in the low 30s so it sticks.</p>
+          <p><b>Christmas morning:</b> lake-effect snow showers add more, building the pack to roughly 1.8 inches by midday.</p>
+          <p>It's the timing that raised the odds: snow falling after Thursday's warmth passes gets credited in full instead of melting away. Stay tuned. 🎄</p>
         </div>
       </div>
     </article>
