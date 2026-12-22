@@ -6742,63 +6742,82 @@ window.__dnTeams=(function(){
 })();
 
 /* White Christmas — ONE combined widget (Derek, Dec 8, 2026):
-   Percent + "White Christmas odds" — nothing more. Realistic model
-   (Dec 19, 2026): a white Christmas means 1+ inch ON THE GROUND
-   Christmas morning, so this tracks a snowpack, not falling snow.
-   Hourly Dec 19 to Christmas noon (Dec 21, 2026): warm-front rain
-   melts the old pack hour by hour, but snow falling AFTER the front
-   passes — Christmas Eve night into Christmas morning, incl. lake
-   effect showers — lands on cold ground and counts in full toward
-   the morning test instead of being diluted by that day's warmth.
-   Ground inches convert to odds with an uncertainty floor. */
+   Percent + "White Christmas odds" + visitor's selected city.
+   Location (Dec 22, 2026 fix): ALWAYS the visitor's weather
+   location via __dnLoc (typed city/ZIP, GPS, or IP-approx; manual
+   wins, Cicero only as fallback) — never hardcoded Cicero, even
+   though this widget lives outside the Weather tab. Location
+   changes reload the page; a storage listener also re-runs it.
+   Realistic model (Dec 19, 2026): 1+ inch ON THE GROUND Christmas
+   morning, hourly snowpack Dec 19 to Christmas noon (Dec 21):
+   warm-front rain melts the old pack, post-frontal Eve-night /
+   Christmas-morning snow (incl. lake effect) counts nearly full. */
 (function(){
   var P=document.getElementById('xWhiteCombined');
   if(!P)return;
+  var note=P.parentNode?P.parentNode.querySelector('.xp-wc-note'):null;
   var now=new Date();
   if(now>new Date(2026,11,25,23,59,59)){
     P.textContent='Merry Christmas! \uD83C\uDF84';P.classList.add('xp-wc-msg');
     return;
   }
-  function show(v){var t=(v==null?'\u2014':Math.round(v)+'%');P.textContent=t;document.querySelectorAll('.dn-article-odds').forEach(function(a){a.textContent=t;});}
-  show(null);
-  fetch('https://api.open-meteo.com/v1/forecast?latitude=43.1713&longitude=-76.1250&hourly=temperature_2m,snowfall,rain,precipitation_probability,weather_code,wind_gusts_10m&temperature_unit=fahrenheit&precipitation_unit=inch&timezone=America%2FNew_York&forecast_days=16')
-  .then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
-  .then(function(d){
-    var hh=d&&d.hourly;
-    if(!hh||!hh.time){show(15);return;}
-    var pack=0,seen=false;
-    for(var i=0;i<hh.time.length;i++){
-      var iso=hh.time[i];
-      if(iso<'2026-12-19'||iso>'2026-12-25T12:00')continue;
-      seen=true;
-      var temp=hh.temperature_2m?hh.temperature_2m[i]:null;
-      var rain=hh.rain?(hh.rain[i]||0):0;
-      /* Melt first, hour by hour: warm air and rain eat the pack.
-         A 60-degree rainy Thursday therefore wipes the old snow —
-         but only the snow that fell before it. */
-      var melt=temp==null?0.01:temp>=55?0.06:temp>=45?0.04:temp>=40?0.025:temp>=35?0.012:temp>=33?0.006:0;
-      pack*=Math.max(0,1-melt-Math.min(0.08,rain*2));
-      /* Then add the hour's snow. Post-frontal snow (cold air) sticks
-         and counts nearly in full; warm marginal snow only partly.
-         Lake-effect shower bands (codes 85/86, gusty, cold) are
-         under-resolved by the model grid, so credit them modestly. */
-      var prob=hh.precipitation_probability&&hh.precipitation_probability[i]!=null?hh.precipitation_probability[i]/100:0.7;
-      var stick=temp==null?0.8:temp<=32?0.95:temp<=34?0.85:temp<=36?0.65:0.45;
-      var add=(hh.snowfall?(hh.snowfall[i]||0):0)*stick*(0.7+0.3*prob);
-      var code=hh.weather_code?hh.weather_code[i]:null;
-      var gust=hh.wind_gusts_10m?(hh.wind_gusts_10m[i]||0):0;
-      if((code===85||code===86)&&temp!=null&&temp<=34&&gust>=40)add*=1.2;
-      pack+=add;
+  var seq=0;
+  function loc(){
+    try{var l=window.__dnLoc&&window.__dnLoc.get();
+      if(l&&isFinite(l.lat)&&isFinite(l.lon))return l;}catch(e){}
+    return{lat:43.1713,lon:-76.1250,label:'Cicero, NY'};
+  }
+  function show(v,l){
+    var t=(v==null?'\u2014':Math.round(v)+'%');
+    P.textContent=t;
+    if(note)note.textContent='White Christmas odds'+(l&&l.label?' \u00B7 '+l.label:'');
+    /* Pinned article is about the Syracuse area: only tie its live
+       odds to this widget when the visitor is actually near Cicero,
+       so an Orlando visitor never sees Orlando odds on that story. */
+    if(l&&Math.abs(l.lat-43.1713)<0.75&&Math.abs(l.lon+76.1250)<0.95){
+      document.querySelectorAll('.dn-article-odds').forEach(function(a){a.textContent=t;});
     }
-    if(!seen){show(15);return;}
-    /* Ground inches -> odds of a true 1-inch white Christmas. */
-    var pts=[[0,6],[0.25,12],[0.5,22],[0.75,34],[1,48],[1.5,66],[2,78],[3,88]];
-    var pct=88;
-    for(var k=1;k<pts.length;k++){
-      if(pack<=pts[k][0]){var a=pts[k-1],b=pts[k];pct=a[1]+(b[1]-a[1])*(pack-a[0])/(b[0]-a[0]);break;}
-    }
-    show(Math.max(5,Math.min(90,pct)));
-  }).catch(function(){show(15);});
+  }
+  function load(){
+    var my=++seq,l=loc();
+    show(null,l);
+    fetch('https://api.open-meteo.com/v1/forecast?latitude='+encodeURIComponent(l.lat)+'&longitude='+encodeURIComponent(l.lon)+'&hourly=temperature_2m,snowfall,rain,precipitation_probability,weather_code,wind_gusts_10m&temperature_unit=fahrenheit&precipitation_unit=inch&timezone=auto&forecast_days=16')
+    .then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
+    .then(function(d){
+      if(my!==seq)return;
+      var hh=d&&d.hourly;
+      if(!hh||!hh.time){show(null,l);return;}
+      var pack=0,seen=false;
+      for(var i=0;i<hh.time.length;i++){
+        var iso=hh.time[i];
+        if(iso<'2026-12-19'||iso>'2026-12-25T12:00')continue;
+        seen=true;
+        var temp=hh.temperature_2m?hh.temperature_2m[i]:null;
+        var rain=hh.rain?(hh.rain[i]||0):0;
+        var melt=temp==null?0.01:temp>=55?0.06:temp>=45?0.04:temp>=40?0.025:temp>=35?0.012:temp>=33?0.006:0;
+        pack*=Math.max(0,1-melt-Math.min(0.08,rain*2));
+        var prob=hh.precipitation_probability&&hh.precipitation_probability[i]!=null?hh.precipitation_probability[i]/100:0.7;
+        var stick=temp==null?0.8:temp<=32?0.95:temp<=34?0.85:temp<=36?0.65:0.45;
+        var add=(hh.snowfall?(hh.snowfall[i]||0):0)*stick*(0.7+0.3*prob);
+        var code=hh.weather_code?hh.weather_code[i]:null;
+        var gust=hh.wind_gusts_10m?(hh.wind_gusts_10m[i]||0):0;
+        if((code===85||code===86)&&temp!=null&&temp<=34&&gust>=40)add*=1.2;
+        pack+=add;
+      }
+      if(!seen){show(null,l);return;}
+      /* Ground inches -> odds. Zero pack (e.g. Orlando) is ~1%,
+         not a Cicero-flavored floor. */
+      var pts=[[0,1],[0.25,10],[0.5,22],[0.75,34],[1,48],[1.5,66],[2,78],[3,88]];
+      var pct=88;
+      for(var k=1;k<pts.length;k++){
+        if(pack<=pts[k][0]){var a=pts[k-1],b=pts[k];pct=a[1]+(b[1]-a[1])*(pack-a[0])/(b[0]-a[0]);break;}
+      }
+      show(Math.max(1,Math.min(90,pct)),l);
+    }).catch(function(){if(my===seq)show(null,l);});
+  }
+  window.dnWhiteChristmasRefresh=load;
+  window.addEventListener('storage',function(e){if(e.key==='dn-location-v1')load();});
+  load();
 })();
 
 
