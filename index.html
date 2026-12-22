@@ -158,9 +158,9 @@ window.OneSignalDeferred=window.OneSignalDeferred||[];
 @media(prefers-reduced-motion:reduce){.dn-launch-santa{animation-duration:.01s}#dnLaunch{transition-duration:.15s}}
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="dn.css?v=62">
+<link rel="stylesheet" href="dn.css?v=63">
 <script defer src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
-<script defer src="dn.js?v=64"></script>
+<script defer src="dn.js?v=65"></script>
 <script>if('serviceWorker' in navigator){var dnHadController=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',function(){if(dnHadController&&!sessionStorage.getItem('dn-sw-reloaded')){sessionStorage.setItem('dn-sw-reloaded','1');sessionStorage.setItem('dn-launch-at',String(Date.now()));location.reload();}});navigator.serviceWorker.register('OneSignalSDKWorker.js',{scope:'/dereknews/',updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});}</script>
 <link rel="preload" as="image" href="icon-512.png" fetchpriority="high"></head>
 <body>
@@ -1232,7 +1232,17 @@ window.__logoErr=function(img){
         <div><b id="santaPresents">0</b><span>🎁 Gifts delivered</span></div>
         <div><b id="santaCookies">0 🍪 · 0 🥛</b><span>Cookies · milk</span></div>
       </div>
-      <button type="button" class="st-track-btn" id="santaTrackOpen">Track Santa</button>
+      <div class="st-btn-row"><button type="button" class="st-track-btn st-sim-open" id="santaSimOpen">▶ Simulation</button><button type="button" class="st-track-btn" id="santaTrackOpen">Track Santa</button></div>
+      <div class="st-sim" id="santaSimPanel" style="display:none" aria-label="Santa route simulation controls">
+        <div class="st-sim-head"><b>▶ Route simulation</b><span id="santaSimClock">Dec 24 · 6:00 AM ET</span></div>
+        <input type="range" class="st-sim-range" id="santaSimRange" min="0" max="1000" value="0" aria-label="Simulation progress">
+        <div class="st-sim-btns">
+          <button type="button" class="st-sim-btn" id="santaSimPlay">⏸ Pause</button>
+          <button type="button" class="st-sim-btn" id="santaSimSpeed">Speed 1×</button>
+          <button type="button" class="st-sim-btn" id="santaSimRestart">↺ Restart</button>
+          <button type="button" class="st-sim-btn" id="santaSimExit">✕ Exit</button>
+        </div>
+      </div>
     </section>
     <div class="santa-page" id="santaPage" hidden role="dialog" aria-modal="true" aria-label="Choose a Santa tracker">
       <div class="santa-page-inner">

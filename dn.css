@@ -2781,3 +2781,13 @@ body.dn-dark .st-live{border-color:rgba(255,215,130,.65);box-shadow:0 16px 36px 
 .sp2-featdots{display:flex;justify-content:center;gap:7px;padding:9px 0 3px}
 .sp2-featdot{width:9px;height:9px;border-radius:99px;border:0;padding:0;background:rgba(255,255,255,.35)}
 .sp2-featdot.on{background:#ffd76a;width:22px}
+
+/* Santa simulation (Dec 22, 2026) */
+.st-btn-row{display:flex;gap:10px;margin-top:16px}.st-btn-row .st-track-btn{margin-top:0;flex:1;padding:13px 8px;font-size:15px}
+.st-sim-open{background:#14532d}
+.st-sim{margin-top:12px;background:rgba(0,0,0,.28);border:1.5px solid rgba(255,215,130,.65);border-radius:16px;padding:12px 14px}
+.st-sim-head{display:flex;justify-content:space-between;gap:10px;font-size:14px}.st-sim-head span{opacity:.9;font-weight:700;text-align:right}
+.st-sim-range{width:100%;margin:12px 0 4px;accent-color:#ffd782;height:28px}
+.st-sim-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.st-sim-btn{flex:1;min-width:70px;border:1.5px solid #ffd782;background:rgba(255,255,255,.12);color:#fff;border-radius:999px;padding:9px 6px;font:inherit;font-size:13.5px;font-weight:900;cursor:pointer}
+.st-sim-btn:active{transform:scale(.97)}
