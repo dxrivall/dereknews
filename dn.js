@@ -9602,16 +9602,63 @@ window.__dnTeams=(function(){
       +'<div class="sp2-face">'+teamCol(g.away,g.league)+mid+teamCol(g.home,g.league)+'</div>'
       +(g.situation?'<div class="sp2-tsub" style="color:#fff;margin-top:8px">'+esc(g.situation)+'</div>':'')+'</button>';
   }
+  /* Featured rotation (Derek, Dec 22 2026): cycle through ALL
+     favorites, not just one (Syracuse was hogging it). Per favorite:
+     live > upcoming today > yesterday/today final (recent score) >
+     next upcoming. Yesterday finals count even past the 24h
+     relevance cutoff, so a favorite with nothing today still shows
+     yesterday's score instead of vanishing. */
+  function isYesterdayET(g){return etDay(g.date)===etDay(Date.now()-864e5);}
+  function featuredGames(){
+    var byTeam={},order=[];
+    allGames().forEach(function(g){
+      var t=new Date(g.date).getTime(); if(isNaN(t))return;
+      var keep=g.state==='in'
+        ||(g.state==='pre'&&relevant(g))
+        ||(g.state==='post'&&(isTodayET(g)||isYesterdayET(g)));
+      if(!keep)return;
+      [g.away,g.home].forEach(function(tm){
+        if(!isFav(g.league,tm.id))return;
+        var k=g.league+':'+tm.id;
+        if(!byTeam[k]){byTeam[k]=[];order.push(k);}
+        if(byTeam[k].indexOf(g)<0)byTeam[k].push(g);
+      });
+    });
+    var seen={},out=[];
+    order.forEach(function(k){
+      var gs=byTeam[k].filter(function(g){return !seen[g.league+':'+g.id];});
+      var pick=gs.filter(function(g){return g.state==='in';})[0]
+        ||gs.filter(function(g){return g.state==='pre'&&isTodayET(g);}).sort(function(a,b){return new Date(a.date)-new Date(b.date);})[0]
+        ||gs.filter(function(g){return g.state==='post';}).sort(function(a,b){return new Date(b.date)-new Date(a.date);})[0]
+        ||gs.filter(function(g){return g.state==='pre';}).sort(function(a,b){return new Date(a.date)-new Date(b.date);})[0];
+      if(pick){seen[pick.league+':'+pick.id]=1;out.push(pick);}
+    });
+    var rank=function(g){return g.state==='in'?0:(g.state==='pre'&&isTodayET(g)?1:(g.state==='post'?2:3));};
+    return out.sort(function(a,b){return (rank(a)-rank(b))||(new Date(a.date)-new Date(b.date));});
+  }
+  var featIdx=0,featTimer=null,featKey='';
   function renderFeatured(){
-    var g=favGame()||liveGames()[0]||allGames().filter(relevant).filter(function(x){return x.state==='pre';}).sort(function(a,b){return new Date(a.date)-new Date(b.date);})[0];
-    if(!g){$('#sp2Featured').innerHTML='<p class="sp2-tsub">No games on the board right now.</p>';return;}
+    var list=featuredGames();
+    if(!list.length){
+      var fb=liveGames()[0]||allGames().filter(relevant).filter(function(x){return x.state==='pre';}).sort(function(a,b){return new Date(a.date)-new Date(b.date);})[0];
+      list=fb?[fb]:[];
+    }
+    if(!list.length){$('#sp2Featured').innerHTML='<p class="sp2-tsub">No games on the board right now.</p>';return;}
+    var key=list.map(function(g){return g.league+':'+g.id;}).join(',');
+    if(key!==featKey){featKey=key;featIdx=0;}
+    if(featIdx>=list.length)featIdx=0;
+    var g=list[featIdx];
     var fav=[g.away,g.home].filter(function(t){return isFav(g.league,t.id);})[0];
-    /* Header/tag name the game's actual ET day — never 'Today' for a
-       game days out. */
-    var dayLbl=isTodayET(g)?'Today':(etDay(g.date)===etDay(Date.now()+864e5)?'Tomorrow':fmtDay(g.date));
+    var dayLbl=isTodayET(g)?'Today':(isYesterdayET(g)?'Yesterday':(etDay(g.date)===etDay(Date.now()+864e5)?'Tomorrow':fmtDay(g.date)));
     $('#sp2TodayTitle').textContent=LEAGUES[g.league].icon+' '+dayLbl;
-    $('#sp2FeatTag').textContent='⭐ Featured'+(fav?' — '+fav.name+(g.state==='in'?' live':g.state==='post'?' final':' '+dayLbl.toLowerCase()):'');
-    $('#sp2Featured').innerHTML=gameCard(g);
+    $('#sp2FeatTag').textContent='⭐ Featured'+(fav?' — '+fav.name+(g.state==='in'?' live':g.state==='post'?' final':' '+dayLbl.toLowerCase()):'')+(list.length>1?' · '+(featIdx+1)+'/'+list.length:'');
+    var dots=list.length>1?'<div class="sp2-featdots">'+list.map(function(x,i){
+      var f=[x.away,x.home].filter(function(t){return isFav(x.league,t.id);})[0];
+      return '<button type="button" class="sp2-featdot'+(i===featIdx?' on':'')+'" data-sp2-featdot="'+i+'" aria-label="Featured '+(f?esc(f.name):'game')+'"></button>';
+    }).join('')+'</div>':'';
+    $('#sp2Featured').innerHTML=gameCard(g)+dots;
+    if(featTimer)clearInterval(featTimer);
+    if(list.length>1)featTimer=setInterval(function(){featIdx=(featIdx+1)%list.length;renderFeatured();},6000);
   }
   function tileStatus(k){
     var gs=(GAMES[k]||[]).filter(relevant),live=gs.filter(function(g){return g.state==='in';});
@@ -9870,6 +9917,8 @@ window.__dnTeams=(function(){
     var t=e.target;
     var open=t.closest&&t.closest('[data-sp2-open]');
     if(open){openPage(open.getAttribute('data-sp2-open'));return;}
+    var dot=t.closest&&t.closest('[data-sp2-featdot]');
+    if(dot){featIdx=+dot.getAttribute('data-sp2-featdot')||0;renderFeatured();return;}
     var game=t.closest&&t.closest('[data-sp2-game]');
     if(game){var p=game.getAttribute('data-sp2-game').split(':');openSheet(p[0],p[1]);return;}
     var team=t.closest&&t.closest('[data-sp2-team]');

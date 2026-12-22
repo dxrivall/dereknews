@@ -2777,3 +2777,7 @@ body.dn-dark #wxLiveSky::before{background:linear-gradient(180deg,rgba(2,8,5,.98
 .st-grid div{border-radius:18px;background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(0,0,0,.26));box-shadow:inset 0 1px 0 rgba(255,255,255,.16)}
 body.dn-dark .st-live{border-color:rgba(255,215,130,.65);box-shadow:0 16px 36px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.16)}
 @media (prefers-reduced-motion:reduce){.st-live-kicker{animation:none}}
+
+.sp2-featdots{display:flex;justify-content:center;gap:7px;padding:9px 0 3px}
+.sp2-featdot{width:9px;height:9px;border-radius:99px;border:0;padding:0;background:rgba(255,255,255,.35)}
+.sp2-featdot.on{background:#ffd76a;width:22px}
