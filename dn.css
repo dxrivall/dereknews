@@ -1143,7 +1143,7 @@ button.wxalerts-head{width:100%;border:0;cursor:pointer;text-align:left;font:inh
 .wx-storm{background:rgba(6,18,26,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.22);border-radius:18px;padding:14px 16px;margin:16px 0 4px;color:#fff}
 .wx-storm-head{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:800;font-size:15px}
 .wx-storm-head .wx-storm-title{display:flex;align-items:center;gap:7px}
-.wx-storm-bolt{width:16px;height:20px;flex:none}
+.wx-storm-emoji{font-size:18px;line-height:1;flex:none}
 .wx-storm-badge{font-size:10.5px;font-weight:800;letter-spacing:.06em;padding:4px 10px;border-radius:99px;border:1px solid rgba(74,222,128,.6);background:rgba(74,222,128,.18);white-space:nowrap}
 .wx-storm-badge.near{border-color:rgba(250,204,21,.65);background:rgba(250,204,21,.2)}
 .wx-storm-badge.here{border-color:rgba(248,113,113,.75);background:rgba(248,113,113,.28)}

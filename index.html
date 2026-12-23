@@ -158,9 +158,9 @@ window.OneSignalDeferred=window.OneSignalDeferred||[];
 @media(prefers-reduced-motion:reduce){.dn-launch-santa{animation-duration:.01s}#dnLaunch{transition-duration:.15s}}
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="dn.css?v=73">
+<link rel="stylesheet" href="dn.css?v=74">
 <script defer src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
-<script defer src="dn.js?v=79"></script>
+<script defer src="dn.js?v=80"></script>
 <script>if('serviceWorker' in navigator){var dnHadController=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',function(){if(dnHadController&&!sessionStorage.getItem('dn-sw-reloaded')){sessionStorage.setItem('dn-sw-reloaded','1');sessionStorage.setItem('dn-launch-at',String(Date.now()));location.reload();}});navigator.serviceWorker.register('OneSignalSDKWorker.js',{scope:'/dereknews/',updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});}</script>
 <link rel="preload" as="image" href="icon-512.png" fetchpriority="high"></head>
 <body>
@@ -595,7 +595,7 @@ try{var io=new IntersectionObserver(function(es){for(var i=0;i<es.length;i++){if
   </section>
 
   <section class="wx-storm" id="wxStormTracker" aria-label="Nearest storms" style="display:none">
-    <div class="wx-storm-head"><span class="wx-storm-title"><svg class="wx-storm-bolt" viewBox="0 0 16 22" aria-hidden="true"><path d="M9.5 1 2 12.5h4.6L5 21l8-11.5H8.2L9.5 1z" fill="#facc15" stroke="#a16207" stroke-width=".8" stroke-linejoin="round"/></svg>Nearest Storms</span><span class="wx-storm-badge" id="wxStormBadge">Checking</span></div>
+    <div class="wx-storm-head"><span class="wx-storm-title"><span class="wx-storm-emoji" id="wxStormEmoji" aria-hidden="true">❄️</span>Nearest Storms</span><span class="wx-storm-badge" id="wxStormBadge">Checking</span></div>
     <p class="wx-storm-light" id="wxStormLight"></p>
     <p class="wx-storm-nearest" id="wxStormNearest"></p>
     <ul class="wx-storm-rows" id="wxStormRows"></ul>

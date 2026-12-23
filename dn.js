@@ -116,8 +116,27 @@ window.__dnTeams=(function(){
   function compass(b){var d=['N','NE','E','SE','S','SW','W','NW'];return d[Math.round(b/45)%8];}
   function fmtMi(mi){if(mi<1)return 'under 1 mi';if(mi<10)return mi.toFixed(1)+' mi';return Math.round(mi).toLocaleString('en-US')+' mi';}
   function fmtUntil(iso){try{var d=new Date(iso);if(isNaN(d))return '';return 'until '+d.toLocaleString('en-US',{weekday:'short',hour:'numeric',minute:'2-digit'});}catch(e){return '';}}
+  /* Title emoji follows the closest storm (Derek, Dec 23, 2026):
+     snowflake for a winter storm, lightning only if that's closest. */
+  function stormEmoji(event){
+    var e=String(event||'').toLowerCase();
+    if(/tornado/.test(e))return '🌪️';
+    if(/ice|freezing/.test(e))return '🧊';
+    if(/blizzard|winter storm|lake effect snow|snow/.test(e))return '❄️';
+    if(/hurricane|tropical/.test(e))return '🌀';
+    if(/storm surge|tsunami|coastal flood/.test(e))return '🌊';
+    if(/flash flood|flood/.test(e))return '🌧️';
+    if(/thunderstorm|lightning/.test(e))return '⚡';
+    if(/wind/.test(e))return '💨';
+    if(/heat/.test(e))return '🌡️';
+    if(/cold|freeze|frost/.test(e))return '🥶';
+    if(/fog/.test(e))return '🌫️';
+    if(/fire|smoke/.test(e))return '🔥';
+    if(/rain/.test(e))return '🌧️';
+    return '⛈️';
+  }
   function shortArea(a){a=String(a||'');var parts=a.split(';');var out=parts[0].trim();if(parts.length>1)out+=' +'+(parts.length-1)+' more';return out.length>64?out.slice(0,61)+'…':out;}
-  window.__dnStorm={ringDist:ringDist,geomDist:geomDist,compass:compass,CATS:CATS};
+  window.__dnStorm={ringDist:ringDist,geomDist:geomDist,compass:compass,CATS:CATS,stormEmoji:stormEmoji};
   var zoneCache={};
   function zoneGeom(url){
     if(zoneCache[url])return zoneCache[url];
@@ -139,6 +158,7 @@ window.__dnTeams=(function(){
     if(!showCard)return;
     var relevant=CATS.map(function(c){return{name:c.name,b:best[c.name]};}).filter(function(x){return x.b&&x.b.mi<=100;});
     var nearAny=relevant.map(function(x){return x.b;}).sort(function(a,b){return a.mi-b.mi;})[0];
+    var emojiEl=document.getElementById('wxStormEmoji');if(emojiEl)emojiEl.textContent=stormEmoji(nearAny?nearAny.event:(coneNear?'Hurricane':''));
     if(nearAny){badge.textContent=nearAny.mi===0?'Storm over you':'Nearest storm '+fmtMi(nearAny.mi);badge.className='wx-storm-badge '+(danger?'here':'near');}
     else if(coneNear){badge.textContent='Cone within '+fmtMi(cone.mi);badge.className='wx-storm-badge near';}
     else{badge.textContent='All clear nearby';badge.className='wx-storm-badge';}
