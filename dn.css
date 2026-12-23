@@ -2862,7 +2862,10 @@ body.dn-dark .st-live{border-color:rgba(255,215,130,.65);box-shadow:0 16px 36px 
 /* MLB Spring Training / Opening Day countdowns (Dec 23 2026) */
 .sp2-mlbcd{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 6px}.sp2-mlbcd-box{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:12px}.sp2-mlbcd-box span{display:block;font-size:12px;font-weight:800;color:#a9bfb2}.sp2-mlbcd-box b{display:block;font-size:24px;line-height:1.15;margin-top:4px;font-variant-numeric:tabular-nums}.sp2-mlbcd-box small{display:block;font-size:11.5px;font-weight:600;color:#c8d8ce;margin-top:3px;line-height:1.35}
 
-/* Santa Tracker Live YouTube embed (Dec 23 2026) */
-.santa-choice.youtube{background:linear-gradient(135deg,#7f1d1d,#14532d)}
-.santa-yt{position:relative;aspect-ratio:16/9;margin-top:14px;border-radius:18px;overflow:hidden;background:#000;border:1px solid rgba(255,255,255,.55)}
-.santa-yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+/* Center Santa/NORAD/Claus button emojis (Dec 23 2026, Derek: off-center).
+   Emoji glyphs sit on a text baseline inside the icon box; flex-center
+   with line-height:1 keeps the glyph itself centered, not its line box. */
+.santa-big-ico{display:flex!important;align-items:center;justify-content:center;text-align:center;line-height:1;padding:0}
+.santa-visit-ico{display:inline-flex!important;align-items:center;justify-content:center;text-align:center;line-height:1;padding:0}
+.santa-visit-arrow{display:inline-flex!important;align-items:center;justify-content:center;line-height:1}
