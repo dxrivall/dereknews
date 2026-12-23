@@ -158,9 +158,9 @@ window.OneSignalDeferred=window.OneSignalDeferred||[];
 @media(prefers-reduced-motion:reduce){.dn-launch-santa{animation-duration:.01s}#dnLaunch{transition-duration:.15s}}
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="dn.css?v=74">
+<link rel="stylesheet" href="dn.css?v=75">
 <script defer src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
-<script defer src="dn.js?v=80"></script>
+<script defer src="dn.js?v=81"></script>
 <script>if('serviceWorker' in navigator){var dnHadController=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',function(){if(dnHadController&&!sessionStorage.getItem('dn-sw-reloaded')){sessionStorage.setItem('dn-sw-reloaded','1');sessionStorage.setItem('dn-launch-at',String(Date.now()));location.reload();}});navigator.serviceWorker.register('OneSignalSDKWorker.js',{scope:'/dereknews/',updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});}</script>
 <link rel="preload" as="image" href="icon-512.png" fetchpriority="high"></head>
 <body>
@@ -889,8 +889,9 @@ window.__logoErr=function(img){
   <section class="acard" id="springTrainingCard" aria-label="Countdown to Spring Training">
   <div class="ahead"><h2>🌱 Spring Training</h2><span class="league-pill">2027</span></div>
   <div class="st-count"><span id="stDays">—</span><span class="st-count-label">days until first games · Fri, Feb 19, 2027</span></div>
+  <div class="st-count"><span id="odDays">—</span><span class="st-count-label">days until Opening Day · Thu, Mar 25, 2027 (Opening Night Mar 24)</span></div>
   </section>
-  <script>(function(){var el=document.getElementById('stDays');if(!el)return;var t=new Date(2027,1,19);var now=new Date();var d=Math.ceil((new Date(t.getFullYear(),t.getMonth(),t.getDate())-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/86400000);el.textContent=d>0?String(d):(d===0?'Today':'Underway');})();</script>
+  <script>(function(){function set(id,y,m,d){var el=document.getElementById(id);if(!el)return;var now=new Date();var n=Math.round((new Date(y,m-1,d)-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/86400000);el.textContent=n>0?String(n):(n===0?'Today':'Underway');}set('stDays',2027,2,19);set('odDays',2027,3,25);})();</script>
   <section class="card"><h2>📰 Yankees Latest</h2>
   <p class="lstatus" id="yankeesLatestStatus">Loading Yankees news…</p>
   <div id="yankeesLatestList"></div>

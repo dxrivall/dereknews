@@ -9889,6 +9889,16 @@ window.__dnTeams=(function(){
     $('#sp2FeatTag').textContent='⭐ Featured — all your teams';
     $('#sp2Featured').innerHTML='<div class="sp2-featlist">'+list.map(gameCard).join('')+'</div>';
   }
+  /* MLB offseason countdowns (Derek, Dec 23 2026): scheduled 2027 dates —
+     Spring Training games Fri Feb 19, Opening Day Thu Mar 25
+     (Opening Night Wed Mar 24). Hidden once Opening Day arrives. */
+  function mlbDaysUntil(y,m,d){var now=new Date();return Math.round((new Date(y,m-1,d)-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5);}
+  function mlbCountdowns(){var st=mlbDaysUntil(2027,2,19),od=mlbDaysUntil(2027,3,25);return{st:st,od:od,show:od>=0};}
+  function mlbCountdownHTML(){var c=mlbCountdowns();if(!c.show)return '';
+    function box(icon,label,days,date){return '<div class="sp2-mlbcd-box"><span>'+icon+' '+label+'</span><b>'+(days>0?days+(days===1?' day':' days'):days===0?'Today!':'Underway')+'</b><small>'+date+'</small></div>';}
+    return '<div class="sp2-label"><b>⚾ MLB countdown</b><span>2027 season</span></div>'
+      +'<div class="sp2-mlbcd">'+box('🌱','Spring Training',c.st,'First games · Fri, Feb 19')
+      +box('🏟️','Opening Day',c.od,'Thu, Mar 25 · Opening Night Mar 24')+'</div>';}
   function tileStatus(k){
     var gs=(GAMES[k]||[]).filter(relevant),live=gs.filter(function(g){return g.state==='in';});
     if(k==='yours'){var f=favGame();
@@ -9900,7 +9910,7 @@ window.__dnTeams=(function(){
     if(live.length>1)return{live:true,txt:'LIVE '+live.length+' games · '+(live[0].detail.split(' - ')[1]||live[0].detail)};
     if(live.length===1){var g=live[0];return{live:true,txt:'LIVE '+g.away.abbr+' '+g.away.score+'–'+g.home.score+' '+g.home.abbr+' · '+g.detail};}
     var pre=gs.filter(function(x){return x.state==='pre';}).sort(function(a,b){return new Date(a.date)-new Date(b.date);})[0];
-    if(k==='mlb'&&!pre&&!live.length)return{txt:'Offseason'};
+    if(k==='mlb'&&!pre&&!live.length){var mc=mlbCountdowns();return{txt:mc.show?('🌱 Spring Training in '+Math.max(mc.st,0)+'d'):'Offseason'};}
     if(pre){var same=gs.filter(function(x){return x.state==='pre'&&Math.abs(new Date(x.date)-new Date(pre.date))<36e5;}).length;
       return{txt:fmtDay(pre.date)+' '+fmtTime(pre.date)+' · '+(same>1?same+' games':pre.away.abbr+'–'+pre.home.abbr)};}
     if(gs.some(function(x){return x.state==='post'&&isTodayET(x);}))return{txt:'Finals Today'};
@@ -9923,6 +9933,7 @@ window.__dnTeams=(function(){
         ?'<span class="sp2-ticon sp2-syrRing"><img src="https://a.espncdn.com/i/teamlogos/ncaa/500/183.png" alt=""></span>'
         :'<span class="sp2-ticon">'+LEAGUES[k].icon+'</span>';
       var sub=fl?'<div class="sp2-tfav">'+esc(fl)+'</div>'
+        :k==='mlb'&&mlbCountdowns().show?'<div class="sp2-tsub">🏟️ Opening Day in '+Math.max(mlbCountdowns().od,0)+'d · Mar 25</div>'
         :k==='mlb'?'<div class="sp2-tsub">Spring training is next</div>'
         :k==='ufc'?'<div class="sp2-tsub">Main card</div>'
         :k==='boxing'?'<div class="sp2-tsub">Main event + undercard</div>':'';
@@ -10115,6 +10126,7 @@ window.__dnTeams=(function(){
     }else{
       var slate=(GAMES[filter]||[]).filter(relevant).slice().sort(function(a,b){
         return ({in:0,pre:1,post:2}[a.state]-{in:0,pre:1,post:2}[b.state])||(new Date(a.date)-new Date(b.date));});
+      if(filter==='mlb')h+=mlbCountdownHTML();
       var fg=favGame(filter);
       if(fg)h+='<div class="sp2-label"><b>⭐ Featured</b><span>'+LEAGUES[filter].name+'</span></div>'+gameCard(fg);
       /* Featured game never repeats in the slate; Syracuse is one team, one widget. */

@@ -2858,3 +2858,6 @@ body.dn-dark .st-live{border-color:rgba(255,215,130,.65);box-shadow:0 16px 36px 
    top featured countdown widget, not a separate widget. */
 #homeChristmasWidget .xcd-more{margin-top:10px}
 #homeChristmasWidget .xcd-list{margin-top:10px;text-align:left}
+
+/* MLB Spring Training / Opening Day countdowns (Dec 23 2026) */
+.sp2-mlbcd{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 6px}.sp2-mlbcd-box{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:12px}.sp2-mlbcd-box span{display:block;font-size:12px;font-weight:800;color:#a9bfb2}.sp2-mlbcd-box b{display:block;font-size:24px;line-height:1.15;margin-top:4px;font-variant-numeric:tabular-nums}.sp2-mlbcd-box small{display:block;font-size:11.5px;font-weight:600;color:#c8d8ce;margin-top:3px;line-height:1.35}
