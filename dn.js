@@ -6568,13 +6568,16 @@ window.__dnTeams=(function(){
 ;
 
 /* Christmas Radio: homemade player for the iHeart Christmas stream
-   (station 4596, direct AAC feed) — no iHeart embed. For the
-   holidays (Derek, Dec 23, 2026) opening the app tries to autoplay
-   it; iOS blocks true autoplay, so if that attempt is refused the
-   first tap/scroll/key anywhere starts it instead. A visible
-   floating pill (plus the existing Christmas-section toggle, kept
-   in sync) stops/starts it, and pausing is remembered per phone
-   so autoplay stays off until the visitor plays it again. */
+   (station 4596, direct AAC feed) \u2014 no iHeart embed. Derek
+   (Dec 23, 2026) wants it playing automatically every open for the
+   holidays, like before. Maximize true autoplay: the <audio> tag
+   carries autoplay+muted+playsinline (muted autoplay is allowed),
+   then we unmute immediately and keep retrying unmute/play on
+   load, pageshow, visibility return, and short timers. First
+   interaction is only the last-resort fallback. Stopping via the
+   pill/toggle lasts only this session \u2014 next open autoplays
+   again (no remembered-off). iOS may still refuse audible
+   autoplay without a tap; nothing can force that. */
 (function(){
   var a=document.getElementById('xmasRadioAudio'),st=document.getElementById('xmasRadioStatus');
   var btns=Array.prototype.slice.call(document.querySelectorAll('.xmas-radio-btn'));
@@ -6582,9 +6585,10 @@ window.__dnTeams=(function(){
   var XP='<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" focusable="false"><path d="M7.5 7v10l9-5z"/></svg>';
   var XQ='<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" focusable="false"><path d="M7.5 6.5h3.2v11H7.5zM13.3 6.5h3.2v11h-3.2z"/></svg>';
   var now=new Date(),mo=now.getMonth(),dy=now.getDate();
-  var holiday=(mo===10&&dy>=20)||(mo===11&&dy<=26); /* Nov 20 – Dec 26 */
-  var pref=null; try{pref=localStorage.getItem('dn-xmas-music');}catch(e){}
-  var want=false,timer=null,armed=false;
+  var holiday=(mo===10&&dy>=20)||(mo===11&&dy<=26); /* Nov 20 \u2013 Dec 26 */
+  try{localStorage.removeItem('dn-xmas-music');}catch(e){} /* old remembered-off no longer blocks autoplay */
+  var want=false,timer=null,armed=false,stopped=false,tries=0;
+  if(!holiday){try{a.pause();a.removeAttribute('autoplay');}catch(e){}} /* muted tag autoplay is holiday-only */
   var pill=null;
   if(holiday){
     pill=document.createElement('button');
@@ -6598,40 +6602,52 @@ window.__dnTeams=(function(){
   }
   function disarm(){
     if(!armed)return; armed=false;
-    ['pointerup','touchend','click','keydown'].forEach(function(t){document.removeEventListener(t,kick,true);});
+    ['pointerdown','touchstart','keydown'].forEach(function(t){document.removeEventListener(t,kick,true);});
   }
   function arm(){
-    if(armed||want||!holiday||pref==='off')return; armed=true;
-    ['pointerup','touchend','click','keydown'].forEach(function(t){document.addEventListener(t,kick,true);});
+    if(armed||stopped||!holiday)return; armed=true;
+    ['pointerdown','touchstart','keydown'].forEach(function(t){document.addEventListener(t,kick,true);});
   }
   function kick(e){
-    /* The music controls themselves handle their own tap. */
     if(e&&e.target&&e.target.closest&&(e.target.closest('.xmas-radio-btn')||e.target.closest('#xmasMusicPill')))return;
-    disarm(); start(true);
+    disarm(); stopped=false; unmute(); if(a.paused)start(true);
+  }
+  function unmute(){
+    try{a.muted=false;a.volume=1;}catch(e){}
+    if(!a.paused&&!a.muted){disarm(); if(st)st.textContent='Live \u2014 Christmas Radio';}
   }
   function fail(auto){
-    if(!want)return; want=false; if(timer){clearTimeout(timer);timer=null;}
-    try{a.pause();}catch(e){} setBtn();
-    if(st)st.textContent=auto?'Tap anywhere to start Christmas Radio.':"Couldn't start the radio \u2014 tap to try again.";
-    if(auto)arm(); /* autoplay refused: first interaction starts it */
+    if(stopped)return;
+    /* Audible play refused: fall back to muted autoplay, then keep
+       trying to unmute; arm first-interaction as last resort. */
+    try{a.muted=true;}catch(e){}
+    var pr=a.play();
+    if(pr&&pr.then)pr.then(function(){want=true;setBtn();unmute();arm();}).catch(function(){want=false;setBtn();if(st)st.textContent='Tap anywhere to start Christmas Radio.';arm();});
+    else{want=true;setBtn();arm();}
   }
-  a.addEventListener('playing',function(){if(timer){clearTimeout(timer);timer=null;} disarm(); if(st)st.textContent='Live \u2014 Christmas Radio';});
-  a.addEventListener('error',function(){fail(false);});
+  a.addEventListener('playing',function(){if(timer){clearTimeout(timer);timer=null;} want=true; setBtn(); unmute(); if(a.muted)arm();});
+  a.addEventListener('error',function(){if(!stopped&&holiday&&tries<3){tries++;setTimeout(function(){start(true);},2000);}});
   function start(auto){
-    if(want)return; want=true; setBtn(); if(st)st.textContent='Connecting\u2026';
-    if(!auto){pref='on'; try{localStorage.setItem('dn-xmas-music','on');}catch(e){}}
+    if(stopped)return;
+    want=true; setBtn(); if(st)st.textContent='Connecting\u2026';
+    try{a.muted=false;a.volume=1;}catch(e){}
     if(timer)clearTimeout(timer);
-    timer=setTimeout(function(){if(want&&a.readyState<2)fail(auto);},15000);
+    timer=setTimeout(function(){if(want&&!stopped&&a.paused)fail(auto);},8000);
     var pr=a.play(); if(pr&&pr.catch)pr.catch(function(){fail(auto);});
   }
   function stop(){
-    want=false; disarm(); if(timer){clearTimeout(timer);timer=null;}
-    pref='off'; try{localStorage.setItem('dn-xmas-music','off');}catch(e){}
+    want=false; stopped=true; disarm(); if(timer){clearTimeout(timer);timer=null;}
     try{a.pause();}catch(e){} setBtn(); if(st)st.textContent='Paused.';
   }
-  btns.forEach(function(b){b.addEventListener('click',function(){want?stop():start(false);});});
+  btns.forEach(function(b){b.addEventListener('click',function(){if(want){stop();}else{stopped=false;start(false);}});});
   setBtn();
-  if(holiday&&pref!=='off')start(true); /* autoplay attempt on open */
+  if(holiday){
+    start(true); /* autoplay attempt on open */
+    [300,1000,2500,5000].forEach(function(ms){setTimeout(function(){if(stopped)return; if(a.paused)start(true); else unmute();},ms);});
+    window.addEventListener('pageshow',function(){if(!stopped){if(a.paused)start(true);else unmute();}});
+    document.addEventListener('visibilitychange',function(){if(!document.hidden&&!stopped){if(a.paused)start(true);else unmute();}});
+    window.addEventListener('focus',function(){if(!stopped&&!a.paused)unmute();});
+  }
 })();
 
 ;
