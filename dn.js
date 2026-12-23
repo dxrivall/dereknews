@@ -9341,6 +9341,16 @@ window.__dnTeams=(function(){
       var santa=L.marker(lastPos,{icon:L.divIcon({className:'st-santa-icon',html:'<div class="st-santa-pin">🎅</div>',iconSize:[44,44],iconAnchor:[22,22]}),zIndexOffset:1000}).addTo(map);
       map.fitBounds([[-52,-168],[72,192]],{padding:[6,6]});
       map.on('dragstart',function(){if(followSanta)setFollow(false);});
+      /* Scroll-intent gate (Derek, Dec 23 2026): a touch that stops
+         page scrolling must not pan the map. Dragging stays off until
+         a deliberate drag starts >400ms after the last page scroll;
+         pinch zoom (2 fingers) always allowed. */
+      map.dragging.disable();
+      if(!window.__dnLastScroll){window.__dnLastScroll=0;window.addEventListener('scroll',function(){window.__dnLastScroll=Date.now();},{passive:true});}
+      function gateDrag(e){var deliberate=Date.now()-window.__dnLastScroll>400;if(e.touches&&e.touches.length>1)deliberate=true;if(deliberate)map.dragging.enable();else map.dragging.disable();}
+      container.addEventListener('touchstart',gateDrag,{capture:true,passive:true});
+      container.addEventListener('mousedown',gateDrag,true);
+      container.addEventListener('touchend',function(){setTimeout(function(){map.dragging.disable();},50);},{passive:true});
       var btn=wrap.querySelector('.st-follow');
       if(btn)btn.addEventListener('click',function(){setFollow(!followSanta);});
       container._dnMap=map;

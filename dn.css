@@ -2717,7 +2717,9 @@ body.dn-dark img{filter:brightness(.94)}
    stays as fallback if the tile CDN is blocked. */
 .st-map{position:relative}
 .st-leaflet-wrap{position:relative}
-.st-leaflet{height:min(72vw,340px);min-height:250px;width:100%;background:#aad3df;font:inherit;z-index:0}
+.st-leaflet{height:min(72vw,340px);min-height:250px;width:100%;background:#8fc3d4;font:inherit;z-index:0;touch-action:pan-y}
+.st-leaflet .leaflet-tile-pane{filter:saturate(1.55) contrast(1.07) brightness(1.02)}
+.st-leaflet .leaflet-tile{background:#8fc3d4}
 .st-map.leaflet-on>svg{display:none}
 .st-follow{position:absolute;right:10px;bottom:24px;z-index:600;border:2px solid #ffd782;background:#b42318;color:#fff;border-radius:999px;padding:8px 13px;font:inherit;font-size:13px;font-weight:1000;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.35)}
 .st-follow.on{background:#14532d}
@@ -2726,7 +2728,9 @@ body.dn-dark img{filter:brightness(.94)}
 .st-home-pin{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.92);border:3px solid #b42318;box-shadow:0 4px 12px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;font-size:18px}
 .st-leaflet .leaflet-control-attribution{font-size:9px;background:rgba(255,255,255,.75)}
 .st-leaflet .leaflet-bar a{color:#14532d}
-body.dn-dark .st-leaflet .leaflet-tile-pane{filter:brightness(.8) saturate(.85)}
+body.dn-dark .st-leaflet{background:#5f93a6}
+body.dn-dark .st-leaflet .leaflet-tile{background:#5f93a6}
+body.dn-dark .st-leaflet .leaflet-tile-pane{filter:brightness(.88) saturate(1.45) contrast(1.06)}
 
 /* Weather blend v4 (Dec 21 2026, Derek): hard vertical edges around
    the sky gradient, harsh in dark mode, slightly light in light.
