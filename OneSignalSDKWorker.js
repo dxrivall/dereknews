@@ -5,8 +5,8 @@ importScripts("https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js");
    Now: cached shell returns immediately, fresh copy caches in
    background for next launch. Assets stale-while-revalidate.
    Data JSON / cross-origin APIs never cached. Push above untouched. */
-var DN_CACHE="dn-shell-v103";
-var SHELL=["/dereknews/","/dereknews/dn.css?v=72","/dereknews/dn.js?v=77","/dereknews/manifest.json","/dereknews/icon-192.png"];
+var DN_CACHE="dn-shell-v104";
+var SHELL=["/dereknews/","/dereknews/dn.css?v=72","/dereknews/dn.js?v=78","/dereknews/manifest.json","/dereknews/icon-192.png"];
 self.addEventListener("install",function(e){
   e.waitUntil(caches.open(DN_CACHE).then(function(c){return c.addAll(SHELL).catch(function(){});}).then(function(){return self.skipWaiting();}));
 });

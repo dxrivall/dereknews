@@ -9883,7 +9883,8 @@ window.__dnTeams=(function(){
     if(k==='mlb'&&!pre&&!live.length)return{txt:'Offseason'};
     if(pre){var same=gs.filter(function(x){return x.state==='pre'&&Math.abs(new Date(x.date)-new Date(pre.date))<36e5;}).length;
       return{txt:fmtDay(pre.date)+' '+fmtTime(pre.date)+' · '+(same>1?same+' games':pre.away.abbr+'–'+pre.home.abbr)};}
-    if(gs.some(function(x){return x.state==='post';}))return{txt:'Finals today'};
+    if(gs.some(function(x){return x.state==='post'&&isTodayET(x);}))return{txt:'Finals Today'};
+    if(gs.some(function(x){return x.state==='post';}))return{txt:'Recent finals'};
     return{txt:'No games today'};
   }
   function favLine(k){
@@ -10098,8 +10099,24 @@ window.__dnTeams=(function(){
       /* Featured game never repeats in the slate; Syracuse is one team, one widget. */
       slate=filter==='syracuse'?[]:slate.filter(function(g){return !fg||String(g.id)!==String(fg.id);});
       if(filter!=='syracuse'){
-        h+='<div class="sp2-label"><b>'+LEAGUES[filter].icon+' '+LEAGUES[filter].name+' slate</b><span>'+slate.length+' games</span></div>';
-        h+=slate.length?slate.map(row).join(''):'<div class="sp2-empty">'+(filter==='boxing'?'No event today.':'No games today.')+'</div>';
+        /* Final scores get their own labeled group (Derek, Dec 23 2026):
+           today's finals read "Finals Today", never lumped under a
+           generic slate header; older (<24h) finals are Recent finals. */
+        var groups=[
+          ['● Live now',slate.filter(function(g){return g.state==='in';})],
+          ['Upcoming',slate.filter(function(g){return g.state==='pre';})],
+          ['Finals Today',slate.filter(function(g){return g.state==='post'&&isTodayET(g);})],
+          ['Recent finals',slate.filter(function(g){return g.state==='post'&&!isTodayET(g);})]
+        ].filter(function(gr){return gr[1].length;});
+        if(groups.length){
+          h+=groups.map(function(gr){
+            return '<div class="sp2-label"><b>'+LEAGUES[filter].icon+' '+gr[0]+'</b><span>'+LEAGUES[filter].name+' · '+gr[1].length+(gr[1].length===1?' game':' games')+'</span></div>'
+              +gr[1].map(row).join('');
+          }).join('');
+        }else{
+          h+='<div class="sp2-label"><b>'+LEAGUES[filter].icon+' '+LEAGUES[filter].name+' slate</b><span>0 games</span></div>'
+            +'<div class="sp2-empty">'+(filter==='boxing'?'No event today.':'No games today.')+'</div>';
+        }
       }else if(!fg){
         h+='<div class="sp2-empty">No games today.</div>';
       }
