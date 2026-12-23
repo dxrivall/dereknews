@@ -160,7 +160,7 @@ window.OneSignalDeferred=window.OneSignalDeferred||[];
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
 <link rel="stylesheet" href="dn.css?v=77">
 <script defer src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
-<script defer src="dn.js?v=82"></script>
+<script defer src="dn.js?v=83"></script>
 <script>if('serviceWorker' in navigator){var dnHadController=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',function(){if(dnHadController&&!sessionStorage.getItem('dn-sw-reloaded')){sessionStorage.setItem('dn-sw-reloaded','1');sessionStorage.setItem('dn-launch-at',String(Date.now()));location.reload();}});navigator.serviceWorker.register('OneSignalSDKWorker.js',{scope:'/dereknews/',updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});}</script>
 <link rel="preload" as="image" href="icon-512.png" fetchpriority="high"></head>
 <body>
@@ -332,7 +332,7 @@ window.OneSignalDeferred=window.OneSignalDeferred||[];
     <button type="button" class="xcd-more" id="xCdMore" aria-expanded="false" aria-controls="xCdList">More countdowns ▾</button>
     <div class="xcd-list" id="xCdList" hidden>
       <div class="xcd-row"><span class="xcd-ic">🎄</span><div class="xcd-main"><b>Tree lighting</b><span id="xCdTreeSub">Lights on daily 5:00–9:00 PM</span></div><b class="xcd-val" id="xCdTree">—</b></div>
-      <div class="xcd-row"><span class="xcd-ic">🛷</span><div class="xcd-main"><b>Santa takeoff</b><span>Dec 24 · 6:00 AM ET</span></div><b class="xcd-val" id="xCdTakeoff">—</b></div>
+      <div class="xcd-row"><span class="xcd-ic">🛷</span><div class="xcd-main"><b>Santa takeoff</b><span>Dec 24 · 5:00 AM ET</span></div><b class="xcd-val" id="xCdTakeoff">—</b></div>
       <div class="xcd-row"><span class="xcd-ic">🎅</span><div class="xcd-main"><b>Santa arrival</b><span id="xCdArrivalSub">Dec 24 · 11:55 PM your time</span></div><b class="xcd-val" id="xCdArrival">—</b></div>
       <div class="xcd-row"><span class="xcd-ic">🌙</span><div class="xcd-main"><b>Christmas Eve</b><span>Dec 24</span></div><b class="xcd-val" id="xCdEve">—</b></div>
       <div class="xcd-row"><span class="xcd-ic">🎁</span><div class="xcd-main"><b>Christmas Day</b><span>Dec 25</span></div><b class="xcd-val" id="xCdXmas">—</b></div>
@@ -1204,7 +1204,7 @@ window.__logoErr=function(img){
           <div><b id="santaLivePct">0%</b><span>Route complete</span></div>
           <div><b id="santaLiveCountries">0 / 195</b><span>Countries visited</span></div>
         </div>
-        <div class="st-live-times" id="santaLiveTimes">Takeoff Dec 24, 6:00 AM ET</div>
+        <div class="st-live-times" id="santaLiveTimes">Takeoff Dec 24, 5:00 AM ET</div>
       </div>
       <p class="st-eta" id="santaEta">🎅 Santa reaches you in —</p>
       <div class="st-progress-label"><span>🎅 Santa's route</span><b id="santaRoutePct">0%</b></div><div class="st-route" role="progressbar" aria-label="Santa route progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="santaRouteBar"><span class="st-route-fill" id="santaRouteFill"></span><span class="st-sleigh" id="santaSleigh">🛷</span></div><div class="st-progress-ends"><span>North Pole</span><span>🏠 Home</span></div>
@@ -1216,7 +1216,7 @@ window.__logoErr=function(img){
       </div>
       <div class="st-btn-row"><button type="button" class="st-track-btn st-sim-open" id="santaSimOpen">▶ Simulation</button><button type="button" class="st-track-btn" id="santaTrackOpen">Track Santa</button></div>
       <div class="st-sim" id="santaSimPanel" style="display:none" aria-label="Santa route simulation controls">
-        <div class="st-sim-head"><b>▶ Route simulation</b><span id="santaSimClock">Dec 24 · 6:00 AM ET</span></div>
+        <div class="st-sim-head"><b>▶ Route simulation</b><span id="santaSimClock">Dec 24 · 5:00 AM ET</span></div>
         <input type="range" class="st-sim-range" id="santaSimRange" min="0" max="1000" value="0" aria-label="Simulation progress">
         <div class="st-sim-btns">
           <button type="button" class="st-sim-btn" id="santaSimPlay">⏸ Pause</button>
