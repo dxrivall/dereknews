@@ -1954,7 +1954,7 @@ window.__dnTeams=(function(){
     if(bigEl)bigEl.classList.toggle('detailed',!!detailed);
   }
   updateEveCountdown();
-  // Swipeable countdown carousel \u2014 4 slides, dots below. The track is
+  // Swipeable countdown carousel \u2014 2 slides, dots below. The track is
   // a native scroll-snap scroller, so the tab pager yields to it
   // (inHorizontalScroller) and a swipe here never changes tabs.
   (function(){
