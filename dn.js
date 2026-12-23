@@ -1404,7 +1404,7 @@ window.__dnTeams=(function(){
      bottom-bar buttons (filtered + sorted by this same list) and the
      selection pill are all derived from tabOrder, so pager and pill
      stay in sync. */
-  var tabOrder=['home','weather','christmas','sports','news','faith'];
+  var tabOrder=['home','christmas','weather','sports','news','faith'];
   var currentTab='home';
   var currentIdx=0;
   var allPage=true;
@@ -1590,7 +1590,7 @@ window.__dnTeams=(function(){
   // above Sports, not a slide, so it is handled by name.
   var lastJumpKey='home';
   function jumpButtons(){return Array.prototype.slice.call(document.querySelectorAll('#dnJump button[data-jump]'));}
-  var jumpOrder=['home','weather','christmas','coc','sports','news','faith'];
+  var jumpOrder=['home','christmas','weather','coc','sports','news','faith'];
   function setJumpActive(key){
     lastJumpKey=key;
     var ki=jumpOrder.indexOf(key);
