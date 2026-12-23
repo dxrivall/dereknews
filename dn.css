@@ -2874,5 +2874,8 @@ body.dn-dark .st-live{border-color:rgba(255,215,130,.65);box-shadow:0 16px 36px 
 .santa-visit-ico{display:inline-flex!important;align-items:center;justify-content:center;text-align:center;line-height:1;padding:0}
 .santa-visit-arrow{display:inline-flex!important;align-items:center;justify-content:center;line-height:1}
 
-.wx-glance{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);right:12px;z-index:1200;display:flex;align-items:center;gap:4px;padding:6px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(20,40,60,.55);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#fff;font:700 15px/1 system-ui;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.25)}
+.wx-glance{position:fixed;top:calc(env(safe-area-inset-top,0px) + 38px);right:12px;z-index:1200;display:flex;align-items:center;gap:4px;padding:6px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(20,40,60,.55);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#fff;font:700 15px/1 system-ui;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.25)}
 .wx-glance:active{transform:scale(.96)}
+.wx-glance-alert{display:none;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:#f97316;color:#fff;font:800 12px/1 system-ui;box-shadow:0 0 0 2px rgba(255,255,255,.85),0 2px 8px rgba(249,115,22,.55);margin-left:2px}
+.wx-glance.has-alert{border-color:rgba(249,115,22,.9)}
+.wx-glance.has-alert .wx-glance-alert{display:inline-flex}

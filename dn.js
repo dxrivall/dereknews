@@ -2981,7 +2981,9 @@ window.__dnTeams=(function(){
   var __localP=(window.__dnLocalItems&&window.__dnLocalItems.length)?Promise.resolve(null):fetch('news.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(d){window.__dnLocalItems=((d&&d.sections&&d.sections.local)||[]);return null;}).catch(function(){return null;});
   Promise.all([__alertsP,__localP]).then(function(res){var d=res[0];
     var feats=(d&&d.features)||[];
-    snowAlerts=feats; updateSnowDay(); 
+    snowAlerts=feats; updateSnowDay();
+    var __wg=document.getElementById('wxGlance');
+    if(__wg){__wg.classList.toggle('has-alert',feats.length>0);__wg.setAttribute('aria-label',feats.length?('Weather — '+feats.length+' active weather alert'+(feats.length===1?'':'s')+' — tap for forecast'):'Weather — tap for forecast');__wg.title=feats.length?(feats.length+' active weather alert'+(feats.length===1?'':'s')):'';}
     if(!feats.length)return; // No active alerts — section stays hidden
     feats.sort(function(a,b){return sevRank(a.properties)-sevRank(b.properties);});
     var html='';
