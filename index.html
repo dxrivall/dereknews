@@ -158,9 +158,9 @@ window.OneSignalDeferred=window.OneSignalDeferred||[];
 @media(prefers-reduced-motion:reduce){.dn-launch-santa{animation-duration:.01s}#dnLaunch{transition-duration:.15s}}
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="dn.css?v=71">
+<link rel="stylesheet" href="dn.css?v=72">
 <script defer src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
-<script defer src="dn.js?v=76"></script>
+<script defer src="dn.js?v=77"></script>
 <script>if('serviceWorker' in navigator){var dnHadController=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',function(){if(dnHadController&&!sessionStorage.getItem('dn-sw-reloaded')){sessionStorage.setItem('dn-sw-reloaded','1');sessionStorage.setItem('dn-launch-at',String(Date.now()));location.reload();}});navigator.serviceWorker.register('OneSignalSDKWorker.js',{scope:'/dereknews/',updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});}</script>
 <link rel="preload" as="image" href="icon-512.png" fetchpriority="high"></head>
 <body>
@@ -326,11 +326,9 @@ window.OneSignalDeferred=window.OneSignalDeferred||[];
       <div class="xb-tile"><b id="homeEveMins">—</b><span>MIN</span></div>
       <div class="xb-tile"><b id="homeEveSecs">—</b><span>SEC</span></div>
     </div>
-  </section>
-  <!-- Christmas countdowns (Dec 23, 2026): five countdowns under a More dropdown directly under the main featured countdown tiles on Home (collapsed). Same compact panel style. -->
-  <div class="xmas xmas-cd">
-    <div class="xcd-head"><p class="xmas-count-label">🎄 Christmas Countdowns</p><button class="xmas-radio-btn" id="xmasRadioBtn" type="button" aria-pressed="false" aria-label="Play Christmas Radio"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" focusable="false"><path d="M7.5 7v10l9-5z"/></svg></button></div>
-    <p class="xmas-sub xmas-radio-status" id="xmasRadioStatus" role="status"></p>
+    <!-- Extended countdowns (Dec 23, 2026): More dropdown integrated
+         into this featured widget, not a separate widget. Christmas
+         Radio is the floating pill only — no duplicate play/status. -->
     <button type="button" class="xcd-more" id="xCdMore" aria-expanded="false" aria-controls="xCdList">More countdowns ▾</button>
     <div class="xcd-list" id="xCdList" hidden>
       <div class="xcd-row"><span class="xcd-ic">🎄</span><div class="xcd-main"><b>Tree lighting</b><span id="xCdTreeSub">Lights on daily 5:00–9:00 PM</span></div><b class="xcd-val" id="xCdTree">—</b></div>
@@ -341,7 +339,7 @@ window.OneSignalDeferred=window.OneSignalDeferred||[];
     </div>
     <script>(function(){var b=document.getElementById('xCdMore'),l=document.getElementById('xCdList');if(!b||!l)return;b.addEventListener('click',function(){var open=l.hidden;l.hidden=!open;b.setAttribute('aria-expanded',open?'true':'false');b.textContent=open?'Less countdowns ▴':'More countdowns ▾';});})();</script>
     <audio id="xmasRadioAudio" preload="auto" autoplay muted playsinline src="https://stream.revma.ihrhls.com/zc4596"></audio>
-  </div>
+  </section>
   <!-- Thanksgiving widget: above the weather widget -->
   <section class="tg-banner" id="homeThanksgivingWidget" aria-label="Thanksgiving countdown">
     <span class="xb-text" id="homeTGBig">🦃 <b id="homeTGDays">—</b><span id="homeTGSuffix"> days until Thanksgiving</span></span><button class="yc-plus" id="ycPlusTg" type="button" aria-label="Add your own countdown">+</button>

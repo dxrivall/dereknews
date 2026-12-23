@@ -2859,3 +2859,8 @@ body.dn-dark .famtree-wrap .famtree-dark{filter:grayscale(1) contrast(3) brightn
 .xcd-more{display:block;width:100%;margin-top:10px;padding:11px;border-radius:999px;border:1.5px solid rgba(255,215,130,.85);background:rgba(255,255,255,.14);color:#fff;font:800 15px Roboto,Arial,sans-serif;cursor:pointer}
 .xcd-more:active{transform:scale(.98)}
 .xcd-list[hidden]{display:none!important}
+
+/* Integrated countdown dropdown (Dec 23, 2026): extended part of the
+   top featured countdown widget, not a separate widget. */
+#homeChristmasWidget .xcd-more{margin-top:10px}
+#homeChristmasWidget .xcd-list{margin-top:10px;text-align:left}

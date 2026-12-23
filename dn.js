@@ -355,7 +355,7 @@ window.__dnTeams=(function(){
       setBtn();
     }
     function startPlay(){
-      if(st)st.textContent='Connecting…';
+      
       if(timer)clearTimeout(timer);
       timer=setTimeout(function(){if(want&&a.readyState<2)fail();},15000);
       var pr=a.play();
@@ -384,14 +384,14 @@ window.__dnTeams=(function(){
     }
     a.addEventListener('playing',function(){
       if(timer){clearTimeout(timer);timer=null;}
-      if(st)st.textContent='';
+      
     });
     a.addEventListener('error',fail);
     b.addEventListener('click',function(){
       if(want){
         want=false;if(timer){clearTimeout(timer);timer=null;}
         try{a.pause();}catch(e){}
-        setBtn();if(st)st.textContent='';
+        setBtn();
         return;
       }
       fellBack=false;
@@ -832,15 +832,15 @@ window.__dnTeams=(function(){
     if(!list)return;
     fetchJSON('https://site.api.espn.com/apis/site/v2/sports/baseball/mlb/news?limit=20').then(function(d){
       var arts=(d.articles||[]).filter(isYankees).slice(0,4);
-      if(!arts.length){if(st)st.textContent='No Yankees news right now.';list.innerHTML='';if(up)up.textContent='';return;}
-      if(st)st.textContent='';
+      if(!arts.length){list.innerHTML='';if(up)up.textContent='';return;}
+      
       list.innerHTML=arts.map(function(a){
         var href=((a.links||{}).web||{}).href||'#';
         var when=a.published?ago(a.published):'';
         return '<a class="nfeed-item" href="'+esc(href)+'" target="_blank" rel="noopener"><span class="nfeed-main"><span class="nfeed-t">'+esc(a.headline||'')+'</span><span class="nfeed-m">ESPN'+(when?' \u00b7 '+esc(when):'')+'</span></span></a>';
       }).join('');
       if(up)up.textContent='Updated '+new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',timeZone:'America/New_York'})+' ET';
-    }).catch(function(){if(st)st.textContent='Couldn\u2019t load Yankees news right now.';});
+    }).catch(function(){});
   }
   load();setInterval(load,4*60*1000);
 })();
@@ -984,13 +984,13 @@ window.__dnTeams=(function(){
         // verse.json path; the labs.bible.org path is text-only, but it is
         // still a real verse with its reference.
         if(v.img){
-          img.onload=function(){if(fig)fig.hidden=false;if(st)st.textContent='';};
-          img.onerror=function(){if(fig)fig.hidden=true;if(st)st.textContent='';};
+          img.onload=function(){if(fig)fig.hidden=false;};
+          img.onerror=function(){if(fig)fig.hidden=true;};
           img.alt='YouVersion Verse of the Day'+(v.ref?' — '+v.ref:'');
           img.src=v.img;
         }else{
           if(fig)fig.hidden=true;
-          if(st)st.textContent='';
+          
         }
         if(refEl)refEl.textContent='';
         if(txt)txt.textContent=v.img?'':((v.ref?v.ref+' \u2014 ':'')+(v.text||''));
@@ -1010,7 +1010,7 @@ window.__dnTeams=(function(){
       }
       function load(){
         var day=etToday();curDay=day;
-        if(st)st.textContent='Loading today\u2019s verse\u2026';
+        
         fetchJson('verse.json?dn='+day).then(function(v){
           if(!v||v.date!==day||!v.text)throw new Error('stale verse.json');
           showVerse({img:v.img||'',ref:v.ref||'',text:v.text});
@@ -3417,8 +3417,8 @@ window.__dnTeams=(function(){
     var box=document.getElementById('appleGames');
     var st=document.getElementById('nbaLiveStatus');
     if(!box)return;
-    if(list.length){box.innerHTML=list.map(function(g){return gameRow(g,curDay);}).join('');if(st)st.textContent='';}
-    else{box.innerHTML='<p class="anone">'+emptyMsg[curDay]+'</p>';if(st)st.textContent='';}
+    if(list.length){box.innerHTML=list.map(function(g){return gameRow(g,curDay);}).join('');}
+    else{box.innerHTML='<p class="anone">'+emptyMsg[curDay]+'</p>';}
   }
   document.querySelectorAll('#view-sports [data-day]').forEach(function(b){b.addEventListener('click',function(){curDay=b.getAttribute('data-day');renderDay();});});
   var loading=false;
@@ -3449,7 +3449,7 @@ window.__dnTeams=(function(){
       buckets.today=favFirstSort(all.filter(function(g){return etKey(g.date)===tk;}));
       buckets.upcoming=oneUpcomingPerFav(favFirstSort(all.filter(function(g){return g.state==='pre'&&etKey(g.date)>tk&&etKey(g.date)<=keyPlus(tk,6);})));
       var errEl=document.getElementById('nbaLiveErr');
-      if(!all.length){if(errEl)errEl.hidden=false;var st=document.getElementById('nbaLiveStatus');if(st)st.textContent='';return;}
+      if(!all.length){if(errEl)errEl.hidden=false;var st=document.getElementById('nbaLiveStatus');return;}
       if(errEl)errEl.hidden=true;
       if(!buckets.today.length&&buckets.upcoming.length&&curDay==='today'){/* keep Today selected, honest empty state */}
       renderDay();
@@ -3488,10 +3488,10 @@ window.__dnTeams=(function(){
   function parseBpiNames(d){var pn=[];((d&&d.categories)||[]).forEach(function(c){if(c&&c.name==='projections')pn=c.names||[];});var KM={probmakeplayoffs:'playoff',probwindiv:'winDiv',top6seed:'top6',playinchance:'playIn'};var out=[];((d&&d.teams)||[]).forEach(function(e){var tm=(e&&e.team)||{};var rec={id:String(tm.id||''),abbr:tm.abbreviation||''};((e&&e.categories)||[]).forEach(function(cat){if(!cat||cat.name!=='projections')return;var vals=cat.values||[];pn.forEach(function(nm,i){var k=KM[nm];if(k)rec[k]=(i<vals.length)?vals[i]:null;});});if(rec.playoff!=null)out.push(rec);});return out;}
   function bpiFor(t){if(!t)return null;return BPI_BY_ID[String(t.id||'')]||BPI_BY_ABBR[String(t.abbreviation||'').toUpperCase()]||null;}
   function nbaPlayoffCell(t){var r=bpiFor(t);if(!r||r.playoff==null)return '&mdash;';var x=Math.round(r.playoff*10)/10;return (x%1===0?String(Math.round(x)):String(x))+'%';}
-  function drawNbaStandings(){[['west','standingsWest','westStatus'],['east','standingsEast','eastStatus']].forEach(function(cfg){var entries=NBA_CONF[cfg[0]];if(!entries)return;var box=document.getElementById(cfg[1]);var st=document.getElementById(cfg[2]);if(box){box.innerHTML=renderConf(entries);if(st)st.textContent='';}});}
-  function drawNbaDivisions(){var box=document.getElementById('nbaDivisions');var st=document.getElementById('nbaDivStatus');if(!box||!NBA_DIVS)return;box.innerHTML=NBA_DIVS.map(function(dv){return '<h3 class="div-h">'+esc(dv.name)+'</h3>'+renderConf(dv.entries,true);}).join('');if(st)st.textContent='';}
+  function drawNbaStandings(){[['west','standingsWest','westStatus'],['east','standingsEast','eastStatus']].forEach(function(cfg){var entries=NBA_CONF[cfg[0]];if(!entries)return;var box=document.getElementById(cfg[1]);var st=document.getElementById(cfg[2]);if(box){box.innerHTML=renderConf(entries);}});}
+  function drawNbaDivisions(){var box=document.getElementById('nbaDivisions');var st=document.getElementById('nbaDivStatus');if(!box||!NBA_DIVS)return;box.innerHTML=NBA_DIVS.map(function(dv){return '<h3 class="div-h">'+esc(dv.name)+'</h3>'+renderConf(dv.entries,true);}).join('');}
   function loadBpi(){fetch('bpi.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(d){bpiIngest((d&&d.teams)||[]);drawNbaStandings();drawNbaDivisions();}).catch(function(){fetchJSON('https://site.web.api.espn.com/apis/fitt/v3/sports/basketball/nba/powerindex?region=us&lang=en').then(function(d){bpiIngest(parseBpiNames(d));drawNbaStandings();drawNbaDivisions();}).catch(function(){});});}
-  function loadNbaDivisions(){fetchJSON('https://site.api.espn.com/apis/v2/sports/basketball/nba/standings?level=3').then(function(d){var out=[];(d.children||[]).forEach(function(ch){(ch.children||[]).forEach(function(dv){var ents=(dv.standings&&dv.standings.entries)||[];if(ents.length)out.push({name:dv.name||'',entries:ents});});});if(out.length){NBA_DIVS=out;drawNbaDivisions();}else{var st=document.getElementById('nbaDivStatus');if(st)st.textContent='Divisions unavailable right now.';}}).catch(function(){var st=document.getElementById('nbaDivStatus');if(st)st.textContent='Couldn\u2019t load divisions right now \u2014 reload to try again.';});}
+  function loadNbaDivisions(){fetchJSON('https://site.api.espn.com/apis/v2/sports/basketball/nba/standings?level=3').then(function(d){var out=[];(d.children||[]).forEach(function(ch){(ch.children||[]).forEach(function(dv){var ents=(dv.standings&&dv.standings.entries)||[];if(ents.length)out.push({name:dv.name||'',entries:ents});});});if(out.length){NBA_DIVS=out;drawNbaDivisions();}else{var st=document.getElementById('nbaDivStatus');}}).catch(function(){var st=document.getElementById('nbaDivStatus');});}
   document.querySelectorAll('[data-std^="nba:"]').forEach(function(b){b.addEventListener('click',function(){var mode=b.getAttribute('data-std').split(':')[1];document.querySelectorAll('[data-std^="nba:"]').forEach(function(x){x.setAttribute('aria-selected',x===b?'true':'false');});var wc=document.getElementById('nbaWestCard'),ec=document.getElementById('nbaEastCard'),dc=document.getElementById('nbaDivCard');if(wc)wc.hidden=(mode==='div');if(ec)ec.hidden=(mode==='div');if(dc)dc.hidden=(mode!=='div');});});
   function loadStandings(){
     fetchJSON('https://site.api.espn.com/apis/v2/sports/basketball/nba/standings').then(function(d){
@@ -3620,7 +3620,7 @@ window.__dnTeams=(function(){
       var list=buckets[curDay]||[];
       if(list.length){box.innerHTML=list.map(function(g){return gameRow(g,curDay);}).join('');}
       else{box.innerHTML='<p class="anone">'+cfg.emptyMsg[curDay]+'</p>';}
-      if(st)st.textContent='';
+      
     }
     document.querySelectorAll('#view-sports [data-'+cfg.prefix+'-day]').forEach(function(b){b.addEventListener('click',function(){curDay=b.getAttribute('data-'+cfg.prefix+'-day');renderDay();});});
     return {buckets:buckets,recMap:recMap,renderDay:renderDay,
@@ -3665,7 +3665,7 @@ window.__dnTeams=(function(){
       nflLoading=false;
       var all=ctx.order.map(function(id){return ctx.byId[id];}); /* every NFL team */
       var errEl=document.getElementById('nflLiveErr');
-      if(!all.length){if(errEl)errEl.hidden=false;var st=document.getElementById('nflLiveStatus');if(st)st.textContent='';return;}
+      if(!all.length){if(errEl)errEl.hidden=false;var st=document.getElementById('nflLiveStatus');return;}
       if(errEl)errEl.hidden=true;
       nflBoard.fill(all);
       var stamp=document.getElementById('nflLiveStamp');
@@ -3698,7 +3698,7 @@ window.__dnTeams=(function(){
       var entries=NFL_ENTRIES[k];if(!entries)return;
       var box=document.getElementById(k==='afc'?'standingsAfc':'standingsNfc');
       var st=document.getElementById(k==='afc'?'nflAfcStatus':'nflNfcStatus');
-      if(box){box.innerHTML=renderNflConf(entries,k);if(st)st.textContent='';}
+      if(box){box.innerHTML=renderNflConf(entries,k);}
     });
   }
 
@@ -3811,7 +3811,7 @@ window.__dnTeams=(function(){
     var st=document.getElementById('nflBracketStatus');
     var afc=NFL_SEEDS.afc,nfc=NFL_SEEDS.nfc;
     if(!afc||afc.length<7||!nfc||nfc.length<7){
-      if(st)st.textContent='Projected bracket unavailable right now — the live standings could not load.';
+      
       box.innerHTML='';
       return;
     }
@@ -3847,8 +3847,8 @@ window.__dnTeams=(function(){
   }
 
   var NFL_DIVS=null;
-  function drawNflDivisions(){var box=document.getElementById('nflDivisions');var st=document.getElementById('nflDivStatus');if(!box||!NFL_DIVS)return;box.innerHTML=NFL_DIVS.map(function(dv){return '<h3 class="div-h">'+esc(dv.name)+'</h3>'+renderNflConf(dv.entries,null,true);}).join('');if(st)st.textContent='';}
-  function loadNflDivisions(){fetchJSON('https://site.api.espn.com/apis/v2/sports/football/nfl/standings?level=3').then(function(d){var out=[];(d.children||[]).forEach(function(ch){(ch.children||[]).forEach(function(dv){var ents=(dv.standings&&dv.standings.entries)||[];if(ents.length)out.push({name:dv.name||'',entries:ents});});});if(out.length){NFL_DIVS=out;drawNflDivisions();}else{var st=document.getElementById('nflDivStatus');if(st)st.textContent='Divisions unavailable right now.';}}).catch(function(){var st=document.getElementById('nflDivStatus');if(st)st.textContent='Couldn\u2019t load divisions right now \u2014 reload to try again.';});}
+  function drawNflDivisions(){var box=document.getElementById('nflDivisions');var st=document.getElementById('nflDivStatus');if(!box||!NFL_DIVS)return;box.innerHTML=NFL_DIVS.map(function(dv){return '<h3 class="div-h">'+esc(dv.name)+'</h3>'+renderNflConf(dv.entries,null,true);}).join('');}
+  function loadNflDivisions(){fetchJSON('https://site.api.espn.com/apis/v2/sports/football/nfl/standings?level=3').then(function(d){var out=[];(d.children||[]).forEach(function(ch){(ch.children||[]).forEach(function(dv){var ents=(dv.standings&&dv.standings.entries)||[];if(ents.length)out.push({name:dv.name||'',entries:ents});});});if(out.length){NFL_DIVS=out;drawNflDivisions();}else{var st=document.getElementById('nflDivStatus');}}).catch(function(){var st=document.getElementById('nflDivStatus');});}
   document.querySelectorAll('[data-std^="nfl:"]').forEach(function(b){b.addEventListener('click',function(){var mode=b.getAttribute('data-std').split(':')[1];document.querySelectorAll('[data-std^="nfl:"]').forEach(function(x){x.setAttribute('aria-selected',x===b?'true':'false');});var ac=document.getElementById('nflAfcCard'),nc=document.getElementById('nflNfcCard'),dc=document.getElementById('nflDivCard');if(ac)ac.hidden=(mode==='div');if(nc)nc.hidden=(mode==='div');if(dc)dc.hidden=(mode!=='div');});});
   function loadNflStandings(){
     fetchJSON('https://site.api.espn.com/apis/v2/sports/football/nfl/standings').then(function(d){
@@ -3885,7 +3885,7 @@ window.__dnTeams=(function(){
       var all=order.map(function(id){return byId[id];});
       /* All NHL teams stay in — the board sort pins any picked favorites first; picks no longer filter the list. */
       var errEl=document.getElementById('nhlLiveErr');
-      if(!all.length){if(errEl)errEl.hidden=false;var st=document.getElementById('nhlLiveStatus');if(st)st.textContent='';return;}
+      if(!all.length){if(errEl)errEl.hidden=false;var st=document.getElementById('nhlLiveStatus');return;}
       if(errEl)errEl.hidden=true;
       nhlBoard.fill(all);
       var stamp=document.getElementById('nhlLiveStamp');
@@ -3917,7 +3917,7 @@ window.__dnTeams=(function(){
         var isWest=(ch.name||'').indexOf('Western')>-1;
         var box=document.getElementById(isWest?'nhlStandingsWest':'nhlStandingsEast');
         var st=document.getElementById(isWest?'nhlWestStatus':'nhlEastStatus');
-        if(box){box.innerHTML=renderNhlConf(entries);if(st)st.textContent='';found[isWest?'west':'east']=true;}
+        if(box){box.innerHTML=renderNhlConf(entries);found[isWest?'west':'east']=true;}
       });
       if(!found.east||!found.west)nhlStandingsFallback();
       nhlBoard.renderDay();
@@ -5336,7 +5336,7 @@ window.__dnTeams=(function(){
     if(window.__BETSIM_OFF)return;
     if(loading)return;loading=true;
     var st=document.getElementById('betSimStatus'),box=document.getElementById('betSimGames');
-    if(st)st.textContent='Simulating games from live data…';
+    
     Promise.all(LEAGUES.map(loadLeague)).then(function(res){
       loading=false;
       var anyGames=false,h='';
@@ -5365,7 +5365,7 @@ window.__dnTeams=(function(){
         });
       });
       if(!anyGames){
-        if(st)st.textContent='No upcoming games could be loaded right now.';
+        
         if(box)box.innerHTML='';
         var pl0=document.getElementById('parlayList');if(pl0)pl0.innerHTML='';
         var ps0=document.getElementById('parlayStatus');if(ps0)ps0.textContent='No parlays today \u2014 no active games could be loaded.';
@@ -5377,7 +5377,7 @@ window.__dnTeams=(function(){
          saved slips against the final scores and feature the ones
          that won. Runs independently of today's slips. */
       dnRenderWinners();
-      if(st)st.textContent='Simulation from live ESPN schedules, DraftKings moneylines and season stats. SIM = simulated prop line from the player\u2019s live season average. Not a guarantee.';
+      
       var stamp=document.getElementById('betSimStamp');
       if(stamp)stamp.innerHTML='Games &amp; moneylines: ESPN / DraftKings &middot; Props: simulated lines (SIM) from live ESPN season averages &middot; Updated '+esc(new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}));
     }).catch(function(){
@@ -5547,11 +5547,11 @@ window.__dnTeams=(function(){
   function renderSportProps(lgKey,boxId,stId){return; /* Player Props removed (Derek, Dec 16, 2026) — more stat-like, less gambling. Code dormant. */
     var box=document.getElementById(boxId),st=document.getElementById(stId);
     if(!box)return;
-    if(lgKey==='mlb'){if(st)st.textContent='No MLB player props right now — the season starts Feb 19, 2027.';return;}
+    if(lgKey==='mlb'){return;}
     dnLoadPropsData().then(function(res){
       var lg=null,li=-1;
       LEAGUES.forEach(function(x,i){if(x.key===lgKey){lg=x;li=i;}});
-      if(!lg||li<0){if(st)st.textContent='No player props for this sport right now.';return;}
+      if(!lg||li<0){return;}
       var games=res[li]||[];
       var rows=dnCollectPropsRows(lg,games);
       dnSportPropsData[lgKey]={lg:lg,games:games,rows:rows,boxId:boxId,stId:stId,teamSelId:lgKey+'PropsTeam',statSelId:lgKey+'PropsStat'};
@@ -5559,7 +5559,7 @@ window.__dnTeams=(function(){
       if(cnt)cnt.textContent=rows.length?rows.length+' props':'';
       dnBuildPropsFilters(lgKey);
       dnRenderSportPropsList(lgKey);
-    }).catch(function(){if(st)st.textContent='Player props could not load right now — reopen Sports to try again.';});
+    }).catch(function(){});
   }
   /* Props dropdown toggles (per-sport, collapsed by default). */
   ['mlb','nba','nfl','nhl'].forEach(function(k){
@@ -6590,7 +6590,7 @@ window.__dnTeams=(function(){
       loading=false;
       var st=document.getElementById('sportsTodayStatus'),fBox=document.getElementById('sportsTodayFeatured'),box=document.getElementById('sportsTodayGames');
       if(!box)return;
-      if(res.every(function(r){return !r.d;})){if(st)st.textContent='Couldn’t load today’s games right now — open a sport below for live scores.';return;}
+      if(res.every(function(r){return !r.d;})){return;}
       var seen={},all=[],counts={},seenC={},seenS={},slate=[];
       res.forEach(function(r){((r.d&&r.d.events)||[]).forEach(function(ev){
         var g=norm(ev,r.league);if(!g||!g.id)return;
@@ -6620,7 +6620,7 @@ window.__dnTeams=(function(){
       box.innerHTML=rest.map(function(g){return row(g,false);}).join('');
       renderSlate(slate);renderOffToday(all);
       if(st)st.textContent=all.length?'':'No games today.';
-    }).catch(function(){loading=false;var st=document.getElementById('sportsTodayStatus');if(st)st.textContent='Couldn’t load today’s games right now — open a sport below for live scores.';});
+    }).catch(function(){loading=false;var st=document.getElementById('sportsTodayStatus');});
   }
   /* Picker live badges: fill each sport row's right-hand badge from
      the Today fetch's per-league counts (no extra requests). */
@@ -6662,11 +6662,8 @@ window.__dnTeams=(function(){
    again (no remembered-off). iOS may still refuse audible
    autoplay without a tap; nothing can force that. */
 (function(){
-  var a=document.getElementById('xmasRadioAudio'),st=document.getElementById('xmasRadioStatus');
-  var btns=Array.prototype.slice.call(document.querySelectorAll('.xmas-radio-btn'));
-  if(!a||!btns.length)return;
-  var XP='<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" focusable="false"><path d="M7.5 7v10l9-5z"/></svg>';
-  var XQ='<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" focusable="false"><path d="M7.5 6.5h3.2v11H7.5zM13.3 6.5h3.2v11h-3.2z"/></svg>';
+  var a=document.getElementById('xmasRadioAudio');
+  if(!a)return; /* floating pill is the only radio control */
   var now=new Date(),mo=now.getMonth(),dy=now.getDate();
   var holiday=(mo===10&&dy>=20)||(mo===11&&dy<=26); /* Nov 20 \u2013 Dec 26 */
   try{localStorage.removeItem('dn-xmas-music');}catch(e){} /* old remembered-off no longer blocks autoplay */
@@ -6680,7 +6677,6 @@ window.__dnTeams=(function(){
     pill.addEventListener('click',function(){want?stop():start(false);});
   }
   function setBtn(){
-    btns.forEach(function(b){b.innerHTML=want?XQ:XP;b.setAttribute('aria-pressed',want?'true':'false');b.setAttribute('aria-label',want?'Pause Christmas Radio':'Play Christmas Radio');});
     if(pill){pill.innerHTML='\uD83C\uDF84 '+(want?'Christmas Radio \u23F8':'Christmas Radio \u25B6');pill.setAttribute('aria-pressed',want?'true':'false');pill.setAttribute('aria-label',want?'Stop Christmas music':'Play Christmas music');pill.classList.toggle('on',want);}
   }
   function disarm(){
@@ -6692,12 +6688,12 @@ window.__dnTeams=(function(){
     ['pointerdown','touchstart','keydown'].forEach(function(t){document.addEventListener(t,kick,true);});
   }
   function kick(e){
-    if(e&&e.target&&e.target.closest&&(e.target.closest('.xmas-radio-btn')||e.target.closest('#xmasMusicPill')))return;
+    if(e&&e.target&&e.target.closest&&(e.target.closest('#xmasMusicPill')))return;
     disarm(); stopped=false; unmute(); if(a.paused)start(true);
   }
   function unmute(){
     try{a.muted=false;a.volume=1;}catch(e){}
-    if(!a.paused&&!a.muted){disarm(); if(st)st.textContent='Live \u2014 Christmas Radio';}
+    if(!a.paused&&!a.muted){disarm(); }
   }
   function fail(auto){
     if(stopped)return;
@@ -6705,14 +6701,14 @@ window.__dnTeams=(function(){
        trying to unmute; arm first-interaction as last resort. */
     try{a.muted=true;}catch(e){}
     var pr=a.play();
-    if(pr&&pr.then)pr.then(function(){want=true;setBtn();unmute();arm();}).catch(function(){want=false;setBtn();if(st)st.textContent='Tap anywhere to start Christmas Radio.';arm();});
+    if(pr&&pr.then)pr.then(function(){want=true;setBtn();unmute();arm();}).catch(function(){want=false;setBtn();arm();});
     else{want=true;setBtn();arm();}
   }
   a.addEventListener('playing',function(){if(timer){clearTimeout(timer);timer=null;} want=true; setBtn(); unmute(); if(a.muted)arm();});
   a.addEventListener('error',function(){if(!stopped&&holiday&&tries<3){tries++;setTimeout(function(){start(true);},2000);}});
   function start(auto){
     if(stopped)return;
-    want=true; setBtn(); if(st)st.textContent='Connecting\u2026';
+    want=true; setBtn(); 
     try{a.muted=false;a.volume=1;}catch(e){}
     if(timer)clearTimeout(timer);
     timer=setTimeout(function(){if(want&&!stopped&&a.paused)fail(auto);},8000);
@@ -6720,9 +6716,8 @@ window.__dnTeams=(function(){
   }
   function stop(){
     want=false; stopped=true; disarm(); if(timer){clearTimeout(timer);timer=null;}
-    try{a.pause();}catch(e){} setBtn(); if(st)st.textContent='Paused.';
+    try{a.pause();}catch(e){} setBtn(); 
   }
-  btns.forEach(function(b){b.addEventListener('click',function(){if(want){stop();}else{stopped=false;start(false);}});});
   setBtn();
   if(holiday){
     start(true); /* autoplay attempt on open */
@@ -8132,10 +8127,10 @@ window.__dnTeams=(function(){
   function fillTabNews(listId,statusId,updId,fetchFn,emptyMsg,errMsg){
     var list=document.getElementById(listId),st=document.getElementById(statusId),up=document.getElementById(updId);
     if(!list)return;
-    if(st)st.textContent='Loading\u2026';
+    
     fetchFn().then(function(items){
       if(!items||!items.length){if(st)st.textContent=emptyMsg;list.innerHTML='';if(up)up.textContent='';return;}
-      if(st)st.textContent='';
+      
       list.innerHTML=dropBadThumbs(items).slice(0,10).map(feedRow).join('');
       sweepThumbs(list);
       if(up)up.textContent=fmtUpdated(Date.now());
@@ -8759,7 +8754,7 @@ window.__dnTeams=(function(){
     var list=buckets[curDay]||[];
     if(list.length)box.innerHTML=list.map(function(g){return gameRow(g,curDay);}).join('');
     else box.innerHTML='<p class="anone">'+emptyMsg[curDay]+'</p>';
-    if(st)st.textContent='';
+    
   }
   document.querySelectorAll('#view-sports [data-mlb-day]').forEach(function(b){b.addEventListener('click',function(){curDay=b.getAttribute('data-mlb-day');renderDay();});});
   var loading=false;
@@ -9204,29 +9199,29 @@ window.__dnTeams=(function(){
       propsBtn.setAttribute('aria-expanded',open?'true':'false');
       if(!open||!curTeam.id||!curTeam.lg)return;
       if(list&&list.dataset.loaded===curTeam.lg+'-'+curTeam.id)return;
-      if(st)st.textContent='Loading player props…';
+      
       if(list)list.innerHTML='';
-      if(typeof window.__dnTeamProps!=='function'){if(st)st.textContent='Player props aren’t available right now.';return;}
+      if(typeof window.__dnTeamProps!=='function'){return;}
       window.__dnTeamProps(curTeam.lg,curTeam.id).then(function(res){
-        if(!res||!res.league){if(st)st.textContent='No player props for this team right now.';return;}
+        if(!res||!res.league){return;}
         if(!res.game||!res.rows||!res.rows.length){loadSeasonStats();return;}
-        if(st)st.textContent='Next game · model hit % from each player’s actual game-by-game record.';
+        
         if(list)list.innerHTML=res.rows.map(function(r){return teamPropRow(r,res);}).join('');
         if(list)list.dataset.loaded=curTeam.lg+'-'+curTeam.id;
-      }).catch(function(){if(st)st.textContent='Player props could not load right now.';});
+      }).catch(function(){});
       function loadSeasonStats(){
-        if(typeof window.__dnTeamSeasonStats!=='function'){if(st)st.textContent='No player props for the next game.';return;}
+        if(typeof window.__dnTeamSeasonStats!=='function'){return;}
         window.__dnTeamSeasonStats(curTeam.lg,curTeam.id,PATH[curTeam.lg]).then(function(sr){
           if(!sr||!sr.rows||!sr.rows.length){
             if(st)st.textContent=curTeam.lg==='mlb'?'No MLB player props right now — the season starts Feb 19, 2027.':'No player props for the next game.';
             return;
           }
-          if(st)st.textContent='No player props for the next game — season averages below.';
+          
           if(list)list.innerHTML=sr.rows.map(function(r){
             return '<div class="parlay-leg"><span><b>'+esc(r.name)+'</b><span class="p-sub">'+esc(r.stats.map(function(x){return x.label+' '+x.avg+'/gm';}).join(' · '))+'</span></span></div>';
           }).join('');
           if(list)list.dataset.loaded=curTeam.lg+'-'+curTeam.id;
-        }).catch(function(){if(st)st.textContent='No player props for the next game.';});
+        }).catch(function(){});
       }
     });
   })();
