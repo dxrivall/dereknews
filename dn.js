@@ -1831,7 +1831,7 @@ window.__dnTeams=(function(){
     if(xDaysEl)xDaysEl.textContent=xIsDay?'0':(xDetailed||days);
     var xSuffix=document.getElementById('xSuffix');if(xSuffix)xSuffix.textContent=xDetailed?'':' days';
     var xBig=document.getElementById('xBig');if(xBig)xBig.classList.toggle('detailed',!!xDetailed);
-    document.getElementById('xLine').textContent=xIsDay?'Merry Christmas! 🎄 Today is the day.':'';
+    (document.getElementById('xLine')||{}).textContent=xIsDay?'Merry Christmas! 🎄 Today is the day.':'';
     var hxMs=Math.max(0,xmas.getTime()-now.getTime());
     var hxTotalSecs=Math.floor(hxMs/1000);
     var hxD=document.getElementById('homeXDays');if(hxD)hxD.textContent=xIsDay?'0':Math.floor(hxTotalSecs/86400);
@@ -1841,7 +1841,7 @@ window.__dnTeams=(function(){
     var hxSuffix=document.getElementById('homeXSuffix');if(hxSuffix)hxSuffix.textContent=xIsDay?'MERRY CHRISTMAS!':'UNTIL CHRISTMAS';
     var hxBig=document.getElementById('homeXBig');
     if(hxBig)hxBig.classList.toggle('detailed',!!xDetailed);
-    var hxL=document.getElementById('homeXLine');if(hxL)hxL.textContent=document.getElementById('xLine').textContent;
+    var hxL=document.getElementById('homeXLine');if(hxL)hxL.textContent=(document.getElementById('xLine')||{}).textContent||(xIsDay?'Merry Christmas! 🎄 Today is the day.':'');
     // Relevance filter: the Home Christmas widget only shows in the run-up to
     // Christmas (within 60 days, or on the day itself). Months away it stays
     // off Home entirely; the full Christmas tab is always there.
@@ -10193,4 +10193,52 @@ window.__dnTeams=(function(){
     if(taps>=3){taps=0;apply(!document.body.classList.contains('dn-dark'),true);return;}
     timer=setTimeout(function(){taps=0;},900);
   });
+})();
+
+/* Christmas countdowns under More (Derek, Dec 23, 2026): tree lighting
+   up top (daily 5-9 PM, existing logic), Santa takeoff Dec 24 6:00 AM ET,
+   Santa arrival Dec 24 11:55 PM visitor-local (Cicero anchor), Christmas
+   Eve, Christmas Day. Collapsed by default showing the next one up. */
+(function(){
+  var list=document.getElementById('xCdList'),more=document.getElementById('xCdMore'),nextEl=document.getElementById('xCdNext');
+  if(!list||!more||!nextEl)return;
+  more.addEventListener('click',function(){
+    var open=list.hidden;list.hidden=!open;
+    more.setAttribute('aria-expanded',open?'true':'false');
+    more.textContent=open?'Less ▴':'More countdowns ▾';
+  });
+  function fmt(ms){
+    if(ms<=0)return 'Now!';
+    var s=Math.floor(ms/1000),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),sec=s%60;
+    if(d>0)return d+'d '+h+'h '+m+'m';
+    if(h>0)return h+'h '+m+'m '+String(sec).padStart(2,'0')+'s';
+    return m+'m '+String(sec).padStart(2,'0')+'s';
+  }
+  function set(id,txt){var e=document.getElementById(id);if(e)e.textContent=txt;}
+  function tick(){
+    var now=new Date(),y=now.getFullYear();
+    if(now>new Date(y,11,25,23,59,59))y+=1;
+    var litStart=new Date(now.getFullYear(),now.getMonth(),now.getDate(),17,0,0);
+    var litEnd=new Date(now.getFullYear(),now.getMonth(),now.getDate(),21,0,0);
+    var lit=now>=litStart&&now<litEnd;
+    var tree=lit?litEnd:(now<litStart?litStart:new Date(now.getFullYear(),now.getMonth(),now.getDate()+1,17,0,0));
+    var takeoff=new Date(Date.UTC(y,11,24,11,0,0)); /* 6:00 AM ET (EST) */
+    var arrival=new Date(y,11,24,23,55,0);
+    var eve=new Date(y,11,24,0,0,0),xmas=new Date(y,11,25,0,0,0);
+    set('xCdTree',lit?'Lit now! 🎄':fmt(tree-now));
+    set('xCdTreeSub',lit?'Lights on until 9:00 PM':'Lights on daily 5:00–9:00 PM');
+    set('xCdTakeoff',now>=takeoff&&now<arrival?'Santa is flying! 🛷':fmt(takeoff-now));
+    set('xCdArrival',now>=arrival?'Santa has arrived! 🎅':fmt(arrival-now));
+    set('xCdEve',now>=eve&&now<xmas?'It’s Christmas Eve! 🌙':fmt(eve-now));
+    set('xCdXmas',now>=xmas?'Merry Christmas! 🎁':fmt(xmas-now));
+    var items=[
+      {t:tree,label:lit?'🎄 Tree is lit — until 9:00 PM':'🎄 Tree lighting in '+fmt(tree-now)},
+      {t:takeoff,label:'🛷 Santa takeoff in '+fmt(takeoff-now)},
+      {t:arrival,label:'🎅 Santa arrives in '+fmt(arrival-now)},
+      {t:eve,label:'🌙 Christmas Eve in '+fmt(eve-now)},
+      {t:xmas,label:'🎁 Christmas Day in '+fmt(xmas-now)}
+    ].filter(function(i){return i.t>now;}).sort(function(a,b){return a.t-b.t;});
+    nextEl.textContent=items.length?('Next: '+items[0].label):'Merry Christmas! 🎄';
+  }
+  tick();setInterval(tick,1000);
 })();

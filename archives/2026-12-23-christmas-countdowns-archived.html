@@ -1,0 +1,17 @@
+<!-- Archived Dec 23, 2026 at Derek's ask: Christmas-tab countdown carousel (Christmas + tree slides, dots). School/Eve slides were removed earlier that day; their JS (updateSchoolDays/updateEveCountdown) and tree/Christmas JS remain in dn.js. Replaced by the collapsed More countdown panel. -->
+  <div class="xmas"><div class="xmas-count-track" id="xCountTrack">
+    <div class="xmas-count-slide">
+      <p class="xmas-count-label">Countdown to Christmas</p>
+      <div class="xmas-count-row"><div class="big" id="xBig"><span id="xDays">—</span><span id="xSuffix"> days</span></div><button class="xmas-radio-btn" id="xmasRadioBtn" type="button" aria-pressed="false" aria-label="Play Christmas Radio"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" focusable="false"><path d="M7.5 7v10l9-5z"/></svg></button></div>
+      <p class="xmas-sub" id="xLine"></p>
+      <p class="xmas-sub xmas-radio-status" id="xmasRadioStatus" role="status"></p>
+    </div>
+    <div class="xmas-count-slide">
+      <p class="xmas-count-label">Christmas tree</p>
+      <div class="big" id="xTreeBig"><span id="xTreeDays">—</span><span id="xTreeSuffix"></span></div>
+      <p class="xmas-sub" id="xTreeSub">Lights on daily 5:00–9:00 PM</p>
+    </div>
+  </div><div class="xmas-count-dots" id="xCountDots" role="tablist" aria-label="Countdowns">
+    <button class="xmas-dot on" type="button" data-i="0" aria-label="Christmas countdown"></button>
+    <button class="xmas-dot" type="button" data-i="1" aria-label="Christmas tree countdown"></button>
+  </div><audio id="xmasRadioAudio" preload="auto" autoplay muted playsinline src="https://stream.revma.ihrhls.com/zc4596"></audio></div>
