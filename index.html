@@ -158,9 +158,9 @@ window.OneSignalDeferred=window.OneSignalDeferred||[];
 @media(prefers-reduced-motion:reduce){.dn-launch-santa{animation-duration:.01s}#dnLaunch{transition-duration:.15s}}
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="dn.css?v=78">
+<link rel="stylesheet" href="dn.css?v=79">
 <script defer src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
-<script defer src="dn.js?v=86"></script>
+<script defer src="dn.js?v=87"></script>
 <script>if('serviceWorker' in navigator){var dnHadController=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',function(){if(dnHadController&&!sessionStorage.getItem('dn-sw-reloaded')){sessionStorage.setItem('dn-sw-reloaded','1');sessionStorage.setItem('dn-launch-at',String(Date.now()));location.reload();}});navigator.serviceWorker.register('OneSignalSDKWorker.js',{scope:'/dereknews/',updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});}</script>
 <link rel="preload" as="image" href="icon-512.png" fetchpriority="high"></head>
 <body>
@@ -242,6 +242,7 @@ window.OneSignalDeferred=window.OneSignalDeferred||[];
   <button type="button" data-jump="news"><span aria-hidden="true">📰</span> News</button>
   <button type="button" data-jump="faith"><span aria-hidden="true">🙏</span> Faith</button>
 </nav>
+<button type="button" id="wxGlance" class="wx-glance" data-go="weather" aria-label="Weather — tap for forecast"><span id="wxGlanceIcon" aria-hidden="true">🌤️</span><span id="wxGlanceTemp">--°</span></button>
 <div class="dn-allpage-bar" id="dnAllPageBar">
   <button type="button" class="ap-exit" id="dnAllPageExit" aria-label="Back to Tabs">✕ Tabs</button>
 </div>

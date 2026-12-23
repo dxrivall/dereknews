@@ -2823,6 +2823,7 @@ window.__dnTeams=(function(){
     var cur=d.current, dayNow=wxIsDayNow(cur,d.daily), ci=infoAt(cur.weather_code,dayNow);
     document.getElementById('wxIcon').innerHTML=ci[0];
     document.getElementById('wxTemp').textContent=Math.round(cur.temperature_2m)+'°';
+    var __wgI=document.getElementById('wxGlanceIcon'),__wgT=document.getElementById('wxGlanceTemp');if(__wgI)__wgI.innerHTML=ci[0];if(__wgT)__wgT.textContent=Math.round(cur.temperature_2m)+'°';
     document.getElementById('wxDesc').textContent=ci[1];
     var __fl=document.getElementById('wxFeelsLine');if(__fl)__fl.textContent='Feels Like: '+Math.round(cur.apparent_temperature)+'°';
     if(d.daily&&d.daily.temperature_2m_max&&d.daily.temperature_2m_max[0]!=null){var hlTxt='H:'+Math.round(d.daily.temperature_2m_max[0])+'° L:'+Math.round(d.daily.temperature_2m_min[0])+'°';var hlA=document.getElementById('homeWxHL');if(hlA)hlA.textContent=hlTxt;var hlB=document.getElementById('wxHL');if(hlB)hlB.textContent=hlTxt;var __fl2=document.getElementById('wxFeelsLine');var __hf=document.getElementById('homeWxFeelsLine');if(__hf)__hf.textContent='Feels like '+Math.round(cur.apparent_temperature)+'\u00B0 | H '+Math.round(d.daily.temperature_2m_max[0])+'\u00B0 | L '+Math.round(d.daily.temperature_2m_min[0])+'\u00B0';if(__fl2)__fl2.textContent='Feels Like: '+Math.round(cur.apparent_temperature)+'°';}
