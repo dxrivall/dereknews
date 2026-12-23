@@ -10300,18 +10300,13 @@ window.__dnTeams=(function(){
   });
 })();
 
-/* Christmas countdowns under More (Derek, Dec 23, 2026): tree lighting
-   up top (daily 5-9 PM, existing logic), Santa takeoff Dec 24 6:00 AM ET,
+/* Christmas countdowns featured up top (Derek, Dec 23, 2026): tree
+   lighting (daily 5-9 PM, existing logic), Santa takeoff Dec 24 6:00 AM ET,
    Santa arrival Dec 24 11:55 PM visitor-local (Cicero anchor), Christmas
-   Eve, Christmas Day. Collapsed by default showing the next one up. */
+   Eve, Christmas Day. All five visible together in the compact panel. */
 (function(){
-  var list=document.getElementById('xCdList'),more=document.getElementById('xCdMore'),nextEl=document.getElementById('xCdNext');
-  if(!list||!more||!nextEl)return;
-  more.addEventListener('click',function(){
-    var open=list.hidden;list.hidden=!open;
-    more.setAttribute('aria-expanded',open?'true':'false');
-    more.textContent=open?'Less ▴':'More countdowns ▾';
-  });
+  var list=document.getElementById('xCdList');
+  if(!list)return;
   function fmt(ms){
     if(ms<=0)return 'Now!';
     var s=Math.floor(ms/1000),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),sec=s%60;
@@ -10336,14 +10331,6 @@ window.__dnTeams=(function(){
     set('xCdArrival',now>=arrival?'Santa has arrived! 🎅':fmt(arrival-now));
     set('xCdEve',now>=eve&&now<xmas?'It’s Christmas Eve! 🌙':fmt(eve-now));
     set('xCdXmas',now>=xmas?'Merry Christmas! 🎁':fmt(xmas-now));
-    var items=[
-      {t:tree,label:lit?'🎄 Tree is lit — until 9:00 PM':'🎄 Tree lighting in '+fmt(tree-now)},
-      {t:takeoff,label:'🛷 Santa takeoff in '+fmt(takeoff-now)},
-      {t:arrival,label:'🎅 Santa arrives in '+fmt(arrival-now)},
-      {t:eve,label:'🌙 Christmas Eve in '+fmt(eve-now)},
-      {t:xmas,label:'🎁 Christmas Day in '+fmt(xmas-now)}
-    ].filter(function(i){return i.t>now;}).sort(function(a,b){return a.t-b.t;});
-    nextEl.textContent=items.length?('Next: '+items[0].label):'Merry Christmas! 🎄';
   }
   tick();setInterval(tick,1000);
 })();

@@ -158,9 +158,9 @@ window.OneSignalDeferred=window.OneSignalDeferred||[];
 @media(prefers-reduced-motion:reduce){.dn-launch-santa{animation-duration:.01s}#dnLaunch{transition-duration:.15s}}
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="dn.css?v=67">
+<link rel="stylesheet" href="dn.css?v=68">
 <script defer src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
-<script defer src="dn.js?v=74"></script>
+<script defer src="dn.js?v=75"></script>
 <script>if('serviceWorker' in navigator){var dnHadController=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',function(){if(dnHadController&&!sessionStorage.getItem('dn-sw-reloaded')){sessionStorage.setItem('dn-sw-reloaded','1');sessionStorage.setItem('dn-launch-at',String(Date.now()));location.reload();}});navigator.serviceWorker.register('OneSignalSDKWorker.js',{scope:'/dereknews/',updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});}</script>
 <link rel="preload" as="image" href="icon-512.png" fetchpriority="high"></head>
 <body>
@@ -1141,19 +1141,17 @@ window.__logoErr=function(img){
 <main class="wrap view" id="view-christmas">
 
   <div class="hero"><h1>🎄 Christmas</h1><div class="dateline">Friday, December 25, 2026</div></div>
-  <!-- Countdowns (Dec 23, 2026): old carousel archived to archives/2026-12-23-christmas-countdowns-archived.html. Five countdowns tucked under More so they don't take the whole space; collapsed shows the next one up. -->
+  <!-- Countdowns (Dec 23, 2026): old carousel archived to archives/2026-12-23-christmas-countdowns-archived.html. All five countdowns featured up top together in the compact panel. -->
   <div class="xmas xmas-cd">
     <div class="xcd-head"><p class="xmas-count-label">🎄 Christmas Countdowns</p><button class="xmas-radio-btn" id="xmasRadioBtn" type="button" aria-pressed="false" aria-label="Play Christmas Radio"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" focusable="false"><path d="M7.5 7v10l9-5z"/></svg></button></div>
-    <p class="xcd-next" id="xCdNext" role="timer">—</p>
     <p class="xmas-sub xmas-radio-status" id="xmasRadioStatus" role="status"></p>
-    <div class="xcd-list" id="xCdList" hidden>
+    <div class="xcd-list" id="xCdList">
       <div class="xcd-row"><span class="xcd-ic">🎄</span><div class="xcd-main"><b>Tree lighting</b><span id="xCdTreeSub">Lights on daily 5:00–9:00 PM</span></div><b class="xcd-val" id="xCdTree">—</b></div>
       <div class="xcd-row"><span class="xcd-ic">🛷</span><div class="xcd-main"><b>Santa takeoff</b><span>Dec 24 · 6:00 AM ET</span></div><b class="xcd-val" id="xCdTakeoff">—</b></div>
       <div class="xcd-row"><span class="xcd-ic">🎅</span><div class="xcd-main"><b>Santa arrival</b><span id="xCdArrivalSub">Dec 24 · 11:55 PM your time</span></div><b class="xcd-val" id="xCdArrival">—</b></div>
       <div class="xcd-row"><span class="xcd-ic">🌙</span><div class="xcd-main"><b>Christmas Eve</b><span>Dec 24</span></div><b class="xcd-val" id="xCdEve">—</b></div>
       <div class="xcd-row"><span class="xcd-ic">🎁</span><div class="xcd-main"><b>Christmas Day</b><span>Dec 25</span></div><b class="xcd-val" id="xCdXmas">—</b></div>
     </div>
-    <button type="button" class="xcd-more" id="xCdMore" aria-expanded="false" aria-controls="xCdList">More countdowns ▾</button>
     <audio id="xmasRadioAudio" preload="auto" autoplay muted playsinline src="https://stream.revma.ihrhls.com/zc4596"></audio>
   </div>
     <section class="santa-tracker" aria-label="Derek News Santa Tracker">
