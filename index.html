@@ -160,7 +160,7 @@ window.OneSignalDeferred=window.OneSignalDeferred||[];
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
 <link rel="stylesheet" href="dn.css?v=78">
 <script defer src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
-<script defer src="dn.js?v=84"></script>
+<script defer src="dn.js?v=85"></script>
 <script>if('serviceWorker' in navigator){var dnHadController=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',function(){if(dnHadController&&!sessionStorage.getItem('dn-sw-reloaded')){sessionStorage.setItem('dn-sw-reloaded','1');sessionStorage.setItem('dn-launch-at',String(Date.now()));location.reload();}});navigator.serviceWorker.register('OneSignalSDKWorker.js',{scope:'/dereknews/',updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});}</script>
 <link rel="preload" as="image" href="icon-512.png" fetchpriority="high"></head>
 <body>
@@ -231,12 +231,12 @@ window.OneSignalDeferred=window.OneSignalDeferred||[];
 </div>
 
 <div id="wxBg" aria-hidden="true" data-mode="cloudy"><div class="wxbg-sun"></div><div class="wxbg-clouds"></div></div>
-<nav class="bottomnav" aria-label="Derek News sections"><div class="nav-garland" aria-hidden="true"><svg viewBox="0 0 600 34" role="presentation" focusable="false"><defs><g id="ptn"><path d="M0 0 L-10 11 M0 0 L-3 14 M0 0 L4 14 M0 0 L11 10" stroke="#1e6b3d" stroke-width="3" stroke-linecap="round" fill="none"/><circle r="6.5" fill="#175233"/><circle cx="-4" cy="-3" r="4.5" fill="#1d6540"/><circle cx="5" cy="-2" r="4" fill="#123f27"/></g><g id="brn"><circle r="3.4" fill="#c1271d"/><circle cx="7.5" cy="2" r="3" fill="#d92f24"/><circle cx="3" cy="6.5" r="2.8" fill="#a91e15"/><circle cx="-1" cy="-1" r="1" fill="#fff" opacity=".55"/></g><g id="ltn"><circle r="7.5" fill="#ffd98a" opacity=".38"/><circle r="3.2" fill="#fff3b0" stroke="#ffb454" stroke-width=".8"/><circle cx="-1" cy="-1" r="1" fill="#fff"/></g><g id="ornn"><path d="M0 0 V7" stroke="#3a3a3a" stroke-width="1.4"/><circle cy="14" r="6.8" fill="#b91f16" stroke="#7f130e"/><circle cx="-2.2" cy="11" r="2" fill="#fff" opacity=".65"/></g><g id="nflake"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none"/><circle cx="12" cy="12" r="2.4" fill="#fff"/></g></defs><path d="M10 6 Q300 30 590 6" fill="none" stroke="#123b24" stroke-width="7" stroke-linecap="round"/><path d="M10 5 Q300 29 590 5" fill="none" stroke="#1c5a35" stroke-width="4" stroke-linecap="round" opacity=".9"/><use href="#ptn" transform="translate(10 7)"/><use href="#ptn" transform="translate(60 10)"/><use href="#ptn" transform="translate(120 14)"/><use href="#ptn" transform="translate(180 17)"/><use href="#ptn" transform="translate(240 17)"/><use href="#ptn" transform="translate(300 18)"/><use href="#ptn" transform="translate(360 17)"/><use href="#ptn" transform="translate(420 17)"/><use href="#ptn" transform="translate(480 14)"/><use href="#ptn" transform="translate(540 10)"/><use href="#ptn" transform="translate(590 7)"/><use href="#ornn" transform="translate(150 14)"/><use href="#ornn" transform="translate(450 14)"/><use href="#brn" transform="translate(90 12)"/><use href="#brn" transform="translate(300 18)"/><use href="#brn" transform="translate(510 12)"/><use href="#ltn" class="tw" transform="translate(210 17)"/><use href="#ltn" class="tw d1" transform="translate(390 17)"/></svg></div><div class="nav-snow" aria-hidden="true"><span class="nav-flake nf1"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#nflake"/></svg></span><span class="nav-flake nf2"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#nflake"/></svg></span><span class="nav-flake nf3"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#nflake"/></svg></span><span class="nav-flake nf4"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#nflake"/></svg></span></div><div class="tabs" role="tablist"><span class="tab-pill" id="tabPill" aria-hidden="true"></span><button class="tab" role="tab" data-go="home" aria-label="Home" title="Home" aria-selected="true"><span class="tab-ic" aria-hidden="true">🏠</span><span class="dn-dot" data-navdot="home" aria-hidden="true"></span></button><button class="tab" role="tab" data-go="weather" aria-label="Weather" title="Weather" aria-selected="false"><span class="tab-ic" aria-hidden="true">🌦️</span><span class="dn-dot" data-navdot="weather" aria-hidden="true"></span></button><button class="tab" role="tab" data-go="news" aria-label="News" title="News" aria-selected="false"><span class="tab-ic" aria-hidden="true">📰</span><span class="dn-dot" data-navdot="news" aria-hidden="true"></span></button><button class="tab" role="tab" data-go="sports" aria-label="Sports" title="Sports" aria-selected="false"><span class="tab-ic" aria-hidden="true">🏟️</span><span class="dn-dot" data-navdot="sports" aria-hidden="true"></span></button><button class="tab" role="tab" data-go="faith" aria-label="Faith" title="Faith" aria-selected="false"><span class="tab-ic" aria-hidden="true">🙏</span><span class="dn-dot" data-navdot="faith" aria-hidden="true"></span></button><button class="tab" role="tab" data-go="christmas" aria-label="Christmas" title="Christmas" aria-selected="false"><span class="tab-ic" aria-hidden="true">🎄</span><span class="dn-dot" data-navdot="christmas" aria-hidden="true"></span></button></div></nav>
+<nav class="bottomnav" aria-label="Derek News sections"><div class="nav-garland" aria-hidden="true"><svg viewBox="0 0 600 34" role="presentation" focusable="false"><defs><g id="ptn"><path d="M0 0 L-10 11 M0 0 L-3 14 M0 0 L4 14 M0 0 L11 10" stroke="#1e6b3d" stroke-width="3" stroke-linecap="round" fill="none"/><circle r="6.5" fill="#175233"/><circle cx="-4" cy="-3" r="4.5" fill="#1d6540"/><circle cx="5" cy="-2" r="4" fill="#123f27"/></g><g id="brn"><circle r="3.4" fill="#c1271d"/><circle cx="7.5" cy="2" r="3" fill="#d92f24"/><circle cx="3" cy="6.5" r="2.8" fill="#a91e15"/><circle cx="-1" cy="-1" r="1" fill="#fff" opacity=".55"/></g><g id="ltn"><circle r="7.5" fill="#ffd98a" opacity=".38"/><circle r="3.2" fill="#fff3b0" stroke="#ffb454" stroke-width=".8"/><circle cx="-1" cy="-1" r="1" fill="#fff"/></g><g id="ornn"><path d="M0 0 V7" stroke="#3a3a3a" stroke-width="1.4"/><circle cy="14" r="6.8" fill="#b91f16" stroke="#7f130e"/><circle cx="-2.2" cy="11" r="2" fill="#fff" opacity=".65"/></g><g id="nflake"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none"/><circle cx="12" cy="12" r="2.4" fill="#fff"/></g></defs><path d="M10 6 Q300 30 590 6" fill="none" stroke="#123b24" stroke-width="7" stroke-linecap="round"/><path d="M10 5 Q300 29 590 5" fill="none" stroke="#1c5a35" stroke-width="4" stroke-linecap="round" opacity=".9"/><use href="#ptn" transform="translate(10 7)"/><use href="#ptn" transform="translate(60 10)"/><use href="#ptn" transform="translate(120 14)"/><use href="#ptn" transform="translate(180 17)"/><use href="#ptn" transform="translate(240 17)"/><use href="#ptn" transform="translate(300 18)"/><use href="#ptn" transform="translate(360 17)"/><use href="#ptn" transform="translate(420 17)"/><use href="#ptn" transform="translate(480 14)"/><use href="#ptn" transform="translate(540 10)"/><use href="#ptn" transform="translate(590 7)"/><use href="#ornn" transform="translate(150 14)"/><use href="#ornn" transform="translate(450 14)"/><use href="#brn" transform="translate(90 12)"/><use href="#brn" transform="translate(300 18)"/><use href="#brn" transform="translate(510 12)"/><use href="#ltn" class="tw" transform="translate(210 17)"/><use href="#ltn" class="tw d1" transform="translate(390 17)"/></svg></div><div class="nav-snow" aria-hidden="true"><span class="nav-flake nf1"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#nflake"/></svg></span><span class="nav-flake nf2"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#nflake"/></svg></span><span class="nav-flake nf3"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#nflake"/></svg></span><span class="nav-flake nf4"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#nflake"/></svg></span></div><div class="tabs" role="tablist"><span class="tab-pill" id="tabPill" aria-hidden="true"></span><button class="tab" role="tab" data-go="home" aria-label="Home" title="Home" aria-selected="true"><span class="tab-ic" aria-hidden="true">🏠</span><span class="dn-dot" data-navdot="home" aria-hidden="true"></span></button><button class="tab" role="tab" data-go="christmas" aria-label="Christmas" title="Christmas" aria-selected="false"><span class="tab-ic" aria-hidden="true">🎄</span><span class="dn-dot" data-navdot="christmas" aria-hidden="true"></span></button><button class="tab" role="tab" data-go="weather" aria-label="Weather" title="Weather" aria-selected="false"><span class="tab-ic" aria-hidden="true">🌦️</span><span class="dn-dot" data-navdot="weather" aria-hidden="true"></span></button><button class="tab" role="tab" data-go="news" aria-label="News" title="News" aria-selected="false"><span class="tab-ic" aria-hidden="true">📰</span><span class="dn-dot" data-navdot="news" aria-hidden="true"></span></button><button class="tab" role="tab" data-go="sports" aria-label="Sports" title="Sports" aria-selected="false"><span class="tab-ic" aria-hidden="true">🏟️</span><span class="dn-dot" data-navdot="sports" aria-hidden="true"></span></button><button class="tab" role="tab" data-go="faith" aria-label="Faith" title="Faith" aria-selected="false"><span class="tab-ic" aria-hidden="true">🙏</span><span class="dn-dot" data-navdot="faith" aria-hidden="true"></span></button></div></nav>
 <!-- HOME -->
 <nav class="dn-jump" id="dnJump" aria-label="Jump to section">
   <button type="button" data-jump="home" class="is-active" aria-current="true"><img class="dn-mini" src="icon-192.png" alt="" aria-hidden="true"> Top</button>
-  <button type="button" data-jump="weather"><span aria-hidden="true">🌤️</span> Weather</button>
   <button type="button" data-jump="christmas"><span aria-hidden="true">🎄</span> Christmas</button>
+  <button type="button" data-jump="weather"><span aria-hidden="true">🌤️</span> Weather</button>
   <button type="button" data-jump="coc"><span aria-hidden="true">⚔️</span> CoC</button>
   <button type="button" data-jump="sports"><span aria-hidden="true">🏈</span> Sports</button>
   <button type="button" data-jump="news"><span aria-hidden="true">📰</span> News</button>
@@ -522,6 +522,202 @@ window.OneSignalDeferred=window.OneSignalDeferred||[];
     </div></div>
   </section>
   </div>
+</main>
+<!-- CHRISTMAS -->
+<main class="wrap view" id="view-christmas">
+
+  <div class="hero"><h1>🎄 Christmas</h1><div class="dateline">Friday, December 25, 2026</div></div>
+    <section class="santa-tracker" aria-label="Derek News Santa Tracker">
+      <div class="st-head"><h2>🎅 Derek News Santa Tracker</h2><span id="santaLiveBadge">NORTH POLE</span></div>
+      <p class="st-status" id="santaStatus">Santa is preparing at the North Pole.</p>
+      <div class="st-map" role="img" aria-label="World map showing Santa's simulated Christmas Eve route">
+        <svg id="santaMap" viewBox="0 0 720 295" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+          <rect class="st-ocean" x="0" y="0" width="720" height="295"/>
+          <g class="st-graticule"><line x1="120" y1="0" x2="120" y2="295"/><line x1="240" y1="0" x2="240" y2="295"/><line x1="360" y1="0" x2="360" y2="295"/><line x1="480" y1="0" x2="480" y2="295"/><line x1="600" y1="0" x2="600" y2="295"/><line x1="720" y1="0" x2="720" y2="295"/><line x1="0" y1="60" x2="720" y2="60"/><line x1="0" y1="120" x2="720" y2="120"/><line x1="0" y1="180" x2="720" y2="180"/><line x1="0" y1="240" x2="720" y2="240"/></g>
+          <g class="st-land">
+            <path d="M24 48 L30 60 L44 64 L56 60 L70 60 L80 60 L90 66 L100 72 L106 80 L112 88 L112 100 L120 112 L132 122 L140 132 L150 140 L166 148 L176 150 L186 154 L194 162 L202 162 L206 166 L200 162 L194 150 L186 148 L184 144 L186 138 L180 138 L178 144 L172 144 L166 138 L166 128 L166 128 L174 120 L182 120 L190 120 L192 122 L194 126 L198 130 L200 128 L200 122 L198 118 L200 116 L208 110 L212 100 L220 96 L228 90 L240 88 L230 80 L240 76 L232 64 L224 64 L216 56 L206 56 L202 70 L190 70 L186 56 L190 48 L180 42 L160 42 L140 44 L120 42 L100 40 L78 40 L56 38 L38 40 L28 44 Z"/>
+            <path d="M244 52 L256 60 L272 60 L280 54 L296 44 L316 40 L320 28 L304 20 L280 16 L256 20 L244 28 L250 40 L254 48 Z"/>
+            <path d="M206 166 L216 156 L232 160 L250 168 L260 180 L272 186 L290 196 L282 206 L280 220 L264 232 L256 246 L244 258 L236 262 L230 270 L226 280 L224 288 L218 288 L212 280 L214 268 L214 254 L216 240 L220 220 L220 216 L210 210 L206 204 L200 190 L200 178 L206 172 Z"/>
+            <path d="M348 110 L360 108 L380 106 L382 112 L400 116 L420 118 L424 118 L428 124 L430 132 L436 136 L440 150 L446 156 L456 158 L462 156 L456 170 L444 184 L440 200 L440 212 L432 220 L426 232 L416 246 L400 250 L394 244 L388 224 L384 216 L386 204 L378 182 L378 172 L368 168 L356 170 L344 170 L334 164 L326 150 L326 138 L330 126 L340 118 Z"/>
+            <path d="M342 94 L342 106 L348 108 L356 106 L360 102 L366 96 L374 92 L380 92 L384 88 L388 90 L396 100 L392 104 L396 100 L404 106 L406 108 L412 104 L414 106 L420 108 L432 108 L432 114 L428 124 L436 138 L440 150 L446 156 L450 156 L464 150 L470 146 L478 136 L474 132 L464 128 L460 122 L456 120 L462 124 L468 128 L474 126 L482 130 L492 130 L494 132 L504 140 L504 144 L512 160 L514 164 L520 154 L520 148 L528 144 L536 136 L544 148 L548 146 L554 148 L556 160 L560 168 L566 178 L568 176 L562 168 L560 162 L566 158 L572 162 L574 156 L578 150 L572 140 L580 140 L588 136 L596 130 L602 124 L604 118 L600 112 L604 106 L612 104 L612 100 L618 100 L624 94 L630 90 L634 86 L642 80 L644 72 L640 68 L644 62 L660 60 L672 76 L680 70 L684 60 L676 50 L684 42 L700 48 L716 50 L716 44 L700 40 L680 40 L660 38 L640 36 L620 36 L600 34 L580 32 L560 26 L540 30 L520 34 L500 36 L480 42 L460 44 L448 46 L440 48 L430 50 L426 42 L420 40 L426 42 L424 52 L416 60 L408 62 L402 70 L396 68 L388 72 L376 72 L370 74 L360 78 L356 80 L350 84 L356 92 Z"/>
+            <path d="M586 224 L588 236 L590 248 L596 250 L608 246 L620 244 L624 244 L630 250 L636 250 L640 256 L650 256 L654 256 L660 254 L666 240 L666 230 L662 228 L658 220 L652 218 L646 210 L644 202 L644 208 L642 214 L640 216 L632 210 L632 204 L624 202 L620 206 L612 208 L604 214 L596 220 L588 222 Z"/>
+            <path d="M350 80 L354 74 L350 70 L354 64 L358 66 L360 74 L362 78 Z"/>
+            <path d="M340 76 L348 76 L348 70 L344 70 L340 72 Z"/>
+            <path d="M316 52 L330 52 L332 48 L320 48 L314 50 Z"/>
+            <path d="M620 118 L626 112 L634 110 L640 108 L642 100 L642 94 L646 92 L642 90 L640 96 L638 104 L630 110 L622 114 Z"/>
+            <path d="M706 250 L712 256 L708 262 L706 258 Z"/>
+            <path d="M694 272 L700 268 L706 264 L704 262 L698 266 L692 270 Z"/>
+            <path d="M578 178 L586 172 L594 168 L598 178 L594 186 L580 186 Z"/>
+            <path d="M550 170 L560 180 L568 188 L572 192 L564 188 L554 176 Z"/>
+            <path d="M572 192 L580 194 L588 196 L588 198 L574 196 Z"/>
+            <path d="M598 180 L602 178 L606 180 L600 186 L598 184 Z"/>
+            <path d="M622 182 L632 184 L642 186 L652 192 L660 198 L654 198 L644 196 L634 194 L624 188 Z"/>
+            <path d="M600 144 L604 148 L602 154 L604 158 L600 154 L598 148 Z"/>
+            <path d="M448 212 L454 210 L460 212 L456 220 L454 228 L450 230 L448 220 Z"/>
+            <path d="M190 134 L200 134 L210 140 L212 140 L202 136 L192 136 Z"/>
+            <path d="M370 64 L370 58 L376 54 L386 46 L396 42 L410 38 L416 38 L410 48 L406 52 L402 58 L396 66 L392 68 L384 68 L376 66 Z"/>
+          </g>
+          <path id="santaRoutePath" class="st-route-path" d=""/>
+          <path id="santaRouteDone" class="st-route-done" d=""/>
+          <g id="santaStops"></g>
+          <circle id="santaYouDot" class="st-you" r="6" cx="-20" cy="-20"/>
+          <text id="santaYouLabel" class="st-you-label" x="-20" y="-20">🏠</text>
+          <g id="santaDot"><circle class="st-santa-halo" r="15"/><text class="st-santa-face" text-anchor="middle" dy="7">🎅</text></g>
+        </svg>
+        <div class="st-leaflet-wrap" hidden><div id="santaLeaflet" class="st-leaflet" aria-label="Live map of Santa's route — drag to pan, pinch to zoom"></div><button type="button" id="santaFollow" class="st-follow">🎯 Follow Santa</button></div>
+        <div class="st-map-note"><span id="santaMapWhere">North Pole</span><span>DN simulated route</span></div>
+      </div>
+      <div class="st-live" id="santaLiveCard" style="display:none" aria-label="Santa live now">
+        <div class="st-live-top"><span class="st-live-kicker" id="santaLiveKicker">● LIVE NOW</span><span class="st-live-route">195 countries · one night</span></div>
+        <div class="st-live-hero"><div class="st-live-flag" id="santaLiveFlag">🎅</div><div class="st-live-main"><b id="santaLiveTitle">Santa is getting ready</b><span id="santaLiveFact">195 countries on tonight's route — every single one.</span></div></div>
+        <div class="st-live-next" id="santaLiveNext">Next stop coming up…</div>
+        <div class="st-live-stats">
+          <div><b id="santaLiveGifts">0</b><span>🎁 Gifts delivered</span></div>
+          <div><b id="santaLivePct">0%</b><span>Route complete</span></div>
+          <div><b id="santaLiveCountries">0 / 195</b><span>Countries visited</span></div>
+        </div>
+        <div class="st-live-times" id="santaLiveTimes">Takeoff Dec 24, 5:00 AM ET</div>
+      </div>
+      <p class="st-eta" id="santaEta">🎅 Santa reaches you in —</p>
+      <div class="st-progress-label"><span>🎅 Santa's route</span><b id="santaRoutePct">0%</b></div><div class="st-route" role="progressbar" aria-label="Santa route progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="santaRouteBar"><span class="st-route-fill" id="santaRouteFill"></span><span class="st-sleigh" id="santaSleigh">🛷</span></div><div class="st-progress-ends"><span>North Pole</span><span>🏠 Home</span></div>
+      <div class="st-grid">
+        <div><b id="santaNext">Takeoff</b><span>Next stop</span></div>
+        <div><b id="santaCicero">Dec 24 · 11:55 PM</b><span id="santaEtaLabel">Santa reaches you</span></div>
+        <div><b id="santaPresents">0</b><span>🎁 Gifts delivered</span></div>
+        <div><b id="santaCookies">0 🍪 · 0 🥛</b><span>Cookies · milk</span></div>
+      </div>
+      <div class="st-btn-row"><button type="button" class="st-track-btn st-sim-open" id="santaSimOpen">▶ Simulation</button><button type="button" class="st-track-btn" id="santaTrackOpen">Track Santa</button></div>
+      <div class="st-sim" id="santaSimPanel" style="display:none" aria-label="Santa route simulation controls">
+        <div class="st-sim-head"><b>▶ Route simulation</b><span id="santaSimClock">Dec 24 · 5:00 AM ET</span></div>
+        <input type="range" class="st-sim-range" id="santaSimRange" min="0" max="1000" value="0" aria-label="Simulation progress">
+        <div class="st-sim-btns">
+          <button type="button" class="st-sim-btn" id="santaSimPlay">⏸ Pause</button>
+          <button type="button" class="st-sim-btn" id="santaSimSpeed">Speed 1×</button>
+          <button type="button" class="st-sim-btn" id="santaSimRestart">↺ Restart</button>
+          <button type="button" class="st-sim-btn" id="santaSimExit">✕ Exit</button>
+        </div>
+      </div>
+    </section>
+    <div class="santa-page" id="santaPage" hidden role="dialog" aria-modal="true" aria-label="Choose a Santa tracker">
+      <div class="santa-page-inner">
+        <button type="button" class="santa-page-close" id="santaPageClose" aria-label="Close Santa tracker choices">×</button>
+        <h2>Track Santa</h2>
+        <section class="santa-choice google"><div class="santa-choice-head"><div><b>Google Santa Tracker</b><span>Games, village, live route</span></div><a class="santa-visit" href="https://santatracker.google.com/" data-live-href="https://santatracker.google.com/tracker.html" target="_blank" rel="noopener"><span class="santa-visit-ico">🎄</span>Open Google Santa<span class="santa-visit-arrow">↗</span></a></div><div class="santa-preview"><iframe title="Google Santa Tracker preview" data-src="https://santatracker.google.com/" data-live-src="https://santatracker.google.com/tracker.html" loading="lazy" sandbox="allow-scripts allow-same-origin allow-popups allow-forms allow-modals" allow="storage-access" referrerpolicy="no-referrer"></iframe></div></section>
+        <section class="santa-choice norad"><div class="santa-choice-head"><div><b>NORAD Tracks Santa</b><span>Official tracker since 1955</span></div></div><a class="santa-big-btn norad-btn" href="https://www.noradsanta.org" data-live-href="https://www.noradsanta.org/en/map" target="_blank" rel="noopener"><span class="santa-big-ico">🛰️</span><span class="santa-big-text"><b>Open NORAD Tracks Santa</b><small>Official live map · since 1955</small></span><span class="santa-visit-arrow">↗</span></a></section>
+        <section class="santa-choice claus"><div class="santa-choice-head"><div><b>Claus.com Santa Spotter</b><span>Cookies, milk, how close he is</span></div></div><a class="santa-big-btn claus-btn" href="http://www.claus.com/spotter/index.php" data-live-href="http://www.claus.com/spotter/index.php" target="_blank" rel="noopener"><span class="santa-big-ico">🎅</span><span class="santa-big-text"><b>Open Santa Spotter</b><small>Tap to see how close Santa is</small></span><span class="santa-visit-arrow">↗</span></a></section>
+      </div>
+    </div>
+
+  <section class="pool-bracket" aria-label="Christmas Eve pool championship tournament">
+    <h2>🎱 Christmas Eve Pool Championship</h2>
+    <p class="pb-champ" id="pbChamp" hidden></p>
+    <div id="pbRounds"></div>
+    <div class="pb-foot"><button type="button" class="pb-reset" id="pbReset">Reset bracket</button></div>
+  </section>
+  <section class="xmas-panel" aria-label="Christmas">
+
+  <section class="polar-post" aria-label="Polar Post — Santa's daily December update">
+    <div class="pp-head"><h2>📮 Polar Post</h2><span class="pp-date" id="ppDate"></span></div>
+    <p class="pp-story" id="ppStory">Checking the North Pole mail…</p>
+    <div class="pp-nav"><button type="button" id="ppPrev" aria-label="Previous day">‹</button><span id="ppDayLabel"></span><button type="button" id="ppNext" aria-label="Next day">›</button></div>
+  </section>
+  <section class="spirit-meter" aria-label="Christmas spirit meter">
+    <div class="sm-head"><h2>🎄 Christmas Spirit Meter</h2><b id="spiritPct">—</b></div>
+    <div class="sm-track" role="meter" aria-label="Christmas spirit" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="spiritTrack"><div class="sm-fill" id="spiritFill"></div><span class="sm-santa" id="spiritSanta">🎅</span></div>
+    <div class="sm-row"><span id="spiritLabel">Warming up…</span><button type="button" id="spiritBoost">✨ Add spirit</button></div>
+  </section>
+  <section class="cookie-plate" aria-label="Cookies for Santa"><div class="cp-head"><h2>🍪 Cookies for Santa</h2><b id="cookieCount">0</b></div><p id="cookieLine">Tap to leave a cookie on the plate for Christmas Eve.</p><button type="button" id="cookieBtn">Leave a cookie 🍪</button></section>
+  
+    <div class="xp-row xp-white">
+      <div class="xp-ic" aria-hidden="true">❄️</div>
+      <div class="xp-main xp-white-main"><p class="xp-wc" id="xWhiteCombined">—</p><p class="xp-wc-note">White Christmas odds</p></div>
+    </div>
+    <section class="lights-lake" aria-label="Lights on the Lake">
+      <div class="lights-lake-head"><div><h2>💡 Lights on the Lake</h2><p>Onondaga Lake Park · Liverpool</p></div><a class="xp-btn" href="https://www.lightsonthelake.com/" target="_blank" rel="noopener">Tickets</a></div>
+      <div class="lights-lake-chips"><span>Nov 21 – Jan 4</span><span>Nightly 5–10 PM</span><span>$10 Mon–Thu</span><span>$20 Fri–Sun</span></div>
+      <div class="lights-lake-video"><iframe title="Lights on the Lake full drive-through video" src="https://www.youtube-nocookie.com/embed/A1LMAUTXBzE" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+      <a class="lights-lake-watch" href="https://www.youtube.com/watch?v=A1LMAUTXBzE" target="_blank" rel="noopener">Watch the full ride in 4K →</a>
+    </section>
+    <div class="xp-row">
+      <img src="images/man-with-the-bag.jpg" alt="The Man with the Bag poster" loading="lazy" style="width:64px;height:auto;border-radius:8px;flex:none">
+      <div class="xp-main"><h2>Christmas Eve Movie</h2><p>The Man with the Bag</p></div>
+    </div>
+    <div class="xp-row xp-advent">
+      <div class="xp-ic" aria-hidden="true">🗓️</div>
+      <div class="xp-main"><h2>Advent Calendar</h2><div class="advent-grid" id="adventGrid"></div></div>
+    </div>
+    <div class="xp-row xp-tree" id="famTreeRow">
+      <div class="xp-main"><h2>Our Family Tree 🎄</h2>
+      <div class="famtree-wrap">
+        <img class="famtree-img" src="images/family-tree.jpg" alt="Our family Christmas tree lit up with colourful lights" loading="lazy" decoding="async">
+        <img class="famtree-img famtree-dark" id="famTreeDark" src="images/family-tree.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+      </div>
+      <input type="range" class="famtree-slider" id="famTreeSlider" min="0" max="100" value="0" step="1" aria-label="Light the tree — drag to reveal the lights">
+      <button class="xp-btn famtree-btn" id="famTreeBtn" type="button">✨ Light the tree</button>
+</div>
+    </div>
+    <script>
+    /* Our Family Tree — light-the-tree reveal (Nov 28, 2026). The photo
+       starts dark (unlit layer on top); the slider wipes the dark layer
+       away left-to-right to reveal the lit photo underneath, and the
+       button animates the same reveal over ~2.5s (and back to dim).
+       Pager defence: the slider stops pointerdown/touchstart from reaching
+       the tab pager's Pointer Events listener, and touch-action:pan-y keeps
+       vertical page scroll working — a horizontal drag on the slider never
+       changes tabs. */
+    (function(){
+      var slider=document.getElementById('famTreeSlider'),
+          dark=document.getElementById('famTreeDark'),
+          btn=document.getElementById('famTreeBtn');
+      if(!slider||!dark||!btn)return;
+      var anim=null;
+      function setP(p){
+        p=Math.max(0,Math.min(100,Math.round(p)));
+        slider.value=String(p);
+        dark.style.clipPath='inset(0 0 0 '+p+'%)';
+        btn.textContent=p>=100?'Dim the lights':'✨ Light the tree';
+      }
+      function animateTo(target){
+        if(anim)cancelAnimationFrame(anim);
+        var from=parseFloat(slider.value)||0,start=null,dur=2500;
+        function step(ts){
+          if(start===null)start=ts;
+          var k=Math.min(1,(ts-start)/dur);
+          setP(from+(target-from)*k);
+          if(k<1)anim=requestAnimationFrame(step);else anim=null;
+        }
+        anim=requestAnimationFrame(step);
+      }
+      slider.addEventListener('input',function(){
+        if(anim){cancelAnimationFrame(anim);anim=null;}
+        setP(parseFloat(slider.value)||0);
+      });
+      slider.addEventListener('pointerdown',function(e){e.stopPropagation();});
+      slider.addEventListener('touchstart',function(e){e.stopPropagation();},{passive:true});
+      btn.addEventListener('click',function(){
+        animateTo((parseFloat(slider.value)||0)>50?0:100);
+      });
+      setP(0);
+    })();
+    </script>
+  </section>
+  </main>
+<main class="wrap cuts-bottom">
+<section class="hwidget cuts-card" id="cutsCard" aria-label="Request a haircut">
+  <h2>✂️ Request a haircut</h2>
+  <form id="cutsForm" novalidate>
+    <label class="cuts-lbl" for="cutsDay">Day</label>
+    <input id="cutsDay" name="day" type="date" required>
+    <label class="cuts-lbl" for="cutsTime">Time</label>
+    <input id="cutsTime" name="time" type="time" required>
+    <label class="cuts-lbl" for="cutsName">Name</label>
+    <input id="cutsName" name="name" type="text" autocomplete="name" placeholder="e.g. Marcus" required>
+    <label class="cuts-lbl" for="cutsPhone">Number</label>
+    <input id="cutsPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(315) 555-0123" required>
+    <button type="submit" class="cuts-send" id="cutsSend">Send request</button>
+    <p class="cuts-msg" id="cutsMsg" role="status" aria-live="polite"></p>
+  </form>
+</section>
 </main>
 <!-- WEATHER -->
 <main class="wrap view" id="view-weather">
@@ -1150,202 +1346,6 @@ window.__logoErr=function(img){
   </div><div class="faith-dots" id="faithDots"><button type="button" class="faith-dot on" aria-label="Daily verse card"></button><button type="button" class="faith-dot" aria-label="Weekly Mass card"></button><button type="button" class="faith-dot" aria-label="Upcoming holidays card"></button></div>
   <div class="faith-scene" aria-hidden="true"><svg viewBox="0 0 600 90" preserveAspectRatio="xMidYMax slice" role="presentation" focusable="false"><path d="M0 78 Q120 46 240 66 T480 58 T600 70 V90 H0 Z" fill="rgba(0,0,0,.28)"/><path d="M0 86 Q160 62 320 76 T600 80 V90 H0 Z" fill="rgba(0,0,0,.34)"/><g fill="rgba(0,0,0,.45)"><rect x="286" y="34" width="28" height="56"/><path d="M282 36 L300 20 L318 36 Z"/><rect x="297" y="8" width="6" height="16"/><rect x="292" y="2" width="16" height="4"/></g></svg></div>
   <script>(function(){var sw=document.getElementById('faithSwipe'),dots=document.querySelectorAll('#faithDots .faith-dot');if(!sw)return;function sync(){var w=sw.clientWidth||1,idx=Math.round(sw.scrollLeft/w);dots.forEach(function(b,i){b.classList.toggle('on',i===idx);});}sw.addEventListener('scroll',function(){requestAnimationFrame(sync);},{passive:true});dots.forEach(function(b,i){b.addEventListener('click',function(){sw.scrollTo({left:i*(sw.clientWidth+12),behavior:'smooth'});});});})();</script>
-</main>
-<!-- CHRISTMAS -->
-<main class="wrap view" id="view-christmas">
-
-  <div class="hero"><h1>🎄 Christmas</h1><div class="dateline">Friday, December 25, 2026</div></div>
-    <section class="santa-tracker" aria-label="Derek News Santa Tracker">
-      <div class="st-head"><h2>🎅 Derek News Santa Tracker</h2><span id="santaLiveBadge">NORTH POLE</span></div>
-      <p class="st-status" id="santaStatus">Santa is preparing at the North Pole.</p>
-      <div class="st-map" role="img" aria-label="World map showing Santa's simulated Christmas Eve route">
-        <svg id="santaMap" viewBox="0 0 720 295" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-          <rect class="st-ocean" x="0" y="0" width="720" height="295"/>
-          <g class="st-graticule"><line x1="120" y1="0" x2="120" y2="295"/><line x1="240" y1="0" x2="240" y2="295"/><line x1="360" y1="0" x2="360" y2="295"/><line x1="480" y1="0" x2="480" y2="295"/><line x1="600" y1="0" x2="600" y2="295"/><line x1="720" y1="0" x2="720" y2="295"/><line x1="0" y1="60" x2="720" y2="60"/><line x1="0" y1="120" x2="720" y2="120"/><line x1="0" y1="180" x2="720" y2="180"/><line x1="0" y1="240" x2="720" y2="240"/></g>
-          <g class="st-land">
-            <path d="M24 48 L30 60 L44 64 L56 60 L70 60 L80 60 L90 66 L100 72 L106 80 L112 88 L112 100 L120 112 L132 122 L140 132 L150 140 L166 148 L176 150 L186 154 L194 162 L202 162 L206 166 L200 162 L194 150 L186 148 L184 144 L186 138 L180 138 L178 144 L172 144 L166 138 L166 128 L166 128 L174 120 L182 120 L190 120 L192 122 L194 126 L198 130 L200 128 L200 122 L198 118 L200 116 L208 110 L212 100 L220 96 L228 90 L240 88 L230 80 L240 76 L232 64 L224 64 L216 56 L206 56 L202 70 L190 70 L186 56 L190 48 L180 42 L160 42 L140 44 L120 42 L100 40 L78 40 L56 38 L38 40 L28 44 Z"/>
-            <path d="M244 52 L256 60 L272 60 L280 54 L296 44 L316 40 L320 28 L304 20 L280 16 L256 20 L244 28 L250 40 L254 48 Z"/>
-            <path d="M206 166 L216 156 L232 160 L250 168 L260 180 L272 186 L290 196 L282 206 L280 220 L264 232 L256 246 L244 258 L236 262 L230 270 L226 280 L224 288 L218 288 L212 280 L214 268 L214 254 L216 240 L220 220 L220 216 L210 210 L206 204 L200 190 L200 178 L206 172 Z"/>
-            <path d="M348 110 L360 108 L380 106 L382 112 L400 116 L420 118 L424 118 L428 124 L430 132 L436 136 L440 150 L446 156 L456 158 L462 156 L456 170 L444 184 L440 200 L440 212 L432 220 L426 232 L416 246 L400 250 L394 244 L388 224 L384 216 L386 204 L378 182 L378 172 L368 168 L356 170 L344 170 L334 164 L326 150 L326 138 L330 126 L340 118 Z"/>
-            <path d="M342 94 L342 106 L348 108 L356 106 L360 102 L366 96 L374 92 L380 92 L384 88 L388 90 L396 100 L392 104 L396 100 L404 106 L406 108 L412 104 L414 106 L420 108 L432 108 L432 114 L428 124 L436 138 L440 150 L446 156 L450 156 L464 150 L470 146 L478 136 L474 132 L464 128 L460 122 L456 120 L462 124 L468 128 L474 126 L482 130 L492 130 L494 132 L504 140 L504 144 L512 160 L514 164 L520 154 L520 148 L528 144 L536 136 L544 148 L548 146 L554 148 L556 160 L560 168 L566 178 L568 176 L562 168 L560 162 L566 158 L572 162 L574 156 L578 150 L572 140 L580 140 L588 136 L596 130 L602 124 L604 118 L600 112 L604 106 L612 104 L612 100 L618 100 L624 94 L630 90 L634 86 L642 80 L644 72 L640 68 L644 62 L660 60 L672 76 L680 70 L684 60 L676 50 L684 42 L700 48 L716 50 L716 44 L700 40 L680 40 L660 38 L640 36 L620 36 L600 34 L580 32 L560 26 L540 30 L520 34 L500 36 L480 42 L460 44 L448 46 L440 48 L430 50 L426 42 L420 40 L426 42 L424 52 L416 60 L408 62 L402 70 L396 68 L388 72 L376 72 L370 74 L360 78 L356 80 L350 84 L356 92 Z"/>
-            <path d="M586 224 L588 236 L590 248 L596 250 L608 246 L620 244 L624 244 L630 250 L636 250 L640 256 L650 256 L654 256 L660 254 L666 240 L666 230 L662 228 L658 220 L652 218 L646 210 L644 202 L644 208 L642 214 L640 216 L632 210 L632 204 L624 202 L620 206 L612 208 L604 214 L596 220 L588 222 Z"/>
-            <path d="M350 80 L354 74 L350 70 L354 64 L358 66 L360 74 L362 78 Z"/>
-            <path d="M340 76 L348 76 L348 70 L344 70 L340 72 Z"/>
-            <path d="M316 52 L330 52 L332 48 L320 48 L314 50 Z"/>
-            <path d="M620 118 L626 112 L634 110 L640 108 L642 100 L642 94 L646 92 L642 90 L640 96 L638 104 L630 110 L622 114 Z"/>
-            <path d="M706 250 L712 256 L708 262 L706 258 Z"/>
-            <path d="M694 272 L700 268 L706 264 L704 262 L698 266 L692 270 Z"/>
-            <path d="M578 178 L586 172 L594 168 L598 178 L594 186 L580 186 Z"/>
-            <path d="M550 170 L560 180 L568 188 L572 192 L564 188 L554 176 Z"/>
-            <path d="M572 192 L580 194 L588 196 L588 198 L574 196 Z"/>
-            <path d="M598 180 L602 178 L606 180 L600 186 L598 184 Z"/>
-            <path d="M622 182 L632 184 L642 186 L652 192 L660 198 L654 198 L644 196 L634 194 L624 188 Z"/>
-            <path d="M600 144 L604 148 L602 154 L604 158 L600 154 L598 148 Z"/>
-            <path d="M448 212 L454 210 L460 212 L456 220 L454 228 L450 230 L448 220 Z"/>
-            <path d="M190 134 L200 134 L210 140 L212 140 L202 136 L192 136 Z"/>
-            <path d="M370 64 L370 58 L376 54 L386 46 L396 42 L410 38 L416 38 L410 48 L406 52 L402 58 L396 66 L392 68 L384 68 L376 66 Z"/>
-          </g>
-          <path id="santaRoutePath" class="st-route-path" d=""/>
-          <path id="santaRouteDone" class="st-route-done" d=""/>
-          <g id="santaStops"></g>
-          <circle id="santaYouDot" class="st-you" r="6" cx="-20" cy="-20"/>
-          <text id="santaYouLabel" class="st-you-label" x="-20" y="-20">🏠</text>
-          <g id="santaDot"><circle class="st-santa-halo" r="15"/><text class="st-santa-face" text-anchor="middle" dy="7">🎅</text></g>
-        </svg>
-        <div class="st-leaflet-wrap" hidden><div id="santaLeaflet" class="st-leaflet" aria-label="Live map of Santa's route — drag to pan, pinch to zoom"></div><button type="button" id="santaFollow" class="st-follow">🎯 Follow Santa</button></div>
-        <div class="st-map-note"><span id="santaMapWhere">North Pole</span><span>DN simulated route</span></div>
-      </div>
-      <div class="st-live" id="santaLiveCard" style="display:none" aria-label="Santa live now">
-        <div class="st-live-top"><span class="st-live-kicker" id="santaLiveKicker">● LIVE NOW</span><span class="st-live-route">195 countries · one night</span></div>
-        <div class="st-live-hero"><div class="st-live-flag" id="santaLiveFlag">🎅</div><div class="st-live-main"><b id="santaLiveTitle">Santa is getting ready</b><span id="santaLiveFact">195 countries on tonight's route — every single one.</span></div></div>
-        <div class="st-live-next" id="santaLiveNext">Next stop coming up…</div>
-        <div class="st-live-stats">
-          <div><b id="santaLiveGifts">0</b><span>🎁 Gifts delivered</span></div>
-          <div><b id="santaLivePct">0%</b><span>Route complete</span></div>
-          <div><b id="santaLiveCountries">0 / 195</b><span>Countries visited</span></div>
-        </div>
-        <div class="st-live-times" id="santaLiveTimes">Takeoff Dec 24, 5:00 AM ET</div>
-      </div>
-      <p class="st-eta" id="santaEta">🎅 Santa reaches you in —</p>
-      <div class="st-progress-label"><span>🎅 Santa's route</span><b id="santaRoutePct">0%</b></div><div class="st-route" role="progressbar" aria-label="Santa route progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="santaRouteBar"><span class="st-route-fill" id="santaRouteFill"></span><span class="st-sleigh" id="santaSleigh">🛷</span></div><div class="st-progress-ends"><span>North Pole</span><span>🏠 Home</span></div>
-      <div class="st-grid">
-        <div><b id="santaNext">Takeoff</b><span>Next stop</span></div>
-        <div><b id="santaCicero">Dec 24 · 11:55 PM</b><span id="santaEtaLabel">Santa reaches you</span></div>
-        <div><b id="santaPresents">0</b><span>🎁 Gifts delivered</span></div>
-        <div><b id="santaCookies">0 🍪 · 0 🥛</b><span>Cookies · milk</span></div>
-      </div>
-      <div class="st-btn-row"><button type="button" class="st-track-btn st-sim-open" id="santaSimOpen">▶ Simulation</button><button type="button" class="st-track-btn" id="santaTrackOpen">Track Santa</button></div>
-      <div class="st-sim" id="santaSimPanel" style="display:none" aria-label="Santa route simulation controls">
-        <div class="st-sim-head"><b>▶ Route simulation</b><span id="santaSimClock">Dec 24 · 5:00 AM ET</span></div>
-        <input type="range" class="st-sim-range" id="santaSimRange" min="0" max="1000" value="0" aria-label="Simulation progress">
-        <div class="st-sim-btns">
-          <button type="button" class="st-sim-btn" id="santaSimPlay">⏸ Pause</button>
-          <button type="button" class="st-sim-btn" id="santaSimSpeed">Speed 1×</button>
-          <button type="button" class="st-sim-btn" id="santaSimRestart">↺ Restart</button>
-          <button type="button" class="st-sim-btn" id="santaSimExit">✕ Exit</button>
-        </div>
-      </div>
-    </section>
-    <div class="santa-page" id="santaPage" hidden role="dialog" aria-modal="true" aria-label="Choose a Santa tracker">
-      <div class="santa-page-inner">
-        <button type="button" class="santa-page-close" id="santaPageClose" aria-label="Close Santa tracker choices">×</button>
-        <h2>Track Santa</h2>
-        <section class="santa-choice google"><div class="santa-choice-head"><div><b>Google Santa Tracker</b><span>Games, village, live route</span></div><a class="santa-visit" href="https://santatracker.google.com/" data-live-href="https://santatracker.google.com/tracker.html" target="_blank" rel="noopener"><span class="santa-visit-ico">🎄</span>Open Google Santa<span class="santa-visit-arrow">↗</span></a></div><div class="santa-preview"><iframe title="Google Santa Tracker preview" data-src="https://santatracker.google.com/" data-live-src="https://santatracker.google.com/tracker.html" loading="lazy" sandbox="allow-scripts allow-same-origin allow-popups allow-forms allow-modals" allow="storage-access" referrerpolicy="no-referrer"></iframe></div></section>
-        <section class="santa-choice norad"><div class="santa-choice-head"><div><b>NORAD Tracks Santa</b><span>Official tracker since 1955</span></div></div><a class="santa-big-btn norad-btn" href="https://www.noradsanta.org" data-live-href="https://www.noradsanta.org/en/map" target="_blank" rel="noopener"><span class="santa-big-ico">🛰️</span><span class="santa-big-text"><b>Open NORAD Tracks Santa</b><small>Official live map · since 1955</small></span><span class="santa-visit-arrow">↗</span></a></section>
-        <section class="santa-choice claus"><div class="santa-choice-head"><div><b>Claus.com Santa Spotter</b><span>Cookies, milk, how close he is</span></div></div><a class="santa-big-btn claus-btn" href="http://www.claus.com/spotter/index.php" data-live-href="http://www.claus.com/spotter/index.php" target="_blank" rel="noopener"><span class="santa-big-ico">🎅</span><span class="santa-big-text"><b>Open Santa Spotter</b><small>Tap to see how close Santa is</small></span><span class="santa-visit-arrow">↗</span></a></section>
-      </div>
-    </div>
-
-  <section class="pool-bracket" aria-label="Christmas Eve pool championship tournament">
-    <h2>🎱 Christmas Eve Pool Championship</h2>
-    <p class="pb-champ" id="pbChamp" hidden></p>
-    <div id="pbRounds"></div>
-    <div class="pb-foot"><button type="button" class="pb-reset" id="pbReset">Reset bracket</button></div>
-  </section>
-  <section class="xmas-panel" aria-label="Christmas">
-
-  <section class="polar-post" aria-label="Polar Post — Santa's daily December update">
-    <div class="pp-head"><h2>📮 Polar Post</h2><span class="pp-date" id="ppDate"></span></div>
-    <p class="pp-story" id="ppStory">Checking the North Pole mail…</p>
-    <div class="pp-nav"><button type="button" id="ppPrev" aria-label="Previous day">‹</button><span id="ppDayLabel"></span><button type="button" id="ppNext" aria-label="Next day">›</button></div>
-  </section>
-  <section class="spirit-meter" aria-label="Christmas spirit meter">
-    <div class="sm-head"><h2>🎄 Christmas Spirit Meter</h2><b id="spiritPct">—</b></div>
-    <div class="sm-track" role="meter" aria-label="Christmas spirit" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="spiritTrack"><div class="sm-fill" id="spiritFill"></div><span class="sm-santa" id="spiritSanta">🎅</span></div>
-    <div class="sm-row"><span id="spiritLabel">Warming up…</span><button type="button" id="spiritBoost">✨ Add spirit</button></div>
-  </section>
-  <section class="cookie-plate" aria-label="Cookies for Santa"><div class="cp-head"><h2>🍪 Cookies for Santa</h2><b id="cookieCount">0</b></div><p id="cookieLine">Tap to leave a cookie on the plate for Christmas Eve.</p><button type="button" id="cookieBtn">Leave a cookie 🍪</button></section>
-  
-    <div class="xp-row xp-white">
-      <div class="xp-ic" aria-hidden="true">❄️</div>
-      <div class="xp-main xp-white-main"><p class="xp-wc" id="xWhiteCombined">—</p><p class="xp-wc-note">White Christmas odds</p></div>
-    </div>
-    <section class="lights-lake" aria-label="Lights on the Lake">
-      <div class="lights-lake-head"><div><h2>💡 Lights on the Lake</h2><p>Onondaga Lake Park · Liverpool</p></div><a class="xp-btn" href="https://www.lightsonthelake.com/" target="_blank" rel="noopener">Tickets</a></div>
-      <div class="lights-lake-chips"><span>Nov 21 – Jan 4</span><span>Nightly 5–10 PM</span><span>$10 Mon–Thu</span><span>$20 Fri–Sun</span></div>
-      <div class="lights-lake-video"><iframe title="Lights on the Lake full drive-through video" src="https://www.youtube-nocookie.com/embed/A1LMAUTXBzE" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
-      <a class="lights-lake-watch" href="https://www.youtube.com/watch?v=A1LMAUTXBzE" target="_blank" rel="noopener">Watch the full ride in 4K →</a>
-    </section>
-    <div class="xp-row">
-      <img src="images/man-with-the-bag.jpg" alt="The Man with the Bag poster" loading="lazy" style="width:64px;height:auto;border-radius:8px;flex:none">
-      <div class="xp-main"><h2>Christmas Eve Movie</h2><p>The Man with the Bag</p></div>
-    </div>
-    <div class="xp-row xp-advent">
-      <div class="xp-ic" aria-hidden="true">🗓️</div>
-      <div class="xp-main"><h2>Advent Calendar</h2><div class="advent-grid" id="adventGrid"></div></div>
-    </div>
-    <div class="xp-row xp-tree" id="famTreeRow">
-      <div class="xp-main"><h2>Our Family Tree 🎄</h2>
-      <div class="famtree-wrap">
-        <img class="famtree-img" src="images/family-tree.jpg" alt="Our family Christmas tree lit up with colourful lights" loading="lazy" decoding="async">
-        <img class="famtree-img famtree-dark" id="famTreeDark" src="images/family-tree.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
-      </div>
-      <input type="range" class="famtree-slider" id="famTreeSlider" min="0" max="100" value="0" step="1" aria-label="Light the tree — drag to reveal the lights">
-      <button class="xp-btn famtree-btn" id="famTreeBtn" type="button">✨ Light the tree</button>
-</div>
-    </div>
-    <script>
-    /* Our Family Tree — light-the-tree reveal (Nov 28, 2026). The photo
-       starts dark (unlit layer on top); the slider wipes the dark layer
-       away left-to-right to reveal the lit photo underneath, and the
-       button animates the same reveal over ~2.5s (and back to dim).
-       Pager defence: the slider stops pointerdown/touchstart from reaching
-       the tab pager's Pointer Events listener, and touch-action:pan-y keeps
-       vertical page scroll working — a horizontal drag on the slider never
-       changes tabs. */
-    (function(){
-      var slider=document.getElementById('famTreeSlider'),
-          dark=document.getElementById('famTreeDark'),
-          btn=document.getElementById('famTreeBtn');
-      if(!slider||!dark||!btn)return;
-      var anim=null;
-      function setP(p){
-        p=Math.max(0,Math.min(100,Math.round(p)));
-        slider.value=String(p);
-        dark.style.clipPath='inset(0 0 0 '+p+'%)';
-        btn.textContent=p>=100?'Dim the lights':'✨ Light the tree';
-      }
-      function animateTo(target){
-        if(anim)cancelAnimationFrame(anim);
-        var from=parseFloat(slider.value)||0,start=null,dur=2500;
-        function step(ts){
-          if(start===null)start=ts;
-          var k=Math.min(1,(ts-start)/dur);
-          setP(from+(target-from)*k);
-          if(k<1)anim=requestAnimationFrame(step);else anim=null;
-        }
-        anim=requestAnimationFrame(step);
-      }
-      slider.addEventListener('input',function(){
-        if(anim){cancelAnimationFrame(anim);anim=null;}
-        setP(parseFloat(slider.value)||0);
-      });
-      slider.addEventListener('pointerdown',function(e){e.stopPropagation();});
-      slider.addEventListener('touchstart',function(e){e.stopPropagation();},{passive:true});
-      btn.addEventListener('click',function(){
-        animateTo((parseFloat(slider.value)||0)>50?0:100);
-      });
-      setP(0);
-    })();
-    </script>
-  </section>
-  </main>
-<main class="wrap cuts-bottom">
-<section class="hwidget cuts-card" id="cutsCard" aria-label="Request a haircut">
-  <h2>✂️ Request a haircut</h2>
-  <form id="cutsForm" novalidate>
-    <label class="cuts-lbl" for="cutsDay">Day</label>
-    <input id="cutsDay" name="day" type="date" required>
-    <label class="cuts-lbl" for="cutsTime">Time</label>
-    <input id="cutsTime" name="time" type="time" required>
-    <label class="cuts-lbl" for="cutsName">Name</label>
-    <input id="cutsName" name="name" type="text" autocomplete="name" placeholder="e.g. Marcus" required>
-    <label class="cuts-lbl" for="cutsPhone">Number</label>
-    <input id="cutsPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(315) 555-0123" required>
-    <button type="submit" class="cuts-send" id="cutsSend">Send request</button>
-    <p class="cuts-msg" id="cutsMsg" role="status" aria-live="polite"></p>
-  </form>
-</section>
 </main>
 <main class="wrap view" id="view-coc" hidden>
 

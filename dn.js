@@ -10393,3 +10393,72 @@ window.__dnTeams=(function(){
   }
   tick();setInterval(tick,1000);
 })();
+
+/* Section usage (Dec 23, 2026, Derek's ask): privacy-light, on-device
+   only. Counts per section: views (scrolled into center of screen),
+   nav taps, and seconds spent. Stored in localStorage on each
+   visitor's own phone — nothing is sent anywhere. If a GoatCounter
+   script is ever added to the page, section views also fire as
+   events there automatically. Hidden report: open #dnusage. */
+(function(){
+  var KEY='dn-section-usage-v1';
+  var NAMES={home:'🏠 Home',christmas:'🎄 Christmas',weather:'🌤️ Weather',coc:'⚔️ CoC',sports:'🏈 Sports',news:'📰 News',faith:'🙏 Faith'};
+  function load(){try{var d=JSON.parse(localStorage.getItem(KEY)||'null');if(d&&d.sections)return d;}catch(e){}return{since:new Date().toISOString(),sections:{}};}
+  var data=load(),dirty=false;
+  function save(){if(!dirty)return;dirty=false;try{localStorage.setItem(KEY,JSON.stringify(data));}catch(e){}}
+  function sec(k){if(!data.sections[k])data.sections[k]={views:0,taps:0,secs:0};return data.sections[k];}
+  var current=null;
+  function setCurrent(k){
+    if(!k||k===current)return;current=k;sec(k).views++;dirty=true;save();
+    try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:'section-'+k,title:'Section: '+k,event:true});}catch(e){}
+  }
+  /* Which section owns the middle of the screen (all-page scroll),
+     or the active view (tab mode). */
+  var views=[].slice.call(document.querySelectorAll('main.view[id^="view-"]'));
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){if(e.isIntersecting)setCurrent(e.target.id.replace('view-',''));});
+    },{rootMargin:'-45% 0px -50% 0px',threshold:0});
+    views.forEach(function(v){io.observe(v);});
+  }
+  setInterval(function(){
+    if(document.hidden)return;
+    var k=current;
+    if(!document.body.classList.contains('dn-allpage')){
+      var a=document.querySelector('main.view.active');if(a)k=a.id.replace('view-','');
+    }
+    if(k&&NAMES[k]){sec(k).secs+=5;dirty=true;save();}
+  },5000);
+  document.addEventListener('click',function(e){
+    var b=e.target.closest?e.target.closest('[data-jump],[data-go]'):null;if(!b)return;
+    var k=b.getAttribute('data-jump')||b.getAttribute('data-go');
+    if(k&&NAMES[k]){sec(k).taps++;dirty=true;save();}
+  },true);
+  window.__dnUsage={data:function(){return data;},reset:function(){data={since:new Date().toISOString(),sections:{}};dirty=true;save();}};
+  /* Hidden report at #dnusage (not linked anywhere). */
+  var ov=null;
+  function fmtSecs(s){if(s<60)return s+'s';if(s<3600)return Math.round(s/60)+'m';return (s/3600).toFixed(1)+'h';}
+  function render(){
+    if(!ov)return;
+    var rows=Object.keys(NAMES).map(function(k){var d=data.sections[k]||{views:0,taps:0,secs:0};return{k:k,views:d.views,taps:d.taps,secs:d.secs};})
+      .sort(function(a,b){return b.secs-a.secs||b.views-a.views;});
+    var since=data.since?new Date(data.since).toLocaleDateString('en-US',{month:'short',day:'numeric'}):'—';
+    ov.querySelector('.dnu-list').innerHTML=rows.map(function(r,i){
+      return '<div style="display:flex;justify-content:space-between;gap:10px;padding:10px 2px;border-bottom:1px solid rgba(128,128,128,.25)"><span>'+(i+1)+'. '+NAMES[r.k]+'</span><span style="opacity:.8">'+r.views+' views · '+r.taps+' taps · '+fmtSecs(r.secs)+'</span></div>';
+    }).join('')+'<p style="opacity:.65;font-size:12.5px;line-height:1.5">Counting since '+since+' on this device only — nothing leaves the phone, so this shows how this phone uses Derek News, not every visitor. Sorted by time spent; use it to order the sections.</p>';
+  }
+  function sync(){
+    if(location.hash==='#dnusage'){
+      if(!ov){
+        ov=document.createElement('div');
+        ov.setAttribute('style','position:fixed;inset:0;z-index:9999;overflow:auto;background:var(--bg,#101418);color:var(--ink,#f2f2f2);padding:22px 18px 60px;font-family:inherit');
+        ov.innerHTML='<div style="max-width:560px;margin:0 auto"><div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">📊 Section Usage</h2><button type="button" class="dnu-x" aria-label="Close" style="font-size:22px;background:none;border:none;color:inherit;cursor:pointer">✕</button></div><div class="dnu-list" style="margin-top:14px"></div><button type="button" class="dnu-reset" style="margin-top:18px;padding:9px 16px;border-radius:999px;border:1px solid rgba(128,128,128,.5);background:none;color:inherit;cursor:pointer">Reset counts</button></div>';
+        document.body.appendChild(ov);
+        ov.querySelector('.dnu-x').addEventListener('click',function(){history.replaceState(null,'',location.pathname+location.search);sync();});
+        ov.querySelector('.dnu-reset').addEventListener('click',function(){window.__dnUsage.reset();render();});
+      }
+      ov.hidden=false;document.body.style.overflow='hidden';render();
+    }else if(ov){ov.hidden=true;document.body.style.overflow='';}
+  }
+  window.addEventListener('hashchange',sync);sync();
+})();
