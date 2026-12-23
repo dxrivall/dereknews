@@ -1,41 +1,47 @@
 {
- "updated_at": "2026-12-23T09:31:27.475591+00:00",
+ "updated_at": "2026-12-23T16:49:56.065410+00:00",
  "source": "PowerOutage (poweroutage.com), fetched server-side",
  "state": {
-  "tracked": 8391464,
-  "out": 230,
-  "pct": 0.0,
-  "source_updated": "2026-12-23T09:18:43+00:00",
+  "tracked": 8391463,
+  "out": 1003,
+  "pct": 0.01,
+  "source_updated": "2026-12-23T16:28:17+00:00",
   "name": "New York",
   "utilities": [
    {
-    "name": "New York State Electric & Gas",
-    "tracked": 919820,
-    "out": 219,
-    "pct": 0.02
+    "name": "National Grid",
+    "tracked": 1703486,
+    "out": 436,
+    "pct": 0.03
    },
    {
-    "name": "Central Hudson Gas & Electric Corp",
-    "tracked": 316630,
-    "out": 6,
-    "pct": 0.0
+    "name": "New York State Electric & Gas",
+    "tracked": 919820,
+    "out": 299,
+    "pct": 0.03
    },
    {
     "name": "PSEG Long Island",
     "tracked": 1159827,
-    "out": 4,
+    "out": 164,
+    "pct": 0.01
+   },
+   {
+    "name": "Central Hudson Gas & Electric Corp",
+    "tracked": 316630,
+    "out": 78,
+    "pct": 0.02
+   },
+   {
+    "name": "Con Edison",
+    "tracked": 3626606,
+    "out": 16,
     "pct": 0.0
    },
    {
     "name": "Orange & Rockland Utilities Inc",
     "tracked": 242447,
-    "out": 1,
-    "pct": 0.0
-   },
-   {
-    "name": "Con Edison",
-    "tracked": 3626606,
-    "out": 0,
+    "out": 10,
     "pct": 0.0
    },
    {
@@ -47,12 +53,6 @@
    {
     "name": "FirstEnergy",
     "tracked": 3818,
-    "out": 0,
-    "pct": 0.0
-   },
-   {
-    "name": "National Grid",
-    "tracked": 1703486,
     "out": 0,
     "pct": 0.0
    },
@@ -70,7 +70,7 @@
    },
    {
     "name": "Steuben Rural Electric Coop",
-    "tracked": 6699,
+    "tracked": 6698,
     "out": 0,
     "pct": 0.0
    },
@@ -96,15 +96,15 @@
  },
  "county": {
   "tracked": 213432,
-  "out": 0,
-  "source_updated": "2026-12-23T09:18:42+00:00",
+  "out": 9,
+  "source_updated": "2026-12-23T16:28:15+00:00",
   "pct": 0.0,
   "name": "Onondaga County",
   "utilities": [
    {
     "name": "National Grid",
     "tracked": 205277,
-    "out": 0,
+    "out": 9,
     "pct": 0.0
    },
    {
