@@ -1,7 +1,21 @@
 {
-  "updated_at": "2026-12-23T16:38:21.095841Z",
+  "updated_at": "2026-12-23T16:43:24.862084Z",
   "sections": {
     "topnews": [
+      {
+        "title": "Used Cybertruck prices jump as Tesla prepares to end production",
+        "source": "CBS News",
+        "link": "https://www.cbsnews.com/news/used-cybertruck-prices-jump-tesla-production-end/",
+        "published": "2026-12-23T16:42:10Z",
+        "thumb": ""
+      },
+      {
+        "title": "Blizzard conditions disrupt holiday travel in Midwest, while a tornado leaves 1 person dead in Texas",
+        "source": "PBS NewsHour",
+        "link": "https://www.pbs.org/newshour/nation/blizzard-conditions-disrupt-holiday-travel-in-midwest-while-a-tornado-leaves-1-person-dead-in-texas",
+        "published": "2026-12-23T16:35:07Z",
+        "thumb": "https://d3i6fh83elv35t.cloudfront.net/static/2026/12/AP26356801703432-1024x683.jpg"
+      },
       {
         "title": "WATCH: Checking in with boy adopted right before Christmas",
         "source": "ABC News",
@@ -92,20 +106,6 @@
         "link": "https://www.theguardian.com/politics/2026/dec/23/reform-uk-christmas-advert",
         "published": "2026-12-23T16:04:24Z",
         "thumb": "https://i.guim.co.uk/img/media/70de0a4d097b54563e2ad65b680920380f9fa142/796_380_1793_1434/master/1793.jpg?width=140&quality=85&auto=format&fit=max&s=b58848a78244a28cea5e959e3565be49"
-      },
-      {
-        "title": "Hollywood remembers 'extraordinary' Clint Eastwood after death aged 96",
-        "source": "BBC News",
-        "link": "https://www.bbc.co.uk/news/articles/cmeww1742pv7o?at_medium=RSS&at_campaign=rss",
-        "published": "2026-12-23T16:02:19Z",
-        "thumb": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/9895/live/db09fee0-fee4-11f1-9964-5fae67907ab3.jpg"
-      },
-      {
-        "title": "Arsenal must 'minimise risk' to Saka - Arteta",
-        "source": "BBC News",
-        "link": "https://www.bbc.co.uk/sport/football/articles/cmvgglgjeln3o?at_medium=RSS&at_campaign=rss",
-        "published": "2026-12-23T15:59:43Z",
-        "thumb": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/29d7/live/8f8b24b0-fee6-11f1-9f6b-0f12987c0a22.jpg"
       }
     ],
     "local": [
@@ -114,7 +114,7 @@
         "source": "LocalSYR",
         "link": "https://www.localsyr.com/news/local-news/looking-to-return-already-what-you-should-know-before-heading-back-to-the-store/",
         "published": "2026-12-23T16:22:11Z",
-        "thumb": "https://www.localsyr.com/wp-content/uploads/sites/63/2026/12/shopping.png?w=800"
+        "thumb": "https://www.localsyr.com/wp-content/uploads/sites/63/2026/12/GettyImages-2282603245.jpg?w=900"
       },
       {
         "title": "Westcott Theater owner sues city, asks judge to reinstate concert permit",
@@ -368,17 +368,17 @@
     ],
     "weather": [
       {
+        "title": "Tracking travel issues and weather warnings amid holiday storm",
+        "source": "KSL News",
+        "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQcEhfdzZfUmd4UVJHUkVmZjdCOEJxRmF5enhGZzE0M2NMZnVvNHlvdFl3M1Z4REx5ODhyZk5fNmJ2dy1IbnRqQ0NSMmVlMDZMQUNrRGozZkF2emFHV1BTNEhWTWtUSHhPU3F1aW45enBsSU5tYW1rWTduenNzbTUtY09URVU1N0otRGlqdXkxZ000SFVlNzJOZUVXYjB3ajB2?oc=5",
+        "published": "2026-12-23T16:22:42Z",
+        "thumb": ""
+      },
+      {
         "title": "Minnesota Raises Snowfall Forecast as Winter Storm Hits December 23",
         "source": "Peradaban.id",
         "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE5uXzNKa29QUW5qSEFaZDlCTlRGa2J3cjJENDA5SUlXeF9hYXpWWmhWV3F6NkdlZjctMnlocmFfT0dmNkxHNkhrRjZYUEM5cUJiYnlGbmVBS1hjT1BFQkxvcUpHa1E3Rmd4eGNXUFRPUU44QQ?oc=5",
         "published": "2026-12-23T16:21:17Z",
-        "thumb": ""
-      },
-      {
-        "title": "Forecasters Raise Twin Cities Snow Forecast for Dec. 23 Storm",
-        "source": "Demokratis.co.id",
-        "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1XcU8xUnk5S2ZleDR6b1VaYnprSHlTal9YcXpqUklRS0NGek5QZmtOZUN4b2VObVUzeHlUUzl5MTlnSTRZc3ZMdUtkQVpianhSSFl1dG43S1RXZ1ZTbnNYRG45NUd2SzA?oc=5",
-        "published": "2026-12-23T15:24:22Z",
         "thumb": ""
       },
       {
@@ -393,6 +393,13 @@
         "source": "Around Prague",
         "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNLW5UWVBNMlpVRlFyODI0MG9TT1J2cC1NbUJ6WmsyRWtfZlJ2Q3V1cVE1U0QzbWV4SFBNVzZmR1FhWTQ1blFqVnBVZU1wRnpVM2owN1VtUmFZNkN6aXZJUFBWV0dJWndTZUlqMW94NlJycEpiamdEc1ZJVHhXbmxEd2dnd1ZNcTdZNlJkQjdsWC0zaUZDLWlYWkVPV2ROYlFkTXU1M043SzEwdw?oc=5",
         "published": "2026-12-23T15:08:16Z",
+        "thumb": ""
+      },
+      {
+        "title": "Minnesota Storm Brings Snow and Whiteout Travel Conditions",
+        "source": "BeritaJejaring.co.id",
+        "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTFA1aXRXNDJGUFI5OFFOMVktanlDNjZpbXV0WkkwN1dBVkxQMzRoM1lDRTBiR3RERzZLRUJkc1VGNlNZc1N1Mi1ZaFlaaDVuWU44OTlNUjdHZ0VSdTVKYjkxcndFbVBzekN4RTREMTZuYjY0SXFTRlM3MEp4eng?oc=5",
+        "published": "2026-12-23T14:36:20Z",
         "thumb": ""
       },
       {
@@ -442,13 +449,6 @@
         "source": "Bring Me The News",
         "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOX19sQTdWLXBkUGFhc1k0Qkxkak9hWUpnTlJnU1dfTlJaWVROcFF0T2NNOW01TGJfZGxvN3VQZzBPVmxXQ093Q1l2ZXhnZmlKcWRHUGZkQmIyN2g3WjZUWE9BU0tBdjYzVXhqcFhHbDJCdUYzbW9qcUZmVERQazNwMkRxSlhUZkJMaGo1N1cwczZTNGlVWjU1SVZDSzNZZmdBX2lBWG9YRDE4c1FFQkJkS0w1TExmNmVKTWYxcjh2TFlqTENtRXJxOTQ2Szk2cXR3N0VQYw?oc=5",
         "published": "2026-12-23T13:50:41Z",
-        "thumb": ""
-      },
-      {
-        "title": "StormTeam 5 issues Weather Alert ahead of Christmas Eve storm",
-        "source": "WCVB",
-        "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOX1pXeUpLSFVadzFQamlMOXZ2Z3FtVDBnSGVlZEl1aGxZZWJ2MTg5RjVaSDNZQkxtc0lIZ2xkb0VNSVNZcV9PcTlBRlR4elJReXgtVWEtbXpVSzlEUWItS29uQWNDRTZUQTBuWUktSW1pNFVsbkhMLTBBbktnZDB3QjBnNGhWMDhUWVZiOHJjcXE1WkRBeTBjblRZQzVPaWdVanpoTWpZSVA?oc=5",
-        "published": "2026-12-23T13:49:00Z",
         "thumb": ""
       }
     ]
