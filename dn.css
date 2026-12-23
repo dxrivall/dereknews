@@ -2828,3 +2828,19 @@ body.dn-dark .st-live{border-color:rgba(255,215,130,.65);box-shadow:0 16px 36px 
 /* Christmas countdowns on Home (Dec 23, 2026): same compact panel,
    featured under the main countdown tiles; red/green to match them. */
 .widget-stack>.xmas-cd{margin-top:0;background:linear-gradient(135deg,#8b111e,#14532d)!important;border:2px solid #ffd782!important;border-radius:18px!important}
+
+/* Stylish external Santa tracker buttons (Dec 23 2026, Derek); Google preview display unchanged */
+.santa-visit{display:inline-flex!important;align-items:center;gap:7px;background:linear-gradient(135deg,#fff,#ffe9a8)!important;color:#14532d!important;border:1px solid rgba(255,215,130,.9);padding:10px 15px!important;font-size:14px;letter-spacing:.01em;transition:transform .15s ease,box-shadow .15s ease}
+.santa-visit:active{transform:scale(.97)}
+.santa-visit-ico{margin:0!important;opacity:1!important;font-size:16px}
+.santa-visit-arrow{margin:0!important;opacity:1!important;font-weight:1000}
+.santa-big-btn{display:flex;align-items:center;gap:14px;margin-top:14px;padding:18px;border-radius:20px;text-decoration:none;color:#fff;border:1.5px solid rgba(255,215,130,.85);box-shadow:0 12px 28px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .15s ease}
+.santa-big-btn:active{transform:scale(.98)}
+.santa-big-btn.norad-btn{background:linear-gradient(135deg,#0b2447,#1e5aa8 55%,#b91c1c 135%)}
+.santa-big-btn.claus-btn{background:linear-gradient(135deg,#fff8e7,#ffe9c9);color:#8f0f16}
+.santa-big-ico{flex:none;width:56px;height:56px;display:flex;align-items:center;justify-content:center;font-size:32px;border-radius:18px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);margin:0!important;opacity:1!important}
+.claus-btn .santa-big-ico{background:#fff;border-color:rgba(143,15,22,.18)}
+.santa-big-text{flex:1;margin:0!important;opacity:1!important}
+.santa-big-text b{font-size:20px;line-height:1.15}
+.santa-big-text small{display:block;margin-top:4px;font-size:13px;opacity:.88;font-weight:700}
+.santa-big-btn .santa-visit-arrow{font-size:22px}

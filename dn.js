@@ -9450,7 +9450,7 @@ window.__dnTeams=(function(){
   try{tick();}catch(e){}setInterval(tick,200);
 })();
 
-(function(){var o=document.getElementById('santaTrackOpen'),p=document.getElementById('santaPage'),c=document.getElementById('santaPageClose');if(!o||!p)return;document.body.appendChild(p);o.addEventListener('click',function(){p.hidden=false;p.scrollTop=0;var now=new Date(),live=(now.getMonth()===11&&(now.getDate()===24||now.getDate()===25));p.querySelectorAll('.santa-visit[data-live-href]').forEach(function(a){if(live){a.href=a.dataset.liveHref;a.textContent='Live tracker';}});var frames=p.querySelectorAll('iframe[data-src]');frames.forEach(function(f,i){setTimeout(function(){if(!p.hidden&&!f.src)f.src=(live&&f.dataset.liveSrc)?f.dataset.liveSrc:f.dataset.src;},i*700);});});if(c)c.addEventListener('click',function(){p.hidden=true;});})();
+(function(){var o=document.getElementById('santaTrackOpen'),p=document.getElementById('santaPage'),c=document.getElementById('santaPageClose');if(!o||!p)return;document.body.appendChild(p);o.addEventListener('click',function(){p.hidden=false;p.scrollTop=0;var now=new Date(),live=(now.getMonth()===11&&(now.getDate()===24||now.getDate()===25));p.querySelectorAll('.santa-visit[data-live-href],.santa-big-btn[data-live-href]').forEach(function(a){if(live){a.href=a.dataset.liveHref;}});var frames=p.querySelectorAll('iframe[data-src]');frames.forEach(function(f,i){setTimeout(function(){if(!p.hidden&&!f.src)f.src=(live&&f.dataset.liveSrc)?f.dataset.liveSrc:f.dataset.src;},i*700);});});if(c)c.addEventListener('click',function(){p.hidden=true;});})();
 
 /* Section More/Less (Derek, Dec 20, 2026): every long section shows
    about half by default with a quiet More button (same look as the
