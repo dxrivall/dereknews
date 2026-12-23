@@ -2782,6 +2782,14 @@ body.dn-dark .st-live{border-color:rgba(255,215,130,.65);box-shadow:0 16px 36px 
 .sp2-featdot{width:9px;height:9px;border-radius:99px;border:0;padding:0;background:rgba(255,255,255,.35)}
 .sp2-featdot.on{background:#ffd76a;width:22px}
 
+/* Featured: all favorite teams stacked, compact, no swipe (Dec 23, 2026) */
+.sp2-featlist{display:flex;flex-direction:column;gap:8px}
+.sp2-featlist .sp2-gamecard{border-radius:22px;padding:8px 8px 10px}
+.sp2-featlist .sp2-face{margin-top:4px}
+.sp2-featlist .sp2-team img{width:44px;height:44px}
+.sp2-featlist .sp2-abbr{font-size:16px}
+.sp2-featlist .sp2-score{font-size:26px}
+
 /* Santa simulation (Dec 22, 2026) */
 .st-btn-row{display:flex;gap:10px;margin-top:16px}.st-btn-row .st-track-btn{margin-top:0;flex:1;padding:13px 8px;font-size:15px}
 .st-sim-open{background:#14532d}
