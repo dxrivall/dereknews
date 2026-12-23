@@ -9830,8 +9830,11 @@ window.__dnTeams=(function(){
      card per favorite team (Syracuse football+basketball = one team).
      Order: live first, then upcoming within 36 hours (soonest first),
      then finals from the last 16 hours after the event ended (wins
-     first), then the next upcoming game. A final older than 16 hours
-     drops off in favor of that team's next game. */
+     first). Games beyond 36 hours are NOT featured (Derek, Dec 23
+     2026: Syracuse Dec 29 must not show) — a team with nothing live,
+     within 36h, or a final inside 16h simply has no card. Only when
+     NO team qualifies does the widget fall back to the single next
+     upcoming game, labeled "Next up", not Featured. */
   function featEndEst(g){var hrs={nfl:3.5,ncaaf:3.5,syracuse:3,nba:2.5,nhl:2.5,mlb:3,ufc:3}[g.league]||3;
     return new Date(g.date).getTime()+hrs*36e5;}
   function featRank(g,now){
@@ -9848,7 +9851,7 @@ window.__dnTeams=(function(){
     allGames().forEach(function(g){
       var t=new Date(g.date).getTime(); if(isNaN(t))return;
       var keep=g.state==='in'
-        ||(g.state==='pre'&&t>=now-12*36e5&&t<=now+7*864e5)
+        ||(g.state==='pre'&&t>=now-12*36e5&&t<=now+36*36e5)
         ||(g.state==='post'&&now-featEndEst(g)<=16*36e5);
       if(!keep)return;
       [g.away,g.home].forEach(function(tm){
@@ -9879,14 +9882,14 @@ window.__dnTeams=(function(){
     });
   }
   function renderFeatured(){
-    var list=featuredGames();
+    var list=featuredGames(),nextUp=false;
     if(!list.length){
       var fb=liveGames()[0]||allGames().filter(relevant).filter(function(x){return x.state==='pre';}).sort(function(a,b){return new Date(a.date)-new Date(b.date);})[0];
-      list=fb?[fb]:[];
+      list=fb?[fb]:[];nextUp=!!fb&&fb.state==='pre';
     }
     if(!list.length){$('#sp2Featured').innerHTML='<p class="sp2-tsub">No games on the board right now.</p>';return;}
     $('#sp2TodayTitle').textContent='⭐ Your teams';
-    $('#sp2FeatTag').textContent='⭐ Featured — all your teams';
+    $('#sp2FeatTag').textContent=nextUp?'⏭️ Next up':'⭐ Featured — all your teams';
     $('#sp2Featured').innerHTML='<div class="sp2-featlist">'+list.map(gameCard).join('')+'</div>';
   }
   /* MLB offseason countdowns (Derek, Dec 23 2026): scheduled 2027 dates —
