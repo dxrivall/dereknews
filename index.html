@@ -158,7 +158,7 @@ window.OneSignalDeferred=window.OneSignalDeferred||[];
 @media(prefers-reduced-motion:reduce){.dn-launch-santa{animation-duration:.01s}#dnLaunch{transition-duration:.15s}}
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="dn.css?v=72">
+<link rel="stylesheet" href="dn.css?v=73">
 <script defer src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
 <script defer src="dn.js?v=78"></script>
 <script>if('serviceWorker' in navigator){var dnHadController=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',function(){if(dnHadController&&!sessionStorage.getItem('dn-sw-reloaded')){sessionStorage.setItem('dn-sw-reloaded','1');sessionStorage.setItem('dn-launch-at',String(Date.now()));location.reload();}});navigator.serviceWorker.register('OneSignalSDKWorker.js',{scope:'/dereknews/',updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});}</script>
@@ -1278,7 +1278,6 @@ window.__logoErr=function(img){
       <div class="famtree-wrap">
         <img class="famtree-img" src="images/family-tree.jpg" alt="Our family Christmas tree lit up with colourful lights" loading="lazy" decoding="async">
         <img class="famtree-img famtree-dark" id="famTreeDark" src="images/family-tree.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
-        <img class="famtree-img famtree-glow" id="famTreeGlow" src="images/family-tree.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
       </div>
       <input type="range" class="famtree-slider" id="famTreeSlider" min="0" max="100" value="0" step="1" aria-label="Light the tree — drag to reveal the lights">
       <button class="xp-btn famtree-btn" id="famTreeBtn" type="button">✨ Light the tree</button>
@@ -1296,23 +1295,15 @@ window.__logoErr=function(img){
     (function(){
       var slider=document.getElementById('famTreeSlider'),
           dark=document.getElementById('famTreeDark'),
-          glow=document.getElementById('famTreeGlow'),
           btn=document.getElementById('famTreeBtn');
       if(!slider||!dark||!btn)return;
-      var anim=null,cur=0;
+      var anim=null;
       function setP(p){
-        p=Math.max(0,Math.min(100,Math.round(p)));cur=p;
+        p=Math.max(0,Math.min(100,Math.round(p)));
         slider.value=String(p);
-        /* Dim only the lights: dark layer is a multiply mask of the
-           bright spots, so the photo itself stays clear. In dark mode
-           the mask goes full strength (lights darker); glow fades in
-           as the tree lights up. */
-        var dm=document.body.classList.contains('dn-dark');
-        dark.style.opacity=String((1-p/100)*(dm?1:0.92));
-        if(glow)glow.style.opacity=String(p/100*(dm?0.65:0.5));
+        dark.style.clipPath='inset(0 0 0 '+p+'%)';
         btn.textContent=p>=100?'Dim the lights':'✨ Light the tree';
       }
-      try{new MutationObserver(function(){setP(cur);}).observe(document.body,{attributes:true,attributeFilter:['class']});}catch(e){}
       function animateTo(target){
         if(anim)cancelAnimationFrame(anim);
         var from=parseFloat(slider.value)||0,start=null,dur=2500;
