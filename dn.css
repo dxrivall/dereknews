@@ -2811,3 +2811,11 @@ body.dn-dark .st-live{border-color:rgba(255,215,130,.65);box-shadow:0 16px 36px 
 .xcd-main span{font-size:12.5px;color:rgba(255,255,255,.8)}
 .xcd-val{font-size:17px;white-space:nowrap;font-variant-numeric:tabular-nums}
 .xcd-more{margin-top:12px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);color:#fff;font-weight:700;font-size:14.5px;padding:9px 20px;border-radius:999px;cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+
+/* Dec 23, 2026 weather: split day/night 10-day symbol (rain/snow)
+   and local coverage link inside the physical alert card. */
+.wx-split-ic{display:inline-flex;align-items:center;gap:1px;font-size:.72em;line-height:1;white-space:nowrap}
+.wx-split-ic .wx-split-sep{opacity:.75;font-size:.85em}
+.day .ic .wx-split-ic{font-size:19px}
+.alert-card .sev-cov{display:block;margin-top:10px;padding-top:10px;border-top:1px solid #e2e8f0;font-size:14px;line-height:1.45;color:#102a43;text-decoration:none}
+.alert-card .sev-cov b{color:#b42318}

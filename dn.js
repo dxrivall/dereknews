@@ -139,14 +139,18 @@ window.__dnTeams=(function(){
     if(!showCard)return;
     var relevant=CATS.map(function(c){return{name:c.name,b:best[c.name]};}).filter(function(x){return x.b&&x.b.mi<=100;});
     var nearAny=relevant.map(function(x){return x.b;}).sort(function(a,b){return a.mi-b.mi;})[0];
-    if(danger){badge.textContent='Storm close';badge.className='wx-storm-badge here';}
-    else if(nearAny){badge.textContent='Storm within 100 mi';badge.className='wx-storm-badge near';}
-    else if(coneNear){badge.textContent='Storm expected';badge.className='wx-storm-badge near';}
+    if(nearAny){badge.textContent=nearAny.mi===0?'Storm over you':'Nearest storm '+fmtMi(nearAny.mi);badge.className='wx-storm-badge '+(danger?'here':'near');}
+    else if(coneNear){badge.textContent='Cone within '+fmtMi(cone.mi);badge.className='wx-storm-badge near';}
     else{badge.textContent='All clear nearby';badge.className='wx-storm-badge';}
     var L=loc();
-    if(svr&&svr.mi===0)light.innerHTML='<strong>Lightning likely over you</strong> — '+esc(svr.event)+' covering your area. Stay inside until it passes.';
-    else if(svr&&svr.mi<=25)light.innerHTML='<strong>Lightning close</strong> — nearest '+esc(svr.event.toLowerCase())+' is <strong>'+fmtMi(svr.mi)+' '+compass(svr.bearing)+'</strong> of '+esc(L.label||'you')+'.';
-    else light.innerHTML='No lightning near you.'+(lightningNote?' '+esc(lightningNote):'');
+    /* Lightning line only when a thunderstorm alert is within 100 mi
+       (Derek, Dec 23, 2026) — otherwise it does not show at all. */
+    var lightNear=(svr&&svr.mi<=100)?svr:((tor&&tor.mi<=100)?tor:null);
+    if(lightNear){
+      light.style.display='';
+      if(lightNear.mi===0)light.innerHTML='<strong>Lightning likely over you</strong> — '+esc(lightNear.event)+' covering your area. Stay inside until it passes.';
+      else light.innerHTML='<strong>Lightning '+(lightNear.mi<=25?'close':'within '+fmtMi(lightNear.mi))+'</strong> — nearest '+esc(lightNear.event.toLowerCase())+' is <strong>'+fmtMi(lightNear.mi)+' '+compass(lightNear.bearing)+'</strong> of '+esc(L.label||'you')+'.'+(lightningNote?' '+esc(lightningNote):'');
+    }else{light.innerHTML='';light.style.display='none';}
     if(nearAny)near.innerHTML='Nearest storm: <strong>'+esc(nearAny.event)+'</strong> — '+(nearAny.mi===0?'over you now':fmtMi(nearAny.mi)+' '+compass(nearAny.bearing))+(nearAny.area?' · '+esc(shortArea(nearAny.area)):'')+(nearAny.expires?' · '+esc(fmtUntil(nearAny.expires)):'');
     else if(coneNear)near.innerHTML='No storm within 100 mi right now, but a tropical system is <strong>expected to approach</strong> — its forecast cone comes within '+fmtMi(cone.mi)+' of you.';
     else near.textContent='No storms within 100 mi of you, and none expected to approach.';
@@ -2108,6 +2112,56 @@ window.__dnTeams=(function(){
     return wxSvgWrap(wxCloud(-1.5,2,1));
   }
   function infoApple(c,isDay){var base=infoAt(c,isDay);return [wxAppleIcon(c,isDay?1:0),base[1]];}
+
+  /* 10-day icon (Derek, Dec 23, 2026): the MAIN daytime condition
+     (7 AM-7 PM hourly), not the daily code — Open-Meteo's daily code
+     is the day's most severe hour, so a rainy Thursday turning to
+     heavy snow at 10 PM listed as heavy snow all day. When the night
+     (7 PM-5 AM) brings a major precipitation-type change (rain->snow,
+     snow->rain, thunder/ice arriving), show a split day/night symbol
+     like rain/snow so the change is visible at a glance. */
+  function wxPrecipType(c){
+    if(c===95||c===96||c===99)return 'thunder';
+    if(c===56||c===57||c===66||c===67)return 'ice';
+    if(c===71||c===73||c===75||c===77||c===85||c===86)return 'snow';
+    if((c>=51&&c<=55)||(c>=61&&c<=65)||(c>=80&&c<=82))return 'rain';
+    return null;
+  }
+  function wxMainCode(hours){
+    if(!hours.length)return null;
+    var byType={},byCode={};
+    hours.forEach(function(c){byCode[c]=(byCode[c]||0)+1;var t=wxPrecipType(c);if(t)byType[t]=(byType[t]||0)+1;});
+    var bestType=null,bestN=0;
+    ['thunder','ice','snow','rain'].forEach(function(t){if((byType[t]||0)>bestN){bestN=byType[t];bestType=t;}});
+    var pool=bestType&&bestN>=2?hours.filter(function(c){return wxPrecipType(c)===bestType;}):hours;
+    var counts={},best=null,bn=0;
+    pool.forEach(function(c){counts[c]=(counts[c]||0)+1;if(counts[c]>bn||(counts[c]===bn&&c>best)){bn=counts[c];best=c;}});
+    return best;
+  }
+  function wxDayIcon(d,idx){
+    var fallback=info(d.daily.weather_code[idx]);
+    if(!d.hourly||!d.hourly.time||!d.hourly.weather_code)return{icon:fallback[0],label:fallback[1]};
+    var dateStr=d.daily.time[idx];
+    var next=new Date(dateStr+'T12:00:00');next.setDate(next.getDate()+1);
+    var nextStr=next.getFullYear()+'-'+String(next.getMonth()+1).padStart(2,'0')+'-'+String(next.getDate()).padStart(2,'0');
+    var dayH=[],nightH=[],nightPrecip=0;
+    for(var h=0;h<d.hourly.time.length;h++){
+      var t=d.hourly.time[h],ds=t.slice(0,10),hr=parseInt(t.slice(11,13),10),c=d.hourly.weather_code[h];
+      if(ds===dateStr&&hr>=7&&hr<19)dayH.push(c);
+      else if((ds===dateStr&&hr>=19)||(ds===nextStr&&hr<5)){nightH.push(c);if(d.hourly.precipitation&&d.hourly.precipitation[h]!=null)nightPrecip+=d.hourly.precipitation[h];}
+    }
+    var dayCode=wxMainCode(dayH);
+    if(dayCode==null)return{icon:fallback[0],label:fallback[1]};
+    var di=info(dayCode),dayType=wxPrecipType(dayCode);
+    var nightCode=wxMainCode(nightH),nightType=nightCode==null?null:wxPrecipType(nightCode);
+    var nightTypeHrs=nightType?nightH.filter(function(c){return wxPrecipType(c)===nightType;}).length:0;
+    if(nightType&&nightType!==dayType&&(nightTypeHrs>=2||nightPrecip>=1)){
+      var ni=info(nightCode);
+      return{icon:'<span class="wx-split-ic" aria-hidden="true"><span>'+di[0]+'</span><span class="wx-split-sep">/</span><span>'+ni[0]+'</span></span>',
+             label:di[1]+', then '+ni[1].toLowerCase()+' at night'};
+    }
+    return{icon:di[0],label:di[1]};
+  }
   function infoAt(c,isDay){if(!isDay){if(c===0)return ['🌙','Clear sky'];if(c===1)return ['🌙','Mainly clear'];if(c===2)return ['🌙☁️','Partly cloudy'];}return info(c);}
   /* Home widget icon — the Weather tab's exact glyph (infoAt) for
      every code, EXCEPT night partly cloudy (code 2 after sunset):
@@ -2557,7 +2611,7 @@ window.__dnTeams=(function(){
     wxOpenDay=idx;
     var dateStr=d.daily.time[idx];
     var dt=new Date(dateStr+'T12:00:00');
-    var di=info(d.daily.weather_code[idx]);
+    var dIcon=wxDayIcon(d,idx), di=[dIcon.icon,dIcon.label];
     var hiV=Math.round(d.daily.temperature_2m_max[idx]), loV=Math.round(d.daily.temperature_2m_min[idx]);
     var ppmax=(d.daily.precipitation_probability_max&&d.daily.precipitation_probability_max[idx]!=null)?Math.round(d.daily.precipitation_probability_max[idx]):null;
     var rainIn=(d.daily.rain_sum&&d.daily.rain_sum[idx]!=null)?d.daily.rain_sum[idx]/25.4:null;
@@ -2851,15 +2905,15 @@ window.__dnTeams=(function(){
     var html='';
     var gLo=Math.min.apply(null,d.daily.temperature_2m_min),gHi=Math.max.apply(null,d.daily.temperature_2m_max),gRg=(gHi-gLo)||1;
     d.daily.time.forEach(function(t,i){
-      var dt=new Date(t+'T12:00:00'), di=info(d.daily.weather_code[i]);
+      var dt=new Date(t+'T12:00:00'), dIcon=wxDayIcon(d,i), di=[dIcon.icon,dIcon.label];
       var ppmax=(d.daily.precipitation_probability_max&&d.daily.precipitation_probability_max[i]!=null)?Math.round(d.daily.precipitation_probability_max[i]):null;
       var dLo=Math.round(d.daily.temperature_2m_min[i]),dHi=Math.round(d.daily.temperature_2m_max[i]);
-      html+='<button type="button" class="day'+(i===0?' today':'')+'" data-wxday="'+i+'" aria-expanded="false" aria-controls="wxDayDetail"><div class="d">'+(i===0?'Today':dt.toLocaleDateString('en-US',{weekday:'short'}))+'</div><div class="ic">'+di[0]+'</div><div class="hi">'+dHi+'°</div><div class="lo">'+dLo+'°</div>'+(ppmax!=null&&ppmax>0?'<div class="pp">💧 '+ppmax+'%</div>':'<div class="pp">&nbsp;</div>')+'</button>';
+      html+='<button type="button" class="day'+(i===0?' today':'')+'" data-wxday="'+i+'" aria-expanded="false" aria-controls="wxDayDetail" aria-label="'+(i===0?'Today':dt.toLocaleDateString('en-US',{weekday:'long'}))+': '+di[1]+'" title="'+di[1]+'"><div class="d">'+(i===0?'Today':dt.toLocaleDateString('en-US',{weekday:'short'}))+'</div><div class="ic">'+di[0]+'</div><div class="hi">'+dHi+'°</div><div class="lo">'+dLo+'°</div>'+(ppmax!=null&&ppmax>0?'<div class="pp">💧 '+ppmax+'%</div>':'<div class="pp">&nbsp;</div>')+'</button>';
     });
     document.getElementById('wxDays').innerHTML=html;
     renderWxTrend(d);
     var hmd=document.getElementById('homeMiniDays');
-    if(hmd){var mh='';var mCount=Math.min(3,d.daily.time.length);for(var mi=0;mi<mCount;mi++){var mdt=new Date(d.daily.time[mi]+'T12:00:00'),mdi=info(d.daily.weather_code[mi]);var mpp=(d.daily.precipitation_probability_max&&d.daily.precipitation_probability_max[mi]!=null)?Math.round(d.daily.precipitation_probability_max[mi]):null;var mdLo=Math.round(d.daily.temperature_2m_min[mi]),mdHi=Math.round(d.daily.temperature_2m_max[mi]);var mbL=Math.max(0,Math.min(100,(mdLo-gLo)/gRg*100)),mbW=Math.max(6,Math.min(100-mbL,(mdHi-mdLo)/gRg*100));var mName=(mi===0?'Today':mdt.toLocaleDateString('en-US',{weekday:'short'}));mh+='<div class="wxd-day"><span class="wxd-dname">'+mName+'</span><span class="wxd-dic">'+mdi[0]+'<span class="wxd-pp">💧 '+(mpp==null?'—':mpp+'%')+'</span></span><span class="wxd-dlo">'+mdLo+'°</span><span class="wxd-bar"><span class="wxd-barfill" style="left:'+mbL.toFixed(1)+'%;width:'+mbW.toFixed(1)+'%;background:linear-gradient(90deg,'+wxTempColor(mdLo)+','+wxTempColor(mdHi)+')"></span></span><span class="wxd-dhi">'+mdHi+'°</span></div>';}hmd.innerHTML=mh;}
+    if(hmd){var mh='';var mCount=Math.min(3,d.daily.time.length);for(var mi=0;mi<mCount;mi++){var mdt=new Date(d.daily.time[mi]+'T12:00:00'),mIcon=wxDayIcon(d,mi),mdi=[mIcon.icon,mIcon.label];var mpp=(d.daily.precipitation_probability_max&&d.daily.precipitation_probability_max[mi]!=null)?Math.round(d.daily.precipitation_probability_max[mi]):null;var mdLo=Math.round(d.daily.temperature_2m_min[mi]),mdHi=Math.round(d.daily.temperature_2m_max[mi]);var mbL=Math.max(0,Math.min(100,(mdLo-gLo)/gRg*100)),mbW=Math.max(6,Math.min(100-mbL,(mdHi-mdLo)/gRg*100));var mName=(mi===0?'Today':mdt.toLocaleDateString('en-US',{weekday:'short'}));mh+='<div class="wxd-day"><span class="wxd-dname">'+mName+'</span><span class="wxd-dic">'+mdi[0]+'<span class="wxd-pp">💧 '+(mpp==null?'—':mpp+'%')+'</span></span><span class="wxd-dlo">'+mdLo+'°</span><span class="wxd-bar"><span class="wxd-barfill" style="left:'+mbL.toFixed(1)+'%;width:'+mbW.toFixed(1)+'%;background:linear-gradient(90deg,'+wxTempColor(mdLo)+','+wxTempColor(mdHi)+')"></span></span><span class="wxd-dhi">'+mdHi+'°</span></div>';}hmd.innerHTML=mh;}
     var hwm=document.getElementById('homeWxMeta');if(hwm)hwm.textContent='Feels like '+Math.round(cur.apparent_temperature)+'° · Wind '+Math.round(cur.wind_speed_10m)+' mph '+compass(cur.wind_direction_10m);
     document.getElementById('wxStamp').textContent='Live data: Open-Meteo · Alerts: NWS · '+__wxLoc.label+' · Loaded '+new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
   }
@@ -2877,7 +2931,34 @@ window.__dnTeams=(function(){
   function fmtT(iso){if(!iso)return'';var d=new Date(iso);if(isNaN(d))return'';return d.toLocaleString('en-US',{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZone:'America/New_York'});}
   function sevClass(p){var e=(p.event||'').toLowerCase(),s=(p.severity||'').toLowerCase();if(e.indexOf('warning')>-1||s==='extreme'||s==='severe')return'sev-warning';if(e.indexOf('watch')>-1||s==='moderate')return'sev-watch';if(e.indexOf('advisory')>-1||s==='minor')return'sev-advisory';return'sev-statement';}
   function sevRank(p){var c=sevClass(p);return c==='sev-warning'?0:c==='sev-watch'?1:c==='sev-advisory'?2:3;}
-  fetch('https://api.weather.gov/alerts/active?point='+(window.__dnLocPoint||'43.1713,-76.1250'),{headers:{'Accept':'application/geo+json'}}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(d){
+  /* Local coverage rides on the physical alert card (Derek, Dec 23,
+     2026 — Severe Weather section removed, alert serves that purpose;
+     keep the matched local story like the Syracuse one). Local items
+     are CNY (LocalSYR/CNY Central), so only attach near CNY — never
+     leak Syracuse coverage to other towns. */
+  function alertLocalCoverage(p){
+    var L=(window.__dnLoc&&window.__dnLoc.get())||{lat:43.1713,lon:-76.1250};
+    if(!(L.lat>=42.2&&L.lat<=44.6&&L.lon>=-80.6&&L.lon<=-75.2))return null;
+    var ev=String((p&&p.event)||'').toLowerCase(),words;
+    if(/wind/.test(ev))words=['wind','gust'];
+    else if(/snow|blizzard|winter/.test(ev))words=['snow','blizzard','winter storm','lake effect'];
+    else if(/ice|freezing/.test(ev))words=['ice','freezing rain'];
+    else if(/flood/.test(ev))words=['flood','flooding'];
+    else if(/thunder|tornado/.test(ev))words=['storm','thunderstorm','tornado'];
+    else if(/heat/.test(ev))words=['heat'];
+    else if(/cold|freeze|frost/.test(ev))words=['cold','freeze','frost'];
+    else if(/rain/.test(ev))words=['rain'];
+    else words=['storm','weather'];
+    var items=(window.__dnLocalItems||[]);
+    for(var i=0;i<items.length;i++){
+      var t=String(items[i].title||'').toLowerCase();
+      for(var j=0;j<words.length;j++){if(t.indexOf(words[j])>-1&&items[i].link)return items[i];}
+    }
+    return null;
+  }
+  var __alertsP=fetch('https://api.weather.gov/alerts/active?point='+(window.__dnLocPoint||'43.1713,-76.1250'),{headers:{'Accept':'application/geo+json'}}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();});
+  var __localP=(window.__dnLocalItems&&window.__dnLocalItems.length)?Promise.resolve(null):fetch('news.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(d){window.__dnLocalItems=((d&&d.sections&&d.sections.local)||[]);return null;}).catch(function(){return null;});
+  Promise.all([__alertsP,__localP]).then(function(res){var d=res[0];
     var feats=(d&&d.features)||[];
     snowAlerts=feats; updateSnowDay(); 
     if(!feats.length)return; // No active alerts — section stays hidden
@@ -2896,6 +2977,8 @@ window.__dnTeams=(function(){
       if(p.description) html+='<p class="alert-desc">'+esc(p.description)+'</p>';
       if(p.instruction) html+='<p class="alert-instr"><strong>What to do:</strong> '+esc(p.instruction)+'</p>';
       if(p.areaDesc) html+='<p class="alert-src">Area: '+esc(p.areaDesc)+' · Source: National Weather Service</p>';
+      var cov=alertLocalCoverage(p);
+      if(cov) html+='<a class="sev-cov" href="'+esc(cov.link)+'" target="_blank" rel="noopener"><b>Local coverage:</b> '+esc(cov.title)+' — '+esc(cov.source||'Local news')+'</a>';
       html+='</article>';
     });
     document.getElementById('wxAlertsList').innerHTML=html;
