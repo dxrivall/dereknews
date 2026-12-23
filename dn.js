@@ -6568,32 +6568,70 @@ window.__dnTeams=(function(){
 ;
 
 /* Christmas Radio: homemade player for the iHeart Christmas stream
-   (station 4596, direct AAC feed) — no iHeart embed. Autoplay is
-   OFF (Derek, Nov 18, 2026): the radio only plays when the visitor
-   taps the play button. */
+   (station 4596, direct AAC feed) — no iHeart embed. For the
+   holidays (Derek, Dec 23, 2026) opening the app tries to autoplay
+   it; iOS blocks true autoplay, so if that attempt is refused the
+   first tap/scroll/key anywhere starts it instead. A visible
+   floating pill (plus the existing Christmas-section toggle, kept
+   in sync) stops/starts it, and pausing is remembered per phone
+   so autoplay stays off until the visitor plays it again. */
 (function(){
   var a=document.getElementById('xmasRadioAudio'),st=document.getElementById('xmasRadioStatus');
   var btns=Array.prototype.slice.call(document.querySelectorAll('.xmas-radio-btn'));
   if(!a||!btns.length)return;
   var XP='<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" focusable="false"><path d="M7.5 7v10l9-5z"/></svg>';
   var XQ='<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" focusable="false"><path d="M7.5 6.5h3.2v11H7.5zM13.3 6.5h3.2v11h-3.2z"/></svg>';
-  var want=false,timer=null;
-  function setBtn(){btns.forEach(function(b){b.innerHTML=want?XQ:XP;b.setAttribute('aria-pressed',want?'true':'false');b.setAttribute('aria-label',want?'Pause Christmas Radio':'Play Christmas Radio');});}
+  var now=new Date(),mo=now.getMonth(),dy=now.getDate();
+  var holiday=(mo===10&&dy>=20)||(mo===11&&dy<=26); /* Nov 20 – Dec 26 */
+  var pref=null; try{pref=localStorage.getItem('dn-xmas-music');}catch(e){}
+  var want=false,timer=null,armed=false;
+  var pill=null;
+  if(holiday){
+    pill=document.createElement('button');
+    pill.type='button'; pill.className='xmas-music-pill'; pill.id='xmasMusicPill';
+    document.body.appendChild(pill);
+    pill.addEventListener('click',function(){want?stop():start(false);});
+  }
+  function setBtn(){
+    btns.forEach(function(b){b.innerHTML=want?XQ:XP;b.setAttribute('aria-pressed',want?'true':'false');b.setAttribute('aria-label',want?'Pause Christmas Radio':'Play Christmas Radio');});
+    if(pill){pill.innerHTML='\uD83C\uDF84 '+(want?'Christmas Radio \u23F8':'Christmas Radio \u25B6');pill.setAttribute('aria-pressed',want?'true':'false');pill.setAttribute('aria-label',want?'Stop Christmas music':'Play Christmas music');pill.classList.toggle('on',want);}
+  }
+  function disarm(){
+    if(!armed)return; armed=false;
+    ['pointerup','touchend','click','keydown'].forEach(function(t){document.removeEventListener(t,kick,true);});
+  }
+  function arm(){
+    if(armed||want||!holiday||pref==='off')return; armed=true;
+    ['pointerup','touchend','click','keydown'].forEach(function(t){document.addEventListener(t,kick,true);});
+  }
+  function kick(e){
+    /* The music controls themselves handle their own tap. */
+    if(e&&e.target&&e.target.closest&&(e.target.closest('.xmas-radio-btn')||e.target.closest('#xmasMusicPill')))return;
+    disarm(); start(true);
+  }
   function fail(auto){
     if(!want)return; want=false; if(timer){clearTimeout(timer);timer=null;}
     try{a.pause();}catch(e){} setBtn();
-    if(st)st.textContent=auto?'Tap play to start Christmas Radio.':"Couldn't start the radio \u2014 tap to try again.";
+    if(st)st.textContent=auto?'Tap anywhere to start Christmas Radio.':"Couldn't start the radio \u2014 tap to try again.";
+    if(auto)arm(); /* autoplay refused: first interaction starts it */
   }
-  a.addEventListener('playing',function(){if(timer){clearTimeout(timer);timer=null;} if(st)st.textContent='Live \u2014 Christmas Radio';});
+  a.addEventListener('playing',function(){if(timer){clearTimeout(timer);timer=null;} disarm(); if(st)st.textContent='Live \u2014 Christmas Radio';});
   a.addEventListener('error',function(){fail(false);});
   function start(auto){
     if(want)return; want=true; setBtn(); if(st)st.textContent='Connecting\u2026';
+    if(!auto){pref='on'; try{localStorage.setItem('dn-xmas-music','on');}catch(e){}}
     if(timer)clearTimeout(timer);
     timer=setTimeout(function(){if(want&&a.readyState<2)fail(auto);},15000);
     var pr=a.play(); if(pr&&pr.catch)pr.catch(function(){fail(auto);});
   }
-  function stop(){want=false; if(timer){clearTimeout(timer);timer=null;} try{a.pause();}catch(e){} setBtn(); if(st)st.textContent='Paused.';}
+  function stop(){
+    want=false; disarm(); if(timer){clearTimeout(timer);timer=null;}
+    pref='off'; try{localStorage.setItem('dn-xmas-music','off');}catch(e){}
+    try{a.pause();}catch(e){} setBtn(); if(st)st.textContent='Paused.';
+  }
   btns.forEach(function(b){b.addEventListener('click',function(){want?stop():start(false);});});
+  setBtn();
+  if(holiday&&pref!=='off')start(true); /* autoplay attempt on open */
 })();
 
 ;
