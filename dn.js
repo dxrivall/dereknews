@@ -9389,42 +9389,13 @@ window.__dnTeams=(function(){
     });
   }
 
-  /* Simulation preview (Derek, Dec 22, 2026): sped-up full Dec 24 route
-     driven by virtual time through the same tick/map/live card. Memory
-     only — exiting restores the real date-gated live state untouched. */
-  var simOn=false,simPlaying=false,simHours=0,simSpeedIdx=0,simLastReal=0;
-  var SIM_DURS=[60,30,120],SIM_LABELS=['Speed 1\u00d7','Speed 2\u00d7','Speed \u00bd\u00d7'];
-  var simPanel=document.getElementById('santaSimPanel'),simClock=document.getElementById('santaSimClock'),simRange=document.getElementById('santaSimRange'),simPlayBtn=document.getElementById('santaSimPlay'),simSpeedBtn=document.getElementById('santaSimSpeed');
-  function simUI(){
-    if(simPanel)simPanel.style.display=simOn?'':'none';
-    if(simPlayBtn)simPlayBtn.textContent=simPlaying?'\u23f8 Pause':'\u25b6 Play';
-    if(simSpeedBtn)simSpeedBtn.textContent=SIM_LABELS[simSpeedIdx];
-    if(simRange&&document.activeElement!==simRange)simRange.value=String(Math.round(simHours/ROUTE_H*1000));
-  }
-  function simStart(){simOn=true;if(simHours>=ROUTE_H)simHours=0;simPlaying=true;simLastReal=Date.now();simUI();tick();}
-  function simExit(){simOn=false;simPlaying=false;simUI();tick();}
-  document.querySelectorAll('.st-sim-open').forEach(function(b){b.addEventListener('click',simStart);});
-  document.querySelectorAll('.st-sim-btn').forEach(function(b){
-    var label=b.textContent;
-    b.addEventListener('click',function(){
-      if(label.indexOf('Exit')>-1){simExit();return;}
-      if(label.indexOf('Restart')>-1){simHours=0;simPlaying=true;simLastReal=Date.now();}
-      else if(label.indexOf('Speed')>-1){simSpeedIdx=(simSpeedIdx+1)%SIM_DURS.length;}
-      else{simPlaying=!simPlaying;simLastReal=Date.now();if(simPlaying&&simHours>=ROUTE_H)simHours=0;}
-      simUI();tick();
-    });
-  });
-  document.querySelectorAll('.st-sim-range').forEach(function(r){r.addEventListener('input',function(){simHours=(parseInt(r.value,10)||0)/1000*ROUTE_H;simLastReal=Date.now();tick();});});
   function tick(){
     var now=new Date(),year=now.getFullYear(),start=Date.UTC(year,11,24,10,0,0),end=start+ROUTE_H*3600000;
     if(now.getTime()>end&&now.getMonth()===11&&now.getDate()>25){start=Date.UTC(year+1,11,24,10,0,0);end=start+ROUTE_H*3600000;}
     var t=now.getTime();
-    if(simOn){var realMs=Date.now();if(simPlaying&&simLastReal){simHours+=((realMs-simLastReal)/1000)*(ROUTE_H/SIM_DURS[simSpeedIdx]);if(simHours>=ROUTE_H){simHours=ROUTE_H;simPlaying=false;}}simLastReal=realMs;t=start+simHours*3600000;
-      if(simClock)simClock.textContent=new Date(t).toLocaleString('en-US',{timeZone:'America/New_York',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+' ET \u00b7 '+Math.round(simHours/ROUTE_H*100)+'%';
-      simUI();}
     var progress=Math.max(0,Math.min(1,(t-start)/(end-start))),hours=(t-start)/3600000;
     /* Live "tonight's route" card stays hidden until Dec 24, the day the route starts (Derek, Dec 21, 2026). */
-    if(liveCard)liveCard.style.display=(simOn||(t>=start-6*3600000&&t<=end))?'':'none';
+    if(liveCard)liveCard.style.display=(t>=start-6*3600000&&t<=end)?'':'none';
     var curIdx=0,nextIdx=1;
     for(var i=0;i<stops.length;i++){if(hours>=stops[i][0])curIdx=i;if(i>0&&hours<stops[i][0]){nextIdx=i;break;}nextIdx=stops.length-1;}
     var current=stops[curIdx][1],nextStop=stops[nextIdx][1];
@@ -9435,7 +9406,7 @@ window.__dnTeams=(function(){
       liveTitle.textContent=t<start?'Next: '+ns[1]:(t<=end?'Now: '+cs[1]:'Delivered everywhere 🎄');
       liveFact.textContent=t<start?'195 countries on tonight\u2019s route — every single one.':(country?([city+' is the capital stop for '+country+' — cookies out, chimneys checked.',country+' is one of 195 countries Santa hits tonight.','Santa swings through '+city+' around local midnight.'][curIdx%3]):'Home sweet home — Santa\u2019s 11:55 PM stop.');
       liveTimes.textContent=t<start?'Takeoff in '+countdown(start-t)+' \u00b7 '+ns[1]+' '+stopTime(nextIdx):(t<=end?'Arrived '+stopTime(curIdx)+' \u00b7 Next: '+ns[1]+' '+stopTime(nextIdx)+' (in '+countdown(start+ns[0]*3600000-t)+')':'195 countries, every gift delivered.');
-      if(liveKicker)liveKicker.textContent=simOn?'\u25b6 SIMULATION':(t<start?'\u25cf TAKING OFF SOON':(t<=end?'\u25cf LIVE NOW':'\u2713 DELIVERED'));
+      if(liveKicker)liveKicker.textContent=(t<start?'\u25cf TAKING OFF SOON':(t<=end?'\u25cf LIVE NOW':'\u2713 DELIVERED'));
       if(liveNext)liveNext.textContent=t>end?'\uD83C\uDF84 Home at the North Pole \u00b7 Merry Christmas!':'Next: '+(ns[4]||'\uD83C\uDF85')+' '+ns[1]+' \u00b7 in '+countdown(start+ns[0]*3600000-t)+' \u00b7 '+stopTime(nextIdx);
       if(liveGifts)liveGifts.textContent=fmt(7700000000*progress);
       if(livePct)livePct.textContent=Math.round(progress*100)+'%';
@@ -9449,9 +9420,9 @@ window.__dnTeams=(function(){
       var ms=start-t,d=Math.floor(ms/86400000),h=Math.floor(ms%86400000/3600000),m=Math.floor(ms%3600000/60000),sec=Math.floor(ms%60000/1000);
       badge.textContent='NORTH POLE';status.textContent='Santa takes off in '+d+'d '+h+'h '+m+'m '+sec+'s.';next.textContent=nextStop;
     }else if(t<=end){
-      badge.textContent=simOn?'\u25b6 SIMULATION':'\u25cf LIVE';status.textContent=(simOn?'Simulation: ':'')+'Santa is delivering around '+current+'.';next.textContent=nextStop;
+      badge.textContent='\u25cf LIVE';status.textContent='Santa is delivering around '+current+'.';next.textContent=nextStop;
     }else{
-      badge.textContent=simOn?'\u25b6 SIMULATION':'DELIVERED';status.textContent=(simOn?'Simulation: ':'')+'Santa is home at the North Pole. Merry Christmas!';next.textContent='North Pole';
+      badge.textContent='DELIVERED';status.textContent='Santa is home at the North Pole. Merry Christmas!';next.textContent='North Pole';
     }
     if(t>=eta){cicero.textContent='Santa has visited \uD83C\uDF84';if(etaEl)etaEl.textContent='\uD83C\uDF84 Santa has visited '+place+'!';}
     else{
@@ -9472,7 +9443,7 @@ window.__dnTeams=(function(){
     var you=document.getElementById('santaYouDot'),youL=document.getElementById('santaYouLabel'),yp=px(Math.max(-60,Math.min(84,v.lat)),v.lon);
     if(you){you.setAttribute('cx',yp[0]);you.setAttribute('cy',yp[1]);}
     if(youL){youL.setAttribute('x',Math.min(690,+yp[0]+9));youL.setAttribute('y',+yp[1]-8);}
-    try{updateLeaflet(pos,v,hours,(simOn||t>=start)&&t<=end,current);}catch(e){}
+    try{updateLeaflet(pos,v,hours,t>=start&&t<=end,current);}catch(e){}
     syncClone();
   }
   try{tick();}catch(e){}setInterval(tick,200);
