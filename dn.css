@@ -2893,3 +2893,23 @@ body.dn-dark .st-live{border-color:rgba(255,215,130,.65);box-shadow:0 16px 36px 
 .xmas-dinner{background:linear-gradient(145deg,#14532d,#8f0f16);border:2px solid #ffd782;border-radius:18px;padding:16px 18px;margin:14px 0;color:#fff}
 .xmas-dinner h2{margin:0 0 10px;color:#ffe9a8}
 .xmas-dinner p{margin:6px 0;font-size:16px}
+
+/* Santa map full screen + Google-style bottom stats bar (Dec 24, 2026, Derek) */
+.st-full-btn{position:absolute;top:10px;right:10px;z-index:650;border:2px solid #ffd782;background:rgba(20,83,45,.94);color:#fff;border-radius:999px;padding:8px 13px;font:inherit;font-size:13px;font-weight:1000;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.st-full-btn:active{transform:scale(.97)}
+.st-follow{top:54px;bottom:auto}
+.st-stats-bar{position:absolute;left:8px;right:8px;bottom:42px;z-index:640;background:rgba(6,43,24,.92);border:1.5px solid rgba(255,215,130,.85);border-radius:16px;padding:9px 12px 10px;color:#fff;box-shadow:0 10px 26px rgba(0,0,0,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);pointer-events:none}
+.st-bar-loc{font-size:13.5px;font-weight:1000;color:#ffe9a8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st-bar-next{opacity:.88;font-weight:800}
+.st-bar-grid{display:grid;grid-template-columns:.7fr 1fr 1fr 1.25fr;gap:8px;margin-top:7px;text-align:center}
+.st-bar-grid b{display:block;font-size:15px;line-height:1.15;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st-bar-grid span{display:block;margin-top:2px;font-size:9.5px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:#ffe9a8;opacity:.92;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st-map.st-full{position:fixed;inset:0;z-index:100002;margin:0;border:0;border-radius:0;background:#0b2a4a;display:flex;flex-direction:column}
+.st-map.st-full .st-leaflet-wrap{flex:1;min-height:0}
+.st-map.st-full .st-leaflet{height:100%!important;min-height:0;touch-action:none}
+.st-map.st-full>svg{flex:1;width:100%;height:100%}
+.st-map.st-full .st-full-btn{top:max(12px,env(safe-area-inset-top))}
+.st-map.st-full .st-follow{top:calc(max(12px,env(safe-area-inset-top)) + 46px)}
+.st-map.st-full .st-stats-bar{left:10px;right:10px;bottom:calc(42px + env(safe-area-inset-bottom))}
+.st-map.st-full .st-map-note{padding-bottom:calc(8px + env(safe-area-inset-bottom))}
+body.st-full-lock{overflow:hidden}

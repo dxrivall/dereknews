@@ -158,9 +158,9 @@ window.OneSignalDeferred=window.OneSignalDeferred||[];
 @media(prefers-reduced-motion:reduce){.dn-launch-santa{animation-duration:.01s}#dnLaunch{transition-duration:.15s}}
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="dn.css?v=91">
+<link rel="stylesheet" href="dn.css?v=92">
 <script defer src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
-<script defer src="dn.js?v=93"></script>
+<script defer src="dn.js?v=94"></script>
 <script>if('serviceWorker' in navigator){var dnHadController=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',function(){if(dnHadController&&!sessionStorage.getItem('dn-sw-reloaded')){sessionStorage.setItem('dn-sw-reloaded','1');sessionStorage.setItem('dn-launch-at',String(Date.now()));location.reload();}});navigator.serviceWorker.register('OneSignalSDKWorker.js',{scope:'/dereknews/',updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});}</script>
 <link rel="preload" as="image" href="icon-512.png" fetchpriority="high"></head>
 <body>
@@ -548,6 +548,16 @@ window.OneSignalDeferred=window.OneSignalDeferred||[];
           <g id="santaDot"><circle class="st-santa-halo" r="15"/><text class="st-santa-face" text-anchor="middle" dy="7">🎅</text></g>
         </svg>
         <div class="st-leaflet-wrap" hidden><div id="santaLeaflet" class="st-leaflet" aria-label="Live map of Santa's route — drag to pan, pinch to zoom"></div><button type="button" id="santaFollow" class="st-follow">🎯 Follow Santa</button></div>
+        <button type="button" class="st-full-btn" aria-label="Full screen Santa map">⛶ Full screen</button>
+        <div class="st-stats-bar" aria-label="Santa live stats">
+          <div class="st-bar-loc">📍 <span class="st-bar-now">North Pole</span><span class="st-bar-next"></span></div>
+          <div class="st-bar-grid">
+            <div><b class="st-bar-pct">0%</b><span>Route</span></div>
+            <div><b class="st-bar-gifts">0</b><span>🎁 Gifts</span></div>
+            <div><b class="st-bar-countries">0 / 195</b><span>🌍 Countries</span></div>
+            <div><b class="st-bar-eta">—</b><span class="st-bar-eta-label">🏠 To you</span></div>
+          </div>
+        </div>
         <div class="st-map-note"><span id="santaMapWhere">North Pole</span><span>DN simulated route</span></div>
       </div>
       <div class="st-live" id="santaLiveCard" style="display:none" aria-label="Santa live now">

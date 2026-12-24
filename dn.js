@@ -8189,6 +8189,25 @@ window.__dnTeams=(function(){
     var target=new Date('2028-11-07T00:00:00-05:00').getTime();
     var ny27=new Date('2027-11-02T00:00:00-05:00').getTime();
     function pad(n){return (n<10?'0':'')+n;}
+  /* Full screen map (Dec 24, 2026, Derek): CSS overlay so it works in
+     the iPhone home-screen app too (no element Fullscreen API there).
+     Pinch/double-tap zoom + drag unlocked while full screen. */
+  function setMapFull(mapBox,on){
+    if(!mapBox)return;
+    mapBox.classList.toggle('st-full',on);
+    document.body.classList.toggle('st-full-lock',on);
+    var btn=mapBox.querySelector('.st-full-btn');
+    if(btn){btn.textContent=on?'\u2715 Exit':'\u26F6 Full screen';btn.setAttribute('aria-label',on?'Exit full screen Santa map':'Full screen Santa map');}
+    dnMaps.forEach(function(m){if(m.wrap&&mapBox.contains(m.wrap)){try{if(on){m.map.dragging.enable();m.map.scrollWheelZoom.enable();}else{m.map.dragging.disable();m.map.scrollWheelZoom.disable();}}catch(e){}}});
+    setTimeout(function(){dnMaps.forEach(function(m){try{m.map.invalidateSize();}catch(e){}});},80);
+    setTimeout(function(){dnMaps.forEach(function(m){try{m.map.invalidateSize();}catch(e){}});},400);
+  }
+  document.querySelectorAll('.st-full-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){var mapBox=btn.closest('.st-map');setMapFull(mapBox,!(mapBox&&mapBox.classList.contains('st-full')));});
+  });
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')document.querySelectorAll('.st-map.st-full').forEach(function(mb){setMapFull(mb,false);});});
+  function compact(n){if(n>=1e9)return (n/1e9).toFixed(2)+'B';if(n>=1e6)return (n/1e6).toFixed(1)+'M';if(n>=1e3)return Math.round(n/1e3)+'K';return String(Math.round(n));}
+  function setBar(cls,text){document.querySelectorAll(cls).forEach(function(el){if(el.textContent!==text)el.textContent=text;});}
   function tick(){
       var now=Date.now();
       var diff=Math.max(0,target-now);
@@ -9343,7 +9362,7 @@ window.__dnTeams=(function(){
     if(mapBox&&!mapBox.offsetWidth){if(!container._dnWait&&'IntersectionObserver' in window){container._dnWait=1;new IntersectionObserver(function(es,ob){es.forEach(function(en){if(en.isIntersecting){ob.disconnect();container._dnWait=0;initAllLeaflet();}});}).observe(container);}return false;}
     try{
       wrap.hidden=false;
-      var map=L.map(container,{worldCopyJump:true,scrollWheelZoom:false,minZoom:1,maxZoom:12,zoomControl:true,attributionControl:true});
+      var map=L.map(container,{worldCopyJump:true,scrollWheelZoom:false,minZoom:1,maxZoom:18,zoomControl:true,attributionControl:true,touchZoom:true,doubleClickZoom:true});
       map.attributionControl.setPrefix(false);
       var tiles=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',errorTileUrl:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8Xw8AAwMCAO+ip1sAAAAASUVORK5CYII='});
       var loaded=0,errors=0;
@@ -9364,10 +9383,10 @@ window.__dnTeams=(function(){
          pinch zoom (2 fingers) always allowed. */
       map.dragging.disable();
       if(!window.__dnLastScroll){window.__dnLastScroll=0;window.addEventListener('scroll',function(){window.__dnLastScroll=Date.now();},{passive:true});}
-      function gateDrag(e){var deliberate=Date.now()-window.__dnLastScroll>400;if(e.touches&&e.touches.length>1)deliberate=true;if(deliberate)map.dragging.enable();else map.dragging.disable();}
+      function gateDrag(e){var deliberate=(mapBox&&mapBox.classList.contains('st-full'))||Date.now()-window.__dnLastScroll>400;if(e.touches&&e.touches.length>1)deliberate=true;if(deliberate)map.dragging.enable();else map.dragging.disable();}
       container.addEventListener('touchstart',gateDrag,{capture:true,passive:true});
       container.addEventListener('mousedown',gateDrag,true);
-      container.addEventListener('touchend',function(){setTimeout(function(){map.dragging.disable();},50);},{passive:true});
+      container.addEventListener('touchend',function(){setTimeout(function(){if(!(mapBox&&mapBox.classList.contains('st-full')))map.dragging.disable();},50);},{passive:true});
       var btn=wrap.querySelector('.st-follow');
       if(btn)btn.addEventListener('click',function(){setFollow(!followSanta);});
       container._dnMap=map;
@@ -9424,7 +9443,7 @@ window.__dnTeams=(function(){
       if(liveNext)liveNext.textContent=t>end?'\uD83C\uDF84 Home at the North Pole \u00b7 Merry Christmas!':'Next: '+(ns[4]||'\uD83C\uDF85')+' '+ns[1]+' \u00b7 in '+countdown(start+ns[0]*3600000-t)+' \u00b7 '+stopTime(nextIdx);
       if(liveGifts)liveGifts.textContent=fmt(7700000000*progress);
       if(livePct)livePct.textContent=Math.round(progress*100)+'%';
-      if(liveCountries){var seen={},visited=0;for(var vi=1;vi<=curIdx&&vi<stops.length-1;vi++){var vc=String(stops[vi][1]).split(', ').slice(1).join(', ');if(vc&&vc!=='NY'&&!seen[vc]){seen[vc]=1;visited++;}}liveCountries.textContent=Math.min(195,visited)+' / 195';}}
+      var visitedCount=0;if(liveCountries){var seen={},visited=0;for(var vi=1;vi<=curIdx&&vi<stops.length-1;vi++){var vc=String(stops[vi][1]).split(', ').slice(1).join(', ');if(vc&&vc!=='NY'&&!seen[vc]){seen[vc]=1;visited++;}}visitedCount=Math.min(195,visited);liveCountries.textContent=visitedCount+' / 195';}}
     /* Visitor ETA from longitude, calibrated: Cicero (-76.13) = +18.92h after 5 AM takeoff = Dec 24 11:55 PM ET */
     var v=visitor(),frac=((180-v.lon)%360+360)%360/360,eta=start+3600000+frac*25.2*3600000;
     var place=String(v.label||'you').split(',')[0];
@@ -9458,6 +9477,14 @@ window.__dnTeams=(function(){
     if(you){you.setAttribute('cx',yp[0]);you.setAttribute('cy',yp[1]);}
     if(youL){youL.setAttribute('x',Math.min(690,+yp[0]+9));youL.setAttribute('y',+yp[1]-8);}
     try{updateLeaflet(pos,v,hours,t>=start&&t<=end,current);}catch(e){}
+    /* Bottom stats bar on the map, Google-style (Dec 24, 2026) */
+    setBar('.st-bar-now',t<start?'North Pole':(t<=end?'Now: '+current:'Home at the North Pole'));
+    setBar('.st-bar-next',t>end?' \u00B7 Merry Christmas!':' \u00B7 Next: '+nextStop);
+    setBar('.st-bar-pct',Math.round(progress*100)+'%');
+    setBar('.st-bar-gifts',compact(7700000000*progress));
+    setBar('.st-bar-countries',(visitedCount||0)+' / 195');
+    setBar('.st-bar-eta',t>=eta?'Visited \uD83C\uDF84':countdown(eta-t));
+    setBar('.st-bar-eta-label','\uD83C\uDFE0 To '+place);
     syncClone();
   }
   try{tick();}catch(e){}setInterval(tick,200);
