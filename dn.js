@@ -6777,7 +6777,7 @@ window.__dnTeams=(function(){
     return '<span class="pb-av pb-av-gen" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.2-3.6 4.2-5 8-5s6.8 1.4 8 5z"/></svg></span>';
   }
   var QF=[['Sam','Andrew'],['Savannah','Derek'],['Dad','Nikki'],['Noah','Mom']];
-  var RESULTS={qf:['Sam',null,null,null]}; /* live results Dec 24, 2026: Sam beat Andrew, Andrew out */
+  var RESULTS={qf:['Sam','Savannah',null,null]}; /* live results Dec 24, 2026: Sam beat Andrew, Savannah beat Derek; Andrew and Derek out, Sam vs Savannah semifinal */
   function qfWinner(i){return RESULTS.qf[i]||st.qf[i];}
   function load(){try{var v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&v.qf&&v.sf)return v;}catch(e){}return {qf:[null,null,null,null],sf:[null,null],f:null};}
   function save(v){try{localStorage.setItem(KEY,JSON.stringify(v));}catch(e){}}
