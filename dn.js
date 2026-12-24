@@ -2780,6 +2780,39 @@ window.__dnTeams=(function(){
     }
     return s+'</svg>';
   }
+
+  /* Precip inches widget (Dec 24, 2026): rain/snow inches for
+     today, next 24h, and the 10-day total, from the same
+     Open-Meteo daily/hourly sums (rain mm, snowfall cm). */
+  function renderWxPrecipInches(d){
+    var grid=document.getElementById('wxPiGrid'),badge=document.getElementById('wxPiBadge'),note=document.getElementById('wxPiNote');
+    if(!grid)return;
+    if(!d||!d.daily||!d.daily.time){grid.innerHTML='<p class="wx-pi-loading">Precip totals unavailable right now.</p>';return;}
+    function fmt(v){if(v==null||isNaN(v))return '—';if(v<0.005)return '0"';if(v<0.1)return v.toFixed(2)+'"';return (Math.round(v*10)/10).toFixed(1)+'"';}
+    function day(i){var r=(d.daily.rain_sum&&d.daily.rain_sum[i]!=null)?d.daily.rain_sum[i]/25.4:0;var sn=(d.daily.snowfall_sum&&d.daily.snowfall_sum[i]!=null)?d.daily.snowfall_sum[i]/2.54:0;return{rain:r,snow:sn};}
+    var today=day(0),tot={rain:0,snow:0};
+    for(var i=0;i<d.daily.time.length;i++){var dd=day(i);tot.rain+=dd.rain;tot.snow+=dd.snow;}
+    var n24={rain:0,snow:0};
+    if(d.hourly&&d.hourly.time&&d.current){
+      var hi=0;for(var k=0;k<d.hourly.time.length;k++){if(d.hourly.time[k]<=d.current.time)hi=k;else break;}
+      for(var j=hi;j<Math.min(hi+24,d.hourly.time.length);j++){
+        if(d.hourly.rain&&d.hourly.rain[j]!=null)n24.rain+=d.hourly.rain[j]/25.4;
+        if(d.hourly.snowfall&&d.hourly.snowfall[j]!=null)n24.snow+=d.hourly.snowfall[j]/2.54;
+      }
+    }
+    function cell(label,v){var main=v.snow>=0.1&&v.snow>=v.rain?fmt(v.snow):fmt(v.rain);var sub='🌧️ '+fmt(v.rain)+' rain<br>❄️ '+fmt(v.snow)+' snow';return '<div class="wx-pi-cell"><div class="wx-pi-l">'+label+'</div><div class="wx-pi-v">'+main+'</div><div class="wx-pi-s">'+sub+'</div></div>';}
+    grid.innerHTML=cell('Today',today)+cell('Next 24h',n24)+cell('10-day total',tot);
+    var wet=today.rain>=0.05||today.snow>=0.1||n24.rain>=0.05||n24.snow>=0.1;
+    if(badge)badge.textContent=wet?'Wet':'Dry';
+    if(note){
+      if(today.snow>=0.1&&today.rain>=0.05)note.textContent='Rain and snow both expected today — '+fmt(today.rain)+' of rain and '+fmt(today.snow)+' of snow.';
+      else if(today.snow>=0.1)note.textContent='About '+fmt(today.snow)+' of snow expected today.';
+      else if(today.rain>=0.05)note.textContent='About '+fmt(today.rain)+' of rain expected today.';
+      else if(tot.snow>=0.5)note.textContent='Dry today, but about '+fmt(tot.snow)+' of snow is in the 10-day forecast.';
+      else if(tot.rain>=0.25)note.textContent='Dry today, with about '+fmt(tot.rain)+' of rain over the next 10 days.';
+      else note.textContent='Little to no precipitation expected.';
+    }
+  }
   function renderWxTrend(d){
     var sumEl=document.getElementById('wxTrendSummary'),subEl=document.getElementById('wxTrendSub'),chEl=document.getElementById('wxTrendChart'),stEl=document.getElementById('wxTrendStats');
     if(!sumEl)return;
@@ -2932,7 +2965,7 @@ window.__dnTeams=(function(){
       html+='<button type="button" class="day'+(i===0?' today':'')+'" data-wxday="'+i+'" aria-expanded="false" aria-controls="wxDayDetail" aria-label="'+(i===0?'Today':dt.toLocaleDateString('en-US',{weekday:'long'}))+': '+di[1]+'" title="'+di[1]+'"><div class="d">'+(i===0?'Today':dt.toLocaleDateString('en-US',{weekday:'short'}))+'</div><div class="ic">'+di[0]+'</div><div class="hi">'+dHi+'°</div><div class="lo">'+dLo+'°</div>'+(ppmax!=null&&ppmax>0?'<div class="pp">💧 '+ppmax+'%</div>':'<div class="pp">&nbsp;</div>')+'</button>';
     });
     document.getElementById('wxDays').innerHTML=html;
-    renderWxTrend(d);
+    renderWxTrend(d);renderWxPrecipInches(d);
     var hmd=document.getElementById('homeMiniDays');
     if(hmd){var mh='';var mCount=Math.min(3,d.daily.time.length);for(var mi=0;mi<mCount;mi++){var mdt=new Date(d.daily.time[mi]+'T12:00:00'),mIcon=wxDayIcon(d,mi),mdi=[mIcon.icon,mIcon.label];var mpp=(d.daily.precipitation_probability_max&&d.daily.precipitation_probability_max[mi]!=null)?Math.round(d.daily.precipitation_probability_max[mi]):null;var mdLo=Math.round(d.daily.temperature_2m_min[mi]),mdHi=Math.round(d.daily.temperature_2m_max[mi]);var mbL=Math.max(0,Math.min(100,(mdLo-gLo)/gRg*100)),mbW=Math.max(6,Math.min(100-mbL,(mdHi-mdLo)/gRg*100));var mName=(mi===0?'Today':mdt.toLocaleDateString('en-US',{weekday:'short'}));mh+='<div class="wxd-day"><span class="wxd-dname">'+mName+'</span><span class="wxd-dic">'+mdi[0]+'<span class="wxd-pp">💧 '+(mpp==null?'—':mpp+'%')+'</span></span><span class="wxd-dlo">'+mdLo+'°</span><span class="wxd-bar"><span class="wxd-barfill" style="left:'+mbL.toFixed(1)+'%;width:'+mbW.toFixed(1)+'%;background:linear-gradient(90deg,'+wxTempColor(mdLo)+','+wxTempColor(mdHi)+')"></span></span><span class="wxd-dhi">'+mdHi+'°</span></div>';}hmd.innerHTML=mh;}
     var hwm=document.getElementById('homeWxMeta');if(hwm)hwm.textContent='Feels like '+Math.round(cur.apparent_temperature)+'° · Wind '+Math.round(cur.wind_speed_10m)+' mph '+compass(cur.wind_direction_10m);

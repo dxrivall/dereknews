@@ -158,9 +158,9 @@ window.OneSignalDeferred=window.OneSignalDeferred||[];
 @media(prefers-reduced-motion:reduce){.dn-launch-santa{animation-duration:.01s}#dnLaunch{transition-duration:.15s}}
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="dn.css?v=88">
+<link rel="stylesheet" href="dn.css?v=89">
 <script defer src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
-<script defer src="dn.js?v=90"></script>
+<script defer src="dn.js?v=91"></script>
 <script>if('serviceWorker' in navigator){var dnHadController=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',function(){if(dnHadController&&!sessionStorage.getItem('dn-sw-reloaded')){sessionStorage.setItem('dn-sw-reloaded','1');sessionStorage.setItem('dn-launch-at',String(Date.now()));location.reload();}});navigator.serviceWorker.register('OneSignalSDKWorker.js',{scope:'/dereknews/',updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});}</script>
 <link rel="preload" as="image" href="icon-512.png" fetchpriority="high"></head>
 <body>
@@ -770,6 +770,12 @@ try{var io=new IntersectionObserver(function(es){for(var i=0;i<es.length;i++){if
     <p class="wx-storm-nearest" id="wxStormNearest"></p>
     <ul class="wx-storm-rows" id="wxStormRows"></ul>
     <p class="wx-storm-src">National Weather Service · NHC · Open-Meteo</p>
+  </section>
+
+  <section class="wx-precip-in" id="wxPrecipInches" aria-label="Precipitation inches forecast">
+    <div class="wx-pi-head"><span>🌧️ Precipitation Inches</span><span class="wx-pi-badge" id="wxPiBadge">—</span></div>
+    <div class="wx-pi-grid" id="wxPiGrid"><p class="wx-pi-loading">Checking rain &amp; snow totals…</p></div>
+    <p class="wx-pi-note" id="wxPiNote"></p>
   </section>
 
   <h3 class="wx-herolabel">Next 24 hours</h3>
