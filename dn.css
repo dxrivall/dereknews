@@ -2875,5 +2875,4 @@ body.dn-dark .st-live{border-color:rgba(255,215,130,.65);box-shadow:0 16px 36px 
 .wx-glance.has-alert .wx-glance-alert{display:inline-flex}
 
 /* Merry Christmas above title (Derek, Dec 24, 2026) */
-.merry-xmas-head{text-align:center;font-family:"Italianno","Pinyon Script","Snell Roundhand","Segoe Script",cursive;font-size:clamp(34px,8vw,48px);line-height:1.05;color:#b42318;text-shadow:0 2px 0 rgba(255,255,255,.6),0 4px 14px rgba(20,50,35,.25);margin:2px 0 0}
-@media(prefers-color-scheme:dark){.merry-xmas-head{color:#ff8a7a;text-shadow:0 2px 0 rgba(0,0,0,.3),0 4px 14px rgba(0,0,0,.5)}}
+.merry-xmas-head{text-align:center;font-family:Roboto,Arial,sans-serif;font-size:12px;font-weight:700;letter-spacing:.32em;text-transform:uppercase;line-height:1.4;color:var(--soft);margin:6px 0 2px;text-indent:.32em}
