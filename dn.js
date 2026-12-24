@@ -10360,9 +10360,7 @@ window.__dnTeams=(function(){
     var eve=new Date(y,11,24,0,0,0),xmas=new Date(y,11,25,0,0,0);
     set('xCdTree',lit?'Lit now! 🎄':fmt(tree-now));
     set('xCdTreeSub',lit?'Lights on until 9:00 PM':'Lights on daily 5:00–9:00 PM');
-    set('xCdTakeoff',now>=takeoff&&now<arrival?'Santa is flying! 🛷':fmt(takeoff-now));
     set('xCdArrival',now>=arrival?'Santa has arrived! 🎅':fmt(arrival-now));
-    set('xCdEve',now>=eve&&now<xmas?'It’s Christmas Eve! 🌙':fmt(eve-now));
     set('xCdXmas',now>=xmas?'Merry Christmas! 🎁':fmt(xmas-now));
   }
   tick();setInterval(tick,1000);
