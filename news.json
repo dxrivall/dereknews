@@ -1,7 +1,21 @@
 {
-  "updated_at": "2026-12-24T17:26:11.804522Z",
+  "updated_at": "2026-12-24T17:31:14.171065Z",
   "sections": {
     "topnews": [
+      {
+        "title": "WATCH: Astronauts conduct Christmas Eve spacewalk",
+        "source": "ABC News",
+        "link": "https://abcnews.com/video/139170557/",
+        "published": "2026-12-24T17:28:02Z",
+        "thumb": "https://s.abcnews.com/images/Technology/261224_abcnl_12p_kilrain_hpMain_4x3_384.jpg"
+      },
+      {
+        "title": "WATCH: NORAD gearing up to track Santa",
+        "source": "ABC News",
+        "link": "https://abcnews.com/video/139165895/",
+        "published": "2026-12-24T17:26:47Z",
+        "thumb": "https://s.abcnews.com/images/GMA/261224_gma_play_santa1_hpMain_4x3_384.jpg"
+      },
       {
         "title": "Manchester United need ‘warriors’ in January transfer window: Pochettino",
         "source": "Al Jazeera",
@@ -92,20 +106,6 @@
         "link": "https://www.aljazeera.com/video/newsfeed/2026/12/24/aje-onl-nf_26-bolivian-miners-rescued-from-flooded-gold-mine-241226?traffic_source=rss",
         "published": "2026-12-24T16:36:17Z",
         "thumb": ""
-      },
-      {
-        "title": "Cross-country storm threatens holiday travel with snow, heavy rain",
-        "source": "CBS News",
-        "link": "https://www.cbsnews.com/news/holiday-travel-maps-storm-latest-forecast/",
-        "published": "2026-12-24T16:35:47Z",
-        "thumb": ""
-      },
-      {
-        "title": "Christmas Eve storm brings flood threat to East Coast, blizzard conditions in Midwest",
-        "source": "ABC News",
-        "link": "https://abcnews.com/US/holiday-christmas-forecast-snow-northeast-midwest-rain/story?id=139142805",
-        "published": "2026-12-24T16:29:20Z",
-        "thumb": "https://s.abcnews.com/images/US/weather-1-gty-jef-261224_1798117868551_hpMain_4x3t_384.jpg"
       }
     ],
     "local": [
@@ -196,13 +196,6 @@
     ],
     "politics": [
       {
-        "title": "Zelensky and Putin say truce largely holding as Ukraine and allies call for extension",
-        "source": "BBC News",
-        "link": "https://www.bbc.co.uk/news/articles/cmvggevxrdzno?at_medium=RSS&at_campaign=rss",
-        "published": "2026-12-24T17:14:35Z",
-        "thumb": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/1971/live/d78ccb80-ff93-11f1-b462-6bbda1ac84cb.jpg"
-      },
-      {
         "title": "Public warning needed as vulnerable people turn to AI chatbots, says Mind",
         "source": "The Guardian",
         "link": "https://www.theguardian.com/society/2026/dec/24/httpsviewergutoolscoukpreviewsociety2026dec24public-warning-needed-as-vulnerable-people-turn-to-ai-chatbots-says-mind",
@@ -278,6 +271,13 @@
         "link": "https://www.pbs.org/newshour/politics/watch-live-trump-expected-to-sign-farm-bill-at-mar-a-lago",
         "published": "2026-12-23T19:18:42Z",
         "thumb": "https://d3i6fh83elv35t.cloudfront.net/static/2026/12/2026-12-23T213209Z_704682776_RC2XDPA9NS05_RTRMADP_3_USA-TRUMP-1024x683.jpg"
+      },
+      {
+        "title": "Republican senator says Congress would have to authorize military action against Cuba",
+        "source": "ABC News",
+        "link": "https://abcnews.com/Politics/republican-senator-congress-authorize-military-action-cuba-amid/story?id=139148685",
+        "published": "2026-12-23T19:15:33Z",
+        "thumb": "https://s.abcnews.com/images/Politics/moran-gty-jef-261223_1798044377390_hpMain_4x3t_384.jpg"
       }
     ],
     "entertainment": [
@@ -368,6 +368,13 @@
     ],
     "weather": [
       {
+        "title": "See how much snow will fall through the Christmas weekend in any place in New York state",
+        "source": "Syracuse.com",
+        "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNQThkN3YycEZmNWlDUVMyNWdpZUREc0p1aVkxTk9QYTgzdU9yVHU2cGdWNF9UZmp1cW5XYkVGQV9hNmRqY1VWR0RLUlBKeWpkcVRtSDlFMWdyMUJmWWFIWmsta1hnOExHTDBtc2ZzMWVhRnI2SW43d0ZILTRoaE1yU2Q4NUprWDd3R0VoOGtxU09wOGhXY25TZjR3NG1rSnJ3NE1ZNWxZVlN4TE9BQTdxRS10ZnF0WThYV2I3bUZJaVFyN2ZnWXBqTy01aENSWW8?oc=5",
+        "published": "2026-12-24T17:25:00Z",
+        "thumb": ""
+      },
+      {
         "title": "Rainy and turning colder with less wind Thursday afternoon",
         "source": "LocalSYR",
         "link": "https://www.localsyr.com/weather/storm-team-forecast-for-syracuse/",
@@ -442,13 +449,6 @@
         "source": "Beinsure",
         "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOMlpoZjFlNjRFTlhDSm5VbmJ0UlF0aURaRVZyOFJwbHlFRG9fMXdxdlhsUU9JZG5HeHhxSGdkOEUtM01URUVDSFdZRUxkUTR5TnJ2cmI5MndPcmhzdXpRcFR6YmJwUnRjekdsaG41M1I0b3djMDZkWGFISXpVWnZWZk92TngzejhhU0xFWVJtRzRnMVlGQ1RmUU1xV29uMlVFQUE?oc=5",
         "published": "2026-12-24T12:47:12Z",
-        "thumb": ""
-      },
-      {
-        "title": "The powerful storm system threatens to disrupt holiday travel, with risks of flooding and wind damage.",
-        "source": "Facebook",
-        "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQajhXUk1PSmYwZnZfSmpCekVIQUxmUVVuUloxbjZiZlNPX3k3UFdmUTl1TXFCTFJMa3FiVHRPWFJZWUhEbW9EWmFNTWVZaTFwczhqdUotbm5jTHBvekQ2alV3SVpMRlBpdDlEZUQzS1F0VVU0dDJBemViNFZMZVI2QUVLM2R0dkUtX0pOY1dNQ1JOWXB6RDNNdkdVRDJldGlIdkZYbHVTbGRGdWRTRnNmUDE1LVVOcGJhSjZnYnZaa3Q3dEItbkhKU1JpbkpRcEI3eWl6VGxsWlZtcmc?oc=5",
-        "published": "2026-12-24T12:26:12Z",
         "thumb": ""
       }
     ]
