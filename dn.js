@@ -6769,20 +6769,17 @@ window.__dnTeams=(function(){
 
 /* Christmas Eve Pool Championship bracket (Derek, Dec 10, 2026) */
 (function(){
-  var KEY='dn-pool26';
-  var SEEDS={Noah:1,Savanah:8,Dad:4,Sam:5,Julia:2,Mom:7,Nikki:3,Andrew:6};
-  /* Derek swapped out for Julia (Dec 23, 2026) — keep his picture ready to revert:
-     Derek:'avatars/derek.jpg' (file kept in repo) */
-  var AVATARS={Noah:'avatars/noah.jpg',Andrew:'avatars/andrew.jpg'};
+  var KEY='dn-pool26-v2'; /* new bracket Dec 24, 2026 — old picks cleared */
+  var SEEDS={Sam:1,Andrew:8,Savannah:4,Derek:5,Dad:2,Nikki:7,Noah:3,Mom:6};
+  var AVATARS={Noah:'avatars/noah.jpg',Andrew:'avatars/andrew.jpg',Derek:'avatars/derek.jpg'};
   function avHtml(name){
     if(AVATARS[name])return '<img class="pb-av" src="'+AVATARS[name]+'" alt="" loading="lazy">';
     return '<span class="pb-av pb-av-gen" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.2-3.6 4.2-5 8-5s6.8 1.4 8 5z"/></svg></span>';
   }
-  var QF=[['Noah','Savanah'],['Dad','Sam'],['Julia','Mom'],['Nikki','Andrew']];
+  var QF=[['Sam','Andrew'],['Savannah','Derek'],['Dad','Nikki'],['Noah','Mom']];
   function load(){try{var v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&v.qf&&v.sf)return v;}catch(e){}return {qf:[null,null,null,null],sf:[null,null],f:null};}
   function save(v){try{localStorage.setItem(KEY,JSON.stringify(v));}catch(e){}}
   var st=load();
-  (function(){function swap(v){return v==='Derek'?'Julia':v;}st.qf=st.qf.map(swap);st.sf=st.sf.map(swap);st.f=swap(st.f);})();
   function unlocked(){ /* semis/final unlock Dec 24, 2026 ET (Derek Dec 15) */
     try{var p=new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());return p>='2026-12-24';}
     catch(e){var n=new Date();return n>=new Date(2026,11,24);}
@@ -6807,12 +6804,10 @@ window.__dnTeams=(function(){
     var h='<div class="pb-round"><p class="pb-rname">Quarterfinals</p>';
     for(var i=0;i<4;i++)h+=match(QF[i],st.qf[i],'qf',i);
     h+='</div>';
-    if(st.qf.some(Boolean)){
-      h+='<div class="pb-round"><p class="pb-rname">Semifinals</p>';
-      for(var j=0;j<2;j++)h+=match(sfPlayers(j),st.sf[j],'sf',j);
-      h+='</div>';
-      if(st.sf.some(Boolean))h+='<div class="pb-round"><p class="pb-rname">Final</p>'+match(fPlayers(),st.f,'f',0)+'</div>';
-    }
+    h+='<div class="pb-round"><p class="pb-rname">Semifinals</p>';
+    for(var j=0;j<2;j++)h+=match(sfPlayers(j),st.sf[j],'sf',j);
+    h+='</div>';
+    h+='<div class="pb-round"><p class="pb-rname">Final</p>'+match(fPlayers(),st.f,'f',0)+'</div>';
     el.innerHTML=h;
     var champ=document.getElementById('pbChamp');
     if(champ){if(st.f){champ.textContent='🏆 Champion: '+st.f;champ.hidden=false;}else champ.hidden=true;}
