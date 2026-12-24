@@ -2875,6 +2875,6 @@ body.dn-dark .st-live{border-color:rgba(255,215,130,.65);box-shadow:0 16px 36px 
 .wx-glance.has-alert .wx-glance-alert{display:inline-flex}
 
 /* Merry Christmas above title (Derek, Dec 24, 2026) */
-.merry-xmas-head{text-align:center;font-family:Roboto,Arial,sans-serif;font-size:20px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;line-height:1.3;color:var(--soft);margin:6px 0 0;text-indent:.18em}
+.merry-xmas-head{text-align:center;font-family:Roboto,Arial,sans-serif;font-size:clamp(28px,7.5vw,38px);font-weight:700;letter-spacing:.04em;text-transform:uppercase;line-height:1.25;color:var(--soft);margin:6px 0 0;text-indent:.04em;white-space:nowrap}
 /* Title same size as Merry Christmas from line (Derek, Dec 24, 2026) */
-#view-home .hero h1#dnTopName{font-size:20px;line-height:1.3;margin:0 0 8px}
+#view-home .hero h1#dnTopName{font-size:clamp(28px,7.5vw,38px);line-height:1.25;margin:0 0 8px}
