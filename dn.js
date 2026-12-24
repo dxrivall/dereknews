@@ -6777,6 +6777,8 @@ window.__dnTeams=(function(){
     return '<span class="pb-av pb-av-gen" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.2-3.6 4.2-5 8-5s6.8 1.4 8 5z"/></svg></span>';
   }
   var QF=[['Sam','Andrew'],['Savannah','Derek'],['Dad','Nikki'],['Noah','Mom']];
+  var RESULTS={qf:['Sam',null,null,null]}; /* live results Dec 24, 2026: Sam beat Andrew, Andrew out */
+  function qfWinner(i){return RESULTS.qf[i]||st.qf[i];}
   function load(){try{var v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&v.qf&&v.sf)return v;}catch(e){}return {qf:[null,null,null,null],sf:[null,null],f:null};}
   function save(v){try{localStorage.setItem(KEY,JSON.stringify(v));}catch(e){}}
   var st=load();
@@ -6784,7 +6786,7 @@ window.__dnTeams=(function(){
     try{var p=new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());return p>='2026-12-24';}
     catch(e){var n=new Date();return n>=new Date(2026,11,24);}
   }
-  function sfPlayers(i){return [st.qf[i*2],st.qf[i*2+1]];}
+  function sfPlayers(i){return [qfWinner(i*2),qfWinner(i*2+1)];}
   function fPlayers(){return [st.sf[0],st.sf[1]];}
   function prune(){
     for(var i=0;i<2;i++){var p=sfPlayers(i);if(st.sf[i]&&p.indexOf(st.sf[i])<0)st.sf[i]=null;}
@@ -6792,8 +6794,9 @@ window.__dnTeams=(function(){
   }
   function pBtn(name,winner,round,idx){
     if(!name)return '<button type="button" class="pb-p pb-tbd" disabled>TBD</button>';
-    var cls='pb-p'+(winner===name?' pb-win':(winner?' pb-out':''));
-    return '<button type="button" class="'+cls+'" data-round="'+round+'" data-idx="'+idx+'" data-name="'+name+'">'+avHtml(name)+'<span class="pb-seed">'+SEEDS[name]+'</span>'+name+'</button>';
+    var locked=(round==='qf'&&RESULTS.qf[idx]);
+    var cls='pb-p'+(winner===name?' pb-win':(winner?' pb-out':''))+(locked?' pb-result':'');
+    return '<button type="button" class="'+cls+'" data-round="'+round+'" data-idx="'+idx+'" data-name="'+name+'"'+(locked?' aria-disabled="true" title="Final result"':'')+'>'+avHtml(name)+'<span class="pb-seed">'+SEEDS[name]+'</span>'+name+(locked&&winner===name?' \u2713':'')+'</button>';
   }
   function match(players,winner,round,idx){
     return '<div class="pb-match">'+pBtn(players[0],winner,round,idx)+'<span class="pb-vs">vs</span>'+pBtn(players[1],winner,round,idx)+'</div>';
@@ -6802,7 +6805,7 @@ window.__dnTeams=(function(){
     prune();
     var el=document.getElementById('pbRounds');if(!el)return;
     var h='<div class="pb-round"><p class="pb-rname">Quarterfinals</p>';
-    for(var i=0;i<4;i++)h+=match(QF[i],st.qf[i],'qf',i);
+    for(var i=0;i<4;i++)h+=match(QF[i],qfWinner(i),'qf',i);
     h+='</div>';
     h+='<div class="pb-round"><p class="pb-rname">Semifinals</p>';
     for(var j=0;j<2;j++)h+=match(sfPlayers(j),st.sf[j],'sf',j);
@@ -6814,6 +6817,7 @@ window.__dnTeams=(function(){
     el.querySelectorAll('.pb-p[data-name]').forEach(function(b){
       b.addEventListener('click',function(){
         var r=b.getAttribute('data-round'),i=+b.getAttribute('data-idx'),n=b.getAttribute('data-name');
+        if(r==='qf'&&RESULTS.qf[i])return; /* live result locked */
         if(r==='qf')st.qf[i]=(st.qf[i]===n?null:n);
         else if(r==='sf')st.sf[i]=(st.sf[i]===n?null:n);
         else st.f=(st.f===n?null:n);

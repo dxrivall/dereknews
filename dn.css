@@ -169,6 +169,7 @@ body.dn-allpage #view-coc .hero{padding-top:12px}
 .pool-bracket .pb-p.pb-win{background:#14532d;color:#fff}
 .pool-bracket .pb-p.pb-win .pb-seed{background:#b42318}
 .pool-bracket .pb-p.pb-out{opacity:.45;text-decoration:line-through}
+.pool-bracket .pb-p.pb-result{cursor:default}
 .pool-bracket .pb-p.pb-tbd{border-style:dashed;border-color:#9db3a6;background:#eef3ef;color:#7a8a80;cursor:default}
 .pool-bracket .pb-locked{margin:0;padding:10px 12px;border:1px dashed rgba(255,255,255,.35);border-radius:11px;text-align:center;font-size:13px;font-weight:700;color:rgba(255,255,255,.75)}
 .pool-bracket .pb-foot{text-align:right}
