@@ -2928,3 +2928,14 @@ body.st-full-lock{overflow:hidden}
 .st-map.st-full .st-full-btn{z-index:720!important;right:max(10px,env(safe-area-inset-right,0px))}
 .st-map.st-full .st-follow{z-index:720!important;right:max(10px,env(safe-area-inset-right,0px))}
 body.st-full-lock{overflow:hidden!important}
+
+/* Santa map glitch fix (Dec 24, 2026, Derek: color + zoom glitching).
+   Tile-pane saturate/contrast filter + dark-mode img brightness made
+   iOS repaint tiles in two-tone bands/seams; container/fullscreen bg
+   differed from tile ocean beyond tile coverage. No filters on tiles,
+   one ocean color everywhere, no backdrop-blur repaint over the map. */
+.st-leaflet,.st-leaflet .leaflet-tile,body.dn-dark .st-leaflet,body.dn-dark .st-leaflet .leaflet-tile,.st-map.st-full{background:#aad3df!important}
+.st-leaflet .leaflet-tile-pane,body.dn-dark .st-leaflet .leaflet-tile-pane{filter:none!important}
+body.dn-dark .st-leaflet img{filter:none!important}
+.st-leaflet .leaflet-tile{border:0!important;margin:0!important}
+.st-stats-bar{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:rgba(6,43,24,.96)!important}
