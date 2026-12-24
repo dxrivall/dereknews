@@ -1365,27 +1365,6 @@ window.__dnTeams=(function(){
       if(up)up.textContent='Clan data live from Clashboard \u00b7 Updated '+etTime(d.updated_at)+' ET';
     }).catch(function(){/* keep the snapshot */});
   }
-  /* Town Hall upgrade countdown (Derek, Nov 30, 2026): the new Town
-     Hall drops Dec 24, 2026 at 4:00 PM ET. Live-ticking; once it
-     passes the line reads "New Town Hall is live!" Runs on its own
-     timer — it does not depend on clan.json. */
-  (function(){
-    var thEl=document.getElementById('homeTHCount'),thLine=document.getElementById('homeTHLine');
-    var cocEl=document.getElementById('cocTHCount'),cocLine=document.getElementById('cocTHLine');
-    if(!thEl&&!cocEl)return;
-    var thTarget=new Date('2026-12-24T16:00:00-05:00').getTime();
-    function tickTH(){
-      var ms=thTarget-Date.now();
-      if(ms<=0){if(thLine)thLine.innerHTML='New Town Hall is <b>live!</b> 🎉';if(cocLine)cocLine.innerHTML='🏰 New Town Hall is <b>live!</b> 🎉';return;}
-      var s=Math.floor(ms/1000),d=Math.floor(s/86400);s-=d*86400;
-      var h=Math.floor(s/3600);s-=h*3600;
-      var m=Math.floor(s/60);
-      var txt=d+'d '+h+'h '+m+'m '+(s-m*60)+'s';
-      if(thEl)thEl.textContent=txt;
-      if(cocEl)cocEl.textContent=txt;
-    }
-    tickTH();setInterval(tickTH,1000);
-  })();
   load();setInterval(load,10*60*1000);
 })();
 
@@ -9491,7 +9470,7 @@ window.__dnTeams=(function(){
    Weather More) expanding the rest in place; Less collapses.
    Weather and News keep their existing More. Faith is already one
    compact swipe row. Haircut form untouched. CoC has no More
-   (Derek, Dec 20): section + Town Hall countdown show directly. */
+   (Derek, Dec 20): section shows directly. */
 (function(){
   var configs=[
     {view:'view-home',cls:'dn-sec-more-home',extras:['#homeNewsWidget','#homeSportsWidget','.faith-widget']},
