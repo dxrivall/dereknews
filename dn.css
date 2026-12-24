@@ -2890,3 +2890,6 @@ body.dn-dark .st-live{border-color:rgba(255,215,130,.65);box-shadow:0 16px 36px 
 #view-weather .wx-pi-s{font-size:12px;line-height:1.35;opacity:.9}
 #view-weather .wx-pi-note{font-size:13px;margin:10px 0 0;opacity:.9;line-height:1.4}
 #view-weather .wx-pi-loading{grid-column:1/-1;margin:0;opacity:.9}
+.xmas-dinner{background:linear-gradient(145deg,#14532d,#8f0f16);border:2px solid #ffd782;border-radius:18px;padding:16px 18px;margin:14px 0;color:#fff}
+.xmas-dinner h2{margin:0 0 10px;color:#ffe9a8}
+.xmas-dinner p{margin:6px 0;font-size:16px}
