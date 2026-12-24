@@ -158,9 +158,9 @@ window.OneSignalDeferred=window.OneSignalDeferred||[];
 @media(prefers-reduced-motion:reduce){.dn-launch-santa{animation-duration:.01s}#dnLaunch{transition-duration:.15s}}
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="dn.css?v=92">
+<link rel="stylesheet" href="dn.css?v=93">
 <script defer src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
-<script defer src="dn.js?v=94"></script>
+<script defer src="dn.js?v=95"></script>
 <script>if('serviceWorker' in navigator){var dnHadController=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',function(){if(dnHadController&&!sessionStorage.getItem('dn-sw-reloaded')){sessionStorage.setItem('dn-sw-reloaded','1');sessionStorage.setItem('dn-launch-at',String(Date.now()));location.reload();}});navigator.serviceWorker.register('OneSignalSDKWorker.js',{scope:'/dereknews/',updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});}</script>
 <link rel="preload" as="image" href="icon-512.png" fetchpriority="high"></head>
 <body>
@@ -553,7 +553,9 @@ window.OneSignalDeferred=window.OneSignalDeferred||[];
           <div class="st-bar-loc">📍 <span class="st-bar-now">North Pole</span><span class="st-bar-next"></span></div>
           <div class="st-bar-grid">
             <div><b class="st-bar-pct">0%</b><span>Route</span></div>
-            <div><b class="st-bar-gifts">0</b><span>🎁 Gifts</span></div>
+            <div><b class="st-bar-gifts">0</b><span>🎁 Presents</span></div>
+            <div><b class="st-bar-cookies">0</b><span>🍪 Cookies ate</span></div>
+            <div><b class="st-bar-milk">0</b><span>🥛 Milk</span></div>
             <div><b class="st-bar-countries">0 / 195</b><span>🌍 Countries</span></div>
             <div><b class="st-bar-eta">—</b><span class="st-bar-eta-label">🏠 To you</span></div>
           </div>

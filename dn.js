@@ -8194,17 +8194,21 @@ window.__dnTeams=(function(){
      Pinch/double-tap zoom + drag unlocked while full screen. */
   function setMapFull(mapBox,on){
     if(!mapBox)return;
+    /* Portal to <body>: pager-track transform/will-change makes it the
+       containing block for fixed descendants, so inset:0 was sizing to
+       the page (header visible, map clipped) instead of the viewport. */
+    if(on&&!mapBox._dnHome){mapBox._dnHome=document.createComment('st-map-home');mapBox.parentNode.insertBefore(mapBox._dnHome,mapBox);document.body.appendChild(mapBox);}
     mapBox.classList.toggle('st-full',on);
     document.body.classList.toggle('st-full-lock',on);
+    if(!on&&mapBox._dnHome){mapBox._dnHome.parentNode.insertBefore(mapBox,mapBox._dnHome);mapBox._dnHome.remove();mapBox._dnHome=null;}
     var btn=mapBox.querySelector('.st-full-btn');
     if(btn){btn.textContent=on?'\u2715 Exit':'\u26F6 Full screen';btn.setAttribute('aria-label',on?'Exit full screen Santa map':'Full screen Santa map');}
     dnMaps.forEach(function(m){if(m.wrap&&mapBox.contains(m.wrap)){try{if(on){m.map.dragging.enable();m.map.scrollWheelZoom.enable();}else{m.map.dragging.disable();m.map.scrollWheelZoom.disable();}}catch(e){}}});
-    setTimeout(function(){dnMaps.forEach(function(m){try{m.map.invalidateSize();}catch(e){}});},80);
+    requestAnimationFrame(function(){dnMaps.forEach(function(m){try{m.map.invalidateSize();}catch(e){}});});setTimeout(function(){dnMaps.forEach(function(m){try{m.map.invalidateSize();}catch(e){}});},80);
     setTimeout(function(){dnMaps.forEach(function(m){try{m.map.invalidateSize();}catch(e){}});},400);
   }
-  document.querySelectorAll('.st-full-btn').forEach(function(btn){
-    btn.addEventListener('click',function(){var mapBox=btn.closest('.st-map');setMapFull(mapBox,!(mapBox&&mapBox.classList.contains('st-full')));});
-  });
+  /* Delegated: Track Santa page clone is built after this runs. */
+  document.addEventListener('click',function(e){var btn=e.target.closest&&e.target.closest('.st-full-btn');if(!btn)return;var mapBox=btn.closest('.st-map');setMapFull(mapBox,!(mapBox&&mapBox.classList.contains('st-full')));});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')document.querySelectorAll('.st-map.st-full').forEach(function(mb){setMapFull(mb,false);});});
   function compact(n){if(n>=1e9)return (n/1e9).toFixed(2)+'B';if(n>=1e6)return (n/1e6).toFixed(1)+'M';if(n>=1e3)return Math.round(n/1e3)+'K';return String(Math.round(n));}
   function setBar(cls,text){document.querySelectorAll(cls).forEach(function(el){if(el.textContent!==text)el.textContent=text;});}
@@ -9422,6 +9426,10 @@ window.__dnTeams=(function(){
     });
   }
 
+  /* Local copies: the earlier compact/setBar live in another IIFE's
+     scope, so tick() threw ReferenceError and stats never updated. */
+  function compact(n){if(n>=1e9)return (n/1e9).toFixed(2)+'B';if(n>=1e6)return (n/1e6).toFixed(1)+'M';if(n>=1e3)return Math.round(n/1e3)+'K';return String(Math.round(n));}
+  function setBar(cls,text){document.querySelectorAll(cls).forEach(function(el){if(el.textContent!==text)el.textContent=text;});}
   function tick(){
     var now=new Date(),year=now.getFullYear(),start=Date.UTC(year,11,24,10,0,0),end=start+ROUTE_H*3600000;
     if(now.getTime()>end&&now.getMonth()===11&&now.getDate()>25){start=Date.UTC(year+1,11,24,10,0,0);end=start+ROUTE_H*3600000;}
@@ -9482,6 +9490,7 @@ window.__dnTeams=(function(){
     setBar('.st-bar-next',t>end?' \u00B7 Merry Christmas!':' \u00B7 Next: '+nextStop);
     setBar('.st-bar-pct',Math.round(progress*100)+'%');
     setBar('.st-bar-gifts',compact(7700000000*progress));
+    setBar('.st-bar-cookies',compact(420000000*progress));setBar('.st-bar-milk',compact(310000000*progress));
     setBar('.st-bar-countries',(visitedCount||0)+' / 195');
     setBar('.st-bar-eta',t>=eta?'Visited \uD83C\uDF84':countdown(eta-t));
     setBar('.st-bar-eta-label','\uD83C\uDFE0 To '+place);
