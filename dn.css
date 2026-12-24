@@ -2875,6 +2875,8 @@ body.dn-dark .st-live{border-color:rgba(255,215,130,.65);box-shadow:0 16px 36px 
 .wx-glance.has-alert .wx-glance-alert{display:inline-flex}
 
 /* Merry Christmas above title (Derek, Dec 24, 2026) */
-.merry-xmas-head{text-align:center;font-family:Roboto,Arial,sans-serif;font-size:clamp(28px,7.5vw,38px);font-weight:700;letter-spacing:.04em;text-transform:uppercase;line-height:1.25;color:var(--soft);margin:6px 0 0;text-indent:.04em;white-space:nowrap}
-/* Title same size as Merry Christmas from line (Derek, Dec 24, 2026) */
-#view-home .hero h1#dnTopName{font-size:clamp(28px,7.5vw,38px);line-height:1.25;margin:0 0 8px}
+/* Both lines in the same script at the same size so they match visually
+   (same px in Roboto caps vs Italianno script did not — Dec 24, 2026).
+   10.5vw keeps "Merry Christmas from" on one line with no clipping. */
+.merry-xmas-head{text-align:center;font-family:"Italianno","Pinyon Script","Snell Roundhand","Segoe Script",cursive;font-size:clamp(38px,10.5vw,58px);font-weight:400;letter-spacing:.01em;line-height:1.05;color:var(--soft);margin:6px 0 0;white-space:nowrap;max-width:100%}
+#view-home .hero h1#dnTopName{font-size:clamp(38px,10.5vw,58px);line-height:1.05;margin:0 0 8px;white-space:nowrap;max-width:100%}
