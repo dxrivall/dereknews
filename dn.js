@@ -2782,34 +2782,36 @@ window.__dnTeams=(function(){
   }
 
   /* Precip inches widget (Dec 24, 2026): rain/snow inches for
-     today, next 24h, and the 10-day total, from the same
-     Open-Meteo daily/hourly sums (rain mm, snowfall cm). */
+     today, next 24h, and next 48h, from the same
+     Open-Meteo daily/hourly sums (rain mm, snowfall cm).
+     Lives under the Weather More dropdown. */
   function renderWxPrecipInches(d){
     var grid=document.getElementById('wxPiGrid'),badge=document.getElementById('wxPiBadge'),note=document.getElementById('wxPiNote');
     if(!grid)return;
     if(!d||!d.daily||!d.daily.time){grid.innerHTML='<p class="wx-pi-loading">Precip totals unavailable right now.</p>';return;}
     function fmt(v){if(v==null||isNaN(v))return '—';if(v<0.005)return '0"';if(v<0.1)return v.toFixed(2)+'"';return (Math.round(v*10)/10).toFixed(1)+'"';}
     function day(i){var r=(d.daily.rain_sum&&d.daily.rain_sum[i]!=null)?d.daily.rain_sum[i]/25.4:0;var sn=(d.daily.snowfall_sum&&d.daily.snowfall_sum[i]!=null)?d.daily.snowfall_sum[i]/2.54:0;return{rain:r,snow:sn};}
-    var today=day(0),tot={rain:0,snow:0};
-    for(var i=0;i<d.daily.time.length;i++){var dd=day(i);tot.rain+=dd.rain;tot.snow+=dd.snow;}
-    var n24={rain:0,snow:0};
+    var today=day(0);
+    var n24={rain:0,snow:0},n48={rain:0,snow:0};
     if(d.hourly&&d.hourly.time&&d.current){
       var hi=0;for(var k=0;k<d.hourly.time.length;k++){if(d.hourly.time[k]<=d.current.time)hi=k;else break;}
-      for(var j=hi;j<Math.min(hi+24,d.hourly.time.length);j++){
-        if(d.hourly.rain&&d.hourly.rain[j]!=null)n24.rain+=d.hourly.rain[j]/25.4;
-        if(d.hourly.snowfall&&d.hourly.snowfall[j]!=null)n24.snow+=d.hourly.snowfall[j]/2.54;
+      for(var j=hi;j<Math.min(hi+48,d.hourly.time.length);j++){
+        var hr=(d.hourly.rain&&d.hourly.rain[j]!=null)?d.hourly.rain[j]/25.4:0;
+        var hs=(d.hourly.snowfall&&d.hourly.snowfall[j]!=null)?d.hourly.snowfall[j]/2.54:0;
+        n48.rain+=hr;n48.snow+=hs;
+        if(j<hi+24){n24.rain+=hr;n24.snow+=hs;}
       }
     }
     function cell(label,v){var main=v.snow>=0.1&&v.snow>=v.rain?fmt(v.snow):fmt(v.rain);var sub='🌧️ '+fmt(v.rain)+' rain<br>❄️ '+fmt(v.snow)+' snow';return '<div class="wx-pi-cell"><div class="wx-pi-l">'+label+'</div><div class="wx-pi-v">'+main+'</div><div class="wx-pi-s">'+sub+'</div></div>';}
-    grid.innerHTML=cell('Today',today)+cell('Next 24h',n24)+cell('10-day total',tot);
+    grid.innerHTML=cell('Today',today)+cell('Next 24h',n24)+cell('Next 48h',n48);
     var wet=today.rain>=0.05||today.snow>=0.1||n24.rain>=0.05||n24.snow>=0.1;
     if(badge)badge.textContent=wet?'Wet':'Dry';
     if(note){
       if(today.snow>=0.1&&today.rain>=0.05)note.textContent='Rain and snow both expected today — '+fmt(today.rain)+' of rain and '+fmt(today.snow)+' of snow.';
       else if(today.snow>=0.1)note.textContent='About '+fmt(today.snow)+' of snow expected today.';
       else if(today.rain>=0.05)note.textContent='About '+fmt(today.rain)+' of rain expected today.';
-      else if(tot.snow>=0.5)note.textContent='Dry today, but about '+fmt(tot.snow)+' of snow is in the 10-day forecast.';
-      else if(tot.rain>=0.25)note.textContent='Dry today, with about '+fmt(tot.rain)+' of rain over the next 10 days.';
+      else if(n48.snow>=0.1)note.textContent='Dry today, but about '+fmt(n48.snow)+' of snow is expected in the next 48 hours.';
+      else if(n48.rain>=0.05)note.textContent='Dry today, with about '+fmt(n48.rain)+' of rain over the next 48 hours.';
       else note.textContent='Little to no precipitation expected.';
     }
   }

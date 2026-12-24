@@ -160,7 +160,7 @@ window.OneSignalDeferred=window.OneSignalDeferred||[];
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
 <link rel="stylesheet" href="dn.css?v=89">
 <script defer src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
-<script defer src="dn.js?v=91"></script>
+<script defer src="dn.js?v=92"></script>
 <script>if('serviceWorker' in navigator){var dnHadController=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',function(){if(dnHadController&&!sessionStorage.getItem('dn-sw-reloaded')){sessionStorage.setItem('dn-sw-reloaded','1');sessionStorage.setItem('dn-launch-at',String(Date.now()));location.reload();}});navigator.serviceWorker.register('OneSignalSDKWorker.js',{scope:'/dereknews/',updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});}</script>
 <link rel="preload" as="image" href="icon-512.png" fetchpriority="high"></head>
 <body>
@@ -772,16 +772,16 @@ try{var io=new IntersectionObserver(function(es){for(var i=0;i<es.length;i++){if
     <p class="wx-storm-src">National Weather Service · NHC · Open-Meteo</p>
   </section>
 
+  <h3 class="wx-herolabel">Next 24 hours</h3>
+  <div class="wx-hero-hourly" id="wxHeroHourly" aria-label="Hourly forecast for the next 24 hours"><p style="margin:2px;font-size:14px;opacity:.9">Loading hourly…</p></div>
+  <button type="button" class="wxmore-btn" id="wxMoreBtn" aria-expanded="false" aria-controls="wxMore"><span class="wxmore-line" aria-hidden="true"></span><span class="wxmore-mid"><span class="wxmore-word">More</span><svg class="wxmore-chev" width="14" height="8" viewBox="0 0 14 8" aria-hidden="true" focusable="false"><polyline points="1,1 7,7 13,1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="wxmore-line" aria-hidden="true"></span></button>
+  <div class="wxmore" id="wxMore"><div class="wxmore-inner">
   <section class="wx-precip-in" id="wxPrecipInches" aria-label="Precipitation inches forecast">
     <div class="wx-pi-head"><span>🌧️ Precipitation Inches</span><span class="wx-pi-badge" id="wxPiBadge">—</span></div>
     <div class="wx-pi-grid" id="wxPiGrid"><p class="wx-pi-loading">Checking rain &amp; snow totals…</p></div>
     <p class="wx-pi-note" id="wxPiNote"></p>
   </section>
 
-  <h3 class="wx-herolabel">Next 24 hours</h3>
-  <div class="wx-hero-hourly" id="wxHeroHourly" aria-label="Hourly forecast for the next 24 hours"><p style="margin:2px;font-size:14px;opacity:.9">Loading hourly…</p></div>
-  <button type="button" class="wxmore-btn" id="wxMoreBtn" aria-expanded="false" aria-controls="wxMore"><span class="wxmore-line" aria-hidden="true"></span><span class="wxmore-mid"><span class="wxmore-word">More</span><svg class="wxmore-chev" width="14" height="8" viewBox="0 0 14 8" aria-hidden="true" focusable="false"><polyline points="1,1 7,7 13,1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="wxmore-line" aria-hidden="true"></span></button>
-  <div class="wxmore" id="wxMore"><div class="wxmore-inner">
 <h3 class="wx-herolabel">10-day outlook</h3>
   <div class="days" id="wxDays" aria-label="10-day forecast"></div>
   <div class="wxday-detail" id="wxDayDetail" hidden role="region" aria-label="Day detail" aria-live="polite"></div>
