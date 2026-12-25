@@ -352,6 +352,25 @@ window.OneSignalDeferred=window.OneSignalDeferred||[];
       </div>
     </form>
   </section>
+  <section class="hwidget faith-widget" aria-label="Faith widget">
+    <div class="hwidget-head"><h2>🙏 Faith</h2></div>
+    <div id="homeFaithSwipe" style="display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-x;overscroll-behavior-x:contain">
+      <div style="flex:0 0 100%;scroll-snap-align:start">
+        <div class="faith-hero"><div class="faith-sun" aria-hidden="true"><svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="#7c2d12" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="14" r="4.5" fill="#fff7e0"/><path d="M12 3v3M4.9 7.9l2.1 2.1M19.1 7.9L17 10M3 14h3M18 14h3M5 20h14"/></svg></div></div>
+        <button type="button" class="faith-prayer-toggle" id="homePrayerToggle" aria-expanded="false" aria-controls="homePrayer">🙏 Daily Prayer</button>
+        <div class="faith-prayer" id="homePrayer" hidden><p>God, protect my family, bless our health, help the poor, help the sick, grant rest for those who passed, and help everyone else in need.</p></div>
+        <p style="text-align:center;opacity:.65;font-size:13px;margin:10px 0 2px">Swipe for Verse of the Day ›</p>
+      </div>
+      <div style="flex:0 0 100%;scroll-snap-align:start;text-align:center;padding:0 6px">
+        <h3 style="margin:6px 0">📖 Verse of the Day</h3>
+        <img id="homeVotdImg" alt="Verse of the Day" loading="lazy" style="display:none;width:100%;max-width:420px;margin:8px auto;border-radius:14px">
+        <p id="homeVotdText" style="line-height:1.6;margin:8px auto">Loading today&rsquo;s verse&hellip;</p>
+        <a class="faith-votd" href="https://www.bible.com/verse-of-the-day" target="_blank" rel="noopener">📖 Open Verse</a>
+      </div>
+    </div>
+    <div id="homeFaithDots" style="text-align:center;margin-top:8px"><button type="button" aria-label="Faith" style="background:none;border:0;color:inherit;font-size:16px;padding:6px">●</button><button type="button" aria-label="Verse of the Day" style="background:none;border:0;color:inherit;font-size:16px;padding:6px;opacity:.35">●</button></div>
+    <script>(function(){var sw=document.getElementById('homeFaithSwipe'),dots=document.querySelectorAll('#homeFaithDots button');if(sw){['touchstart','touchmove'].forEach(function(ev){sw.addEventListener(ev,function(e){e.stopPropagation();},{passive:true});});dots.forEach(function(d,j){d.addEventListener('click',function(){sw.scrollTo({left:j*sw.clientWidth,behavior:'smooth'});});});}if(sw)sw.addEventListener('scroll',function(){var i=Math.round(sw.scrollLeft/(sw.clientWidth||1));dots.forEach(function(d,j){d.style.opacity=j===i?'1':'.35';});},{passive:true});function copy(){var t=document.getElementById('votdText'),ht=document.getElementById('homeVotdText'),im=document.getElementById('votdImg'),hi=document.getElementById('homeVotdImg');if(t&&ht&&t.textContent.trim())ht.textContent=t.textContent;if(im&&hi&&im.src&&im.naturalWidth){hi.src=im.src;hi.style.display='block';}}copy();setInterval(copy,3000);})();</script>
+  </section>
   <section class="hwidget wx-dn wxth-cloudy-day" id="homeWxWidget" aria-label="Weather widget — tap for the full forecast" data-go="weather" role="link" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}">
     <div class="wxd-toprow"><button type="button" class="wxd-loc home-locpill" id="homeLocBar" aria-label="Location — tap to change it" aria-expanded="false" aria-controls="homeLocPop" title="Location — tap to change it"><span id="homeLocLabel">Cicero, NY</span><svg class="dn-loc-ic" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true" focusable="false"><g transform="rotate(45 12 12)"><path d="M12 3l5 18-5-4-5 4 5-18z"/></g></svg><span class="home-locchev" aria-hidden="true">▾</span></button><div class="wxd-topicon" id="stripIcon" aria-hidden="true">🌡️</div></div>
     <div class="home-locpop" id="homeLocPop" hidden>
@@ -471,25 +490,6 @@ window.OneSignalDeferred=window.OneSignalDeferred||[];
     <button type="button" class="wxmore-btn hmore-btn" data-hmore-class="1" aria-expanded="false"><span class="wxmore-line" aria-hidden="true"></span><span class="wxmore-mid"><span class="wxmore-word">More</span><svg class="wxmore-chev" width="14" height="8" viewBox="0 0 14 8" aria-hidden="true" focusable="false"><polyline points="1,1 7,7 13,1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="wxmore-line" aria-hidden="true"></span></button>
   </section>
   <!-- Faith widget: today's verse + this week's Mass — timely every day, always shown -->
-  <section class="hwidget faith-widget" aria-label="Faith widget">
-    <div class="hwidget-head"><h2>🙏 Faith</h2></div>
-    <div id="homeFaithSwipe" style="display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch">
-      <div style="flex:0 0 100%;scroll-snap-align:start">
-        <div class="faith-hero"><div class="faith-sun" aria-hidden="true"><svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="#7c2d12" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="14" r="4.5" fill="#fff7e0"/><path d="M12 3v3M4.9 7.9l2.1 2.1M19.1 7.9L17 10M3 14h3M18 14h3M5 20h14"/></svg></div></div>
-        <button type="button" class="faith-prayer-toggle" id="homePrayerToggle" aria-expanded="false" aria-controls="homePrayer">🙏 Daily Prayer</button>
-        <div class="faith-prayer" id="homePrayer" hidden><p>God, protect my family, bless our health, help the poor, help the sick, grant rest for those who passed, and help everyone else in need.</p></div>
-        <p style="text-align:center;opacity:.65;font-size:13px;margin:10px 0 2px">Swipe for Verse of the Day ›</p>
-      </div>
-      <div style="flex:0 0 100%;scroll-snap-align:start;text-align:center;padding:0 6px">
-        <h3 style="margin:6px 0">📖 Verse of the Day</h3>
-        <img id="homeVotdImg" alt="Verse of the Day" loading="lazy" style="display:none;width:100%;max-width:420px;margin:8px auto;border-radius:14px">
-        <p id="homeVotdText" style="line-height:1.6;margin:8px auto">Loading today&rsquo;s verse&hellip;</p>
-        <a class="faith-votd" href="https://www.bible.com/verse-of-the-day" target="_blank" rel="noopener">📖 Open Verse</a>
-      </div>
-    </div>
-    <div id="homeFaithDots" style="text-align:center;margin-top:8px"><span>●</span> <span style="opacity:.35">●</span></div>
-    <script>(function(){var sw=document.getElementById('homeFaithSwipe'),dots=document.querySelectorAll('#homeFaithDots span');if(sw)sw.addEventListener('scroll',function(){var i=Math.round(sw.scrollLeft/(sw.clientWidth||1));dots.forEach(function(d,j){d.style.opacity=j===i?'1':'.35';});},{passive:true});function copy(){var t=document.getElementById('votdText'),ht=document.getElementById('homeVotdText'),im=document.getElementById('votdImg'),hi=document.getElementById('homeVotdImg');if(t&&ht&&t.textContent.trim())ht.textContent=t.textContent;if(im&&hi&&im.src&&im.naturalWidth){hi.src=im.src;hi.style.display='block';}}copy();setInterval(copy,3000);})();</script>
-  </section>
   <section class="hwidget dx-corner" aria-label="dxrival music">
     <div class="dx-word">d<span class="dx-x">x</span>rival</div>
     <p class="dx-tag">Independent alternative artist · Syracuse, NY</p>
