@@ -160,7 +160,7 @@ window.OneSignalDeferred=window.OneSignalDeferred||[];
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
 <link rel="stylesheet" href="dn.css?v=96">
 <script defer src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
-<script defer src="dn.js?v=109"></script>
+<script defer src="dn.js?v=110"></script>
 <script>if('serviceWorker' in navigator){var dnHadController=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',function(){if(dnHadController&&!sessionStorage.getItem('dn-sw-reloaded')){sessionStorage.setItem('dn-sw-reloaded','1');sessionStorage.setItem('dn-launch-at',String(Date.now()));location.reload();}});navigator.serviceWorker.register('OneSignalSDKWorker.js',{scope:'/dereknews/',updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});}</script>
 <link rel="preload" as="image" href="icon-512.png" fetchpriority="high"></head>
 <body>
@@ -376,7 +376,7 @@ window.OneSignalDeferred=window.OneSignalDeferred||[];
   <!-- Clan War widget: the CoC tab's live war scoreboard, on Home
        (Derek, Nov 24, 2026) — matches #cocFeaturedWar; the CoC tab
        is deactivated, so this is where the live war lives now. -->
-  <div class="coc-swipe-wrap" id="cocSwipeWrap">
+  <div class="coc-swipe-wrap" id="cocSwipeWrap" style="display:none">
   <div class="coc-swipe" id="cocSwipe" aria-label="Clash of Clans cards — swipe for Coming Up">
   <section class="hwidget coc-war-widget" id="homeWarWidget" aria-label="Clan War widget" hidden>
     <div class="hwidget-head"><h2>⚔️ Clan War</h2></div>

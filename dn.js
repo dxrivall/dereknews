@@ -1226,6 +1226,7 @@ window.__dnTeams=(function(){
       if(!(war&&war.clan&&war.opponent&&(war.state==='preparation'||war.state==='inWar'))&&d.cwl&&d.cwl.wars){
         var cwlWars=d.cwl.wars.filter(function(x){return x&&x.decl&&x.opp&&(x.state==='inWar'||x.state==='preparation');});
         var cwlWar=cwlWars.filter(function(x){return x.state==='inWar';})[0]||cwlWars[0];
+        if(!cwlWar){var endedCwl=d.cwl.wars.filter(function(x){return x&&x.decl&&x.opp&&x.state==='warEnded'&&x.endTime;}).sort(function(a,b){return parseWarTime(b.endTime)-parseWarTime(a.endTime);});if(endedCwl[0]&&Date.now()-parseWarTime(endedCwl[0].endTime)<=48*3600*1000)cwlWar=endedCwl[0];}
         if(cwlWar){
           war={state:cwlWar.state,teamSize:cwlWar.teamSize||15,attacksPerMember:cwlWar.attacksPerMember||1,
             preparationStartTime:cwlWar.preparationStartTime,startTime:cwlWar.startTime,endTime:cwlWar.endTime,
@@ -1264,6 +1265,15 @@ window.__dnTeams=(function(){
           active=true;
         }
       }
+      /* CoC archived (Derek, Dec 25, 2026): section only reappears for
+         an upcoming (preparation) or live war, or the previous result
+         within 48 hours of war end — CWL included, so during the 7-day
+         league it shows current war or yesterday's W/L, then goes back
+         down 48 hours after the last war ends. */
+      if(active&&war.state==='warEnded'&&Date.now()-parseWarTime(war.endTime||war.battleEndTime)>48*3600*1000)active=false;
+      var cocWrap=document.getElementById('cocSwipeWrap');
+      if(cocWrap)cocWrap.style.display=active?'':'none';
+      document.querySelectorAll('.dn-coc-block,[data-jump="coc"]').forEach(function(el){el.style.display=active?'':'none';});
       if(hw)hw.hidden=!active;
       if(fw)fw.hidden=!active;
       if(active){
