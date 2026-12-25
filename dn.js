@@ -9544,7 +9544,7 @@ window.__dnTeams=(function(){
    (Derek, Dec 20): section shows directly. */
 (function(){
   var configs=[
-    {view:'view-home',cls:'dn-sec-more-home',extras:['#homeNewsWidget','#homeSportsWidget','.faith-widget']},
+    {view:'view-home',cls:'dn-sec-more-home',extras:['#homeNewsWidget','#homeSportsWidget']},
     {view:'view-christmas',extras:['.pool-bracket','.xmas-panel']}
   ];
   configs.forEach(function(cfg){

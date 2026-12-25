@@ -2400,6 +2400,7 @@ html,body{overflow-anchor:none}
    half by default; quiet More expands the rest in place. */
 .dn-sec-collapsed .dn-sec-extra{display:none!important}
 body.dn-allpage .dn-sec-more-home{display:none!important}
+body.dn-allpage .dn-sec-collapsed .dn-sec-extra{display:block!important}
 
 /* Apple Sports layer (Derek, Dec 20, 2026) */
 #view-sports .agame-fx[data-state="in"]{box-shadow:0 0 0 2px rgba(255,90,80,.65),0 0 22px rgba(255,90,80,.45),0 8px 22px rgba(0,0,10,.3)}

@@ -158,9 +158,9 @@ window.OneSignalDeferred=window.OneSignalDeferred||[];
 @media(prefers-reduced-motion:reduce){.dn-launch-santa{animation-duration:.01s}#dnLaunch{transition-duration:.15s}}
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="dn.css?v=96">
+<link rel="stylesheet" href="dn.css?v=97">
 <script defer src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
-<script defer src="dn.js?v=113"></script>
+<script defer src="dn.js?v=114"></script>
 <script>if('serviceWorker' in navigator){var dnHadController=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',function(){if(dnHadController&&!sessionStorage.getItem('dn-sw-reloaded')){sessionStorage.setItem('dn-sw-reloaded','1');sessionStorage.setItem('dn-launch-at',String(Date.now()));location.reload();}});navigator.serviceWorker.register('OneSignalSDKWorker.js',{scope:'/dereknews/',updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});}</script>
 <link rel="preload" as="image" href="icon-512.png" fetchpriority="high"></head>
 <body>
@@ -304,6 +304,7 @@ window.OneSignalDeferred=window.OneSignalDeferred||[];
 <div class="merry-xmas-head">Merry Christmas from</div>
 <h1 id="dnTopName" aria-label="Derek News"><span class="ht-red">derek</span> <span class="ht-green">news</span></h1></div>
   <div class="dateline" id="todayLine">Loading date…</div></div>
+<script>(function(){var hero=document.querySelector('#view-home .hero');if(!hero||document.getElementById('dnHeroSwipe'))return;var date=document.getElementById('todayLine');var sw=document.createElement('div');sw.id='dnHeroSwipe';sw.style.cssText='display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-x;overscroll-behavior-x:contain';var p1=document.createElement('div');p1.style.cssText='flex:0 0 100%;scroll-snap-align:start';var p2=document.createElement('div');p2.style.cssText='flex:0 0 100%;scroll-snap-align:start;text-align:center;padding:18px 14px 8px';p2.innerHTML='<h2 style="margin:4px 0 10px">🙏 Verse of the Day</h2><img id="heroVotdImg" alt="Verse of the Day" style="display:none;width:100%;max-width:420px;margin:8px auto;border-radius:14px"><p id="heroVotdText" style="line-height:1.65;max-width:600px;margin:8px auto">Loading today\u2019s verse\u2026</p><a href="https://www.bible.com/verse-of-the-day" target="_blank" rel="noopener">📖 Open Verse</a>';hero.parentNode.insertBefore(sw,hero);p1.appendChild(hero);if(date)p1.appendChild(date);sw.appendChild(p1);sw.appendChild(p2);var dots=document.createElement('div');dots.id='dnHeroDots';dots.style.cssText='text-align:center;margin:2px 0 8px';dots.innerHTML='<button type="button" aria-label="Derek News" style="background:none;border:0;color:inherit;font-size:16px;padding:6px">●</button><button type="button" aria-label="Verse of the Day" style="background:none;border:0;color:inherit;font-size:16px;padding:6px;opacity:.35">●</button>';sw.parentNode.insertBefore(dots,sw.nextSibling);var btns=dots.querySelectorAll('button');btns.forEach(function(b,j){b.addEventListener('click',function(){sw.scrollTo({left:j*sw.clientWidth,behavior:'smooth'});});});['touchstart','touchmove'].forEach(function(ev){sw.addEventListener(ev,function(e){e.stopPropagation();},{passive:true});});sw.addEventListener('scroll',function(){var i=Math.round(sw.scrollLeft/(sw.clientWidth||1));btns.forEach(function(b,j){b.style.opacity=j===i?'1':'.35';});},{passive:true});function copy(){var t=document.getElementById('votdText'),ht=document.getElementById('heroVotdText'),im=document.getElementById('votdImg'),hi=document.getElementById('heroVotdImg');if(t&&ht&&t.textContent.trim())ht.textContent=t.textContent;if(im&&hi&&im.src&&im.naturalWidth){hi.src=im.src;hi.style.display='block';}}copy();setInterval(copy,3000);})();</script>
   <div class="widget-stack">
 
   <!-- Andrew's birthday banner (Dec 9, 2026, Derek's ask): slim
@@ -351,25 +352,6 @@ window.OneSignalDeferred=window.OneSignalDeferred||[];
         <button type="submit">Start</button>
       </div>
     </form>
-  </section>
-  <section class="hwidget faith-widget" aria-label="Faith widget">
-    <div class="hwidget-head"><h2>🙏 Faith</h2></div>
-    <div id="homeFaithSwipe" style="display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-x;overscroll-behavior-x:contain">
-      <div style="flex:0 0 100%;scroll-snap-align:start">
-        <div class="faith-hero"><div class="faith-sun" aria-hidden="true"><svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="#7c2d12" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="14" r="4.5" fill="#fff7e0"/><path d="M12 3v3M4.9 7.9l2.1 2.1M19.1 7.9L17 10M3 14h3M18 14h3M5 20h14"/></svg></div></div>
-        <button type="button" class="faith-prayer-toggle" id="homePrayerToggle" aria-expanded="false" aria-controls="homePrayer">🙏 Daily Prayer</button>
-        <div class="faith-prayer" id="homePrayer" hidden><p>God, protect my family, bless our health, help the poor, help the sick, grant rest for those who passed, and help everyone else in need.</p></div>
-        <p style="text-align:center;opacity:.65;font-size:13px;margin:10px 0 2px">Swipe for Verse of the Day ›</p>
-      </div>
-      <div style="flex:0 0 100%;scroll-snap-align:start;text-align:center;padding:0 6px">
-        <h3 style="margin:6px 0">📖 Verse of the Day</h3>
-        <img id="homeVotdImg" alt="Verse of the Day" loading="lazy" style="display:none;width:100%;max-width:420px;margin:8px auto;border-radius:14px">
-        <p id="homeVotdText" style="line-height:1.6;margin:8px auto">Loading today&rsquo;s verse&hellip;</p>
-        <a class="faith-votd" href="https://www.bible.com/verse-of-the-day" target="_blank" rel="noopener">📖 Open Verse</a>
-      </div>
-    </div>
-    <div id="homeFaithDots" style="text-align:center;margin-top:8px"><button type="button" aria-label="Faith" style="background:none;border:0;color:inherit;font-size:16px;padding:6px">●</button><button type="button" aria-label="Verse of the Day" style="background:none;border:0;color:inherit;font-size:16px;padding:6px;opacity:.35">●</button></div>
-    <script>(function(){var sw=document.getElementById('homeFaithSwipe'),dots=document.querySelectorAll('#homeFaithDots button');if(sw){['touchstart','touchmove'].forEach(function(ev){sw.addEventListener(ev,function(e){e.stopPropagation();},{passive:true});});dots.forEach(function(d,j){d.addEventListener('click',function(){sw.scrollTo({left:j*sw.clientWidth,behavior:'smooth'});});});}if(sw)sw.addEventListener('scroll',function(){var i=Math.round(sw.scrollLeft/(sw.clientWidth||1));dots.forEach(function(d,j){d.style.opacity=j===i?'1':'.35';});},{passive:true});function copy(){var t=document.getElementById('votdText'),ht=document.getElementById('homeVotdText'),im=document.getElementById('votdImg'),hi=document.getElementById('homeVotdImg');if(t&&ht&&t.textContent.trim())ht.textContent=t.textContent;if(im&&hi&&im.src&&im.naturalWidth){hi.src=im.src;hi.style.display='block';}}copy();setInterval(copy,3000);})();</script>
   </section>
   <section class="hwidget wx-dn wxth-cloudy-day" id="homeWxWidget" aria-label="Weather widget — tap for the full forecast" data-go="weather" role="link" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}">
     <div class="wxd-toprow"><button type="button" class="wxd-loc home-locpill" id="homeLocBar" aria-label="Location — tap to change it" aria-expanded="false" aria-controls="homeLocPop" title="Location — tap to change it"><span id="homeLocLabel">Cicero, NY</span><svg class="dn-loc-ic" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true" focusable="false"><g transform="rotate(45 12 12)"><path d="M12 3l5 18-5-4-5 4 5-18z"/></g></svg><span class="home-locchev" aria-hidden="true">▾</span></button><div class="wxd-topicon" id="stripIcon" aria-hidden="true">🌡️</div></div>
