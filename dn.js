@@ -2585,7 +2585,7 @@ window.__dnTeams=(function(){
        sum is the chance school is disrupted at all). Both copies use
        the visitor's weather location. */
     var highChance=r.pct>=30||(r.pct+(r.delayPct||0))>=50;
-    w.hidden=!snowDayApplicable(snowWx)||(prefix==='home'&&!highChance);w.style.display='';
+    w.hidden=prefix==='home'||!snowDayApplicable(snowWx); /* Derek Dec 25: no snow-day feature up top, closings post if any; calculator stays in Weather */w.style.display='';
   }
   function updateSnowDay(){
     var r=calcSnowDay();
@@ -10580,5 +10580,10 @@ window.__dnTeams=(function(){
       if(/Christmas Eve Movie/.test(el.textContent))el.style.display='none';
     });
   }
-  flip();setInterval(flip,30000);
+  function villageEnd(){
+    if(Date.now()<Date.UTC(2026,11,26,5,0,0))return;
+    document.querySelectorAll('#view-christmas').forEach(function(el){el.style.display='none';});
+    document.querySelectorAll('[data-go="christmas"],[data-jump="christmas"]').forEach(function(el){el.style.display='none';});
+  }
+  flip();villageEnd();setInterval(function(){flip();villageEnd();},30000);
 })();
