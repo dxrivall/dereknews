@@ -1273,7 +1273,7 @@ window.__dnTeams=(function(){
       if(active&&war.state==='warEnded'&&Date.now()-parseWarTime(war.endTime||war.battleEndTime)>48*3600*1000)active=false;
       var cocWrap=document.getElementById('cocSwipeWrap');
       if(cocWrap)cocWrap.style.display=active?'':'none';
-      document.querySelectorAll('.dn-coc-block,[data-jump="coc"]').forEach(function(el){el.style.display=active?'':'none';});
+      window.__dnCocActive=active;document.querySelectorAll('.dn-coc-block,[data-jump="coc"]').forEach(function(el){el.style.display=active?'':'none';});
       if(hw)hw.hidden=!active;
       if(fw)fw.hidden=!active;
       if(active){
@@ -1540,7 +1540,7 @@ window.__dnTeams=(function(){
     var wrap=document.getElementById('cocSwipeWrap'),news=document.getElementById('view-sports');
     if(!wrap||!news)return;
     cocBlock=document.createElement('div');cocBlock.className='dn-coc-block';
-    cocBlock.innerHTML='<h2 class="dn-coc-title">Clash of Clans</h2>';
+    cocBlock.innerHTML='<h2 class="dn-coc-title">Clash of Clans</h2>';if(window.__dnCocActive===false)cocBlock.style.display='none';
     news.parentNode.insertBefore(cocBlock,news);
     cocBlock.appendChild(wrap);
   }
@@ -1859,7 +1859,7 @@ window.__dnTeams=(function(){
     // Christmas (within 60 days, or on the day itself). Months away it stays
     // off Home entirely; the full Christmas tab is always there.
     var hxW=document.getElementById('homeChristmasWidget');
-    if(hxW){var xRelevant=xIsDay||days<=60;hxW.style.display=xRelevant?'':'none';
+    if(hxW){var xRelevant=(xIsDay||days<=60)&&Date.now()<Date.UTC(2026,11,25,11,0,0); /* archived Dec 25, 2026 */hxW.style.display=xRelevant?'':'none';
       var hxTiles=hxW.querySelector('.xb-tiles');if(hxTiles)hxTiles.style.display=xIsDay?'none':'';}
     if(window.dnYcRender)window.dnYcRender();
   }
@@ -10582,7 +10582,7 @@ window.__dnTeams=(function(){
   var flipAt=Date.UTC(2026,11,25,11,0,0);
   function flip(){
     if(Date.now()<flipAt)return;
-    ['.xmas-dinner','.spirit-meter','.cookie-plate','.xp-white','.lights-lake','.xp-advent','#famTreeRow'].forEach(function(sel){
+    ['#homeChristmasWidget','.xmas-dinner','.spirit-meter','.cookie-plate','.xp-white','.lights-lake','.xp-advent','#famTreeRow'].forEach(function(sel){
       document.querySelectorAll(sel).forEach(function(el){el.style.display='none';});
     });
     ['santaPresents','santaCookies'].forEach(function(id){var el=document.getElementById(id);var card=el&&el.closest('div');if(card)card.style.display='none';});

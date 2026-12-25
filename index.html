@@ -160,7 +160,7 @@ window.OneSignalDeferred=window.OneSignalDeferred||[];
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
 <link rel="stylesheet" href="dn.css?v=96">
 <script defer src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
-<script defer src="dn.js?v=110"></script>
+<script defer src="dn.js?v=111"></script>
 <script>if('serviceWorker' in navigator){var dnHadController=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',function(){if(dnHadController&&!sessionStorage.getItem('dn-sw-reloaded')){sessionStorage.setItem('dn-sw-reloaded','1');sessionStorage.setItem('dn-launch-at',String(Date.now()));location.reload();}});navigator.serviceWorker.register('OneSignalSDKWorker.js',{scope:'/dereknews/',updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});}</script>
 <link rel="preload" as="image" href="icon-512.png" fetchpriority="high"></head>
 <body>
@@ -313,7 +313,7 @@ window.OneSignalDeferred=window.OneSignalDeferred||[];
   </section>
   <script>(function(){var show=false;try{var parts=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',month:'numeric',day:'numeric'}).formatToParts(new Date());var mo=0,da=0;parts.forEach(function(x){if(x.type==='month')mo=+x.value;if(x.type==='day')da=+x.value;});show=(mo===12&&da===9);}catch(e){var n=new Date();show=(n.getMonth()===11&&n.getDate()===9);}if(show||location.search.indexOf('bday=1')>-1){var b=document.getElementById('homeAndrewBday');if(b)b.hidden=false;}})();</script>
   <!-- Christmas widget: first on Home (Nov 27, 2026) — countdown + play button only -->
-  <section class="xmas-banner xmas-tiles" id="homeChristmasWidget" aria-label="Christmas countdown">
+  <section class="xmas-banner xmas-tiles" id="homeChristmasWidget" style="display:none" aria-label="Christmas countdown">
     <div class="xb-head"><span class="xb-text" id="homeXBig">🎄 <span id="homeXSuffix">UNTIL CHRISTMAS</span></span><button class="yc-plus" id="ycPlusXmas" type="button" aria-label="Add your own countdown">+</button></div>
     <div class="xb-tiles" role="timer" aria-label="Time until Christmas">
       <div class="xb-tile"><b id="homeXDays">—</b><span>DAYS</span></div>
