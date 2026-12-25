@@ -132,6 +132,13 @@
       "date": "Dec 24, 2026",
       "file": "archives/2026-12-24-christmas-countdown-only.html",
       "notes": "Home as it stood Dec 24, 2026 before Derek trimmed the countdown widget to just the Christmas countdown: extended countdowns dropdown (Tree lighting, Santa arrival, Christmas Day rows) archived out. Same build: header reads Merry Christmas from / derek news at the same size, no emojis."
+    },
+    {
+      "id": "2026-12-24-christmas-tab-full",
+      "name": "Christmas Tab Full 2026 (pre-Christmas update)",
+      "date": "Dec 24, 2026",
+      "file": "archives/2026-12-24-christmas-tab-full.html",
+      "notes": "Full Christmas tab/site as it stood Dec 24, 2026 evening before the Christmas Day update went live (recap stats, Polar Post loading 12-6 AM, pool champion dropdown, tracker ending 6 AM ET). Source commit f1370aa; dn.js v104 and dn.css v96 inlined into the snapshot so the full tab can be restored next year. Santa tracker live, pool bracket Dad champion, Polar Post, dinner card, spirit meter."
     }
   ]
 }
