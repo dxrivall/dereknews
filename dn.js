@@ -10459,7 +10459,7 @@ window.__dnTeams=(function(){
    events there automatically. Hidden report: open #dnusage. */
 (function(){
   var KEY='dn-section-usage-v1';
-  var NAMES={home:'🏠 Home',christmas:'🎄 Christmas',weather:'🌤️ Weather',coc:'⚔️ CoC',sports:'🏈 Sports',news:'📰 News',faith:'🙏 Faith'};
+  var NAMES={home:'🏠 Home',christmas:'🎄 Christmas',weather:'🌤️ Weather',coc:'⚔️ CoC',sports:'🏈 Sports',news:'📰 News',faith:'🙏 Verse of the Day'};
   function load(){try{var d=JSON.parse(localStorage.getItem(KEY)||'null');if(d&&d.sections)return d;}catch(e){}return{since:new Date().toISOString(),sections:{}};}
   var data=load(),dirty=false;
   function save(){if(!dirty)return;dirty=false;try{localStorage.setItem(KEY,JSON.stringify(data));}catch(e){}}
