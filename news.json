@@ -1,7 +1,21 @@
 {
-  "updated_at": "2026-12-25T17:41:47.891919Z",
+  "updated_at": "2026-12-25T17:46:51.366242Z",
   "sections": {
     "topnews": [
+      {
+        "title": "Harry Potter fans and critics give their verdicts on new TV show",
+        "source": "BBC News",
+        "link": "https://www.bbc.co.uk/news/articles/c6dj1vp210eeo?at_medium=RSS&at_campaign=rss",
+        "published": "2026-12-25T17:42:42Z",
+        "thumb": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/e978/live/150ff190-0065-11f2-b462-6bbda1ac84cb.jpg"
+      },
+      {
+        "title": "Pope Leo XIV's Christmas message decries suffering of children in Ukraine, Gaza and Sudan",
+        "source": "PBS NewsHour",
+        "link": "https://www.pbs.org/newshour/world/pope-leo-xivs-christmas-message-decries-suffering-of-children-in-ukraine-gaza-and-sudan",
+        "published": "2026-12-25T17:40:50Z",
+        "thumb": "https://d3i6fh83elv35t.cloudfront.net/static/2026/12/2026-12-25T112805Z_3042660_RC2ZEPA0OL0L_RTRMADP_3_CHRISTMAS-SEASON-POPE-1024x683.jpg"
+      },
       {
         "title": "Gravity isn't enough. The spotted lanternfly's waste disposal system needs a catapult",
         "source": "NPR",
@@ -92,20 +106,6 @@
         "link": "https://abcnews.com/video/139178858/",
         "published": "2026-12-25T16:02:59Z",
         "thumb": "https://s.abcnews.com/images/GMA/261225_gma_connelly_watchlist_732_hpMain_4x3_384.jpg"
-      },
-      {
-        "title": "Chevy Chase recovering from \"a small heart issue,\" wife says",
-        "source": "CBS News",
-        "link": "https://www.cbsnews.com/news/chevy-chase-recovering-heart-health/",
-        "published": "2026-12-25T15:43:00Z",
-        "thumb": ""
-      },
-      {
-        "title": "Technology must never eclipse light of humanity, King says in Christmas broadcast",
-        "source": "BBC News",
-        "link": "https://www.bbc.co.uk/news/articles/c9m2201g30l7o?at_medium=RSS&at_campaign=rss",
-        "published": "2026-12-25T15:33:54Z",
-        "thumb": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/e398/live/00d95250-0076-11f2-857b-116d6e26972c.jpg"
       }
     ],
     "local": [
@@ -282,6 +282,13 @@
     ],
     "entertainment": [
       {
+        "title": "‘NSync Were Planning a Stadium Tour Reunion, But Justin Timberlake ‘Never Committed’",
+        "source": "Rolling Stone",
+        "link": "https://www.rollingstone.com/music/music-features/nsync-reunion-tour-justin-timberlake-never-committed-1235677998/",
+        "published": "2026-12-25T17:44:57Z",
+        "thumb": ""
+      },
+      {
         "title": "‘Harry Potter’ Review: HBO Delivers a Whimsical, Magical Reentry Into the Wizarding World",
         "source": "Variety",
         "link": "https://variety.com/2026/tv/reviews/harry-potter-review-hbo-1236983071/",
@@ -357,13 +364,6 @@
         "link": "https://www.rollingstone.com/music/music-features/page-mcconnell-phish-solo-album-dirty-keys-interview-1235681868/",
         "published": "2026-12-25T14:00:00Z",
         "thumb": ""
-      },
-      {
-        "title": "This Year, Democrats Won Over Young Male Voters. Here’s How They Can Keep Them",
-        "source": "Rolling Stone",
-        "link": "https://www.rollingstone.com/politics/political-commentary/democrats-young-men-midterms-1235682936/",
-        "published": "2026-12-25T14:00:00Z",
-        "thumb": ""
       }
     ],
     "weather": [
@@ -431,13 +431,6 @@
         "thumb": ""
       },
       {
-        "title": "STORM WATCH: Heavy rain and strong winds continue for the Hudson Valley",
-        "source": "News12 | Westchester",
-        "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQTGV4MW5yc1ktU081YTRqNUVPd1lNMGF5SjRpNjVIU0VldzhXOTc5b2szTEFFeC1YVXEzU0ZUUFNrd1FHakFCZWVmSXJ4VGNqeFFiVkEzM0NWMW93c1hDR25tbGVockFSSWhzTU9HMmJiMm12ZFMxbHVsVGNaRjVyWl9NcnppU01nTEhQdEhwckFURmh2MlcxSHl6aGowMGhKWTcwbldTdFZ4SFdiVVVR?oc=5",
-        "published": "2026-12-25T06:02:47Z",
-        "thumb": ""
-      },
-      {
         "title": "Winter storm disrupts holiday travel across U.S. with snow, heavy rain. Maps show latest forecast.",
         "source": "CBS News",
         "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE43bUZieVhwRVJwRmJseGRHLTFDSXlvNW5pVnRoS3RaUndEUFdWcjR0ZEIwRVZSUWp6Rmh6Qjdib3RraFRHNWx1TXpxT3p1NHlucE8yVTJYOWxMLUhtbXo0RHkxNEp5WE5YNUJ4RmozLWNJdUZjSkdTSmxybw?oc=5",
@@ -449,6 +442,13 @@
         "source": "Around Prague",
         "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNY05CeUpvZ3JhNXdFaXRqcnNyQ0tEM2pnNWhrYXlsaV93UmhXamVtRmt1MVFiY3lRbVN2NFlqZF84d2pROXVQZThyOE5XWmM0SVpuc3REQUs2N3c4RzNaNC0zLW1USkd2MTJpM3EtdmhONExwRUNDdDlDXzl0czRtRkhPRW5la2VRc0x3UTZ4SUxHWGJVT25yUWNXR2JQN2tSXy02QlVIQ2ZaM05sZkgwTHRR?oc=5",
         "published": "2026-12-25T05:23:56Z",
+        "thumb": ""
+      },
+      {
+        "title": "Storm Team Forecast: 11 pm Thursday December 24th",
+        "source": "Yahoo",
+        "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5iMEdmOWFoQ0d2bW1QT0VfT3BFb0dhWF9IdVB4ZHJMMm0xelVKYVlOSm9kWmdvTjlXdERZNnhMOHVQRjdEVDIyM01qUnA1eERLQXBCSTd1MEh4NlpPVEd4QWNPUGVHLWFGbDNaaDhmMWdFT1V5WEdXaDhmbHJEX2c?oc=5",
+        "published": "2026-12-25T04:20:00Z",
         "thumb": ""
       }
     ]
