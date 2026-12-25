@@ -10564,3 +10564,21 @@ window.__dnTeams=(function(){
     recapState();setInterval(recapState,30000);
   }
 })();
+
+/* Christmas Day flip (Dec 25, 2026 6 AM ET, Derek): archive the extra
+   Christmas cards, keep Santa recap + pool champion + Polar finale.
+   Full pre-flip tab archived: archives/2026-12-25-christmas-day-flip.html */
+(function(){
+  var flipAt=Date.UTC(2026,11,25,11,0,0);
+  function flip(){
+    if(Date.now()<flipAt)return;
+    ['.xmas-dinner','.spirit-meter','.cookie-plate','.xp-white','.lights-lake','.xp-advent','#famTreeRow'].forEach(function(sel){
+      document.querySelectorAll(sel).forEach(function(el){el.style.display='none';});
+    });
+    ['santaPresents','santaCookies'].forEach(function(id){var el=document.getElementById(id);var card=el&&el.closest('div');if(card)card.style.display='none';});
+    document.querySelectorAll('.xp-row').forEach(function(el){
+      if(/Christmas Eve Movie/.test(el.textContent))el.style.display='none';
+    });
+  }
+  flip();setInterval(flip,30000);
+})();
