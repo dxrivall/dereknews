@@ -160,7 +160,7 @@ window.OneSignalDeferred=window.OneSignalDeferred||[];
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
 <link rel="stylesheet" href="dn.css?v=97">
 <script defer src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
-<script defer src="dn.js?v=114"></script>
+<script defer src="dn.js?v=115"></script>
 <script>if('serviceWorker' in navigator){var dnHadController=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',function(){if(dnHadController&&!sessionStorage.getItem('dn-sw-reloaded')){sessionStorage.setItem('dn-sw-reloaded','1');sessionStorage.setItem('dn-launch-at',String(Date.now()));location.reload();}});navigator.serviceWorker.register('OneSignalSDKWorker.js',{scope:'/dereknews/',updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});}</script>
 <link rel="preload" as="image" href="icon-512.png" fetchpriority="high"></head>
 <body>
@@ -333,26 +333,6 @@ window.OneSignalDeferred=window.OneSignalDeferred||[];
        huge temp with condition word + H/L on the right, then ONE row of
        6 hours (hour / icon / temp). Nothing else. Whole card taps
        through to the Weather tab. Same live Open-Meteo data as before. -->
-  <section class="your-count yc-collapsed" id="ycSection" aria-label="Your countdown">
-    <button type="button" class="yc-add" id="ycAddBtn">⏳ Add a countdown</button>
-    <h2 id="ycTitle" hidden>⏳ Your Countdown</h2>
-    <div id="ycShow" hidden>
-      <div class="yc-big" id="ycBig">—</div>
-      <p class="yc-sub" id="ycSub"></p>
-      <div class="yc-row">
-        <button type="button" class="yc-ghost" id="ycEdit">Change</button>
-        <button type="button" class="yc-ghost" id="ycRemove">Remove</button>
-      </div>
-    </div>
-    <form id="ycForm" hidden>
-      <div class="yc-row">
-        <input type="text" id="ycName" maxlength="40" placeholder="Birthday, trip, game day…" aria-label="What are you counting down to">
-        <input type="date" id="ycDate" aria-label="Date">
-        <label class="yc-year"><input type="checkbox" id="ycYearly" checked> Every year</label>
-        <button type="submit">Start</button>
-      </div>
-    </form>
-  </section>
   <section class="hwidget wx-dn wxth-cloudy-day" id="homeWxWidget" aria-label="Weather widget — tap for the full forecast" data-go="weather" role="link" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}">
     <div class="wxd-toprow"><button type="button" class="wxd-loc home-locpill" id="homeLocBar" aria-label="Location — tap to change it" aria-expanded="false" aria-controls="homeLocPop" title="Location — tap to change it"><span id="homeLocLabel">Cicero, NY</span><svg class="dn-loc-ic" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true" focusable="false"><g transform="rotate(45 12 12)"><path d="M12 3l5 18-5-4-5 4 5-18z"/></g></svg><span class="home-locchev" aria-hidden="true">▾</span></button><div class="wxd-topicon" id="stripIcon" aria-hidden="true">🌡️</div></div>
     <div class="home-locpop" id="homeLocPop" hidden>
@@ -696,6 +676,26 @@ window.OneSignalDeferred=window.OneSignalDeferred||[];
     <p class="cuts-msg" id="cutsMsg" role="status" aria-live="polite"></p>
   </form>
 </section>
+  <section class="your-count yc-collapsed" id="ycSection" aria-label="Your countdown">
+    <button type="button" class="yc-add" id="ycAddBtn">⏳ Add a countdown</button>
+    <h2 id="ycTitle" hidden>⏳ Your Countdown</h2>
+    <div id="ycShow" hidden>
+      <div class="yc-big" id="ycBig">—</div>
+      <p class="yc-sub" id="ycSub"></p>
+      <div class="yc-row">
+        <button type="button" class="yc-ghost" id="ycEdit">Change</button>
+        <button type="button" class="yc-ghost" id="ycRemove">Remove</button>
+      </div>
+    </div>
+    <form id="ycForm" hidden>
+      <div class="yc-row">
+        <input type="text" id="ycName" maxlength="40" placeholder="Birthday, trip, game day…" aria-label="What are you counting down to">
+        <input type="date" id="ycDate" aria-label="Date">
+        <label class="yc-year"><input type="checkbox" id="ycYearly" checked> Every year</label>
+        <button type="submit">Start</button>
+      </div>
+    </form>
+  </section>
 </main>
 <!-- WEATHER -->
 <main class="wrap view" id="view-weather">

@@ -6874,8 +6874,7 @@ window.__dnTeams=(function(){
     var v=load();
     if(!v&&!form.hidden)return; /* form open: the 1s tick must not close it */
     if(!v){show.hidden=true;form.hidden=true;if(title)title.hidden=true;if(sec)sec.classList.add('yc-collapsed');
-      if(bannerVisible()){if(sec)sec.style.display='none';if(addBtn)addBtn.hidden=true;}
-      else{if(sec)sec.style.display='';if(addBtn)addBtn.hidden=false;}
+      if(sec)sec.style.display='';if(addBtn)addBtn.hidden=false;
       return;}
     if(sec)sec.style.display='';
     var n=daysUntil(v);if(n===null){show.hidden=true;form.hidden=true;if(addBtn)addBtn.hidden=false;if(title)title.hidden=true;if(sec)sec.classList.add('yc-collapsed');return;}
