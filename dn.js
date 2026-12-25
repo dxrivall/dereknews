@@ -1849,7 +1849,8 @@ window.__dnTeams=(function(){
     // Christmas (within 60 days, or on the day itself). Months away it stays
     // off Home entirely; the full Christmas tab is always there.
     var hxW=document.getElementById('homeChristmasWidget');
-    if(hxW){var xRelevant=xIsDay||days<=60;hxW.style.display=xRelevant?'':'none';}
+    if(hxW){var xRelevant=xIsDay||days<=60;hxW.style.display=xRelevant?'':'none';
+      var hxTiles=hxW.querySelector('.xb-tiles');if(hxTiles)hxTiles.style.display=xIsDay?'none':'';}
     if(window.dnYcRender)window.dnYcRender();
   }
   updateXmasCountdown();
@@ -7006,7 +7007,20 @@ window.__dnTeams=(function(){
   var now=new Date(),isDec=now.getMonth()===11,today=isDec?now.getDate():0;
   var lastDay=25,cur=isDec?Math.min(today,lastDay):1;
   function fmtDate(d){return new Date(now.getFullYear(),11,d).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});}
+  function polarLoading(){
+    try{var parts=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',month:'numeric',day:'numeric',hour:'numeric',hourCycle:'h23'}).formatToParts(new Date()),mo=0,da=0,hr=0;
+      parts.forEach(function(x){if(x.type==='month')mo=+x.value;if(x.type==='day')da=+x.value;if(x.type==='hour')hr=+x.value;});
+      return mo===12&&da===25&&hr<6;}catch(e){return false;}
+  }
   function render(){
+    if(polarLoading()){
+      storyEl.textContent='Loading.. Come back after Santa arrives at the North Pole';
+      if(dateEl)dateEl.textContent='Christmas Day';
+      if(labelEl)labelEl.textContent='December 25 of 25';
+      if(prev)prev.disabled=true;
+      if(next)next.disabled=true;
+      return;
+    }
     if(!isDec){
       storyEl.textContent='The Polar Post opens December 1 — Santa\u2019s daily December updates will appear right here.';
       if(dateEl)dateEl.textContent='';
@@ -7023,7 +7037,7 @@ window.__dnTeams=(function(){
   }
   if(prev)prev.addEventListener('click',function(){if(cur>1){cur--;render();}});
   if(next)next.addEventListener('click',function(){if(cur<Math.min(today,lastDay)){cur++;render();}});
-  render();
+  render();setInterval(render,30000);
 })();
 
 /* Advent calendar (Nov 27, 2026): 25 tiles, one per day of December.
@@ -10494,4 +10508,59 @@ window.__dnTeams=(function(){
     }else if(ov){ov.hidden=true;document.body.style.overflow='';}
   }
   window.addEventListener('hashchange',sync);sync();
+})();
+
+
+/* Christmas Day state (Derek, Dec 24, 2026): live tracker stays live
+   until route end (Dec 24 5:00 AM ET + 26.2h = Dec 25 7:12 AM ET) —
+   NOT replaced at midnight. After route end on Christmas Day, a Recap
+   button shows final stats. Pool shows champion only with full bracket
+   behind a dropdown from Christmas Day (ET) on. */
+(function(){
+  function etParts(){try{var o={},parts=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',hourCycle:'h23'}).formatToParts(new Date());parts.forEach(function(x){o[x.type]=+x.value;});return o;}catch(e){var n=new Date();return{year:n.getFullYear(),month:n.getMonth()+1,day:n.getDate(),hour:n.getHours()};}}
+  /* Pool: champion only + bracket dropdown, Dec 25 ET on */
+  var pool=document.querySelector('.pool-bracket'),rounds=document.getElementById('pbRounds');
+  if(pool&&rounds&&!document.getElementById('pbBracketToggle')){
+    var foot=pool.querySelector('.pb-foot');
+    var btn=document.createElement('button');btn.type='button';btn.id='pbBracketToggle';btn.className='pb-reset';
+    btn.textContent='View full bracket';btn.setAttribute('aria-expanded','false');btn.style.display='none';
+    rounds.parentNode.insertBefore(btn,rounds);
+    function poolState(){
+      var et=etParts(),xmas=(et.month===12&&et.day>=25)||et.month>12;
+      btn.style.display=xmas?'':'none';
+      if(xmas&&btn.getAttribute('aria-expanded')!=='true'){rounds.style.display='none';if(foot)foot.style.display='none';}
+      else{rounds.style.display='';if(foot)foot.style.display='';}
+    }
+    btn.addEventListener('click',function(){
+      var open=btn.getAttribute('aria-expanded')==='true';
+      btn.setAttribute('aria-expanded',open?'false':'true');
+      btn.textContent=open?'View full bracket':'Hide bracket';poolState();
+    });
+    poolState();setInterval(poolState,30000);
+  }
+  /* Santa recap: button + final stats, only after route end Dec 25 */
+  var tracker=document.querySelector('.santa-tracker');
+  if(tracker&&!document.getElementById('santaRecapBtn')){
+    var rbtn=document.createElement('button');rbtn.type='button';rbtn.id='santaRecapBtn';rbtn.className='st-track-btn';
+    rbtn.textContent='🎅 Santa Tracker Recap — Final Stats';rbtn.setAttribute('aria-expanded','false');rbtn.style.display='none';rbtn.style.marginTop='10px';
+    var panel=document.createElement('div');panel.id='santaRecapPanel';panel.hidden=true;
+    panel.innerHTML='<div class="st-grid" style="margin-top:10px">'
+      +'<div><b>7.9B</b><span>🎁 Gifts delivered</span></div>'
+      +'<div><b>2.4B</b><span>🍪 Cookies eaten</span></div>'
+      +'<div><b>1.8B</b><span>🥛 Glasses of milk</span></div>'
+      +'<div><b>10,000 mph</b><span>🚀 Top sleigh speed</span></div>'
+      +'<div><b>64M</b><span>🥕 Reindeer carrots</span></div>'
+      +'<div><b>316M mi</b><span>🛷 Miles flown</span></div></div>';
+    tracker.appendChild(rbtn);tracker.appendChild(panel);
+    rbtn.addEventListener('click',function(){
+      var open=rbtn.getAttribute('aria-expanded')==='true';
+      rbtn.setAttribute('aria-expanded',open?'false':'true');panel.hidden=open;
+    });
+    function recapState(){
+      var now=new Date(),start=Date.UTC(now.getUTCFullYear(),11,24,10,0,0),end=start+26.2*3600000,et=etParts();
+      var show=now.getTime()>end&&et.month===12&&et.day===25;
+      rbtn.style.display=show?'':'none';if(!show)panel.hidden=true;
+    }
+    recapState();setInterval(recapState,30000);
+  }
 })();
