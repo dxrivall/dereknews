@@ -9474,7 +9474,7 @@ window.__dnTeams=(function(){
       liveTimes.textContent=t<start?'Takeoff in '+countdown(start-t)+' \u00b7 '+ns[1]+' '+stopTime(nextIdx):(t<=end?'Arrived '+stopTime(curIdx)+' \u00b7 Next: '+ns[1]+' '+stopTime(nextIdx)+' (in '+countdown(start+ns[0]*3600000-t)+')':'195 countries, every gift delivered.');
       if(liveKicker)liveKicker.textContent=(t<start?'\u25cf TAKING OFF SOON':(t<=end?'\u25cf LIVE NOW':'\u2713 DELIVERED'));
       if(liveNext)liveNext.textContent=t>end?'\uD83C\uDF84 Home at the North Pole \u00b7 Merry Christmas!':'Next: '+(ns[4]||'\uD83C\uDF85')+' '+ns[1]+' \u00b7 in '+countdown(start+ns[0]*3600000-t)+' \u00b7 '+stopTime(nextIdx);
-      if(liveGifts)liveGifts.textContent=fmt(7700000000*progress);
+      if(liveGifts)liveGifts.textContent=fmt(7900000000*progress);
       if(livePct)livePct.textContent=Math.round(progress*100)+'%';
       var visitedCount=0;if(liveCountries){var seen={},visited=0;for(var vi=1;vi<=curIdx&&vi<stops.length-1;vi++){var vc=String(stops[vi][1]).split(', ').slice(1).join(', ');if(vc&&vc!=='NY'&&!seen[vc]){seen[vc]=1;visited++;}}visitedCount=Math.min(195,visited);liveCountries.textContent=visitedCount+' / 195';}}
     /* Visitor ETA from longitude, calibrated: Cicero (-76.13) = +18.92h after 5 AM takeoff = Dec 24 11:55 PM ET */
@@ -9496,8 +9496,8 @@ window.__dnTeams=(function(){
       var left=eta-t,ld=Math.floor(left/86400000),lh=Math.floor(left%86400000/3600000),lm=Math.floor(left%3600000/60000),ls=Math.floor(left%60000/1000);
       if(etaEl)etaEl.textContent='\uD83C\uDF85 Santa reaches '+place+' in '+(ld?ld+'d ':'')+lh+'h '+lm+'m '+ls+'s';
     }
-    presents.textContent=fmt(7700000000*progress);
-    cookies.textContent=fmt(420000000*progress)+' \uD83C\uDF6A \u00b7 '+fmt(310000000*progress)+' \uD83E\uDD5B';
+    presents.textContent=fmt(7900000000*progress);
+    cookies.textContent=fmt(2400000000*progress)+' \uD83C\uDF6A \u00b7 '+fmt(1800000000*progress)+' \uD83E\uDD5B';
     fill.style.width=(progress*100)+'%';sleigh.style.left=(progress*100)+'%';
     var pct=document.getElementById('santaRoutePct'),bar=document.getElementById('santaRouteBar');
     if(pct)pct.textContent=Math.round(progress*100)+'%';if(bar)bar.setAttribute('aria-valuenow',String(Math.round(progress*100)));
@@ -9514,8 +9514,8 @@ window.__dnTeams=(function(){
     setBar('.st-bar-now',t<start?'North Pole':(t<=end?'Now: '+current:'Home at the North Pole'));
     setBar('.st-bar-next',t>end?' \u00B7 Merry Christmas!':' \u00B7 Next: '+nextStop);
     setBar('.st-bar-pct',Math.round(progress*100)+'%');
-    setBar('.st-bar-gifts',compact(7700000000*progress));
-    setBar('.st-bar-cookies',compact(420000000*progress));setBar('.st-bar-milk',compact(310000000*progress));
+    setBar('.st-bar-gifts',compact(7900000000*progress));
+    setBar('.st-bar-cookies',compact(2400000000*progress));setBar('.st-bar-milk',compact(1800000000*progress));
     setBar('.st-bar-countries',(visitedCount||0)+' / 195');
     setBar('.st-bar-eta',t>=eta?'Visited \uD83C\uDF84':countdown(eta-t));
     setBar('.st-bar-eta-label','\uD83C\uDFE0 To '+place);
@@ -10548,7 +10548,7 @@ window.__dnTeams=(function(){
       +'<div><b>7.9B</b><span>🎁 Gifts delivered</span></div>'
       +'<div><b>2.4B</b><span>🍪 Cookies eaten</span></div>'
       +'<div><b>1.8B</b><span>🥛 Glasses of milk</span></div>'
-      +'<div><b>10,000 mph</b><span>🚀 Top sleigh speed</span></div>'
+      +'<div><b>104,726 mph</b><span>🚀 Top sleigh speed</span></div>'
       +'<div><b>64M</b><span>🥕 Reindeer carrots</span></div>'
       +'<div><b>316M mi</b><span>🛷 Miles flown</span></div></div>';
     tracker.appendChild(rbtn);tracker.appendChild(panel);
