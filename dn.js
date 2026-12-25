@@ -6777,7 +6777,7 @@ window.__dnTeams=(function(){
     return '<span class="pb-av pb-av-gen" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.2-3.6 4.2-5 8-5s6.8 1.4 8 5z"/></svg></span>';
   }
   var QF=[['Sam','Andrew'],['Savannah','Derek'],['Dad','Nikki'],['Noah','Mom']];
-  var RESULTS={qf:['Sam','Savannah','Dad','Mom'],sf:['Sam',null]}; /* live results Dec 24, 2026: Sam beat Andrew, Savannah beat Derek, Dad beat Nikki, Mom beat Noah (Noah sunk 8 ball early), Sam beat Savannah in semifinal (Savannah scratched cue ball on 8-ball shot); Sam to final, Savannah out, Mom vs Dad semifinal */
+  var RESULTS={qf:['Sam','Savannah','Dad','Mom'],sf:['Sam','Dad']}; /* live results Dec 24, 2026: Sam beat Andrew, Savannah beat Derek, Dad beat Nikki, Mom beat Noah (Noah sunk 8 ball early), Sam beat Savannah in semifinal (Savannah scratched cue ball on 8-ball shot), Dad beat Mom in semifinal; Final Sam vs Dad, Mom out */
   function qfWinner(i){return RESULTS.qf[i]||st.qf[i];}
   function sfWinner(i){return RESULTS.sf[i]||st.sf[i];}
   function load(){try{var v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&v.qf&&v.sf)return v;}catch(e){}return {qf:[null,null,null,null],sf:[null,null],f:null};}
