@@ -3114,3 +3114,8 @@ body.dn-allpage #view-weather:has(#wxBg[data-phase="dusk"]):has(#wxBg[data-mode=
 #view-coc{background:#000!important}
 body.dn-allpage #view-news{background:radial-gradient(ellipse 90% 26% at 50% 0%,rgba(255,209,102,.35),transparent 60%),linear-gradient(180deg,#000,#0d0b06 60%,#141005)!important}
 #view-news .ncard,#view-news .nfeed,#view-news article{background:rgba(20,18,10,.85)!important;border-color:rgba(255,209,102,.45)!important}
+
+/* Weather truly live gray, kill dark overlay (Derek, Dec 26, 2026) */
+#wxBg{background:transparent!important;opacity:1!important}
+body.dn-allpage #view-weather:has(#wxBg[data-mode="cloudy"]){background:linear-gradient(180deg,#565e6a,#7d8794 55%,#aeb6c0)!important}
+body.dn-allpage #view-home::after{background:linear-gradient(180deg,transparent,#565e6a)!important;height:60px!important}
