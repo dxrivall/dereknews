@@ -10590,7 +10590,8 @@ window.__dnTeams=(function(){
     });
   }
   function villageEnd(){
-    if(Date.now()<Date.UTC(2026,11,26,5,0,0))return;
+    /* Christmas tab archived Dec 25, 2026 evening (Derek) — hidden now.
+       Final snapshot: archives/2026-12-25-christmas-tab-final.html */
     document.querySelectorAll('#view-christmas').forEach(function(el){el.style.display='none';});
     document.querySelectorAll('[data-go="christmas"],[data-jump="christmas"]').forEach(function(el){el.style.display='none';});
   }
