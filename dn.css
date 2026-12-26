@@ -2959,3 +2959,6 @@ body.dn-dark .st-leaflet img{filter:none!important}
 
 /* Snow effects removed Dec 25, 2026 (Derek) */
 .garland-snow,.nav-snow,.wx-xmas-snow,#turkeyRain,.xmas-music-pill{display:none!important}
+
+/* Bottom nav archived Dec 25, 2026 (Derek) */
+.bottomnav{display:none!important}
