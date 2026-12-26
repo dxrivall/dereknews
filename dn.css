@@ -3129,3 +3129,7 @@ body.dn-allpage #view-weather:has(#wxBg[data-mode="cloudy"]){background:linear-g
 /* Weather gray all phases, blend matches (Derek, Dec 26, 2026) */
 body.dn-allpage #view-weather{background:linear-gradient(180deg,#565e6a,#7d8794 40%,#aeb6c0)!important}
 body.dn-allpage #view-home::after{background:linear-gradient(180deg,transparent,#565e6a)!important}
+
+/* Weather inner layers transparent, gray shows through (Derek, Dec 26, 2026) */
+#view-weather .wx-hero,#view-weather .wx-main,#wxBg,#wxBg::before,#wxBg::after{background:transparent!important;box-shadow:none!important}
+body.dn-allpage #view-weather{background:linear-gradient(180deg,#565e6a,#7d8794 35%,#aeb6c0 75%,#565e6a)!important}
