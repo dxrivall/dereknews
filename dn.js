@@ -22,15 +22,19 @@ window.__dnLoc=(function(){
      location-aware widget starts from current location. A chosen
      place (no auto flag) is never overridden. */
   (function autoLocate(){
+    /* Current location first on launch (Derek, Dec 26, 2026): GPS if
+       allowed, else approximate IP — so nobody has to open Weather and
+       tap Use my location. A place typed/chosen THIS session wins
+       until the app is reopened. */
+    try{if(sessionStorage.getItem('dn-manual-loc')==='1')return;}catch(e){}
     var s=raw();
-    if(s&&!s.auto)return;
     function grab(url){return new Promise(function(res,rej){var done=false;var t=setTimeout(function(){if(!done){done=true;rej(new Error('timeout'));}},4000);fetch(url).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(d){if(!done){done=true;clearTimeout(t);res(d);}}).catch(function(e){if(!done){done=true;clearTimeout(t);rej(e);}});});}
     function apply(d){
       var lat=+d.latitude,lon=+d.longitude;
       if(d.success===false||d.error||!isFinite(lat)||!isFinite(lon)||!d.city)throw new Error('no location');
       var label=d.city+(d.region_code?', '+d.region_code:'');
+      try{if(sessionStorage.getItem('dn-manual-loc')==='1')return;}catch(e){}
       var cur=raw();
-      if(cur&&!cur.auto)return;
       var base=cur||DEF;
       var dist=Math.max(Math.abs(lat-base.lat),Math.abs(lon-base.lon));
       try{localStorage.setItem('dn-location-v1',JSON.stringify({lat:+lat.toFixed(4),lon:+lon.toFixed(4),label:label,approx:true,auto:true}));}catch(e){}
@@ -40,9 +44,23 @@ window.__dnLoc=(function(){
       try{reloaded=sessionStorage.getItem('dn-auto-loc-reloaded')==='1';if(!reloaded)sessionStorage.setItem('dn-auto-loc-reloaded','1');}catch(e){}
       if(!reloaded)location.reload();
     }
-    grab('https://ipwho.is/').then(apply).catch(function(){
-      grab('https://ipapi.co/json/').then(apply).catch(function(){/* Lookup failed — Cicero, NY fallback stays. */});
-    });
+    function ipLocate(){
+      grab('https://ipwho.is/').then(apply).catch(function(){
+        grab('https://ipapi.co/json/').then(apply).catch(function(){/* Lookup failed — saved/Cicero fallback stays. */});
+      });
+    }
+    if(navigator.geolocation&&window.isSecureContext!==false){
+      navigator.geolocation.getCurrentPosition(function(pos){
+        var lat=+pos.coords.latitude.toFixed(4),lon=+pos.coords.longitude.toFixed(4);
+        fetch('https://api.bigdatacloud.net/data/reverse-geocode-client?latitude='+lat+'&longitude='+lon+'&localityLanguage=en')
+          .then(function(r){return r.json();})
+          .then(function(d){
+            var city=(d.city||d.locality||'').replace(/^Town of /,'');
+            var code=(d.principalSubdivisionCode||'').split('-').pop();
+            apply({latitude:lat,longitude:lon,city:city||'Your location',region_code:code});
+          }).catch(function(){apply({latitude:lat,longitude:lon,city:'Your location'});});
+      },function(){ipLocate();},{timeout:6000,maximumAge:600000,enableHighAccuracy:false});
+    }else ipLocate();
   })();
   /* Local-news place (Dec 14, 2026): null = no saved place (default
      Cicero -> CNY news as before); {cny:true} = saved place inside
@@ -8609,6 +8627,7 @@ window.__dnTeams=(function(){
           return;
         }
         var label=hit.name+(hit.admin1?', '+hit.admin1:'');
+        try{sessionStorage.setItem('dn-manual-loc','1');}catch(e){}
         window.__dnLoc.save({lat:+hit.latitude.toFixed(4),lon:+hit.longitude.toFixed(4),label:label});
         location.reload();
       })
@@ -8620,7 +8639,7 @@ window.__dnTeams=(function(){
   });
   /* Back to Cicero is a chosen place: save it explicitly so the auto
      current-location fetch does not immediately override it. */
-  function useCicero(){window.__dnLoc.save({lat:43.1713,lon:-76.1250,label:'Cicero, NY'});location.reload();}
+  function useCicero(){try{sessionStorage.setItem('dn-manual-loc','1');}catch(e){}window.__dnLoc.save({lat:43.1713,lon:-76.1250,label:'Cicero, NY'});location.reload();}
   [['wxUseLoc',useLoc],['wxUseCicero',useCicero],['homeUseLoc',useLoc],['homeUseCicero',useCicero]].forEach(function(pair){
     var b=document.getElementById(pair[0]);if(b)b.addEventListener('click',pair[1]);
   });

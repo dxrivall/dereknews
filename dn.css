@@ -2966,3 +2966,17 @@ body.dn-dark .st-leaflet img{filter:none!important}
 /* Weather location centered rounded pill (Derek, Dec 25, 2026) */
 .wx-locbar-wrap{align-items:center!important}
 .wx-locbar{background:rgba(7,31,18,.62)!important;border:1px solid rgba(74,222,128,.55)!important;border-radius:999px!important;padding:9px 18px!important;font-size:15px!important;font-weight:600!important;letter-spacing:0!important;text-transform:none!important;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+
+/* New Year ball drop replacing home garland (Derek, Dec 26, 2026) */
+.balldrop{position:relative;height:92px;width:min(560px,98%);margin:0 auto;pointer-events:none}
+.balldrop-pole{position:absolute;left:50%;top:0;width:4px;height:92px;transform:translateX(-50%);background:linear-gradient(180deg,rgba(255,215,130,.15),rgba(255,215,130,.85),rgba(255,215,130,.15));border-radius:2px}
+.balldrop-ball{position:absolute;left:50%;top:2px;width:54px;height:54px;margin-left:-27px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fffbe6 0,#ffe98a 22%,#f5b921 52%,#b45309 82%,#78350f 100%);box-shadow:0 0 26px 6px rgba(255,205,60,.55),inset -8px -10px 18px rgba(120,53,15,.55),inset 6px 8px 14px rgba(255,255,255,.5);animation:dn-balldrop 7s ease-in-out infinite}
+.balldrop-ball span{position:absolute;width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 8px 2px rgba(255,240,180,.95);animation:dn-ballspin 1.6s linear infinite}
+.balldrop-ball span:nth-child(1){left:8px;top:14px}.balldrop-ball span:nth-child(2){left:23px;top:6px;animation-delay:.2s}.balldrop-ball span:nth-child(3){right:8px;top:14px;animation-delay:.4s}.balldrop-ball span:nth-child(4){left:6px;top:30px;animation-delay:.6s}.balldrop-ball span:nth-child(5){left:24px;top:24px;animation-delay:.8s}.balldrop-ball span:nth-child(6){right:6px;top:30px;animation-delay:1s}.balldrop-ball span:nth-child(7){left:14px;bottom:8px;animation-delay:1.2s}.balldrop-ball span:nth-child(8){right:14px;bottom:8px;animation-delay:1.4s}.balldrop-ball span:nth-child(9){left:24px;bottom:4px;animation-delay:.3s}
+@keyframes dn-balldrop{0%,18%{transform:translateY(0) rotate(0deg)}72%,86%{transform:translateY(34px) rotate(340deg)}100%{transform:translateY(0) rotate(360deg)}}
+@keyframes dn-ballspin{0%{opacity:1;transform:scale(1.25)}50%{opacity:.25;transform:scale(.6)}100%{opacity:1;transform:scale(1.25)}}
+@media(prefers-reduced-motion:reduce){.balldrop-ball,.balldrop-ball span{animation:none}}
+/* Home weather location pill upper-center (Derek, Dec 26, 2026) */
+#homeWxWidget .wxd-toprow{justify-content:center!important}
+#homeWxWidget .wxd-loc.home-locpill{background:rgba(7,31,18,.55)!important;border:1px solid rgba(255,255,255,.45)!important;border-radius:999px!important;padding:7px 16px!important;font-size:14px!important;letter-spacing:.02em;text-transform:none!important;box-shadow:0 2px 8px rgba(0,0,0,.18)!important;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.dateline{font-size:16px}
