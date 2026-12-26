@@ -152,7 +152,7 @@ window.OneSignalDeferred=window.OneSignalDeferred||[];
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
 <link rel="stylesheet" href="dn.css?v=100">
 <script defer src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
-<script defer src="dn.js?v=121"></script>
+<script defer src="dn.js?v=122"></script>
 <script>if('serviceWorker' in navigator){var dnHadController=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',function(){if(dnHadController&&!sessionStorage.getItem('dn-sw-reloaded')){sessionStorage.setItem('dn-sw-reloaded','1');sessionStorage.setItem('dn-launch-at',String(Date.now()));location.reload();}});navigator.serviceWorker.register('OneSignalSDKWorker.js',{scope:'/dereknews/',updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});}</script>
 <link rel="preload" as="image" href="icon-512.png" fetchpriority="high"></head>
 <body>
@@ -1636,5 +1636,9 @@ window.__logoErr=function(img){
 </script>
   <div id="gtaPalms" aria-hidden="true"><span class="pl">🌴</span><span class="pr">🌴</span></div>
 
+<script>
+/* Weather pill only when Weather section isn't visible (Derek, Dec 25, 2026) */
+(function(){var pill=document.getElementById('wxGlance'),wx=document.getElementById('view-weather');if(!pill||!wx||!window.IntersectionObserver)return;new IntersectionObserver(function(es){es.forEach(function(e){pill.style.visibility=e.isIntersecting?'hidden':'visible';pill.style.pointerEvents=e.isIntersecting?'none':'';});},{threshold:0.02}).observe(wx);})();
+</script>
 </body>
 </html>
