@@ -3141,3 +3141,13 @@ body.dn-allpage #view-home::after{display:none!important}
 body.dn-allpage #view-weather{background:linear-gradient(180deg,#565e6a,#7d8794 30%,#aeb6c0 62%,#565e6a 88%,#000)!important;margin-top:0!important}
 #view-weather .wx-hero,#view-weather .wx-main,#wxBg,#wxBg::before,#wxBg::after{background:transparent!important;box-shadow:none!important}
 body.dn-allpage #view-news,body.dn-allpage #view-sports,body.dn-allpage #view-faith{background:radial-gradient(ellipse 90% 22% at 50% 0%,rgba(255,209,102,.32),transparent 60%),linear-gradient(180deg,#000,#0d0b06 60%,#141005)!important}
+
+/* Black and gold color scheme only, nothing else changes (Derek, Dec 26, 2026) */
+:root{--dn-bg:#000;--dn-gold:#ffd166;--dn-gold-soft:rgba(255,209,102,.45);--dn-card:rgba(20,18,10,.88)}
+body{background:#000!important;color:#f2f3f7!important}
+body.dn-allpage #view-home,body.dn-allpage #view-news,body.dn-allpage #view-sports,body.dn-allpage #view-faith{background:radial-gradient(ellipse 90% 24% at 50% 0%,rgba(255,209,102,.32),transparent 60%),linear-gradient(180deg,#000,#0d0b06 60%,#141005)!important}
+body.dn-allpage #view-home{background:radial-gradient(ellipse 90% 30% at 50% 18%,rgba(255,209,102,.38),transparent 62%),linear-gradient(180deg,#000 55%,#232830 82%,#565e6a)!important}
+body.dn-allpage #view-weather{background:linear-gradient(180deg,#565e6a,#7d8794 30%,#aeb6c0 62%,#565e6a 88%,#000)!important}
+#view-coc{display:none!important}
+#view-news .ncard,#view-news article,#view-sports .scard{background:var(--dn-card)!important;border-color:var(--dn-gold-soft)!important;color:#fff!important}
+a{color:var(--dn-gold)}
