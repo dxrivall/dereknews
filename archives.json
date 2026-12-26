@@ -1,207 +1,214 @@
 {
-  "archives": [
-    {
-      "date": "Nov 18, 2026",
-      "file": "archives/2026-11-18-thanksgiving.html",
-      "id": "2026-11-18-thanksgiving",
-      "name": "Thanksgiving 2026",
-      "notes": "The home page as it looked in November 2026 \u2014 warm Thanksgiving background, Christmas-red and green cursive title with a pine garland, Thanksgiving countdown widget on top."
-    },
-    {
-      "date": "Nov 21, 2026",
-      "file": "archives/2026-11-21-gta6-vice-city.html",
-      "id": "2026-11-21-gta6-vice-city",
-      "name": "GTA 6 Vice City 2026",
-      "notes": "The GTA 6 takeover \u2014 Vice City sunset background, Archivo Black uppercase pink-to-orange gradient title with neon glow, GTA VI \u2014 VICE CITY tagline, dark widgets with neon pink borders, palm trees on every tab except Faith, Leonida Forecast card on Weather. Reverted Nov 21, 2026 to bring back Thanksgiving."
-    },
-    {
-      "id": "2026-11-24-news-tab",
-      "name": "News Tab 2026",
-      "date": "Nov 24, 2026",
-      "file": "archives/2026-11-24-news-tab.html",
-      "notes": "The News tab as it was in November 2026 \u2014 Apple-style feed with section chips (Top Stories, Local, Nationwide, Global), breaking-news detector, Iran war risk tracker and Polymarket 2028 outlook. Deactivated Nov 24, 2026; the feed moved to a widget on Home with no politics and no war info."
-    },
-    {
-      "id": "2026-11-24-coc-tab",
-      "name": "CoC Tab 2026",
-      "date": "Nov 24, 2026",
-      "file": "archives/2026-11-24-coc-tab.html",
-      "notes": "The Clash of Clans tab as it was in November 2026 \u2014 WAR II clan card, live war scoreboard with star bars and war events, war log, CWL records and the Town Hall 19 card. Deactivated Nov 24, 2026; the live war scoreboard moved to a widget on Home matching the CoC one."
-    },
-    {
-      "id": "2026-11-24-no-news-tab",
-      "name": "No News Tab 2026",
-      "date": "Nov 24, 2026",
-      "file": "archives/2026-11-24-no-news-tab.html",
-      "notes": "The site with the News tab deactivated \u2014 5 tabs (Home, Weather, Sports, Faith, Christmas), the news feed living on Home as a widget with section chips. Saved before restoring the News tab after users noticed it gone."
-    },
-    {
-      "id": "2026-11-27-thanksgiving-2026",
-      "name": "Thanksgiving 2026",
-      "date": "Nov 27, 2026",
-      "file": "archives/2026-11-27-thanksgiving-2026.html",
-      "notes": "The final Thanksgiving state of the home page before the Christmas theme \u2014 warm Thanksgiving background, Christmas-red and green cursive title with pine garland, Thanksgiving widget, turkey rain, and the Home News teaser and Iran war risk widget still in place. Saved Nov 27, 2026 before switching the background to Christmas."
-    },
-    {
-      "id": "2026-11-28-weather",
-      "name": "Weather 2026",
-      "date": "Nov 28, 2026",
-      "file": "archives/2026-11-28-weather.html",
-      "notes": "The Weather tab as it was in November 2026 \u2014 live-condition sky with animated snow/rain/stars, frosted-glass cards, Apple-style hero and 7-day outlook. Saved Nov 28, 2026 before the Christmas skin (deep-green background, red/green accents, garland and snowflakes)."
-    },
-    {
-      "id": "2026-12-08-before-compact-redesign",
-      "name": "Before Compact Redesign",
-      "date": "Dec 8, 2026",
-      "file": "archives/2026-12-08-before-compact-redesign.html",
-      "notes": "The site before the Dec 8, 2026 compact redesign \u2014 full-size home countdown widgets, News tab with Top News/ESPN/CNY Central chips, split Christmas Eve/Day white-Christmas widget, weather radio below Today's Details."
-    },
-    {
-      "id": "2026-12-10-before-one-page-beta",
-      "name": "Before One Page Beta",
-      "date": "Dec 10, 2026",
-      "file": "archives/2026-12-10-before-one-page-beta.html",
-      "notes": "The Christmas site right before the Dec 10, 2026 All on One Page beta \u2014 tabs only, Dec 8 compact redesign (slim countdown banners, Apple News-style News tab, compact weather hero, severe-weather article widget). Saved Dec 10, 2026 per the auto-archive rule so the pre-beta home can be restored by name."
-    },
-    {
-      "id": "2026-12-10-christmas-one-page",
-      "name": "Christmas One Page 2026",
-      "date": "Dec 10, 2026",
-      "file": "archives/2026-12-10-christmas-one-page.html",
-      "notes": "The approved Dec 10, 2026 state \u2014 hidden All on One Page beta (7 taps on Derek News in the footer, remembered per visitor, no bottom bar in stacked mode), Home title + countdown + Weather merged into one continuous green card, Clash of Clans above News with a big centered title, small section labels removed, weather card bottom tightened. Derek approved it Dec 10, 2026 ('Nice nice')."
-    },
-    {
-      "id": "2026-12-10-tabs-era",
-      "name": "Tabs Era (before tabs disabled)",
-      "date": "Dec 10, 2026",
-      "file": "archives/2026-12-10-tabs-era.html",
-      "notes": "The full site as it stood when tab mode was retired: All on One Page default with the glass side bubble, Christmas iOS-clear theme, pool bracket. Tab mode still inside this snapshot. Archived before tabs were disabled; the live site keeps only the secret 7-tap footer route back."
-    },
-    {
-      "id": "2026-12-13-before-card-decks",
-      "name": "Before Card Decks 2026",
-      "date": "Dec 13, 2026",
-      "file": "archives/2026-12-13-before-card-decks.html",
-      "notes": "The full site as it stood before the Dec 13, 2026 card-deck redesign \u2014 All on One Page stacked scroll, each section's widgets stacked vertically in current order, storm card hidden unless a storm is within 100 miles or expected to approach, News stale limit 72h. Saved before sections became horizontal swipeable card decks."
-    },
-    {
-      "id": "2026-12-13-card-decks",
-      "name": "Card Decks 2026 (reverted)",
-      "date": "Dec 13, 2026",
-      "file": "archives/2026-12-13-card-decks.html",
-      "notes": "Sections as horizontal swipeable card decks, shipped Dec 13, 2026. Derek asked to revert the same evening, called it a mess. Saved before restoring the pre-deck stacked layout."
-    },
-    {
-      "id": "2026-12-14-before-live-sky-throughout",
-      "name": "Before Live Sky Throughout 2026",
-      "date": "Dec 14, 2026",
-      "file": "archives/2026-12-14-before-live-sky-throughout.html",
-      "notes": "Site as it stood Dec 14, 2026 before restoring live condition-matched sky throughout the Weather section: live sky only over live conditions with a long fade into Christmas green from Next 24 hours down (Derek called the blending awful Dec 14 and asked for live weather throughout)."
-    },
-    {
-      "id": "2026-12-15-christmas-checklist",
-      "name": "Christmas Checklist 2026",
-      "date": "Dec 15, 2026",
-      "file": "archives/2026-12-15-christmas-checklist.html",
-      "notes": "Full site as it stood Dec 15, 2026 before Derek archived the Christmas Checklist widget out of the Christmas section (overly-simplify pass). Snapshot preserves the checklist markup, its 6 items, and its script; visitor checked state lives in localStorage key dn-xmas-checklist and was left untouched, so restoring this snapshot by name brings the checklist back with checks intact. Same build also shrank the Advent calendar."
-    },
-    {
-      "id": "2026-12-16-pre-dashboard",
-      "name": "Pre-Dashboard One Page 2026",
-      "date": "Dec 16, 2026",
-      "file": "archives/2026-12-16-pre-dashboard.html",
-      "notes": "The All on One Page stacked-scroll site as it stood Dec 16, 2026 before Derek chose Mode A Dashboard (one-screen live tiles, tap to open a section) to cut the scroll. Restore by name to bring back the long scroll."
-    },
-    {
-      "id": "2026-12-16-dashboard-mode-a",
-      "name": "Dashboard Mode A 2026",
-      "date": "Dec 16, 2026",
-      "file": "archives/2026-12-16-dashboard-mode-a.html",
-      "notes": "Mode A dashboard tiles home with tap-to-open sections, forecast models card, and multi-model White Christmas odds. Derek called it a mess and reverted to the pre-dashboard one-page version the same day."
-    },
-    {
-      "id": "2026-12-24-ended-countdowns-archived",
-      "name": "Ended Countdowns Archived 2026",
-      "date": "Dec 24, 2026",
-      "file": "archives/2026-12-24-ended-countdowns-archived.html",
-      "notes": "Home as it stood Dec 24, 2026 morning before archiving ended countdowns: Christmas Eve tiles + More row and Santa takeoff row removed (Eve arrived, Santa took off 5:00 AM ET). Tree lighting, Santa arrival, and Christmas Day countdowns kept."
-    },
-    {
-      "id": "2026-12-24-christmas-countdown-only",
-      "name": "Christmas Countdown Only 2026",
-      "date": "Dec 24, 2026",
-      "file": "archives/2026-12-24-christmas-countdown-only.html",
-      "notes": "Home as it stood Dec 24, 2026 before Derek trimmed the countdown widget to just the Christmas countdown: extended countdowns dropdown (Tree lighting, Santa arrival, Christmas Day rows) archived out. Same build: header reads Merry Christmas from / derek news at the same size, no emojis."
-    },
-    {
-      "id": "2026-12-24-christmas-tab-full",
-      "name": "Christmas Tab Full 2026 (pre-Christmas update)",
-      "date": "Dec 24, 2026",
-      "file": "archives/2026-12-24-christmas-tab-full.html",
-      "notes": "Full Christmas tab/site as it stood Dec 24, 2026 evening before the Christmas Day update went live (recap stats, Polar Post loading 12-6 AM, pool champion dropdown, tracker ending 6 AM ET). Source commit f1370aa; dn.js v104 and dn.css v96 inlined into the snapshot so the full tab can be restored next year. Santa tracker live, pool bracket Dad champion, Polar Post, dinner card, spirit meter."
-    },
-    {
-      "id": "2026-12-25-christmas-day-flip",
-      "name": "Christmas Day Flip 2026 (pre-archive)",
-      "date": "Dec 25, 2026",
-      "file": "archives/2026-12-25-christmas-day-flip.html",
-      "notes": "Full Christmas Day tab at the Dec 25 6 AM flip, before archiving dinner, spirit meter, cookies, White Christmas odds, Lights on the Lake, movie, advent and family tree. Santa recap + Polar finale + Dad champion pool kept live. Restore next year."
-    },
-    {
-      "id": "2026-12-25-faith-events-stream",
-      "name": "Faith Events + Church Stream 2026",
-      "date": "Dec 25, 2026",
-      "file": "archives/2026-12-25-faith-events-stream.html",
-      "notes": "Faith renamed Verse of the Day Dec 25, 2026. Archived: Weekly Mass stream, Upcoming Holidays/events, swipe dots. Verse kept live."
-    },
-    {
-      "id": "2026-12-25-verse-bottom-dn-cuts",
-      "name": "Verse Bottom + DN Cuts 2026",
-      "date": "Dec 25, 2026",
-      "file": "archives/2026-12-25-verse-bottom-dn-cuts.html",
-      "notes": "Verse at header swipe; bottom verse and DN cuts archived."
-    },
-    {
-      "id": "2026-12-25-christmas-tab-final",
-      "name": "Christmas Tab Final 2026",
-      "date": "Dec 25, 2026",
-      "file": "archives/2026-12-25-christmas-tab-final.html",
-      "notes": "Final Christmas Day tab archived Dec 25, 2026 evening at Derek's ask: Santa recap (7.9B gifts, 2.4B cookies, 1.8B milk, 104,726 mph top speed), Dad pool champion with bracket dropdown, Polar Post finale. Christmas view/nav hidden after archiving."
-    },
-    {
-      "id": "2026-12-25-christmas-launch-radio-snow",
-      "name": "Christmas Launch, Radio & Snow 2026",
-      "date": "Dec 25, 2026",
-      "file": "archives/2026-12-25-christmas-launch-radio-snow.html",
-      "notes": "Archived Dec 25, 2026 evening at Derek's ask: Christmas app launch screen (red/green logo, Santa sleigh silhouette), Christmas Radio pill/autoplay, and all decorative snow effects (garland/nav/weather flakes, snow intro, Christmas emoji rain). Removed from live site after archiving; no app launch until Derek creates a new one."
-    },
-    {
-      "id": "2026-12-25-bottom-nav-menu",
-      "name": "Bottom Nav Menu 2026",
-      "date": "Dec 25, 2026",
-      "file": "archives/2026-12-25-bottom-nav-menu.html",
-      "notes": "Bottom navigation menu (glass pill tabs with Christmas garland) archived Dec 25, 2026 at Derek's ask and hidden on the live site. Side section rail remains."
-    },
-    {
-      "id": "2026-12-25-side-nav-menu",
-      "name": "Side Nav Menu 2026",
-      "date": "Dec 25, 2026",
-      "file": "archives/2026-12-25-side-nav-menu.html",
-      "notes": "Side section rail (dnJump glass emoji rail) archived Dec 25, 2026 at Derek's ask and hidden on live site. Bottom nav restored (previous bottom-nav archive was a misunderstanding)."
-    },
-    {
-      "id": "2026-12-26-merry-christmas-garland-home",
-      "name": "Merry Christmas Garland Home 2026",
-      "date": "Dec 26, 2026",
-      "file": "archives/2026-12-26-merry-christmas-garland-home.html",
-      "notes": "Home as it stood Dec 26, 2026 morning before Derek removed 'Merry Christmas from' and replaced the home garland with a spinning New Year ball drop. Weather location pill was upper-left on the home weather widget; date small top-left."
-    },
-    {
-      "id": "2026-12-26-blue-sky-balldrop-home",
-      "name": "Blue Sky Ball Drop Home 2026",
-      "date": "Dec 26, 2026",
-      "file": "archives/2026-12-26-blue-sky-balldrop-home.html",
-      "notes": "Home color scheme before Derek switched to gold and silver for the New Year Dec 26, 2026. Blue sky gradient, ball drop with Happy 2027, New Year countdown."
-    }
-  ]
+ "archives": [
+  {
+   "date": "Nov 18, 2026",
+   "file": "archives/2026-11-18-thanksgiving.html",
+   "id": "2026-11-18-thanksgiving",
+   "name": "Thanksgiving 2026",
+   "notes": "The home page as it looked in November 2026 \u2014 warm Thanksgiving background, Christmas-red and green cursive title with a pine garland, Thanksgiving countdown widget on top."
+  },
+  {
+   "date": "Nov 21, 2026",
+   "file": "archives/2026-11-21-gta6-vice-city.html",
+   "id": "2026-11-21-gta6-vice-city",
+   "name": "GTA 6 Vice City 2026",
+   "notes": "The GTA 6 takeover \u2014 Vice City sunset background, Archivo Black uppercase pink-to-orange gradient title with neon glow, GTA VI \u2014 VICE CITY tagline, dark widgets with neon pink borders, palm trees on every tab except Faith, Leonida Forecast card on Weather. Reverted Nov 21, 2026 to bring back Thanksgiving."
+  },
+  {
+   "id": "2026-11-24-news-tab",
+   "name": "News Tab 2026",
+   "date": "Nov 24, 2026",
+   "file": "archives/2026-11-24-news-tab.html",
+   "notes": "The News tab as it was in November 2026 \u2014 Apple-style feed with section chips (Top Stories, Local, Nationwide, Global), breaking-news detector, Iran war risk tracker and Polymarket 2028 outlook. Deactivated Nov 24, 2026; the feed moved to a widget on Home with no politics and no war info."
+  },
+  {
+   "id": "2026-11-24-coc-tab",
+   "name": "CoC Tab 2026",
+   "date": "Nov 24, 2026",
+   "file": "archives/2026-11-24-coc-tab.html",
+   "notes": "The Clash of Clans tab as it was in November 2026 \u2014 WAR II clan card, live war scoreboard with star bars and war events, war log, CWL records and the Town Hall 19 card. Deactivated Nov 24, 2026; the live war scoreboard moved to a widget on Home matching the CoC one."
+  },
+  {
+   "id": "2026-11-24-no-news-tab",
+   "name": "No News Tab 2026",
+   "date": "Nov 24, 2026",
+   "file": "archives/2026-11-24-no-news-tab.html",
+   "notes": "The site with the News tab deactivated \u2014 5 tabs (Home, Weather, Sports, Faith, Christmas), the news feed living on Home as a widget with section chips. Saved before restoring the News tab after users noticed it gone."
+  },
+  {
+   "id": "2026-11-27-thanksgiving-2026",
+   "name": "Thanksgiving 2026",
+   "date": "Nov 27, 2026",
+   "file": "archives/2026-11-27-thanksgiving-2026.html",
+   "notes": "The final Thanksgiving state of the home page before the Christmas theme \u2014 warm Thanksgiving background, Christmas-red and green cursive title with pine garland, Thanksgiving widget, turkey rain, and the Home News teaser and Iran war risk widget still in place. Saved Nov 27, 2026 before switching the background to Christmas."
+  },
+  {
+   "id": "2026-11-28-weather",
+   "name": "Weather 2026",
+   "date": "Nov 28, 2026",
+   "file": "archives/2026-11-28-weather.html",
+   "notes": "The Weather tab as it was in November 2026 \u2014 live-condition sky with animated snow/rain/stars, frosted-glass cards, Apple-style hero and 7-day outlook. Saved Nov 28, 2026 before the Christmas skin (deep-green background, red/green accents, garland and snowflakes)."
+  },
+  {
+   "id": "2026-12-08-before-compact-redesign",
+   "name": "Before Compact Redesign",
+   "date": "Dec 8, 2026",
+   "file": "archives/2026-12-08-before-compact-redesign.html",
+   "notes": "The site before the Dec 8, 2026 compact redesign \u2014 full-size home countdown widgets, News tab with Top News/ESPN/CNY Central chips, split Christmas Eve/Day white-Christmas widget, weather radio below Today's Details."
+  },
+  {
+   "id": "2026-12-10-before-one-page-beta",
+   "name": "Before One Page Beta",
+   "date": "Dec 10, 2026",
+   "file": "archives/2026-12-10-before-one-page-beta.html",
+   "notes": "The Christmas site right before the Dec 10, 2026 All on One Page beta \u2014 tabs only, Dec 8 compact redesign (slim countdown banners, Apple News-style News tab, compact weather hero, severe-weather article widget). Saved Dec 10, 2026 per the auto-archive rule so the pre-beta home can be restored by name."
+  },
+  {
+   "id": "2026-12-10-christmas-one-page",
+   "name": "Christmas One Page 2026",
+   "date": "Dec 10, 2026",
+   "file": "archives/2026-12-10-christmas-one-page.html",
+   "notes": "The approved Dec 10, 2026 state \u2014 hidden All on One Page beta (7 taps on Derek News in the footer, remembered per visitor, no bottom bar in stacked mode), Home title + countdown + Weather merged into one continuous green card, Clash of Clans above News with a big centered title, small section labels removed, weather card bottom tightened. Derek approved it Dec 10, 2026 ('Nice nice')."
+  },
+  {
+   "id": "2026-12-10-tabs-era",
+   "name": "Tabs Era (before tabs disabled)",
+   "date": "Dec 10, 2026",
+   "file": "archives/2026-12-10-tabs-era.html",
+   "notes": "The full site as it stood when tab mode was retired: All on One Page default with the glass side bubble, Christmas iOS-clear theme, pool bracket. Tab mode still inside this snapshot. Archived before tabs were disabled; the live site keeps only the secret 7-tap footer route back."
+  },
+  {
+   "id": "2026-12-13-before-card-decks",
+   "name": "Before Card Decks 2026",
+   "date": "Dec 13, 2026",
+   "file": "archives/2026-12-13-before-card-decks.html",
+   "notes": "The full site as it stood before the Dec 13, 2026 card-deck redesign \u2014 All on One Page stacked scroll, each section's widgets stacked vertically in current order, storm card hidden unless a storm is within 100 miles or expected to approach, News stale limit 72h. Saved before sections became horizontal swipeable card decks."
+  },
+  {
+   "id": "2026-12-13-card-decks",
+   "name": "Card Decks 2026 (reverted)",
+   "date": "Dec 13, 2026",
+   "file": "archives/2026-12-13-card-decks.html",
+   "notes": "Sections as horizontal swipeable card decks, shipped Dec 13, 2026. Derek asked to revert the same evening, called it a mess. Saved before restoring the pre-deck stacked layout."
+  },
+  {
+   "id": "2026-12-14-before-live-sky-throughout",
+   "name": "Before Live Sky Throughout 2026",
+   "date": "Dec 14, 2026",
+   "file": "archives/2026-12-14-before-live-sky-throughout.html",
+   "notes": "Site as it stood Dec 14, 2026 before restoring live condition-matched sky throughout the Weather section: live sky only over live conditions with a long fade into Christmas green from Next 24 hours down (Derek called the blending awful Dec 14 and asked for live weather throughout)."
+  },
+  {
+   "id": "2026-12-15-christmas-checklist",
+   "name": "Christmas Checklist 2026",
+   "date": "Dec 15, 2026",
+   "file": "archives/2026-12-15-christmas-checklist.html",
+   "notes": "Full site as it stood Dec 15, 2026 before Derek archived the Christmas Checklist widget out of the Christmas section (overly-simplify pass). Snapshot preserves the checklist markup, its 6 items, and its script; visitor checked state lives in localStorage key dn-xmas-checklist and was left untouched, so restoring this snapshot by name brings the checklist back with checks intact. Same build also shrank the Advent calendar."
+  },
+  {
+   "id": "2026-12-16-pre-dashboard",
+   "name": "Pre-Dashboard One Page 2026",
+   "date": "Dec 16, 2026",
+   "file": "archives/2026-12-16-pre-dashboard.html",
+   "notes": "The All on One Page stacked-scroll site as it stood Dec 16, 2026 before Derek chose Mode A Dashboard (one-screen live tiles, tap to open a section) to cut the scroll. Restore by name to bring back the long scroll."
+  },
+  {
+   "id": "2026-12-16-dashboard-mode-a",
+   "name": "Dashboard Mode A 2026",
+   "date": "Dec 16, 2026",
+   "file": "archives/2026-12-16-dashboard-mode-a.html",
+   "notes": "Mode A dashboard tiles home with tap-to-open sections, forecast models card, and multi-model White Christmas odds. Derek called it a mess and reverted to the pre-dashboard one-page version the same day."
+  },
+  {
+   "id": "2026-12-24-ended-countdowns-archived",
+   "name": "Ended Countdowns Archived 2026",
+   "date": "Dec 24, 2026",
+   "file": "archives/2026-12-24-ended-countdowns-archived.html",
+   "notes": "Home as it stood Dec 24, 2026 morning before archiving ended countdowns: Christmas Eve tiles + More row and Santa takeoff row removed (Eve arrived, Santa took off 5:00 AM ET). Tree lighting, Santa arrival, and Christmas Day countdowns kept."
+  },
+  {
+   "id": "2026-12-24-christmas-countdown-only",
+   "name": "Christmas Countdown Only 2026",
+   "date": "Dec 24, 2026",
+   "file": "archives/2026-12-24-christmas-countdown-only.html",
+   "notes": "Home as it stood Dec 24, 2026 before Derek trimmed the countdown widget to just the Christmas countdown: extended countdowns dropdown (Tree lighting, Santa arrival, Christmas Day rows) archived out. Same build: header reads Merry Christmas from / derek news at the same size, no emojis."
+  },
+  {
+   "id": "2026-12-24-christmas-tab-full",
+   "name": "Christmas Tab Full 2026 (pre-Christmas update)",
+   "date": "Dec 24, 2026",
+   "file": "archives/2026-12-24-christmas-tab-full.html",
+   "notes": "Full Christmas tab/site as it stood Dec 24, 2026 evening before the Christmas Day update went live (recap stats, Polar Post loading 12-6 AM, pool champion dropdown, tracker ending 6 AM ET). Source commit f1370aa; dn.js v104 and dn.css v96 inlined into the snapshot so the full tab can be restored next year. Santa tracker live, pool bracket Dad champion, Polar Post, dinner card, spirit meter."
+  },
+  {
+   "id": "2026-12-25-christmas-day-flip",
+   "name": "Christmas Day Flip 2026 (pre-archive)",
+   "date": "Dec 25, 2026",
+   "file": "archives/2026-12-25-christmas-day-flip.html",
+   "notes": "Full Christmas Day tab at the Dec 25 6 AM flip, before archiving dinner, spirit meter, cookies, White Christmas odds, Lights on the Lake, movie, advent and family tree. Santa recap + Polar finale + Dad champion pool kept live. Restore next year."
+  },
+  {
+   "id": "2026-12-25-faith-events-stream",
+   "name": "Faith Events + Church Stream 2026",
+   "date": "Dec 25, 2026",
+   "file": "archives/2026-12-25-faith-events-stream.html",
+   "notes": "Faith renamed Verse of the Day Dec 25, 2026. Archived: Weekly Mass stream, Upcoming Holidays/events, swipe dots. Verse kept live."
+  },
+  {
+   "id": "2026-12-25-verse-bottom-dn-cuts",
+   "name": "Verse Bottom + DN Cuts 2026",
+   "date": "Dec 25, 2026",
+   "file": "archives/2026-12-25-verse-bottom-dn-cuts.html",
+   "notes": "Verse at header swipe; bottom verse and DN cuts archived."
+  },
+  {
+   "id": "2026-12-25-christmas-tab-final",
+   "name": "Christmas Tab Final 2026",
+   "date": "Dec 25, 2026",
+   "file": "archives/2026-12-25-christmas-tab-final.html",
+   "notes": "Final Christmas Day tab archived Dec 25, 2026 evening at Derek's ask: Santa recap (7.9B gifts, 2.4B cookies, 1.8B milk, 104,726 mph top speed), Dad pool champion with bracket dropdown, Polar Post finale. Christmas view/nav hidden after archiving."
+  },
+  {
+   "id": "2026-12-25-christmas-launch-radio-snow",
+   "name": "Christmas Launch, Radio & Snow 2026",
+   "date": "Dec 25, 2026",
+   "file": "archives/2026-12-25-christmas-launch-radio-snow.html",
+   "notes": "Archived Dec 25, 2026 evening at Derek's ask: Christmas app launch screen (red/green logo, Santa sleigh silhouette), Christmas Radio pill/autoplay, and all decorative snow effects (garland/nav/weather flakes, snow intro, Christmas emoji rain). Removed from live site after archiving; no app launch until Derek creates a new one."
+  },
+  {
+   "id": "2026-12-25-bottom-nav-menu",
+   "name": "Bottom Nav Menu 2026",
+   "date": "Dec 25, 2026",
+   "file": "archives/2026-12-25-bottom-nav-menu.html",
+   "notes": "Bottom navigation menu (glass pill tabs with Christmas garland) archived Dec 25, 2026 at Derek's ask and hidden on the live site. Side section rail remains."
+  },
+  {
+   "id": "2026-12-25-side-nav-menu",
+   "name": "Side Nav Menu 2026",
+   "date": "Dec 25, 2026",
+   "file": "archives/2026-12-25-side-nav-menu.html",
+   "notes": "Side section rail (dnJump glass emoji rail) archived Dec 25, 2026 at Derek's ask and hidden on live site. Bottom nav restored (previous bottom-nav archive was a misunderstanding)."
+  },
+  {
+   "id": "2026-12-26-merry-christmas-garland-home",
+   "name": "Merry Christmas Garland Home 2026",
+   "date": "Dec 26, 2026",
+   "file": "archives/2026-12-26-merry-christmas-garland-home.html",
+   "notes": "Home as it stood Dec 26, 2026 morning before Derek removed 'Merry Christmas from' and replaced the home garland with a spinning New Year ball drop. Weather location pill was upper-left on the home weather widget; date small top-left."
+  },
+  {
+   "id": "2026-12-26-blue-sky-balldrop-home",
+   "name": "Blue Sky Ball Drop Home 2026",
+   "date": "Dec 26, 2026",
+   "file": "archives/2026-12-26-blue-sky-balldrop-home.html",
+   "notes": "Home color scheme before Derek switched to gold and silver for the New Year Dec 26, 2026. Blue sky gradient, ball drop with Happy 2027, New Year countdown."
+  },
+  {
+   "id": "2026-12-26-charcoal-gold-home",
+   "name": "Charcoal Gold Home 2026",
+   "date": "2026-12-26",
+   "file": "archives/2026-12-26-charcoal-gold-home.html",
+   "notes": "Charcoal gold/silver home before black foil theme"
+  }
+ ]
 }

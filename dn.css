@@ -3072,3 +3072,17 @@ body.dn-allpage #view-weather:has(#wxBg[data-mode="fog"]){background:linear-grad
 body.dn-allpage #view-weather:has(#wxBg[data-mode="rain"]),body.dn-allpage #view-weather:has(#wxBg[data-mode="drizzle"]){background:linear-gradient(180deg,#2e3d4d,#46586a 55%,#64788c)!important}
 body.dn-allpage #view-weather:has(#wxBg[data-mode="snow"]){background:linear-gradient(180deg,#7d94ad,#b3c6da 55%,#e2ecf5)!important}
 body.dn-allpage #view-weather:has(#wxBg[data-mode="storm"]){background:linear-gradient(180deg,#1c2233,#333d55 55%,#4d5a78)!important}
+
+/* Black gold foil + silver/gold tones (Derek, Dec 26, 2026) */
+body{background:radial-gradient(ellipse 110% 36% at 50% -6%,rgba(255,209,102,.38),transparent 62%),linear-gradient(180deg,#0a0a0c,#14151b 55%,#23252f)!important;color:#f2f3f7}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background-image:radial-gradient(circle,rgba(255,233,168,.9) 1px,transparent 1.6px),radial-gradient(circle,rgba(232,234,240,.85) 1px,transparent 1.6px),radial-gradient(circle,rgba(255,209,102,.7) 1.4px,transparent 2px);background-size:90px 90px,130px 130px,170px 170px;background-position:0 0,40px 60px,80px 20px;opacity:.5}
+body.dn-allpage #view-home,body.dn-allpage #view-news,body.dn-allpage #view-sports,body.dn-allpage #view-faith,body.dn-allpage #view-coc{background:radial-gradient(ellipse 110% 30% at 50% -4%,rgba(255,209,102,.30),transparent 60%),linear-gradient(180deg,#0a0a0c,#17181f 55%,#262833)!important;color:#f2f3f7}
+
+/* Disco ball (Derek, Dec 26, 2026) */
+.balldrop-ball{background:
+ radial-gradient(circle at 32% 28%,rgba(255,255,255,.95),transparent 42%),
+ repeating-linear-gradient(0deg,rgba(255,255,255,.55) 0 2px,transparent 2px 9px),
+ repeating-linear-gradient(90deg,rgba(20,22,30,.45) 0 2px,transparent 2px 9px),
+ conic-gradient(from 20deg,#f4f6f9,#aab0bd,#ffe9a8,#8f96a5,#fff,#c9cdd6,#ffd166,#9aa1ab,#f4f6f9)!important;
+ box-shadow:0 0 30px rgba(255,233,168,.85),inset -8px -10px 18px rgba(0,0,0,.35),inset 6px 8px 14px rgba(255,255,255,.7)!important}
+.balldrop-ball span{background:rgba(255,255,255,.95)!important;box-shadow:0 0 8px 2px rgba(255,255,255,.9)}
