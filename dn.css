@@ -3092,3 +3092,12 @@ body.dn-allpage #view-home{border-radius:0!important;margin:0!important}
 body.dn-allpage #view-weather{border-radius:0!important;margin:0!important;border:none!important;box-shadow:none!important}
 #wxBg{inset:0!important;border-radius:0!important}
 body.dn-allpage #view-home::after{content:"";display:block;height:90px;margin:0 -16px -2px;background:linear-gradient(180deg,transparent,rgba(76,85,99,.55))}
+
+/* Gold and black, strong (Derek, Dec 26, 2026) */
+body{background:#000!important}
+body::before{opacity:.85;z-index:1}
+body.dn-allpage #view-home,body.dn-allpage #view-news,body.dn-allpage #view-sports,body.dn-allpage #view-faith,body.dn-allpage #view-coc{background:radial-gradient(ellipse 120% 34% at 50% -4%,rgba(255,209,102,.55),transparent 62%),linear-gradient(180deg,#000,#0d0b06 55%,#1a1508)!important}
+body.dn-allpage #view-home::after{background:linear-gradient(180deg,transparent,#4c5563)!important}
+#wxBg::after{background:none!important}
+.ht-red{background:linear-gradient(180deg,#fff3c4,#ffd166 55%,#b8912f)!important;-webkit-background-clip:text!important;background-clip:text!important}
+.ny-countdown{border-color:#ffd166!important;color:#ffe9a8!important;background:rgba(255,209,102,.14)!important}
