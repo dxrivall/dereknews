@@ -2980,3 +2980,18 @@ body.dn-dark .st-leaflet img{filter:none!important}
 #homeWxWidget .wxd-toprow{justify-content:center!important}
 #homeWxWidget .wxd-loc.home-locpill{background:rgba(7,31,18,.55)!important;border:1px solid rgba(255,255,255,.45)!important;border-radius:999px!important;padding:7px 16px!important;font-size:14px!important;letter-spacing:.02em;text-transform:none!important;box-shadow:0 2px 8px rgba(0,0,0,.18)!important;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .dateline{font-size:16px}
+
+/* Favorite weather locations (Derek, Dec 26, 2026) */
+.dn-favlocs{margin:10px 0 4px;text-align:left}
+.dn-favlocs-head{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;opacity:.85;margin-bottom:7px}
+.dn-favlocs-row{display:flex;flex-wrap:wrap;gap:7px}
+.dn-favloc-chip{display:inline-flex;align-items:center;background:rgba(255,215,130,.16);border:1px solid rgba(255,215,130,.65);border-radius:999px;overflow:hidden}
+.dn-favloc-chip.on{background:rgba(255,215,130,.34)}
+.dn-favloc-go{background:none;border:0;color:inherit;font:inherit;font-size:13.5px;font-weight:700;padding:7px 4px 7px 12px;cursor:pointer}
+.dn-favloc-x{background:none;border:0;color:inherit;opacity:.7;font-size:15px;padding:7px 10px 7px 3px;cursor:pointer}
+.dn-favloc-add{background:rgba(255,255,255,.12);border:1px dashed rgba(255,255,255,.55);color:inherit;border-radius:999px;font:inherit;font-size:13.5px;font-weight:700;padding:7px 13px;cursor:pointer}
+.dn-favloc-add:disabled{opacity:.65;cursor:default}
+
+.dn-locdots{display:flex;justify-content:center;gap:6px;margin:8px 0 2px}
+.dn-locdots span{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.35)}
+.dn-locdots span.on{background:#fff;box-shadow:0 0 6px rgba(255,255,255,.8)}

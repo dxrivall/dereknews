@@ -8643,6 +8643,75 @@ window.__dnTeams=(function(){
   [['wxUseLoc',useLoc],['wxUseCicero',useCicero],['homeUseLoc',useLoc],['homeUseCicero',useCicero]].forEach(function(pair){
     var b=document.getElementById(pair[0]);if(b)b.addEventListener('click',pair[1]);
   });
+  /* Favorite weather locations (Derek, Dec 26, 2026) — like favorite
+     teams: star the current place, tap a favorite to switch to it,
+     x removes it. Saved only on this device. */
+  (function favLocs(){
+    var KEY='dn-fav-locs-v1';
+    function load(){try{var a=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(a)?a.filter(function(f){return f&&isFinite(f.lat)&&isFinite(f.lon)&&f.label;}):[];}catch(e){return[];}}
+    function store(a){try{localStorage.setItem(KEY,JSON.stringify(a.slice(0,8)));}catch(e){}}
+    function isFav(f){return Math.abs(f.lat-L.lat)<0.05&&Math.abs(f.lon-L.lon)<0.05;}
+    function render(){
+      var favs=load();
+      document.querySelectorAll('.dn-favlocs').forEach(function(box){
+        box.innerHTML='';
+        var head=document.createElement('div');head.className='dn-favlocs-head';head.textContent='\u2B50 Favorite locations';box.appendChild(head);
+        var row=document.createElement('div');row.className='dn-favlocs-row';
+        favs.forEach(function(f,i){
+          var chip=document.createElement('span');chip.className='dn-favloc-chip'+(isFav(f)?' on':'');
+          var go=document.createElement('button');go.type='button';go.className='dn-favloc-go';go.textContent=(isFav(f)?'\u2605 ':'')+f.label;
+          go.addEventListener('click',function(){try{sessionStorage.setItem('dn-manual-loc','1');}catch(e){}window.__dnLoc.save({lat:f.lat,lon:f.lon,label:f.label});location.reload();});
+          var x=document.createElement('button');x.type='button';x.className='dn-favloc-x';x.textContent='\u00D7';x.setAttribute('aria-label','Remove '+f.label+' from favorites');
+          x.addEventListener('click',function(ev){ev.stopPropagation();var a=load();a.splice(i,1);store(a);render();});
+          chip.appendChild(go);chip.appendChild(x);row.appendChild(chip);
+        });
+        var cur=favs.some(isFav);
+        var add=document.createElement('button');add.type='button';add.className='dn-favloc-add';
+        add.textContent=cur?'\u2605 Favorited':'\u2606 Favorite '+(L.label||'this place');
+        add.disabled=cur;
+        add.addEventListener('click',function(){var a=load();if(a.length>=8){status('Favorite locations is full (8) — remove one first.');return;}a.push({lat:+L.lat,lon:+L.lon,label:L.label});store(a);render();});
+        row.appendChild(add);box.appendChild(row);
+      });
+    }
+    ['homeLocPop','wxLocPop'].forEach(function(id){
+      var pop=document.getElementById(id);if(!pop||pop.querySelector('.dn-favlocs'))return;
+      var box=document.createElement('div');box.className='dn-favlocs';
+      var manual=pop.querySelector('.wx-locmanual');
+      if(manual)pop.insertBefore(box,manual);else pop.appendChild(box);
+    });
+    render();
+    /* Swipe through favorite locations (Derek, Dec 26, 2026) — left/right
+       on the home weather card or Weather section, like iPhone Weather.
+       Dots show where you are in the list. */
+    (function swipeLocs(){
+      var favs=load();if(!favs.length)return;
+      var list=favs.some(isFav)?favs:[{lat:+L.lat,lon:+L.lon,label:L.label}].concat(favs);
+      if(list.length<2)return;
+      var idx=0;list.forEach(function(f,i){if(isFav(f))idx=i;});
+      function dots(host){
+        if(!host||host.querySelector('.dn-locdots'))return;
+        var d=document.createElement('div');d.className='dn-locdots';d.setAttribute('aria-hidden','true');
+        list.forEach(function(f,i){var s=document.createElement('span');if(i===idx)s.className='on';d.appendChild(s);});
+        host.appendChild(d);
+      }
+      dots(document.getElementById('homeWxWidget'));
+      var wrap=document.querySelector('.wx-locbar-wrap');dots(wrap);
+      function go(dir){
+        var n=(idx+dir+list.length)%list.length;var f=list[n];
+        try{sessionStorage.setItem('dn-manual-loc','1');}catch(e){}
+        window.__dnLoc.save({lat:f.lat,lon:f.lon,label:f.label});location.reload();
+      }
+      ['homeWxWidget','view-weather'].forEach(function(id){
+        var el=document.getElementById(id);if(!el)return;
+        var x0=null,y0=null;
+        el.addEventListener('touchstart',function(e){var t=e.changedTouches[0];x0=t.clientX;y0=t.clientY;},{passive:true});
+        el.addEventListener('touchend',function(e){
+          if(x0===null)return;var t=e.changedTouches[0];var dx=t.clientX-x0,dy=t.clientY-y0;x0=null;
+          if(Math.abs(dx)>64&&Math.abs(dx)>Math.abs(dy)*1.6)go(dx<0?1:-1);
+        },{passive:true});
+      });
+    })();
+  })();
   /* ---- My Teams picker ---- */
   var T=window.__dnTeams; if(!T)return;
   var overlay=document.getElementById('teamsPicker'), leaguesEl=document.getElementById('teamsLeagues');
