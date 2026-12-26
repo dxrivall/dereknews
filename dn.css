@@ -3125,3 +3125,7 @@ body.dn-allpage #view-home{margin-bottom:-120px!important;padding-bottom:120px!i
 body.dn-allpage #view-home::after{height:160px!important;background:linear-gradient(180deg,transparent,#565e6a)!important;bottom:0!important}
 body.dn-allpage #view-weather{margin-top:0!important;border-radius:0!important}
 body.dn-allpage #view-weather:has(#wxBg[data-mode="cloudy"]){background:linear-gradient(180deg,#565e6a,#7d8794 40%,#aeb6c0)!important}
+
+/* Weather gray all phases, blend matches (Derek, Dec 26, 2026) */
+body.dn-allpage #view-weather{background:linear-gradient(180deg,#565e6a,#7d8794 40%,#aeb6c0)!important}
+body.dn-allpage #view-home::after{background:linear-gradient(180deg,transparent,#565e6a)!important}
