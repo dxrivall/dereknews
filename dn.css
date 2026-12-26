@@ -3033,3 +3033,11 @@ body.dn-dark .st-leaflet img{filter:none!important}
 .balldrop-ball{animation:dn-ballfall 3s cubic-bezier(.55,.06,.68,.19) .3s forwards}
 .balldrop .fw{animation:dn-fw 1.3s ease-out 3.35s forwards}
 .balldrop .happy2027{animation:dn-happy .6s ease-out 3.9s forwards}
+
+/* Gold & silver New Year theme (Derek, Dec 26, 2026) */
+html{background:#101116}
+:root{--sky1:#14151b;--sky2:#1e2028;--sky3:#2b2e39;--ink:#f2f3f7;--soft:#c9ccd6;--link:#ffd166;--panel:rgba(230,232,240,.10);--border:rgba(212,175,55,.38);--green:#d4af37;--orange:#ffd166;--nav:rgba(24,25,33,.88);--shadow:0 2px 10px rgba(0,0,0,.45);--red:#e8c766}
+body{background:linear-gradient(160deg,#101116,#1c1e27 45%,#2e303c)}
+body::before{background:radial-gradient(ellipse 60% 28% at 18% 10%,rgba(255,209,102,.20),transparent 70%),radial-gradient(ellipse 55% 24% at 84% 28%,rgba(220,224,235,.16),transparent 70%)}
+#view-home .hero h1#dnTopName{background:linear-gradient(100deg,#f6e27a,#d4af37 40%,#e8eaf2 65%,#b9bdc9);-webkit-background-clip:text;background-clip:text;color:transparent}
+.dn-sec-title,.dn-coc-title{color:#f2f3f7;text-shadow:0 2px 12px rgba(212,175,55,.35)}
