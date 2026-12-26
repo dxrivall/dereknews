@@ -3058,3 +3058,17 @@ body.on-weather #wxBg[data-mode="snow"]{background:linear-gradient(180deg,#7d94a
 body.on-weather #wxBg[data-mode="storm"]{background:linear-gradient(180deg,#1c2233,#333d55 55%,#4d5a78)!important}
 body.on-weather #wxBg[data-phase="dawn"]{background:linear-gradient(180deg,#2e2a4e,#8a4a5e 52%,#e08a4e)!important}
 body.on-weather #wxBg[data-phase="dusk"]{background:linear-gradient(180deg,#23204a,#6e3a5e 52%,#d97a4a)!important}
+
+/* Title gold/silver, weather section live sky (Derek, Dec 26, 2026) */
+.ht-red{background:linear-gradient(180deg,#ffe9a8,#d4af37)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important}
+.ht-green{background:linear-gradient(180deg,#ffffff,#aab0bd)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important}
+.dateline{color:#c9cdd6!important}
+body.dn-allpage #view-weather:has(#wxBg[data-mode="clear-day"]){background:linear-gradient(180deg,#2f7fc4,#6db3e8 55%,#a8d4f2)!important}
+body.dn-allpage #view-weather:has(#wxBg[data-mode="clear-night"]){background:linear-gradient(180deg,#060b1e,#101a38 55%,#1d2c52)!important}
+body.dn-allpage #view-weather:has(#wxBg[data-mode="partly-day"]){background:linear-gradient(180deg,#4a86b8,#8fb8d8 55%,#c4dcee)!important}
+body.dn-allpage #view-weather:has(#wxBg[data-mode="partly-night"]){background:linear-gradient(180deg,#0a1226,#1a2748 55%,#2c3c66)!important}
+body.dn-allpage #view-weather:has(#wxBg[data-mode="cloudy"]){background:linear-gradient(180deg,#4c5563,#76808e 55%,#a7b0bc)!important}
+body.dn-allpage #view-weather:has(#wxBg[data-mode="fog"]){background:linear-gradient(180deg,#6b7280,#9aa1ab 55%,#c3c8cf)!important}
+body.dn-allpage #view-weather:has(#wxBg[data-mode="rain"]),body.dn-allpage #view-weather:has(#wxBg[data-mode="drizzle"]){background:linear-gradient(180deg,#2e3d4d,#46586a 55%,#64788c)!important}
+body.dn-allpage #view-weather:has(#wxBg[data-mode="snow"]){background:linear-gradient(180deg,#7d94ad,#b3c6da 55%,#e2ecf5)!important}
+body.dn-allpage #view-weather:has(#wxBg[data-mode="storm"]){background:linear-gradient(180deg,#1c2233,#333d55 55%,#4d5a78)!important}
