@@ -25,16 +25,6 @@
      blurred snapshot for ~2s while the page loads. Green + logo, instant.
      NOTE: iOS caches these at Add-to-Home-Screen time — delete and
      re-add the home screen icon once after this ships. -->
-<link rel="apple-touch-startup-image" media="(device-width:375px) and (device-height:667px) and (-webkit-device-pixel-ratio:2)" href="images/splash-750x1334.jpg">
-<link rel="apple-touch-startup-image" media="(device-width:414px) and (device-height:896px) and (-webkit-device-pixel-ratio:2)" href="images/splash-828x1792.jpg">
-<link rel="apple-touch-startup-image" media="(device-width:375px) and (device-height:812px) and (-webkit-device-pixel-ratio:3)" href="images/splash-1125x2436.jpg">
-<link rel="apple-touch-startup-image" media="(device-width:390px) and (device-height:844px) and (-webkit-device-pixel-ratio:3)" href="images/splash-1170x2532.jpg">
-<link rel="apple-touch-startup-image" media="(device-width:393px) and (device-height:852px) and (-webkit-device-pixel-ratio:3)" href="images/splash-1179x2556.jpg">
-<link rel="apple-touch-startup-image" media="(device-width:402px) and (device-height:874px) and (-webkit-device-pixel-ratio:3)" href="images/splash-1206x2622.jpg">
-<link rel="apple-touch-startup-image" media="(device-width:414px) and (device-height:736px) and (-webkit-device-pixel-ratio:3)" href="images/splash-1242x2208.jpg">
-<link rel="apple-touch-startup-image" media="(device-width:414px) and (device-height:896px) and (-webkit-device-pixel-ratio:3)" href="images/splash-1242x2688.jpg">
-<link rel="apple-touch-startup-image" media="(device-width:430px) and (device-height:932px) and (-webkit-device-pixel-ratio:3)" href="images/splash-1290x2796.jpg">
-<link rel="apple-touch-startup-image" media="(device-width:440px) and (device-height:956px) and (-webkit-device-pixel-ratio:3)" href="images/splash-1320x2868.jpg">
 <!-- Push notifications (OneSignal) — Custom Code setup, App ID
      cc53b67c-be8a-4e1c-86fa-7c7abc08f663.
      SUBPATH FIX (Nov 13, 2026): this site lives at
@@ -150,11 +140,21 @@ window.OneSignalDeferred=window.OneSignalDeferred||[];
 @keyframes dnSantaFly{0%{transform:translate(-92vw,22px) rotate(-2deg)}48%{transform:translate(8vw,-10px) rotate(1deg)}100%{transform:translate(112vw,8px) rotate(-1deg)}}
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="dn.css?v=117">
+<link rel="stylesheet" href="dn.css?v=118">
 <script defer src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
 <script defer src="dn.js?v=127"></script>
 <script>if('serviceWorker' in navigator){var dnHadController=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',function(){if(dnHadController&&!sessionStorage.getItem('dn-sw-reloaded')){sessionStorage.setItem('dn-sw-reloaded','1');sessionStorage.setItem('dn-launch-at',String(Date.now()));location.reload();}});navigator.serviceWorker.register('OneSignalSDKWorker.js',{scope:'/dereknews/',updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});}</script>
-<link rel="preload" as="image" href="icon-512.png" fetchpriority="high"></head>
+<link rel="preload" as="image" href="icon-512.png" fetchpriority="high"><link rel="apple-touch-startup-image" media="(device-width:375px) and (device-height:667px) and (-webkit-device-pixel-ratio:2)" href="images/splash-750x1334.jpg">
+<link rel="apple-touch-startup-image" media="(device-width:414px) and (device-height:896px) and (-webkit-device-pixel-ratio:2)" href="images/splash-828x1792.jpg">
+<link rel="apple-touch-startup-image" media="(device-width:375px) and (device-height:812px) and (-webkit-device-pixel-ratio:3)" href="images/splash-1125x2436.jpg">
+<link rel="apple-touch-startup-image" media="(device-width:390px) and (device-height:844px) and (-webkit-device-pixel-ratio:3)" href="images/splash-1170x2532.jpg">
+<link rel="apple-touch-startup-image" media="(device-width:393px) and (device-height:852px) and (-webkit-device-pixel-ratio:3)" href="images/splash-1179x2556.jpg">
+<link rel="apple-touch-startup-image" media="(device-width:402px) and (device-height:874px) and (-webkit-device-pixel-ratio:3)" href="images/splash-1206x2622.jpg">
+<link rel="apple-touch-startup-image" media="(device-width:414px) and (device-height:736px) and (-webkit-device-pixel-ratio:3)" href="images/splash-1242x2208.jpg">
+<link rel="apple-touch-startup-image" media="(device-width:414px) and (device-height:896px) and (-webkit-device-pixel-ratio:3)" href="images/splash-1242x2688.jpg">
+<link rel="apple-touch-startup-image" media="(device-width:430px) and (device-height:932px) and (-webkit-device-pixel-ratio:3)" href="images/splash-1290x2796.jpg">
+<link rel="apple-touch-startup-image" media="(device-width:440px) and (device-height:956px) and (-webkit-device-pixel-ratio:3)" href="images/splash-1320x2868.jpg">
+</head>
 <body>
 <script>/* Instant open (Derek, Dec 16, 2026): apply the saved layout before
    first paint — the main pager script sits thousands of lines below,

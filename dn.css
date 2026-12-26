@@ -3086,3 +3086,9 @@ body.dn-allpage #view-home,body.dn-allpage #view-news,body.dn-allpage #view-spor
  conic-gradient(from 20deg,#f4f6f9,#aab0bd,#ffe9a8,#8f96a5,#fff,#c9cdd6,#ffd166,#9aa1ab,#f4f6f9)!important;
  box-shadow:0 0 30px rgba(255,233,168,.85),inset -8px -10px 18px rgba(0,0,0,.35),inset 6px 8px 14px rgba(255,255,255,.7)!important}
 .balldrop-ball span{background:rgba(255,255,255,.95)!important;box-shadow:0 0 8px 2px rgba(255,255,255,.9)}
+
+/* Blend home into fully live Weather, no border (Derek, Dec 26, 2026) */
+body.dn-allpage #view-home{border-radius:0!important;margin:0!important}
+body.dn-allpage #view-weather{border-radius:0!important;margin:0!important;border:none!important;box-shadow:none!important}
+#wxBg{inset:0!important;border-radius:0!important}
+body.dn-allpage #view-home::after{content:"";display:block;height:90px;margin:0 -16px -2px;background:linear-gradient(180deg,transparent,rgba(76,85,99,.55))}
