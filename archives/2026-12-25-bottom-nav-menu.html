@@ -1,0 +1,1640 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Derek News</title>
+<meta name="description" content="Derek News — live local news, weather and sports for Cicero, NY, plus faith and Christmas.">
+<link rel="icon" href="data:,">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#a80f18">
+<link rel="canonical" href="https://dxrivall.github.io/dereknews/">
+<meta property="og:title" content="Derek News">
+<meta property="og:description" content="Derek News — live local news, weather and sports for Cicero, NY, plus faith and Christmas.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dxrivall.github.io/dereknews/">
+<meta property="og:image" content="https://dxrivall.github.io/dereknews/icon-512.png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Derek News">
+<!-- iOS launch splash (Dec 16, 2026): without these, iOS shows a blank
+     blurred snapshot for ~2s while the page loads. Green + logo, instant.
+     NOTE: iOS caches these at Add-to-Home-Screen time — delete and
+     re-add the home screen icon once after this ships. -->
+<link rel="apple-touch-startup-image" media="(device-width:375px) and (device-height:667px) and (-webkit-device-pixel-ratio:2)" href="images/splash-750x1334.jpg">
+<link rel="apple-touch-startup-image" media="(device-width:414px) and (device-height:896px) and (-webkit-device-pixel-ratio:2)" href="images/splash-828x1792.jpg">
+<link rel="apple-touch-startup-image" media="(device-width:375px) and (device-height:812px) and (-webkit-device-pixel-ratio:3)" href="images/splash-1125x2436.jpg">
+<link rel="apple-touch-startup-image" media="(device-width:390px) and (device-height:844px) and (-webkit-device-pixel-ratio:3)" href="images/splash-1170x2532.jpg">
+<link rel="apple-touch-startup-image" media="(device-width:393px) and (device-height:852px) and (-webkit-device-pixel-ratio:3)" href="images/splash-1179x2556.jpg">
+<link rel="apple-touch-startup-image" media="(device-width:402px) and (device-height:874px) and (-webkit-device-pixel-ratio:3)" href="images/splash-1206x2622.jpg">
+<link rel="apple-touch-startup-image" media="(device-width:414px) and (device-height:736px) and (-webkit-device-pixel-ratio:3)" href="images/splash-1242x2208.jpg">
+<link rel="apple-touch-startup-image" media="(device-width:414px) and (device-height:896px) and (-webkit-device-pixel-ratio:3)" href="images/splash-1242x2688.jpg">
+<link rel="apple-touch-startup-image" media="(device-width:430px) and (device-height:932px) and (-webkit-device-pixel-ratio:3)" href="images/splash-1290x2796.jpg">
+<link rel="apple-touch-startup-image" media="(device-width:440px) and (device-height:956px) and (-webkit-device-pixel-ratio:3)" href="images/splash-1320x2868.jpg">
+<!-- Push notifications (OneSignal) — Custom Code setup, App ID
+     cc53b67c-be8a-4e1c-86fa-7c7abc08f663.
+     SUBPATH FIX (Nov 13, 2026): this site lives at
+     https://dxrivall.github.io/dereknews/ — NOT at the domain root.
+     OneSignal's SDK defaults to https://dxrivall.github.io/OneSignalSDKWorker.js
+     (domain root), which 404s, so registration failed and ZERO
+     subscriptions ever registered even after Allow. The worker files
+     actually live at /dereknews/OneSignalSDKWorker.js (+ Updater).
+     Per OneSignal's service-worker docs for Custom Code in a
+     subdirectory, init MUST set BOTH:
+       serviceWorkerPath: "dereknews/OneSignalSDKWorker.js"
+         (relative from site root, no leading slash)
+       serviceWorkerParam: { scope: "/dereknews/" }
+         (scope must be at/below the folder hosting the worker file)
+     Do not remove either line or subscriptions break again.
+     In the OneSignal dashboard the app's Site URL must be the origin
+     https://dxrivall.github.io (Custom Code uses the init values
+     above, not the dashboard's "Customize service worker paths"
+     fields — those are Typical Site only).
+     Prompt: slide-down, first page view, ~3s — dismissible, never
+     blocks the site. iOS: prompt only registers from the installed
+     Home Screen app (iOS 16.4+), not from a Safari tab.
+     Send notifications to all subscribers from the OneSignal
+     dashboard/app. -->
+<script>/* Instant open (Derek, Dec 16, 2026): OneSignal loads at idle, never blocks first paint. */
+(function(){function loadOS(){var sc=document.createElement('script');sc.src='https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js';sc.defer=true;document.head.appendChild(sc);}
+if(window.requestIdleCallback)requestIdleCallback(loadOS,{timeout:3000});else setTimeout(loadOS,1500);})();</script>
+<script>
+window.OneSignalDeferred=window.OneSignalDeferred||[];
+(function(){
+  var ONESIGNAL_APP_ID="cc53b67c-be8a-4e1c-86fa-7c7abc08f663";
+  if(ONESIGNAL_APP_ID==="YOUR-ONESIGNAL-APP-ID")return;
+  /* Dec 20, 2026: no notification slidedown on the very first load of
+     an install — a pending notification prompt can suppress the
+     location prompt when Use my location is tapped first. Prompt
+     starts on the next load; existing subscribers unaffected. */
+  var dnOsFirstLoad=false;
+  try{dnOsFirstLoad=!localStorage.getItem('dn-os-seen');localStorage.setItem('dn-os-seen','1');}catch(e){}
+  window.OneSignalDeferred.push(async function(OneSignal){
+    await OneSignal.init({
+      appId:ONESIGNAL_APP_ID,
+      serviceWorkerPath:"dereknews/OneSignalSDKWorker.js",
+      serviceWorkerParam:{scope:"/dereknews/"},
+      notifyButton:{enable:false},
+      promptOptions:{slidedown:{prompts:[{type:"push",autoPrompt:!dnOsFirstLoad,delay:{pageViews:1,timeDelay:3}}]}}
+    });
+    /* Weather-alert targeting (Dec 22, 2026): tag this subscriber with
+       their saved weather place (typed/GPS/IP-approx, else Cicero) so
+       auto alert pushes go only to people in the alert area. Coords
+       rounded to ~7 miles; NWS forecast zone + county are the match
+       keys. Tags refresh on every load, so changing city re-tags. */
+    try{
+      var dnWxLoc=null;
+      try{dnWxLoc=JSON.parse(localStorage.getItem('dn-location-v1')||'null');}catch(e){}
+      if(!dnWxLoc||!isFinite(dnWxLoc.lat)||!isFinite(dnWxLoc.lon))dnWxLoc={lat:43.1713,lon:-76.125,label:'Cicero, NY'};
+      var dnWxLabel=String(dnWxLoc.label||'');
+      var dnWxM=dnWxLabel.match(/^([^,]+),\s*([A-Za-z]{2})\b/);
+      var dnWxTags={wx_alerts:'1',wx_lat:(+dnWxLoc.lat).toFixed(1),wx_lon:(+dnWxLoc.lon).toFixed(1)};
+      if(dnWxM){dnWxTags.wx_city=dnWxM[1].trim().slice(0,40);dnWxTags.wx_state=dnWxM[2].toUpperCase();}
+      fetch('https://api.weather.gov/points/'+(+dnWxLoc.lat).toFixed(4)+','+(+dnWxLoc.lon).toFixed(4))
+        .then(function(r){return r.ok?r.json():null;})
+        .then(function(d){
+          var p=(d&&d.properties)||{};
+          var zone=String(p.forecastZone||'').split('/').pop();
+          var county=String(p.county||'').split('/').pop();
+          if(/^[A-Z]{2}[CZ]\d{3}$/.test(zone))dnWxTags.wx_zone=zone;
+          if(/^[A-Z]{2}C\d{3}$/.test(county))dnWxTags.wx_county=county;
+          if(p.cwa)dnWxTags.wx_cwa=String(p.cwa).slice(0,8);
+          return OneSignal.User.addTags(dnWxTags);
+        })
+        .catch(function(){try{OneSignal.User.addTags(dnWxTags);}catch(e){}});
+    }catch(e){}
+  });
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://api.open-meteo.com" crossorigin>
+<link rel="preconnect" href="https://api.weather.gov" crossorigin>
+<link rel="preconnect" href="https://site.api.espn.com" crossorigin>
+<link rel="preconnect" href="https://gamma-api.polymarket.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Italianno&family=Pinyon+Script&family=Roboto:ital,wght@0,400;0,500;0,700;1,400;1,700&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Italianno&family=Pinyon+Script&family=Roboto:ital,wght@0,400;0,500;0,700;1,400;1,700&display=swap" rel="stylesheet"></noscript>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<style>html{background:#b5121b}body{margin:0;font-family:Roboto,Arial,sans-serif}body.dn-allpage #view-christmas,body.dn-allpage #view-coc,body.dn-allpage #view-sports,body.dn-allpage #view-news,body.dn-allpage #view-faith{content-visibility:visible}</style>
+<link rel="preconnect" href="https://embed.windy.com" crossorigin>
+<link rel="dns-prefetch" href="//embed.windy.com">
+<style>
+@keyframes dnSantaFly{0%{transform:translate(-92vw,22px) rotate(-2deg)}48%{transform:translate(8vw,-10px) rotate(1deg)}100%{transform:translate(112vw,8px) rotate(-1deg)}}
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="dn.css?v=98">
+<script defer src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+<script defer src="dn.js?v=119"></script>
+<script>if('serviceWorker' in navigator){var dnHadController=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',function(){if(dnHadController&&!sessionStorage.getItem('dn-sw-reloaded')){sessionStorage.setItem('dn-sw-reloaded','1');sessionStorage.setItem('dn-launch-at',String(Date.now()));location.reload();}});navigator.serviceWorker.register('OneSignalSDKWorker.js',{scope:'/dereknews/',updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});}</script>
+<link rel="preload" as="image" href="icon-512.png" fetchpriority="high"></head>
+<body>
+<script>/* Instant open (Derek, Dec 16, 2026): apply the saved layout before
+   first paint — the main pager script sits thousands of lines below,
+   and until it ran the page showed a blank/blurred splash. Mirrors
+   that script's all-page decision exactly. */
+(function(){try{
+  var allPage=true;
+  if(localStorage.getItem('dn-tabs-retired')!=='1'){localStorage.setItem('dn-tabs-retired','1');if(localStorage.getItem('dn-allpage')==='0')localStorage.removeItem('dn-allpage');}
+  allPage=localStorage.getItem('dn-allpage')!=='0';
+  if(/[?&]all=0\b/.test(location.search))allPage=false;else if(/[?&]all=1\b/.test(location.search))allPage=true;
+  if(allPage)document.body.classList.add('dn-allpage','on-home','dn-ready');
+  if(localStorage.getItem('dn-dark')==='1'){document.body.classList.add('dn-dark');document.documentElement.style.background='#020604';}
+}catch(e){document.body.classList.add('dn-allpage','on-home','dn-ready');}})();</script>
+<script>window.__dnTest=(function(){try{return new URLSearchParams(location.search).get('test')||'';}catch(e){return '';}})();</script>
+<div class="severe-overlay" id="severeOverlay" role="alertdialog" aria-modal="true" aria-labelledby="severeTitle" aria-hidden="true">
+  <div class="severe-box">
+    <div class="severe-head">
+      <p class="sev-kicker">&#9888;&#65039; Emergency Weather Warning</p>
+      <h2 id="severeTitle">Severe Weather Warning</h2>
+      <button class="severe-x" id="severeClose" type="button" aria-label="Close emergency warning">&times;</button>
+    </div>
+    <div class="severe-body" id="severeBody"></div>
+  </div>
+</div>
+
+<div class="severe-overlay breaking-overlay" id="breakingOverlay" role="alertdialog" aria-modal="true" aria-labelledby="breakingTitle" aria-hidden="true">
+  <div class="severe-box">
+    <div class="severe-head">
+      <p class="sev-kicker">&#128680; Breaking News &mdash; Nationwide</p>
+      <h2 id="breakingTitle">FAA Orders Nationwide Ground Stop &mdash; All U.S. Departures Halted</h2>
+      <button class="severe-x" id="breakingClose" type="button" aria-label="Close breaking news">&times;</button>
+    </div>
+    <div class="severe-body">
+      <p><strong>What happened:</strong> The FAA issued a nationwide ground stop on Friday afternoon, November 13, 2026, at around 3:54 PM Eastern, halting all departing flights at U.S. airports &mdash; all airlines. Planes are being held on the ground. This is a ground stop, not emergency landings.</p>
+      <p><strong>Why:</strong> Transportation Secretary Sean Duffy said the cause is a communications issue affecting all Air Route Traffic Control Centers. The FAA advisory cited &ldquo;extraordinary circumstances and for reasons of safety.&rdquo;</p>
+      <p><strong>The impact:</strong> More than 7,800 flights were delayed or cancelled as of 4:45 PM Eastern.</p>
+      <p><strong>When will flights resume?</strong> The FAA has not said when flights will resume. The advisory ran until around 11 PM Eastern.</p>
+      <p class="sev-do"><strong>Flying today?</strong> Check with your airline before going to the airport &mdash; do not head to the airport until your airline confirms your flight is departing.</p>
+      <button class="severe-close2" id="breakingClose2" type="button">Got it &mdash; close</button>
+    </div>
+  </div>
+</div>
+
+<div class="severe-overlay breaking-overlay auto-breaking-overlay" id="autoBreakingOverlay" role="alertdialog" aria-modal="true" aria-labelledby="autoBreakingTitle" aria-hidden="true">
+  <div class="severe-box">
+    <div class="severe-head">
+      <p class="sev-kicker" id="autoBreakingKicker">&#128680; Breaking News</p>
+      <h2 id="autoBreakingTitle">Breaking News</h2>
+      <button class="severe-x" id="autoBreakingClose" type="button" aria-label="Close breaking news">&times;</button>
+    </div>
+    <div class="severe-body" id="autoBreakingBody"></div>
+  </div>
+</div>
+
+<div class="severe-overlay civic-overlay" id="civicOverlay" role="alertdialog" aria-modal="true" aria-labelledby="civicTitle" aria-hidden="true">
+  <div class="severe-box">
+    <div class="severe-head">
+      <p class="sev-kicker" id="civicKicker">&#128499;&#65039; Today</p>
+      <h2 id="civicTitle">Today</h2>
+      <button class="severe-x" id="civicClose" type="button" aria-label="Close">&times;</button>
+    </div>
+    <div class="severe-body" id="civicBody"></div>
+  </div>
+</div>
+
+<div id="wxBg" aria-hidden="true" data-mode="cloudy"><div class="wxbg-sun"></div><div class="wxbg-clouds"></div></div>
+<nav class="bottomnav" aria-label="Derek News sections"><div class="nav-garland" aria-hidden="true"><svg viewBox="0 0 600 34" role="presentation" focusable="false"><defs><g id="ptn"><path d="M0 0 L-10 11 M0 0 L-3 14 M0 0 L4 14 M0 0 L11 10" stroke="#1e6b3d" stroke-width="3" stroke-linecap="round" fill="none"/><circle r="6.5" fill="#175233"/><circle cx="-4" cy="-3" r="4.5" fill="#1d6540"/><circle cx="5" cy="-2" r="4" fill="#123f27"/></g><g id="brn"><circle r="3.4" fill="#c1271d"/><circle cx="7.5" cy="2" r="3" fill="#d92f24"/><circle cx="3" cy="6.5" r="2.8" fill="#a91e15"/><circle cx="-1" cy="-1" r="1" fill="#fff" opacity=".55"/></g><g id="ltn"><circle r="7.5" fill="#ffd98a" opacity=".38"/><circle r="3.2" fill="#fff3b0" stroke="#ffb454" stroke-width=".8"/><circle cx="-1" cy="-1" r="1" fill="#fff"/></g><g id="ornn"><path d="M0 0 V7" stroke="#3a3a3a" stroke-width="1.4"/><circle cy="14" r="6.8" fill="#b91f16" stroke="#7f130e"/><circle cx="-2.2" cy="11" r="2" fill="#fff" opacity=".65"/></g><g id="nflake"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none"/><circle cx="12" cy="12" r="2.4" fill="#fff"/></g></defs><path d="M10 6 Q300 30 590 6" fill="none" stroke="#123b24" stroke-width="7" stroke-linecap="round"/><path d="M10 5 Q300 29 590 5" fill="none" stroke="#1c5a35" stroke-width="4" stroke-linecap="round" opacity=".9"/><use href="#ptn" transform="translate(10 7)"/><use href="#ptn" transform="translate(60 10)"/><use href="#ptn" transform="translate(120 14)"/><use href="#ptn" transform="translate(180 17)"/><use href="#ptn" transform="translate(240 17)"/><use href="#ptn" transform="translate(300 18)"/><use href="#ptn" transform="translate(360 17)"/><use href="#ptn" transform="translate(420 17)"/><use href="#ptn" transform="translate(480 14)"/><use href="#ptn" transform="translate(540 10)"/><use href="#ptn" transform="translate(590 7)"/><use href="#ornn" transform="translate(150 14)"/><use href="#ornn" transform="translate(450 14)"/><use href="#brn" transform="translate(90 12)"/><use href="#brn" transform="translate(300 18)"/><use href="#brn" transform="translate(510 12)"/><use href="#ltn" class="tw" transform="translate(210 17)"/><use href="#ltn" class="tw d1" transform="translate(390 17)"/></svg></div><div class="tabs" role="tablist"><span class="tab-pill" id="tabPill" aria-hidden="true"></span><button class="tab" role="tab" data-go="home" aria-label="Home" title="Home" aria-selected="true"><span class="tab-ic" aria-hidden="true">🏠</span><span class="dn-dot" data-navdot="home" aria-hidden="true"></span></button><button class="tab" role="tab" data-go="christmas" aria-label="Christmas" title="Christmas" aria-selected="false"><span class="tab-ic" aria-hidden="true">🎄</span><span class="dn-dot" data-navdot="christmas" aria-hidden="true"></span></button><button class="tab" role="tab" data-go="weather" aria-label="Weather" title="Weather" aria-selected="false"><span class="tab-ic" aria-hidden="true">🌦️</span><span class="dn-dot" data-navdot="weather" aria-hidden="true"></span></button><button class="tab" role="tab" data-go="news" aria-label="News" title="News" aria-selected="false"><span class="tab-ic" aria-hidden="true">📰</span><span class="dn-dot" data-navdot="news" aria-hidden="true"></span></button><button class="tab" role="tab" data-go="sports" aria-label="Sports" title="Sports" aria-selected="false"><span class="tab-ic" aria-hidden="true">🏟️</span><span class="dn-dot" data-navdot="sports" aria-hidden="true"></span></button><button class="tab" role="tab" data-go="faith" aria-label="Verse of the Day" title="Verse of the Day" aria-selected="false"><span class="tab-ic" aria-hidden="true">🙏</span><span class="dn-dot" data-navdot="faith" aria-hidden="true"></span></button></div></nav>
+<!-- HOME -->
+<nav class="dn-jump" id="dnJump" aria-label="Jump to section">
+  <button type="button" data-jump="home" class="is-active" aria-current="true"><img class="dn-mini" src="icon-192.png" alt="" aria-hidden="true"> Top</button>
+  <button type="button" data-jump="christmas"><span aria-hidden="true">🎄</span> Christmas</button>
+  <button type="button" data-jump="weather"><span aria-hidden="true">🌤️</span> Weather</button>
+  <button type="button" data-jump="coc"><span aria-hidden="true">⚔️</span> CoC</button>
+  <button type="button" data-jump="sports"><span aria-hidden="true">🏈</span> Sports</button>
+  <button type="button" data-jump="news"><span aria-hidden="true">📰</span> News</button>
+  <button type="button" data-jump="faith"><span aria-hidden="true">🙏</span> Verse of the Day</button>
+</nav>
+<div class="dn-allpage-bar" id="dnAllPageBar">
+  <button type="button" class="ap-exit" id="dnAllPageExit" aria-label="Back to Tabs">✕ Tabs</button>
+</div>
+<main class="wrap view active" id="view-home">
+
+  <div class="wxalerts" id="homeAlerts" hidden role="alert" aria-live="polite">
+    <button type="button" class="wxalerts-head" aria-expanded="false"><span aria-hidden="true">⚠️</span><span>Weather Alerts</span><span class="count" id="homeAlertsCount"></span><span class="wxalerts-chev" aria-hidden="true">▾</span></button>
+    <div id="homeAlertsList"></div>
+  </div>
+  <div class="wxalerts-err" id="homeAlertsErr">Couldn&rsquo;t check for weather alerts right now — check <a href="https://www.weather.gov/" target="_blank" rel="noopener">weather.gov</a> for the latest.</div>
+  <!-- NSCSD school note: stays completely hidden unless CNY Central is
+       reporting a closure or delay for the North Syracuse Central School
+       District (Cicero's district), and only in Cicero mode. -->
+  <div class="nscsd-note" id="homeNscsdNote" hidden role="alert" aria-live="polite">
+    <div class="nscsd-head"><span aria-hidden="true">🏫</span><span>North Syracuse Schools — Closing / Delay</span></div>
+    <div class="nscsd-body"><div id="homeNscsdList"></div>
+    <p class="nscsd-src">School closings &amp; delays: <a href="https://cnycentral.com" target="_blank" rel="noopener">CNY Central</a><span id="homeNscsdWhen"></span></p></div>
+  </div>
+  <script>
+  (function(){
+    var note=document.getElementById('homeNscsdNote'),list=document.getElementById('homeNscsdList'),when=document.getElementById('homeNscsdWhen');
+    if(!note||!list)return;
+    // Cicero mode only: any saved/switched location turns this off.
+    // dn.js is deferred, so __dnLoc may not exist yet when this runs;
+    // fall back to the same saved-location check dn.js uses.
+    var loc=null;
+    if(window.__dnLoc){loc=window.__dnLoc.get();}
+    else{
+      var saved=null;
+      try{saved=JSON.parse(localStorage.getItem('dn-location-v1')||'null');}catch(e){}
+      loc=(saved&&isFinite(saved.lat)&&isFinite(saved.lon))
+        ? {lat:+saved.lat,lon:+saved.lon,label:saved.label||'Your location',live:true}
+        : {lat:43.1713,lon:-76.1250,label:'Cicero, NY',live:false};
+    }
+    if(!loc||loc.live)return;
+    function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+    function isNscsd(name){return String(name||'').toLowerCase().indexOf('north syracuse')>-1;}
+    function isClosureOrDelay(it){
+      var s=(String(it&&it.status||'')+' '+String(it&&it.detail||'')).toLowerCase();
+      return /clos|delay|remote|virtual|early dismiss|dismiss|cancel/.test(s);
+    }
+    fetch('closings.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(d){
+      if(!d||!Array.isArray(d.closings)||!d.updated_at)throw new Error('bad closings.json');
+      var age=Date.now()-new Date(d.updated_at).getTime();
+      if(!(age>-300000&&age<=43200000))throw new Error('stale closings.json');
+      var mine=d.closings.filter(function(it){return it&&isNscsd(it.name)&&isClosureOrDelay(it);});
+      if(!mine.length)return; // No NSCSD closure/delay — note stays invisible
+      var html='';
+      mine.forEach(function(it){
+        html+='<p class="nscsd-status">'+esc(it.status||'Schedule change')+'</p>';
+        if(it.detail&&it.detail!==it.status)html+='<p class="nscsd-detail">'+esc(it.detail)+'</p>';
+      });
+      list.innerHTML=html;
+      if(when)when.textContent=' · Updated '+new Date(d.updated_at).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',timeZone:'America/New_York'})+' ET';
+      note.hidden=false;
+    }).catch(function(){/* No usable closings data — note stays invisible */});
+  })();
+  </script>
+  <div class="hero"><div class="title-wrap"><div class="garland" aria-hidden="true"><svg viewBox="0 0 600 78" role="presentation" focusable="false"><defs><g id="pt"><path d="M0 0 L-10 11 M0 0 L-3 14 M0 0 L4 14 M0 0 L11 10" stroke="#1e6b3d" stroke-width="3" stroke-linecap="round" fill="none"/><circle r="6.5" fill="#175233"/><circle cx="-4" cy="-3" r="4.5" fill="#1d6540"/><circle cx="5" cy="-2" r="4" fill="#123f27"/></g><g id="br"><circle r="3.4" fill="#c1271d"/><circle cx="7.5" cy="2" r="3" fill="#d92f24"/><circle cx="3" cy="6.5" r="2.8" fill="#a91e15"/><circle cx="-1" cy="-1" r="1" fill="#fff" opacity=".55"/></g><g id="lt"><circle r="7.5" fill="#ffd98a" opacity=".38"/><circle r="3.2" fill="#fff3b0" stroke="#ffb454" stroke-width=".8"/><circle cx="-1" cy="-1" r="1" fill="#fff"/></g><g id="orn"><path d="M0 0 V7" stroke="#3a3a3a" stroke-width="1.4"/><circle cy="14" r="6.8" fill="#b91f16" stroke="#7f130e"/><circle cx="-2.2" cy="11" r="2" fill="#fff" opacity=".65"/></g></defs><path d="M12 12 Q300 74 588 12" fill="none" stroke="#123b24" stroke-width="11" stroke-linecap="round"/><path d="M12 9 Q300 71 588 9" fill="none" stroke="#1c5a35" stroke-width="6" stroke-linecap="round" opacity=".9"/><use href="#pt" transform="translate(12 10)"/><use href="#pt" transform="translate(41 16)"/><use href="#pt" transform="translate(70 21)"/><use href="#pt" transform="translate(99 25)"/><use href="#pt" transform="translate(128 29)"/><use href="#pt" transform="translate(157 33)"/><use href="#pt" transform="translate(186 35)"/><use href="#pt" transform="translate(215 37)"/><use href="#pt" transform="translate(244 39)"/><use href="#pt" transform="translate(272 40)"/><use href="#pt" transform="translate(300 40)"/><use href="#pt" transform="translate(328 40)"/><use href="#pt" transform="translate(356 39)"/><use href="#pt" transform="translate(385 37)"/><use href="#pt" transform="translate(414 35)"/><use href="#pt" transform="translate(443 33)"/><use href="#pt" transform="translate(472 29)"/><use href="#pt" transform="translate(501 25)"/><use href="#pt" transform="translate(530 21)"/><use href="#pt" transform="translate(559 16)"/><use href="#pt" transform="translate(588 10)"/><use href="#pt" transform="translate(12 16) rotate(24)"/><use href="#pt" transform="translate(588 16) rotate(-24)"/><use href="#orn" transform="translate(150 32)"/><use href="#orn" transform="translate(300 40)"/><use href="#orn" transform="translate(450 32)"/><use href="#br" transform="translate(72 19)"/><use href="#br" transform="translate(182 31)"/><use href="#br" transform="translate(262 36)"/><use href="#br" transform="translate(378 34)"/><use href="#br" transform="translate(498 21)"/><use href="#lt" class="tw" transform="translate(40 13)"/><use href="#lt" class="tw d1" transform="translate(120 26)"/><use href="#lt" class="tw d2" transform="translate(210 34)"/><use href="#lt" class="tw" transform="translate(285 37)"/><use href="#lt" class="tw d1" transform="translate(362 36)"/><use href="#lt" class="tw d2" transform="translate(468 26)"/><use href="#lt" class="tw" transform="translate(545 13)"/></svg></div><button type="button" id="wxGlance" class="wx-glance" data-go="weather" aria-label="Weather — tap for forecast"><span id="wxGlanceIcon" aria-hidden="true">🌤️</span><span id="wxGlanceTemp">--°</span><span id="wxGlanceAlert" class="wx-glance-alert" aria-hidden="true">!</span></button>
+<div class="merry-xmas-head">Merry Christmas from</div>
+<h1 id="dnTopName" aria-label="Derek News"><span class="ht-red">derek</span> <span class="ht-green">news</span></h1></div>
+  <div class="dateline" id="todayLine">Loading date…</div></div>
+<script>(function(){var hero=document.querySelector('#view-home .hero');if(!hero||document.getElementById('dnHeroSwipe'))return;var date=document.getElementById('todayLine');var sw=document.createElement('div');sw.id='dnHeroSwipe';sw.style.cssText='display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-x;overscroll-behavior-x:contain;transition:height .3s ease';var p1=document.createElement('div');p1.style.cssText='flex:0 0 100%;scroll-snap-align:start;position:relative;padding-top:24px';var p2=document.createElement('div');p2.style.cssText='flex:0 0 100%;scroll-snap-align:start;text-align:center;padding:18px 14px 8px';p2.innerHTML='<h2 style="margin:4px 0 10px"><a id="heroVotdOpen" href="https://www.bible.com/verse-of-the-day" target="_blank" rel="noopener" aria-label="Open verse in Bible app" style="text-decoration:none">🙏</a> Verse of the Day</h2><img id="heroVotdImg" alt="Verse of the Day" style="display:none;width:100%;max-width:520px;margin:8px auto;border-radius:14px"><p id="heroVotdText" style="line-height:1.65;max-width:600px;margin:8px auto">Loading today\u2019s verse\u2026</p><div class="faith-scene" aria-hidden="true"><svg viewBox="0 0 600 90" preserveAspectRatio="xMidYMax slice" style="width:100%;display:block"><path d="M0 78 Q120 46 240 66 T480 58 T600 70 V90 H0 Z" fill="rgba(0,0,0,.28)"/><path d="M0 86 Q160 62 320 76 T600 80 V90 H0 Z" fill="rgba(0,0,0,.34)"/><g fill="rgba(0,0,0,.45)"><rect x="286" y="34" width="28" height="56"/><path d="M282 36 L300 20 L318 36 Z"/><rect x="297" y="8" width="6" height="16"/><rect x="292" y="2" width="16" height="4"/></g></svg></div>';hero.parentNode.insertBefore(sw,hero);p1.appendChild(hero);if(date){date.style.cssText='position:absolute;top:2px;left:10px;font-size:12px;opacity:.85;text-align:left;margin:0;z-index:3';p1.appendChild(date);}sw.appendChild(p1);sw.appendChild(p2);var dots=document.createElement('div');dots.id='dnHeroDots';dots.style.cssText='text-align:center;margin:2px 0 8px';dots.innerHTML='<button type="button" aria-label="Derek News" style="background:none;border:0;color:inherit;font-size:16px;padding:6px">●</button><button type="button" aria-label="Verse of the Day" style="background:none;border:0;color:inherit;font-size:16px;padding:6px;opacity:.35">●</button>';sw.parentNode.insertBefore(dots,sw.nextSibling);var btns=dots.querySelectorAll('button');btns.forEach(function(b,j){b.addEventListener('click',function(){sw.scrollTo({left:j*sw.clientWidth,behavior:'smooth'});});});['touchstart','touchmove'].forEach(function(ev){sw.addEventListener(ev,function(e){e.stopPropagation();},{passive:true});});function fit(){var i=Math.round(sw.scrollLeft/(sw.clientWidth||1));var el=i?p2:hero;sw.style.height=(i?p2.scrollHeight:hero.offsetHeight+34)+'px';}sw.addEventListener('scroll',function(){var i=Math.round(sw.scrollLeft/(sw.clientWidth||1));btns.forEach(function(b,j){b.style.opacity=j===i?'1':'.35';});fit();},{passive:true});setTimeout(fit,50);function copy(){var t=document.getElementById('votdText'),ht=document.getElementById('heroVotdText'),im=document.getElementById('votdImg'),hi=document.getElementById('heroVotdImg');if(t&&ht&&t.textContent.trim()&&!/Loading/.test(t.textContent))ht.textContent=t.textContent;var b=document.getElementById('votdAppBtn'),o=document.getElementById('heroVotdOpen');if(b&&o&&b.href)o.href=b.href;var st=document.getElementById('votdStatus');if(st&&ht&&!/Loading/.test(ht.textContent))st.style.display='none';if(im&&hi&&im.src&&im.naturalWidth){hi.src=im.src;hi.style.display='block';if(ht&&/Loading/.test(ht.textContent))ht.style.display='none';}}copy();setInterval(function(){copy();fit();},3000);})();</script>
+  <div class="widget-stack">
+
+  <!-- Andrew's birthday banner (Dec 9, 2026, Derek's ask): slim
+       banner shown on Dec 9 only; ?bday=1 forces it for testing. -->
+  <section class="bday-banner" id="homeAndrewBday" aria-label="Happy birthday Andrew" hidden>
+    <span class="xb-text">🎂 Happy Birthday, Andrew! 🎉</span>
+  </section>
+  <script>(function(){var show=false;try{var parts=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',month:'numeric',day:'numeric'}).formatToParts(new Date());var mo=0,da=0;parts.forEach(function(x){if(x.type==='month')mo=+x.value;if(x.type==='day')da=+x.value;});show=(mo===12&&da===9);}catch(e){var n=new Date();show=(n.getMonth()===11&&n.getDate()===9);}if(show||location.search.indexOf('bday=1')>-1){var b=document.getElementById('homeAndrewBday');if(b)b.hidden=false;}})();</script>
+  <!-- Christmas widget: first on Home (Nov 27, 2026) — countdown + play button only -->
+  <section class="xmas-banner xmas-tiles" id="homeChristmasWidget" style="display:none" aria-label="Christmas countdown">
+    <div class="xb-head"><span class="xb-text" id="homeXBig">🎄 <span id="homeXSuffix">UNTIL CHRISTMAS</span></span><button class="yc-plus" id="ycPlusXmas" type="button" aria-label="Add your own countdown">+</button></div>
+    <div class="xb-tiles" role="timer" aria-label="Time until Christmas">
+      <div class="xb-tile"><b id="homeXDays">—</b><span>DAYS</span></div>
+      <div class="xb-tile"><b id="homeXHours">—</b><span>HOURS</span></div>
+      <div class="xb-tile"><b id="homeXMins">—</b><span>MIN</span></div>
+      <div class="xb-tile"><b id="homeXSecs">—</b><span>SEC</span></div>
+    </div>
+    <!-- Extended countdowns archived Dec 24, 2026 (Derek: Christmas countdown only) -->
+  </section>
+  <!-- Thanksgiving widget: above the weather widget -->
+  <section class="tg-banner" id="homeThanksgivingWidget" style="display:none" aria-label="Thanksgiving countdown">
+    <span class="xb-text" id="homeTGBig">🦃 <b id="homeTGDays">—</b><span id="homeTGSuffix"> days until Thanksgiving</span></span><button class="yc-plus" id="ycPlusTg" type="button" aria-label="Add your own countdown">+</button>
+  </section>
+  <!-- Weather widget: SIMPLE Apple-style (Nov 16) — place + icon on top,
+       huge temp with condition word + H/L on the right, then ONE row of
+       6 hours (hour / icon / temp). Nothing else. Whole card taps
+       through to the Weather tab. Same live Open-Meteo data as before. -->
+  <section class="hwidget wx-dn wxth-cloudy-day" id="homeWxWidget" aria-label="Weather widget — tap for the full forecast" data-go="weather" role="link" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}">
+    <div class="wxd-toprow"><button type="button" class="wxd-loc home-locpill" id="homeLocBar" aria-label="Location — tap to change it" aria-expanded="false" aria-controls="homeLocPop" title="Location — tap to change it"><span id="homeLocLabel">Cicero, NY</span><svg class="dn-loc-ic" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true" focusable="false"><g transform="rotate(45 12 12)"><path d="M12 3l5 18-5-4-5 4 5-18z"/></g></svg><span class="home-locchev" aria-hidden="true">▾</span></button><div class="wxd-topicon" id="stripIcon" aria-hidden="true">🌡️</div></div>
+    <div class="home-locpop" id="homeLocPop" hidden>
+    <div class="wxloc-controls"><button type="button" class="wxloc-btn" id="homeUseLoc"><svg class="dn-loc-ic" viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true" focusable="false"><g transform="rotate(45 12 12)"><path d="M12 3l5 18-5-4-5 4 5-18z"/></g></svg> Use my location</button><button type="button" class="wxloc-btn" id="homeUseCicero" hidden>&larr; Back to Cicero, NY</button></div>
+    <p class="wxloc-status" id="homeLocStatus" role="status"></p>
+    <div class="wx-locmanual"><input type="text" id="homeLocInput" placeholder="City ST or ZIP" aria-label="Type a city or ZIP code" autocomplete="off"><button type="button" id="homeLocGo">Set</button></div>
+    </div>
+    <div class="wxd-heromain"><div class="wxd-temp" id="stripTemp">&mdash;&deg;</div><div class="wxd-heroright"><div class="wxd-cond" id="stripCond">Loading live weather&hellip;</div><span class="wxd-hl" id="homeWxHL"></span></div></div>
+    <button type="button" class="wxmore-btn hmore-btn" data-hmore="homeWxMore" aria-expanded="false"><span class="wxmore-line" aria-hidden="true"></span><span class="wxmore-mid"><span class="wxmore-word">More</span><svg class="wxmore-chev" width="14" height="8" viewBox="0 0 14 8" aria-hidden="true" focusable="false"><polyline points="1,1 7,7 13,1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="wxmore-line" aria-hidden="true"></span></button><div class="wxmore" id="homeWxMore"><div class="wxmore-inner"><div class="wxd-hourly" id="homeHourly" aria-label="Hourly forecast for the next 6 hours"><p class="wxd-status">Loading hourly…</p></div></div></div>
+  </section>
+  <script>(function(){var p=document.getElementById('homeLocBar'),pop=document.getElementById('homeLocPop');if(!p||!pop)return;function close(){pop.hidden=true;p.setAttribute('aria-expanded','false');}p.addEventListener('click',function(e){e.stopPropagation();if(pop.hidden){pop.hidden=false;p.setAttribute('aria-expanded','true');}else{close();}});p.addEventListener('keydown',function(e){e.stopPropagation();});pop.addEventListener('click',function(e){e.stopPropagation();});pop.addEventListener('keydown',function(e){e.stopPropagation();});document.addEventListener('click',function(){if(!pop.hidden)close();});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!pop.hidden)close();});})();</script>
+  <!-- Snow Day calculator pop-up on Home (Derek, Dec 21, 2026): main
+       home is Weather Today's Details; this top copy only shows when
+       chances are high (snow day >= 30% or snow day + delay >= 50%,
+       gate in dn.js renderSnowDay). Same location-aware Snow Day Risk
+       method; updates with the visitor's weather location. -->
+  <section class="snowday slim home-snowday" id="homeSnowDayWidget" aria-label="Snow day calculator" hidden>
+    <div class="snowday-dialrow"><div class="snowday-dial"><svg viewBox="0 0 200 200" role="presentation" aria-hidden="true"><defs><linearGradient id="homeSnowDialGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#38bdf8"/><stop offset="55%" stop-color="#a5f3fc"/><stop offset="100%" stop-color="#ffffff"/></linearGradient></defs><circle class="ring-bg" cx="100" cy="100" r="88"></circle><circle class="ring-fg" id="homeSnowDayDialRing" cx="100" cy="100" r="88" stroke="url(#homeSnowDialGrad)" stroke-dasharray="552.9" stroke-dashoffset="552.9"></circle></svg><div class="snowday-pct" id="homeSnowDayPct">&mdash;</div></div></div>
+    <div class="snowday-text"><div class="snowday-label" id="homeSnowDayLabel">Snow Day Chance</div><p class="snowday-line" id="homeSnowDayLine">Checking the live forecast&hellip;</p>
+    <p class="snowday-delay" id="homeSnowDayDelay"></p>
+  </div></section>
+  <!-- Clan War widget: the CoC tab's live war scoreboard, on Home
+       (Derek, Nov 24, 2026) — matches #cocFeaturedWar; the CoC tab
+       is deactivated, so this is where the live war lives now. -->
+  <div class="coc-swipe-wrap" id="cocSwipeWrap" style="display:none">
+  <div class="coc-swipe" id="cocSwipe" aria-label="Clash of Clans cards — swipe for Coming Up">
+  <section class="hwidget coc-war-widget" id="homeWarWidget" aria-label="Clan War widget" hidden>
+    <div class="hwidget-head"><h2>⚔️ Clan War</h2></div>
+    <div class="cw-score">
+      <div class="cw-side">
+        <img class="cw-badge" src="https://api-assets.clashofclans.com/badges/200/JQwgSULiPlCrIIhzSOzd8yd227E-KtZWh4Pmm2Antn8.png" alt="WAR II clan badge" loading="lazy">
+        <div class="cw-name">WAR II</div>
+        <div class="cw-starbar"><span class="cw-star">★</span><span class="cw-track"><span class="cw-fill" id="homeFeatUsFill"></span></span><span class="cw-count" id="homeFeatUs">0</span></div>
+        <div class="cw-att"><span id="homeFeatUsAtt">0/10</span> attacks</div>
+      </div>
+      <div class="cw-mid">
+        <div class="cw-vs">VS</div>
+        <div class="cw-timelabel" id="homeFeatTimeLabel">Battle ends in</div>
+        <div class="cw-time" id="homeFeatTime">—</div>
+        <div class="cw-day" id="homeFeatDay">Battle Day</div>
+        <div class="cw-live" id="homeFeatLive">LIVE</div>
+      </div>
+      <div class="cw-side">
+        <span class="cw-badge-fb" id="homeFeatThemBadge">🛡️</span>
+        <div class="cw-name" id="homeFeatOppTop">MEMY</div>
+        <div class="cw-starbar"><span class="cw-count" id="homeFeatThem">0</span><span class="cw-track"><span class="cw-fill" id="homeFeatThemFill"></span></span><span class="cw-star">★</span></div>
+        <div class="cw-att"><span id="homeFeatThemAtt">0/10</span> attacks</div>
+      </div>
+    </div>
+    <button type="button" class="wxmore-btn hmore-btn" data-hmore="homeWarMore" aria-expanded="false"><span class="wxmore-line" aria-hidden="true"></span><span class="wxmore-mid"><span class="wxmore-word">More</span><svg class="wxmore-chev" width="14" height="8" viewBox="0 0 14 8" aria-hidden="true" focusable="false"><polyline points="1,1 7,7 13,1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="wxmore-line" aria-hidden="true"></span></button><div class="wxmore" id="homeWarMore"><div class="wxmore-inner">
+    <div class="cw-remain">⚔️ Attacks remaining: <b id="homeFeatRemain">10</b></div>
+    </div></div>
+  </section>
+  </div><div class="coc-dots" id="cocDots"><button type="button" class="coc-dot on" aria-label="Clan War card"></button><button type="button" class="coc-dot" aria-label="Coming Up card"></button></div></div>
+  <script>(function(){
+    var sw=document.getElementById('cocSwipe'),dots=document.getElementById('cocDots');
+    if(!sw||!dots)return;
+    var cards=[document.getElementById('homeWarWidget')];
+    var btns=dots.querySelectorAll('.coc-dot');
+    function visible(){return cards.filter(function(c){return c&&!c.hidden;});}
+    function sync(){
+      var vis=visible();
+      dots.hidden=vis.length<2;
+      btns.forEach(function(b,i){b.style.display=cards[i]&&!cards[i].hidden?'':'none';});
+      var w=sw.clientWidth||1,idx=Math.round(sw.scrollLeft/w);
+      var seen=-1;
+      cards.forEach(function(c,i){if(c&&!c.hidden){seen++;btns[i].classList.toggle('on',seen===idx);}});
+    }
+    sw.addEventListener('scroll',function(){requestAnimationFrame(sync);},{passive:true});
+    btns.forEach(function(b,i){b.addEventListener('click',function(){
+      var vis=visible(),pos=vis.indexOf(cards[i]);if(pos<0)return;
+      sw.scrollTo({left:pos*(sw.clientWidth+12),behavior:'smooth'});
+    });});
+    try{new MutationObserver(sync).observe(cards[0],{attributes:true,attributeFilter:['hidden']});}catch(e){}
+    sync();
+  })();</script>
+  <script>(function(){
+    /* Home More/Less (Derek, Dec 15): quiet extender per widget.
+       data-hmore="wrapId" expands a .wxmore wrap; data-hmore-class
+       toggles .hmore-open on the widget (News/Sports list trim). */
+    document.querySelectorAll('.hmore-btn').forEach(function(b){
+      b.addEventListener('click',function(e){
+        e.stopPropagation();e.preventDefault();
+        var open=b.getAttribute('aria-expanded')==='true';
+        var t=b.getAttribute('data-hmore');
+        if(t){var w=document.getElementById(t);if(w)w.classList.toggle('open',!open);}
+        else{var sec=b.closest('section');if(sec)sec.classList.toggle('hmore-open',!open);}
+        b.setAttribute('aria-expanded',String(!open));
+        var word=b.querySelector('.wxmore-word');if(word)word.textContent=open?'More':'Less';
+      });
+      b.addEventListener('keydown',function(e){e.stopPropagation();});
+    });
+  })();</script>
+  <!-- News widget (Derek, Dec 8, 2026): breaking + local + top headlines
+       filtered onto Home; the full Apple-style feed lives on the News tab. -->
+  <section class="hwidget" id="homeNewsWidget" aria-label="News widget">
+    <div class="hwidget-head"><h2>📰 News</h2></div>
+    <div id="homeNewsBreaking" hidden></div>
+    <div class="hn-list" id="homeNewsList"><p class="hn-status">Loading headlines…</p></div>
+    <button type="button" class="wxmore-btn hmore-btn" data-hmore-class="1" aria-expanded="false"><span class="wxmore-line" aria-hidden="true"></span><span class="wxmore-mid"><span class="wxmore-word">More</span><svg class="wxmore-chev" width="14" height="8" viewBox="0 0 14 8" aria-hidden="true" focusable="false"><polyline points="1,1 7,7 13,1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="wxmore-line" aria-hidden="true"></span></button><p class="hn-updated" id="homeNewsUpdated"></p>
+  </section>
+  <section class="hwidget" id="homeSportsWidget" aria-label="Sports widget">
+    <div class="hwidget-head"><h2>🏟️ Sports</h2></div>
+    <p class="hw-status" id="homeSportsEmpty" hidden>No games coming up for your teams.</p>
+    <div id="homeSecYankees" hidden>
+    <div class="hw-sec">⚾ Baseball</div>
+    <div id="homeYankees"><p class="hw-status">Checking Baseball…</p></div>
+    </div>
+    <div id="homeSecNba" hidden>
+    <div class="hw-sec">🏀 Basketball</div>
+    <div id="homeNbaGames"><p class="hw-status">Loading Basketball games…</p></div>
+    </div>
+    <div id="homeSecNfl" hidden>
+    <div class="hw-sec">🏈 Football</div>
+    <div id="homeNflGames"><p class="hw-status">Loading Football games…</p></div>
+    </div>
+    <button type="button" class="wxmore-btn hmore-btn" data-hmore-class="1" aria-expanded="false"><span class="wxmore-line" aria-hidden="true"></span><span class="wxmore-mid"><span class="wxmore-word">More</span><svg class="wxmore-chev" width="14" height="8" viewBox="0 0 14 8" aria-hidden="true" focusable="false"><polyline points="1,1 7,7 13,1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="wxmore-line" aria-hidden="true"></span></button>
+  </section>
+  <!-- Faith widget: today's verse + this week's Mass — timely every day, always shown -->
+  <section class="hwidget dx-corner" aria-label="dxrival music">
+    <div class="dx-word">d<span class="dx-x">x</span>rival</div>
+    <p class="dx-tag">Independent alternative artist · Syracuse, NY</p>
+    <div class="dx-links">
+      <a href="https://dxrivall.github.io/links.html" target="_blank" rel="noopener">🎧 All links</a>
+      <a href="https://open.spotify.com/album/63O0JSqWMAGHfmlvDjBUyO" target="_blank" rel="noopener">▶ Ragin'</a>
+      <a href="https://dxrival.myspreadshop.com" target="_blank" rel="noopener">👕 Merch</a>
+    </div>
+  </section>
+  <!-- War risk widget, bottom of Home (Derek, Nov 24, 2026) — percent
+       + level only, plus the two market odds with their deadlines. -->
+  <section class="hwidget" id="homeWarRiskWidget" aria-label="Iran war risk" hidden>
+    <div class="hwidget-head"><h2>⚠️ Iran War Risk</h2></div>
+    <div class="hw-risk-num" id="homeWarRiskNum">—</div>
+    <div class="hw-risk-level" id="homeWarRiskLevel">—</div>
+    <button type="button" class="wxmore-btn hmore-btn" data-hmore="homeRiskMore" aria-expanded="false"><span class="wxmore-line" aria-hidden="true"></span><span class="wxmore-mid"><span class="wxmore-word">More</span><svg class="wxmore-chev" width="14" height="8" viewBox="0 0 14 8" aria-hidden="true" focusable="false"><polyline points="1,1 7,7 13,1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="wxmore-line" aria-hidden="true"></span></button><div class="wxmore" id="homeRiskMore"><div class="wxmore-inner">
+    <p class="hw-risk-market" id="homeWarRiskMarket">Polymarket: —</p>
+    <p class="hw-risk-updated" id="homeWarRiskUpdated"></p>
+    </div></div>
+  </section>
+  </div>
+</main>
+<!-- CHRISTMAS -->
+<main class="wrap view" id="view-christmas">
+
+  <div class="hero"><h1>🎄 Christmas</h1><div class="dateline">Friday, December 25, 2026</div></div>
+    <section class="santa-tracker" aria-label="Derek News Santa Tracker">
+      <div class="st-head"><h2>🎅 Derek News Santa Tracker</h2><span id="santaLiveBadge">NORTH POLE</span></div>
+      <p class="st-status" id="santaStatus">Santa is preparing at the North Pole.</p>
+      <div class="st-map" role="img" aria-label="World map showing Santa's simulated Christmas Eve route">
+        <svg id="santaMap" viewBox="0 0 720 295" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+          <rect class="st-ocean" x="0" y="0" width="720" height="295"/>
+          <g class="st-graticule"><line x1="120" y1="0" x2="120" y2="295"/><line x1="240" y1="0" x2="240" y2="295"/><line x1="360" y1="0" x2="360" y2="295"/><line x1="480" y1="0" x2="480" y2="295"/><line x1="600" y1="0" x2="600" y2="295"/><line x1="720" y1="0" x2="720" y2="295"/><line x1="0" y1="60" x2="720" y2="60"/><line x1="0" y1="120" x2="720" y2="120"/><line x1="0" y1="180" x2="720" y2="180"/><line x1="0" y1="240" x2="720" y2="240"/></g>
+          <g class="st-land">
+            <path d="M24 48 L30 60 L44 64 L56 60 L70 60 L80 60 L90 66 L100 72 L106 80 L112 88 L112 100 L120 112 L132 122 L140 132 L150 140 L166 148 L176 150 L186 154 L194 162 L202 162 L206 166 L200 162 L194 150 L186 148 L184 144 L186 138 L180 138 L178 144 L172 144 L166 138 L166 128 L166 128 L174 120 L182 120 L190 120 L192 122 L194 126 L198 130 L200 128 L200 122 L198 118 L200 116 L208 110 L212 100 L220 96 L228 90 L240 88 L230 80 L240 76 L232 64 L224 64 L216 56 L206 56 L202 70 L190 70 L186 56 L190 48 L180 42 L160 42 L140 44 L120 42 L100 40 L78 40 L56 38 L38 40 L28 44 Z"/>
+            <path d="M244 52 L256 60 L272 60 L280 54 L296 44 L316 40 L320 28 L304 20 L280 16 L256 20 L244 28 L250 40 L254 48 Z"/>
+            <path d="M206 166 L216 156 L232 160 L250 168 L260 180 L272 186 L290 196 L282 206 L280 220 L264 232 L256 246 L244 258 L236 262 L230 270 L226 280 L224 288 L218 288 L212 280 L214 268 L214 254 L216 240 L220 220 L220 216 L210 210 L206 204 L200 190 L200 178 L206 172 Z"/>
+            <path d="M348 110 L360 108 L380 106 L382 112 L400 116 L420 118 L424 118 L428 124 L430 132 L436 136 L440 150 L446 156 L456 158 L462 156 L456 170 L444 184 L440 200 L440 212 L432 220 L426 232 L416 246 L400 250 L394 244 L388 224 L384 216 L386 204 L378 182 L378 172 L368 168 L356 170 L344 170 L334 164 L326 150 L326 138 L330 126 L340 118 Z"/>
+            <path d="M342 94 L342 106 L348 108 L356 106 L360 102 L366 96 L374 92 L380 92 L384 88 L388 90 L396 100 L392 104 L396 100 L404 106 L406 108 L412 104 L414 106 L420 108 L432 108 L432 114 L428 124 L436 138 L440 150 L446 156 L450 156 L464 150 L470 146 L478 136 L474 132 L464 128 L460 122 L456 120 L462 124 L468 128 L474 126 L482 130 L492 130 L494 132 L504 140 L504 144 L512 160 L514 164 L520 154 L520 148 L528 144 L536 136 L544 148 L548 146 L554 148 L556 160 L560 168 L566 178 L568 176 L562 168 L560 162 L566 158 L572 162 L574 156 L578 150 L572 140 L580 140 L588 136 L596 130 L602 124 L604 118 L600 112 L604 106 L612 104 L612 100 L618 100 L624 94 L630 90 L634 86 L642 80 L644 72 L640 68 L644 62 L660 60 L672 76 L680 70 L684 60 L676 50 L684 42 L700 48 L716 50 L716 44 L700 40 L680 40 L660 38 L640 36 L620 36 L600 34 L580 32 L560 26 L540 30 L520 34 L500 36 L480 42 L460 44 L448 46 L440 48 L430 50 L426 42 L420 40 L426 42 L424 52 L416 60 L408 62 L402 70 L396 68 L388 72 L376 72 L370 74 L360 78 L356 80 L350 84 L356 92 Z"/>
+            <path d="M586 224 L588 236 L590 248 L596 250 L608 246 L620 244 L624 244 L630 250 L636 250 L640 256 L650 256 L654 256 L660 254 L666 240 L666 230 L662 228 L658 220 L652 218 L646 210 L644 202 L644 208 L642 214 L640 216 L632 210 L632 204 L624 202 L620 206 L612 208 L604 214 L596 220 L588 222 Z"/>
+            <path d="M350 80 L354 74 L350 70 L354 64 L358 66 L360 74 L362 78 Z"/>
+            <path d="M340 76 L348 76 L348 70 L344 70 L340 72 Z"/>
+            <path d="M316 52 L330 52 L332 48 L320 48 L314 50 Z"/>
+            <path d="M620 118 L626 112 L634 110 L640 108 L642 100 L642 94 L646 92 L642 90 L640 96 L638 104 L630 110 L622 114 Z"/>
+            <path d="M706 250 L712 256 L708 262 L706 258 Z"/>
+            <path d="M694 272 L700 268 L706 264 L704 262 L698 266 L692 270 Z"/>
+            <path d="M578 178 L586 172 L594 168 L598 178 L594 186 L580 186 Z"/>
+            <path d="M550 170 L560 180 L568 188 L572 192 L564 188 L554 176 Z"/>
+            <path d="M572 192 L580 194 L588 196 L588 198 L574 196 Z"/>
+            <path d="M598 180 L602 178 L606 180 L600 186 L598 184 Z"/>
+            <path d="M622 182 L632 184 L642 186 L652 192 L660 198 L654 198 L644 196 L634 194 L624 188 Z"/>
+            <path d="M600 144 L604 148 L602 154 L604 158 L600 154 L598 148 Z"/>
+            <path d="M448 212 L454 210 L460 212 L456 220 L454 228 L450 230 L448 220 Z"/>
+            <path d="M190 134 L200 134 L210 140 L212 140 L202 136 L192 136 Z"/>
+            <path d="M370 64 L370 58 L376 54 L386 46 L396 42 L410 38 L416 38 L410 48 L406 52 L402 58 L396 66 L392 68 L384 68 L376 66 Z"/>
+          </g>
+          <path id="santaRoutePath" class="st-route-path" d=""/>
+          <path id="santaRouteDone" class="st-route-done" d=""/>
+          <g id="santaStops"></g>
+          <circle id="santaYouDot" class="st-you" r="6" cx="-20" cy="-20"/>
+          <text id="santaYouLabel" class="st-you-label" x="-20" y="-20">🏠</text>
+          <g id="santaDot"><circle class="st-santa-halo" r="15"/><text class="st-santa-face" text-anchor="middle" dy="7">🎅</text></g>
+        </svg>
+        <div class="st-leaflet-wrap" hidden><div id="santaLeaflet" class="st-leaflet" aria-label="Live map of Santa's route — drag to pan, pinch to zoom"></div><button type="button" id="santaFollow" class="st-follow">🎯 Follow Santa</button></div>
+        <button type="button" class="st-full-btn" aria-label="Full screen Santa map">⛶ Full screen</button>
+        <div class="st-stats-bar" aria-label="Santa live stats">
+          <div class="st-bar-loc">📍 <span class="st-bar-now">North Pole</span><span class="st-bar-next"></span></div>
+          <div class="st-bar-grid">
+            <div><b class="st-bar-pct">0%</b><span>Route</span></div>
+            <div><b class="st-bar-gifts">0</b><span>🎁 Presents</span></div>
+            <div><b class="st-bar-cookies">0</b><span>🍪 Cookies ate</span></div>
+            <div><b class="st-bar-milk">0</b><span>🥛 Milk</span></div>
+            <div><b class="st-bar-countries">0 / 195</b><span>🌍 Countries</span></div>
+            <div><b class="st-bar-eta">—</b><span class="st-bar-eta-label">🏠 To you</span></div>
+          </div>
+        </div>
+        <div class="st-map-note"><span id="santaMapWhere">North Pole</span><span>DN simulated route</span></div>
+      </div>
+      <div class="st-live" id="santaLiveCard" style="display:none" aria-label="Santa live now">
+        <div class="st-live-top"><span class="st-live-kicker" id="santaLiveKicker">● LIVE NOW</span><span class="st-live-route">195 countries · one night</span></div>
+        <div class="st-live-hero"><div class="st-live-flag" id="santaLiveFlag">🎅</div><div class="st-live-main"><b id="santaLiveTitle">Santa is getting ready</b><span id="santaLiveFact">195 countries on tonight's route — every single one.</span></div></div>
+        <div class="st-live-next" id="santaLiveNext">Next stop coming up…</div>
+        <div class="st-live-stats">
+          <div><b id="santaLiveGifts">0</b><span>🎁 Gifts delivered</span></div>
+          <div><b id="santaLivePct">0%</b><span>Route complete</span></div>
+          <div><b id="santaLiveCountries">0 / 195</b><span>Countries visited</span></div>
+        </div>
+        <div class="st-live-times" id="santaLiveTimes">Takeoff Dec 24, 5:00 AM ET</div>
+      </div>
+      <p class="st-eta" id="santaEta">🎅 Santa reaches you in —</p>
+      <div class="st-progress-label"><span>🎅 Santa's route</span><b id="santaRoutePct">0%</b></div><div class="st-route" role="progressbar" aria-label="Santa route progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="santaRouteBar"><span class="st-route-fill" id="santaRouteFill"></span><span class="st-sleigh" id="santaSleigh">🛷</span></div><div class="st-progress-ends"><span>North Pole</span><span>🏠 Home</span></div>
+      <div class="st-grid">
+        <div><b id="santaNext">Takeoff</b><span>Next stop</span></div>
+        <div><b id="santaCicero">Dec 24 · 11:55 PM</b><span id="santaEtaLabel">Santa reaches you</span></div>
+        <div><b id="santaPresents">0</b><span>🎁 Gifts delivered</span></div>
+        <div><b id="santaCookies">0 🍪 · 0 🥛</b><span>Cookies · milk</span></div>
+      </div>
+      <div class="st-btn-row"><button type="button" class="st-track-btn" id="santaTrackOpen">Track Santa</button></div>
+    </section>
+    <div class="santa-page" id="santaPage" hidden role="dialog" aria-modal="true" aria-label="Choose a Santa tracker">
+      <div class="santa-page-inner">
+        <button type="button" class="santa-page-close" id="santaPageClose" aria-label="Close Santa tracker choices">×</button>
+        <h2>Track Santa</h2>
+        <section class="santa-choice google"><div class="santa-choice-head"><div><b>Google Santa Tracker</b><span>Games, village, live route</span></div><a class="santa-visit" href="https://santatracker.google.com/" data-live-href="https://santatracker.google.com/tracker.html" target="_blank" rel="noopener"><span class="santa-visit-ico">🎄</span>Open Google Santa<span class="santa-visit-arrow">↗</span></a></div><div class="santa-preview"><iframe title="Google Santa Tracker preview" data-src="https://santatracker.google.com/" data-live-src="https://santatracker.google.com/tracker.html" loading="lazy" sandbox="allow-scripts allow-same-origin allow-popups allow-forms allow-modals" allow="storage-access" referrerpolicy="no-referrer"></iframe></div></section>
+        <section class="santa-choice norad"><div class="santa-choice-head"><div><b>NORAD Tracks Santa</b><span>Official tracker since 1955</span></div></div><a class="santa-big-btn norad-btn" href="https://www.noradsanta.org" data-live-href="https://www.noradsanta.org/en/map" target="_blank" rel="noopener"><span class="santa-big-ico">🛰️</span><span class="santa-big-text"><b>Open NORAD Tracks Santa</b><small>Official live map · since 1955</small></span><span class="santa-visit-arrow">↗</span></a></section>
+        <section class="santa-choice claus"><div class="santa-choice-head"><div><b>Claus.com Santa Spotter</b><span>Cookies, milk, how close he is</span></div></div><a class="santa-big-btn claus-btn" href="http://www.claus.com/spotter/index.php" data-live-href="http://www.claus.com/spotter/index.php" target="_blank" rel="noopener"><span class="santa-big-ico">🎅</span><span class="santa-big-text"><b>Open Santa Spotter</b><small>Tap to see how close Santa is</small></span><span class="santa-visit-arrow">↗</span></a></section>
+      </div>
+    </div>
+
+  <section class="pool-bracket" aria-label="Christmas Eve pool championship tournament">
+    <h2>🎱 Christmas Eve Pool Championship</h2>
+    <p class="pb-champ" id="pbChamp" hidden></p>
+    <div id="pbRounds"></div>
+    <div class="pb-foot"><button type="button" class="pb-reset" id="pbReset">Reset bracket</button></div>
+  </section>
+  <section class="xmas-dinner" aria-label="Christmas Eve dinner">
+    <h2>🍕 Christmas Eve Dinner</h2>
+    <p><b>Dinner:</b> OIP pizza</p>
+    <p><b>Dessert:</b> Assorted cookie tray</p>
+  </section>
+  <section class="xmas-panel" aria-label="Christmas">
+
+  <section class="polar-post" aria-label="Polar Post — Santa's daily December update">
+    <div class="pp-head"><h2>📮 Polar Post</h2><span class="pp-date" id="ppDate"></span></div>
+    <p class="pp-story" id="ppStory">Checking the North Pole mail…</p>
+    <div class="pp-nav"><button type="button" id="ppPrev" aria-label="Previous day">‹</button><span id="ppDayLabel"></span><button type="button" id="ppNext" aria-label="Next day">›</button></div>
+  </section>
+  <section class="spirit-meter" aria-label="Christmas spirit meter">
+    <div class="sm-head"><h2>🎄 Christmas Spirit Meter</h2><b id="spiritPct">—</b></div>
+    <div class="sm-track" role="meter" aria-label="Christmas spirit" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="spiritTrack"><div class="sm-fill" id="spiritFill"></div><span class="sm-santa" id="spiritSanta">🎅</span></div>
+    <div class="sm-row"><span id="spiritLabel">Warming up…</span><button type="button" id="spiritBoost">✨ Add spirit</button></div>
+  </section>
+  <section class="cookie-plate" aria-label="Cookies for Santa"><div class="cp-head"><h2>🍪 Cookies for Santa</h2><b id="cookieCount">0</b></div><p id="cookieLine">Tap to leave a cookie on the plate for Christmas Eve.</p><button type="button" id="cookieBtn">Leave a cookie 🍪</button></section>
+  
+    <div class="xp-row xp-white">
+      <div class="xp-ic" aria-hidden="true">❄️</div>
+      <div class="xp-main xp-white-main"><p class="xp-wc" id="xWhiteCombined">—</p><p class="xp-wc-note">White Christmas odds</p></div>
+    </div>
+    <section class="lights-lake" aria-label="Lights on the Lake">
+      <div class="lights-lake-head"><div><h2>💡 Lights on the Lake</h2><p>Onondaga Lake Park · Liverpool</p></div><a class="xp-btn" href="https://www.lightsonthelake.com/" target="_blank" rel="noopener">Tickets</a></div>
+      <div class="lights-lake-chips"><span>Nov 21 – Jan 4</span><span>Nightly 5–10 PM</span><span>$10 Mon–Thu</span><span>$20 Fri–Sun</span></div>
+      <div class="lights-lake-video"><iframe title="Lights on the Lake full drive-through video" src="https://www.youtube-nocookie.com/embed/A1LMAUTXBzE" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+      <a class="lights-lake-watch" href="https://www.youtube.com/watch?v=A1LMAUTXBzE" target="_blank" rel="noopener">Watch the full ride in 4K →</a>
+    </section>
+    <div class="xp-row">
+      <img src="images/man-with-the-bag.jpg" alt="The Man with the Bag poster" loading="lazy" style="width:64px;height:auto;border-radius:8px;flex:none">
+      <div class="xp-main"><h2>Christmas Eve Movie</h2><p>The Man with the Bag</p></div>
+    </div>
+    <div class="xp-row xp-advent">
+      <div class="xp-ic" aria-hidden="true">🗓️</div>
+      <div class="xp-main"><h2>Advent Calendar</h2><div class="advent-grid" id="adventGrid"></div></div>
+    </div>
+    <div class="xp-row xp-tree" id="famTreeRow">
+      <div class="xp-main"><h2>Our Family Tree 🎄</h2>
+      <div class="famtree-wrap">
+        <img class="famtree-img" src="images/family-tree.jpg" alt="Our family Christmas tree lit up with colourful lights" loading="lazy" decoding="async">
+        <img class="famtree-img famtree-dark" id="famTreeDark" src="images/family-tree.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+      </div>
+      <input type="range" class="famtree-slider" id="famTreeSlider" min="0" max="100" value="0" step="1" aria-label="Light the tree — drag to reveal the lights">
+      <button class="xp-btn famtree-btn" id="famTreeBtn" type="button">✨ Light the tree</button>
+</div>
+    </div>
+    <script>
+    /* Our Family Tree — light-the-tree reveal (Nov 28, 2026). The photo
+       starts dark (unlit layer on top); the slider wipes the dark layer
+       away left-to-right to reveal the lit photo underneath, and the
+       button animates the same reveal over ~2.5s (and back to dim).
+       Pager defence: the slider stops pointerdown/touchstart from reaching
+       the tab pager's Pointer Events listener, and touch-action:pan-y keeps
+       vertical page scroll working — a horizontal drag on the slider never
+       changes tabs. */
+    (function(){
+      var slider=document.getElementById('famTreeSlider'),
+          dark=document.getElementById('famTreeDark'),
+          btn=document.getElementById('famTreeBtn');
+      if(!slider||!dark||!btn)return;
+      var anim=null;
+      function setP(p){
+        p=Math.max(0,Math.min(100,Math.round(p)));
+        slider.value=String(p);
+        dark.style.clipPath='inset(0 0 0 '+p+'%)';
+        btn.textContent=p>=100?'Dim the lights':'✨ Light the tree';
+      }
+      function animateTo(target){
+        if(anim)cancelAnimationFrame(anim);
+        var from=parseFloat(slider.value)||0,start=null,dur=2500;
+        function step(ts){
+          if(start===null)start=ts;
+          var k=Math.min(1,(ts-start)/dur);
+          setP(from+(target-from)*k);
+          if(k<1)anim=requestAnimationFrame(step);else anim=null;
+        }
+        anim=requestAnimationFrame(step);
+      }
+      slider.addEventListener('input',function(){
+        if(anim){cancelAnimationFrame(anim);anim=null;}
+        setP(parseFloat(slider.value)||0);
+      });
+      slider.addEventListener('pointerdown',function(e){e.stopPropagation();});
+      slider.addEventListener('touchstart',function(e){e.stopPropagation();},{passive:true});
+      btn.addEventListener('click',function(){
+        animateTo((parseFloat(slider.value)||0)>50?0:100);
+      });
+      setP(0);
+    })();
+    </script>
+  </section>
+  </main>
+<main class="wrap cuts-bottom">
+<section class="hwidget cuts-card" id="cutsCard" style="display:none" aria-label="Request a haircut">
+  <h2>✂️ Request a haircut</h2>
+  <form id="cutsForm" novalidate>
+    <label class="cuts-lbl" for="cutsDay">Day</label>
+    <input id="cutsDay" name="day" type="date" required>
+    <label class="cuts-lbl" for="cutsTime">Time</label>
+    <input id="cutsTime" name="time" type="time" required>
+    <label class="cuts-lbl" for="cutsName">Name</label>
+    <input id="cutsName" name="name" type="text" autocomplete="name" placeholder="e.g. Marcus" required>
+    <label class="cuts-lbl" for="cutsPhone">Number</label>
+    <input id="cutsPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(315) 555-0123" required>
+    <button type="submit" class="cuts-send" id="cutsSend">Send request</button>
+    <p class="cuts-msg" id="cutsMsg" role="status" aria-live="polite"></p>
+  </form>
+</section>
+  <section class="your-count yc-collapsed" id="ycSection" aria-label="Your countdown">
+    <button type="button" class="yc-add" id="ycAddBtn">⏳ Add a countdown</button>
+    <h2 id="ycTitle" hidden>⏳ Your Countdown</h2>
+    <div id="ycShow" hidden>
+      <div class="yc-big" id="ycBig">—</div>
+      <p class="yc-sub" id="ycSub"></p>
+      <div class="yc-row">
+        <button type="button" class="yc-ghost" id="ycEdit">Change</button>
+        <button type="button" class="yc-ghost" id="ycRemove">Remove</button>
+      </div>
+    </div>
+    <form id="ycForm" hidden>
+      <div class="yc-row">
+        <input type="text" id="ycName" maxlength="40" placeholder="Birthday, trip, game day…" aria-label="What are you counting down to">
+        <input type="date" id="ycDate" aria-label="Date">
+        <label class="yc-year"><input type="checkbox" id="ycYearly" checked> Every year</label>
+        <button type="submit">Start</button>
+      </div>
+    </form>
+  </section>
+</main>
+<!-- WEATHER -->
+<main class="wrap view" id="view-weather">
+<div id="wxLiveSky" aria-hidden="true" data-mode="cloudy"><div class="wxbg-sun"></div><div class="wxbg-clouds"></div><canvas id="wxLiveSkyCanvas"></canvas></div>
+
+
+
+  
+  <div class="wxhero" id="wxHero">
+  <div class="garland" aria-hidden="true"><svg viewBox="0 0 600 78" role="presentation" focusable="false"><defs><g id="ptw"><path d="M0 0 L-10 11 M0 0 L-3 14 M0 0 L4 14 M0 0 L11 10" stroke="#1e6b3d" stroke-width="3" stroke-linecap="round" fill="none"/><circle r="6.5" fill="#175233"/><circle cx="-4" cy="-3" r="4.5" fill="#1d6540"/><circle cx="5" cy="-2" r="4" fill="#123f27"/></g><g id="brw"><circle r="3.4" fill="#c1271d"/><circle cx="7.5" cy="2" r="3" fill="#d92f24"/><circle cx="3" cy="6.5" r="2.8" fill="#a91e15"/><circle cx="-1" cy="-1" r="1" fill="#fff" opacity=".55"/></g><g id="ltw"><circle r="7.5" fill="#ffd98a" opacity=".38"/><circle r="3.2" fill="#fff3b0" stroke="#ffb454" stroke-width=".8"/><circle cx="-1" cy="-1" r="1" fill="#fff"/></g><g id="ornw"><path d="M0 0 V7" stroke="#3a3a3a" stroke-width="1.4"/><circle cy="14" r="6.8" fill="#b91f16" stroke="#7f130e"/><circle cx="-2.2" cy="11" r="2" fill="#fff" opacity=".65"/></g><g id="wxflake"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none"/><circle cx="12" cy="12" r="2.4" fill="#fff"/></g></defs><path d="M12 12 Q300 74 588 12" fill="none" stroke="#123b24" stroke-width="11" stroke-linecap="round"/><path d="M12 9 Q300 71 588 9" fill="none" stroke="#1c5a35" stroke-width="6" stroke-linecap="round" opacity=".9"/><use href="#ptw" transform="translate(12 10)"/><use href="#ptw" transform="translate(41 16)"/><use href="#ptw" transform="translate(70 21)"/><use href="#ptw" transform="translate(99 25)"/><use href="#ptw" transform="translate(128 29)"/><use href="#ptw" transform="translate(157 33)"/><use href="#ptw" transform="translate(186 35)"/><use href="#ptw" transform="translate(215 37)"/><use href="#ptw" transform="translate(244 39)"/><use href="#ptw" transform="translate(272 40)"/><use href="#ptw" transform="translate(300 40)"/><use href="#ptw" transform="translate(328 40)"/><use href="#ptw" transform="translate(356 39)"/><use href="#ptw" transform="translate(385 37)"/><use href="#ptw" transform="translate(414 35)"/><use href="#ptw" transform="translate(443 33)"/><use href="#ptw" transform="translate(472 29)"/><use href="#ptw" transform="translate(501 25)"/><use href="#ptw" transform="translate(530 21)"/><use href="#ptw" transform="translate(559 16)"/><use href="#ptw" transform="translate(588 10)"/><use href="#ptw" transform="translate(12 16) rotate(24)"/><use href="#ptw" transform="translate(588 16) rotate(-24)"/><use href="#ornw" transform="translate(150 32)"/><use href="#ornw" transform="translate(300 40)"/><use href="#ornw" transform="translate(450 32)"/><use href="#brw" transform="translate(72 19)"/><use href="#brw" transform="translate(182 31)"/><use href="#brw" transform="translate(262 36)"/><use href="#brw" transform="translate(378 34)"/><use href="#brw" transform="translate(498 21)"/><use href="#ltw" class="tw" transform="translate(40 13)"/><use href="#ltw" class="tw d1" transform="translate(120 26)"/><use href="#ltw" class="tw d2" transform="translate(210 34)"/><use href="#ltw" class="tw" transform="translate(285 37)"/><use href="#ltw" class="tw d1" transform="translate(362 36)"/><use href="#ltw" class="tw d2" transform="translate(468 26)"/><use href="#ltw" class="tw" transform="translate(545 13)"/></svg></div>
+  <div class="wx-locbar-wrap">
+  <div class="wx-locrow">
+  <button type="button" class="wx-locbar" id="wxLocBar" aria-label="Location — tap to change it" aria-expanded="false" aria-controls="wxLocPop" title="Location"><svg class="dn-loc-ic" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false"><g transform="rotate(45 12 12)"><path d="M12 3l5 18-5-4-5 4 5-18z"/></g></svg><span class="wxloc" id="wxLocLabel">Cicero, NY</span><span class="wx-locbar-chev" aria-hidden="true">▾</span></button>
+  <button type="button" class="wxradio-top-btn" id="wxRadioBtn" aria-pressed="false" aria-label="Play NOAA Weather Radio" hidden style="display:none"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M7.5 7v10l9-5z"/></svg></button>
+  </div>
+  <p class="wxradio-top-status" id="wxRadioStatus" role="status"></p>
+  <audio id="wxRadioAudio" preload="none" src="https://wxradio.org/NY-Syracuse-WXL31"></audio>
+  <div class="wx-locpop" id="wxLocPop" hidden>
+  <div class="wxloc-controls"><button type="button" class="wxloc-btn" id="wxUseLoc"><svg class="dn-loc-ic" viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true" focusable="false"><g transform="rotate(45 12 12)"><path d="M12 3l5 18-5-4-5 4 5-18z"/></g></svg> Use my location</button><button type="button" class="wxloc-btn" id="wxUseCicero" hidden>&larr; Back to Cicero, NY</button></div>
+  <p class="wxloc-status" id="wxLocStatus" role="status"></p>
+  <div class="wx-locmanual"><input type="text" id="wxLocInput" placeholder="City ST or ZIP" aria-label="Type a city or ZIP code" autocomplete="off"><button type="button" id="wxLocGo">Set</button></div>
+  </div>
+  </div>
+  <script>(function(){var p=document.getElementById('wxLocBar'),pop=document.getElementById('wxLocPop');if(!p||!pop)return;function close(){pop.hidden=true;p.setAttribute('aria-expanded','false');}p.addEventListener('click',function(e){e.stopPropagation();var open=pop.hidden;if(open){pop.hidden=false;p.setAttribute('aria-expanded','true');}else{close();}});pop.addEventListener('click',function(e){e.stopPropagation();});document.addEventListener('click',function(){if(!pop.hidden)close();});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!pop.hidden)close();});})();</script>
+  <div class="wxalerts" id="wxAlerts" hidden role="alert" aria-live="polite">
+    <button type="button" class="wxalerts-head" aria-expanded="false"><span aria-hidden="true">⚠️</span><span>Weather Alerts</span><span class="count" id="wxAlertsCount"></span><span class="wxalerts-chev" aria-hidden="true">▾</span></button>
+    <div id="wxAlertsList"></div>
+  </div>
+  <div class="wxalerts-err" id="wxAlertsErr">Couldn&rsquo;t check for weather alerts right now — check <a href="https://www.weather.gov/" target="_blank" rel="noopener" style="color:#fff;text-decoration:underline">weather.gov</a> for the latest.</div>
+  <div class="wxhero-top">
+    <div class="wxhero-main"><div class="temp" id="wxTemp">&mdash;&deg;</div><div class="wxhero-cond"><div class="wxhero-icon" id="wxIcon" aria-hidden="true">🌡️</div><div class="wxhero-condword" id="wxDesc">Loading live weather…</div></div></div>
+    <p class="wxhero-feels" id="wxFeelsLine"></p>
+    <p class="wxhero-hl" id="wxHL"></p>
+    <p class="wxhero-nexthour" id="wxNextHour"></p>
+  </div>
+  <div class="wxerr" id="wxError">Live weather could not load. Check your connection and reload — no old forecast is shown in its place.</div>
+
+  <section class="wx-outlook" id="wxOutlook" aria-label="Precipitation outlook">
+    <h3 class="wx-outlook-title">Outlook:</h3>
+    <p class="wx-outlook-text" id="wxOutlookText">Checking the next few hours&hellip;</p>
+    <div class="wx-outlook-toggle" role="tablist" aria-label="Outlook view">
+      <button type="button" class="wx-ot-btn on" id="wxOtIntensity" role="tab" aria-selected="true">Intensity</button>
+      <button type="button" class="wx-ot-btn" id="wxOtRadar" role="tab" aria-selected="false" >Radar</button>
+      <button type="button" class="wx-ot-btn wx-ot-radio" id="wxOtRadio" aria-pressed="false" aria-label="Play NOAA Weather Radio">📻 Radio</button>
+    </div>
+    <div class="wx-ot-panel" id="wxOtPanelIntensity">
+      <div class="wx-precip60" id="wxPrecip60" aria-label="Precipitation in the next 60 minutes">Next 60 min: —</div>
+    </div>
+    <div class="wx-ot-panel" id="wxOtPanelRadar" hidden>
+    <div class="radar seamless">
+    <iframe id="wxRadar" title="Live weather map" src="about:blank" loading="eager" fetchpriority="high" allowfullscreen></iframe>
+    <div class="radar-tint" aria-hidden="true"></div>
+    <button type="button" class="radar-cover" id="radarCover" aria-label="Radar map — tap once to confirm, then tap again to move the map"></button>
+    <span class="radar-confirm" id="radarConfirm" hidden>Tap again to move the map</span>
+    </div>
+    </div>
+  </section>
+  <script>(function(){var c=document.getElementById('radarCover'),m=document.getElementById('radarConfirm');if(c){var armed=false,t=null;function disarm(){armed=false;if(m)m.hidden=true;c.setAttribute('aria-label','Radar map — tap once to confirm, then tap again to move the map');if(t){clearTimeout(t);t=null;}}c.addEventListener('click',function(){if(!armed){armed=true;if(m)m.hidden=false;c.setAttribute('aria-label','Tap again to move the map');t=setTimeout(disarm,4000);return;}disarm();c.hidden=true;});}var bi=document.getElementById('wxOtIntensity'),br=document.getElementById('wxOtRadar'),pi=document.getElementById('wxOtPanelIntensity'),pr=document.getElementById('wxOtPanelRadar');if(!bi||!br||!pi||!pr)return;function show(radar){bi.classList.toggle('on',!radar);br.classList.toggle('on',radar);bi.setAttribute('aria-selected',radar?'false':'true');br.setAttribute('aria-selected',radar?'true':'false');pi.hidden=radar;pr.hidden=!radar;}function preloadRadar(){var f=document.getElementById('wxRadar');if(f&&(!f.getAttribute('src')||f.getAttribute('src')==='about:blank')){var L=(window.__dnLoc?window.__dnLoc.get():{lat:43.1713,lon:-76.1250});f.src='https://embed.windy.com/embed2.html?lat='+L.lat+'&lon='+L.lon+'&zoom=7&level=surface&overlay=radar&product=ecmwf';}}
+window.__dnPreloadRadar=preloadRadar;window.__dnShowRadar=function(){show(true);preloadRadar();};
+bi.addEventListener('click',function(){show(false);});br.addEventListener('pointerdown',preloadRadar);br.addEventListener('click',function(){show(true);preloadRadar();});
+try{var io=new IntersectionObserver(function(es){for(var i=0;i<es.length;i++){if(es[i].isIntersecting){preloadRadar();io.disconnect();break;}}},{rootMargin:'700px 0px'});var outlook=document.getElementById('wxOutlook');if(outlook)io.observe(outlook);}catch(e){setTimeout(preloadRadar,1200);}})();</script>
+  <section class="wx-band" id="wxBand" hidden aria-label="Lake-effect snow band watch">
+    <div class="wx-band-head"><span>❄️ Lake-effect watch</span><span class="wx-band-badge" id="wxBandBadge">—</span></div>
+    <div class="wx-band-body">
+      <svg class="wx-band-compass" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="27" fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.3)"/><text x="27" y="13" fill="#fff" font-size="9">N</text><g id="wxBandArrow"><path d="M30 46 L30 18 M30 18 l-5 7 M30 18 l5 7" stroke="#4ade80" stroke-width="3" fill="none" stroke-linecap="round"/></g></svg>
+      <p class="wx-band-text" id="wxBandText"></p>
+    </div>
+    <div class="wx-band-meter"><span id="wxBandFill"></span></div>
+    <div class="wx-band-scale"><span>Low</span><span>Moderate</span><span>High</span></div>
+  </section>
+
+  <section class="wx-storm" id="wxStormTracker" aria-label="Nearest storms" style="display:none">
+    <div class="wx-storm-head"><span class="wx-storm-title"><span class="wx-storm-emoji" id="wxStormEmoji" aria-hidden="true">❄️</span>Nearest Storms</span><span class="wx-storm-badge" id="wxStormBadge">Checking</span></div>
+    <p class="wx-storm-light" id="wxStormLight"></p>
+    <p class="wx-storm-nearest" id="wxStormNearest"></p>
+    <ul class="wx-storm-rows" id="wxStormRows"></ul>
+    <p class="wx-storm-src">National Weather Service · NHC · Open-Meteo</p>
+  </section>
+
+  <h3 class="wx-herolabel">Next 24 hours</h3>
+  <div class="wx-hero-hourly" id="wxHeroHourly" aria-label="Hourly forecast for the next 24 hours"><p style="margin:2px;font-size:14px;opacity:.9">Loading hourly…</p></div>
+  <button type="button" class="wxmore-btn" id="wxMoreBtn" aria-expanded="false" aria-controls="wxMore"><span class="wxmore-line" aria-hidden="true"></span><span class="wxmore-mid"><span class="wxmore-word">More</span><svg class="wxmore-chev" width="14" height="8" viewBox="0 0 14 8" aria-hidden="true" focusable="false"><polyline points="1,1 7,7 13,1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="wxmore-line" aria-hidden="true"></span></button>
+  <div class="wxmore" id="wxMore"><div class="wxmore-inner">
+  <section class="wx-precip-in" id="wxPrecipInches" aria-label="Precipitation inches forecast">
+    <div class="wx-pi-head"><span>🌧️ Precipitation Inches</span><span class="wx-pi-badge" id="wxPiBadge">—</span></div>
+    <div class="wx-pi-grid" id="wxPiGrid"><p class="wx-pi-loading">Checking rain &amp; snow totals…</p></div>
+    <p class="wx-pi-note" id="wxPiNote"></p>
+  </section>
+
+<h3 class="wx-herolabel">10-day outlook</h3>
+  <div class="days" id="wxDays" aria-label="10-day forecast"></div>
+  <div class="wxday-detail" id="wxDayDetail" hidden role="region" aria-label="Day detail" aria-live="polite"></div>
+  <section class="leo-card" id="leoForecast" aria-label="Leonida forecast — GTA VI">
+    <div class="leo-head"><h3>🌴 Leonida Forecast</h3><span class="leo-tag">GTA VI · Vice City</span></div>
+    <ul class="leo-list">
+      <li><img class="leo-img" src="images/leonida/south-ocean-beach.jpg" alt="Sea fog over South Ocean Beach, Vice City" loading="lazy"><div class="leo-tx"><strong>South Ocean Beach, Vice City</strong><span>Sea fog rolling in off the beach — coastal fog, clear inland.</span></div></li>
+      <li><img class="leo-img" src="images/leonida/key-lento.jpg" alt="Rain over Key Lento" loading="lazy"><div class="leo-tx"><strong>Key Lento</strong><span>Steady rain over moving traffic — slick roads, low visibility.</span></div></li>
+      <li><img class="leo-img" src="images/leonida/brians-marina.jpg" alt="Rain at Brian's Marina, Leonida Keys" loading="lazy"><div class="leo-tx"><strong>Brian&rsquo;s Marina, Leonida Keys</strong><span>Drenched roadway, fog, reduced visibility — drive slow.</span></div></li>
+      <li><img class="leo-img" src="images/leonida/rusty-anchor.jpg" alt="Tropical storm at the Rusty Anchor" loading="lazy"><div class="leo-tx"><strong>The Rusty Anchor</strong><span>Tropical storm — choppy water, lightning, rough seas.</span></div></li>
+      <li><img class="leo-img" src="images/leonida/pelican-valley.jpg" alt="Storm over the Pelican Valley swamp" loading="lazy"><div class="leo-tx"><strong>Pelican Valley</strong><span>Swamp after a recent storm — murky water, fishing&rsquo;s tough.</span></div></li>
+      <li><img class="leo-img" src="images/leonida/gambit-bay.jpg" alt="Mist over Gambit Bay" loading="lazy"><div class="leo-tx"><strong>Gambit Bay</strong><span>Mist over the treetops in early sun — prime hunting weather.</span></div></li>
+    </ul>
+    <p class="leo-launch">🎮 GTA VI launches Thu Nov 19, 2026</p>
+  </section>
+<h3 class="wx-herolabel">Weather trend for the week</h3>
+  <section class="wxtrend" id="wxTrend" aria-label="Weather trend for the week">
+    <p class="wxtrend-summary" id="wxTrendSummary">Loading trend from the live forecast&hellip;</p>
+    <p class="wxtrend-sub" id="wxTrendSub"></p>
+    <div id="wxTrendChart"></div>
+    <div class="wxtrend-legend" aria-hidden="true"><span><span class="wxtrend-dot" style="background:#ff7a70"></span>High</span><span><span class="wxtrend-dot" style="background:#3ce882"></span>Low</span><span><span class="wxtrend-barswatch"></span>Precip chance</span></div>
+    <div class="wxtrend-stats" id="wxTrendStats"></div>
+  </section>
+  <h3 class="wxsec">📋 Today&rsquo;s Details</h3>
+  <div class="wxdetails-panel" id="wxDetailsPanel">
+  <section class="snowday slim" id="snowDayWidget" aria-label="Snow day calculator" hidden>
+    <div class="snowday-dialrow"><div class="snowday-dial" id="snowDayDial"><svg viewBox="0 0 200 200" role="presentation" aria-hidden="true"><defs><linearGradient id="snowDialGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#38bdf8"/><stop offset="55%" stop-color="#a5f3fc"/><stop offset="100%" stop-color="#ffffff"/></linearGradient></defs><circle class="ring-bg" cx="100" cy="100" r="88"></circle><circle class="ring-fg" id="snowDayDialRing" cx="100" cy="100" r="88" stroke-dasharray="552.9" stroke-dashoffset="552.9"></circle></svg><div class="snowday-pct" id="snowDayPct">&mdash;</div></div></div>
+    <div class="snowday-text"><div class="snowday-label" id="snowDayLabel">Snow Day Chance</div><p class="snowday-line" id="snowDayLine">Checking the live forecast&hellip;</p>
+    <p class="snowday-delay" id="snowDayDelay"></p>
+  </div></section>
+  <div class="wdetails" id="wxDetails" aria-label="Today's weather details"></div>
+  </div>
+
+
+  <!-- Power Outages: Cicero-exclusive (see the script below the widget).
+       The outage feed is NY-only (Onondaga County / New York State via
+       outages.json, refreshed by a GitHub Action), so the heading and
+       widget are hidden completely — no placeholder — whenever the
+       visitor's weather location is not Cicero. -->
+  <h3 class="wxsec" id="outageHeading">⚡ Power Outages — Cicero &amp; New York</h3>
+  <section class="outage" id="outageWidget" aria-label="Power outages for Onondaga County and New York">
+    <p class="outage-status" id="outageStatus">Loading live outage data…</p>
+    <div id="outageBody"></div>
+    <a class="outage-link" href="https://poweroutage.us/area/state/new%20york?mod=article_inline" target="_blank" rel="noopener">Full map on poweroutage.us →</a>
+    <p class="outage-src">PowerOutage.us</p>
+  </section>
+
+  <p class="nws-line"><a href="https://www.weather.gov/" target="_blank" rel="noopener">National Weather Service →</a></p>
+  
+  <p class="wxstamp" id="wxStamp">Forecast &amp; alerts: <a href="https://www.weather.gov/" target="_blank" rel="noopener">NWS</a> · Data: Open-Meteo</p>
+  </div>
+  </div>
+  </div>
+
+</main>
+<script>
+(function(){
+  var btn=document.getElementById('wxMoreBtn'),wrap=document.getElementById('wxMore');
+  if(!btn||!wrap)return;
+  /* Lake-effect + storm cards live above hourly in the DOM; gate
+     them behind More too, at the top of the expanded area. */
+  var inner=wrap.querySelector('.wxmore-inner');
+  ['wxStormTracker','wxBand'].forEach(function(id){var el=document.getElementById(id);if(el&&inner)inner.insertBefore(el,inner.firstChild);});
+  btn.addEventListener('click',function(){
+    var open=wrap.classList.toggle('open');
+    btn.setAttribute('aria-expanded',open?'true':'false');
+    var w=btn.querySelector('.wxmore-word');if(w)w.textContent=open?'Less':'More';
+  });
+})();
+</script>
+<!-- NEWS -->
+<main class="wrap view" id="view-news">
+
+  <div class="nhero"><div class="garland" aria-hidden="true"><svg viewBox="0 0 600 78" role="presentation" focusable="false"><path d="M12 12 Q300 74 588 12" fill="none" stroke="#123b24" stroke-width="11" stroke-linecap="round"/><path d="M12 9 Q300 71 588 9" fill="none" stroke="#1c5a35" stroke-width="6" stroke-linecap="round" opacity=".9"/><use href="#ptn" transform="translate(12 10)"/><use href="#ptn" transform="translate(70 21)"/><use href="#ptn" transform="translate(128 29)"/><use href="#ptn" transform="translate(186 35)"/><use href="#ptn" transform="translate(244 39)"/><use href="#ptn" transform="translate(300 40)"/><use href="#ptn" transform="translate(356 39)"/><use href="#ptn" transform="translate(414 35)"/><use href="#ptn" transform="translate(472 29)"/><use href="#ptn" transform="translate(530 21)"/><use href="#ptn" transform="translate(588 10)"/><use href="#ornn" transform="translate(180 33)"/><use href="#ornn" transform="translate(420 33)"/><use href="#brn" transform="translate(100 25)"/><use href="#brn" transform="translate(300 40)"/><use href="#brn" transform="translate(500 22)"/><use href="#ltn" class="tw" transform="translate(50 15)"/><use href="#ltn" class="tw d1" transform="translate(240 38)"/><use href="#ltn" class="tw d2" transform="translate(460 28)"/></svg></div><h1 class="an-logo">News</h1><div class="an-date" id="anDate"></div></div>
+  <div id="dnArticleArchive" hidden aria-hidden="true">
+    <article class="dn-article" data-dn-article="white-christmas-74" data-dn-published="2026-12-22T13:19:00-05:00" data-dn-expires="2026-12-24T13:19:00-05:00">
+      <div class="dn-pin-card" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Archived Derek News article: White Christmas odds jump to 74%. Tap to read">
+        <span class="nkick">⭐ Featured · Derek News · Weather</span>
+        <h3>❄️ White Christmas Odds Jump to <span class="dn-article-odds">74%</span></h3>
+        <img src="https://onehockey.com/photos/villes/syracuse-nov-1600.jpg" alt="Snow-covered Clinton Square and ice rink in downtown Syracuse" loading="lazy" decoding="async">
+        <p>Thursday warmth melts the snowpack — then cold air crashes in with Christmas Eve night snow. Here's the timing.</p>
+        <span class="dn-pin-read">Tap to read →</span>
+      </div>
+      <div class="dn-article-overlay" role="dialog" aria-modal="true" aria-label="White Christmas odds jump to 74%" hidden>
+        <div class="dn-article-sheet">
+          <button type="button" class="dn-article-back" aria-label="Back to Top Stories">‹ Back</button>
+          <span class="nkick">⭐ Featured · Derek News · Weather</span>
+          <h2>❄️ White Christmas Odds Jump to <span class="dn-article-odds">74%</span></h2>
+          <img src="https://onehockey.com/photos/villes/syracuse-nov-1600.jpg" alt="Snow-covered Clinton Square and ice rink in downtown Syracuse" loading="lazy" decoding="async">
+          <p>DN's White Christmas odds for the Syracuse area are now about <b class="dn-article-odds">74%</b> for waking up to 1+ inch of snow on Christmas morning — and they update live with the forecast.</p>
+          <p><b>Thursday (Christmas Eve):</b> a warm front brings rain and highs near 63°, melting the existing snowpack down to nothing.</p>
+          <p><b>Thursday evening:</b> cold air crashes in behind the front and rain changes to snow.</p>
+          <p><b>Midnight–3 AM Christmas:</b> the heaviest snow of the storm, around 1.7 inches, with temperatures in the low 30s so it sticks.</p>
+          <p><b>Christmas morning:</b> lake-effect snow showers add more, building the pack to roughly 1.8 inches by midday.</p>
+          <p>It's the timing that raised the odds: snow falling after Thursday's warmth passes gets credited in full instead of melting away. Stay tuned. 🎄</p>
+        </div>
+      </div>
+    </article>
+    <article class="dn-article" data-dn-article="christmas-miracle" data-dn-published="2026-12-21T15:06:00-05:00" data-dn-expires="2026-12-23T15:06:00-05:00">
+      <div class="dn-pin-card" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Archived Derek News article: A Christmas Winter Storm Miracle? Tap to read">
+        <span class="nkick">⭐ Featured · Derek News · Weather</span>
+        <h3>❄️ A Christmas Winter Storm Miracle?</h3>
+        <img src="https://onehockey.com/photos/villes/syracuse-nov-1600.jpg" alt="Snow-covered Clinton Square and ice rink in downtown Syracuse" loading="lazy" decoding="async">
+        <p>DN is closely monitoring a possible Christmas miracle — near-60° rain Christmas Eve, then colder air crashing in behind it.</p>
+        <span class="dn-pin-read">Tap to read →</span>
+      </div>
+      <div class="dn-article-overlay" role="dialog" aria-modal="true" aria-label="A Christmas Winter Storm Miracle?" hidden>
+        <div class="dn-article-sheet">
+          <button type="button" class="dn-article-back" aria-label="Back to Top Stories">‹ Back</button>
+          <span class="nkick">⭐ Featured · Derek News · Weather</span>
+          <h2>❄️ A Christmas Winter Storm Miracle?</h2>
+          <img src="https://onehockey.com/photos/villes/syracuse-nov-1600.jpg" alt="Snow-covered Clinton Square and ice rink in downtown Syracuse" loading="lazy" decoding="async">
+          <p>DN is closely monitoring a possible Christmas miracle. A warm front brings rain and highs near 60° on Christmas Eve — the kind of warmth that usually melts any hope of a white Christmas.</p>
+          <p>But behind that front, colder air crashes in. The National Weather Service expects rain changing to snow late Thursday, with snow showers and lake-effect snow likely on Christmas Day and highs only in the upper 20s to mid-30s.</p>
+          <p>That timing matters: snow falling after the warmth passes can stick. DN's White Christmas odds are currently about <b class="dn-article-odds">—%</b> for waking up to snow on Christmas morning, and they update live with the forecast. Stay tuned. 🎄</p>
+        </div>
+      </div>
+    </article>
+  </div>
+  <section class="ncard" id="breakingSection" aria-label="Breaking news" hidden>
+    <span class="nkick">News · Breaking</span><h2>🚨 Breaking News</h2>
+    <div id="breakingSectionBody"><p class="lstatus">Checking for breaking news…</p></div>
+  </section>
+  <section class="ncard" id="emergencyTracker" aria-label="Iran War Risk" hidden>
+    <span class="nkick">News &middot; Iran War Risk</span><h2>⚠️ IRAN WAR RISK</h2>
+    <div class="et-risk" id="etRisk">
+      <div class="et-risk-num" id="etRiskNum">—</div>
+      <div class="et-risk-level" id="etRiskLevel">—</div>
+      <div class="et-scale" id="etRiskScale" aria-label="War risk scale, by Polymarket percent">
+        <span data-band="safe"><i></i><b>Safe</b><em>&lt;10%</em></span>
+        <span data-band="moderate"><i></i><b>Moderate</b><em>10–19%</em></span>
+        <span data-band="caution"><i></i><b>Caution</b><em>20–39%</em></span>
+        <span data-band="high"><i></i><b>High</b><em>40–59%</em></span>
+        <span data-band="likely"><i></i><b>Likely</b><em>60–79%</em></span>
+        <span data-band="prepare"><i></i><b>Prepare</b><em>80–100%</em></span>
+      </div>
+      <div class="et-risk-market" id="etRiskMarket">Polymarket: —</div>
+      <div class="et-risk-updated" id="etRiskUpdated"></div>
+    </div>
+    <div class="et-headlines" aria-label="Latest headlines">
+      <button type="button" class="et-h-toggle" id="etHeadlinesToggle" aria-expanded="false" aria-controls="etRiskHeadlinesList"><span><span class="et-h">Latest headlines</span><span class="et-h-count" id="etHeadlinesCount"></span></span><span class="et-h-chev" aria-hidden="true">▾</span></button>
+      <div id="etRiskHeadlinesList" hidden><p class="lstatus">Loading the latest headlines…</p></div>
+    </div>
+    <div class="et-prep" aria-label="How to prepare">
+      <h3 class="et-h">How to prepare</h3>
+      <ul class="et-prep-list">
+        <li><strong>Water &amp; food</strong> — 3 days of water per person (a gallon a day each), plus 2 weeks of food that keeps without power: canned goods, rice, pasta, peanut butter, protein bars. Keep a manual can opener.</li>
+        <li><strong>Power &amp; light</strong> — flashlights + extra batteries, a charged battery pack for your phone, and a hand-crank or battery radio.</li>
+        <li><strong>Cash &amp; fuel</strong> — some cash on hand in small bills, and keep your gas tank at least half full.</li>
+        <li><strong>Documents &amp; meds</strong> — copies of IDs, insurance, and important papers in a bag you can grab; a week of any meds you need, plus a basic first aid kit.</li>
+        <li><strong>Communication &amp; plan</strong> — a family contact plan: who to call, where to meet if phones are down. Know your local emergency info sources.</li>
+      </ul>
+    </div>
+  </section>
+  <script>
+  /* Latest headlines dropdown (Nov 21, 2026): collapsed by default; tap
+     the header to expand/collapse. Headlines still load and refresh
+     exactly as before — only the presentation changes. The count
+     updates as headlines render. The How to prepare list below is
+     hidden for now (Nov 22, 2026) — see the .et-prep rule. */
+  (function(){
+    var b=document.getElementById('etHeadlinesToggle'),p=document.getElementById('etRiskHeadlinesList');
+    if(!b||!p)return;
+    function setCount(){var c=document.getElementById('etHeadlinesCount');if(c){var n=p.querySelectorAll('.et-hl').length;c.textContent=n?('('+n+')'):'';}}
+    b.addEventListener('click',function(){
+      var open=b.getAttribute('aria-expanded')==='true';
+      b.setAttribute('aria-expanded',open?'false':'true');
+      if(open){p.setAttribute('hidden','');}else{p.removeAttribute('hidden');}
+      setCount();
+    });
+    if(window.MutationObserver){new MutationObserver(setCount).observe(p,{childList:true});}
+    setCount();
+  })();
+  </script>
+  <section class="ncard" id="newsFeedCard" aria-label="News feed">
+    <div class="nfeed-title-row"><h2 id="newsFeedTitle">Top Stories</h2><button type="button" class="nfeed-refresh" id="newsFeedRefresh" aria-label="Refresh feed">↻</button></div><div class="an-local-banner" id="anLocalBanner" hidden>Local News <span>| Central New York</span></div>
+    <div class="nfeed-chips" role="tablist" aria-label="News sections">
+      <button type="button" class="nchip is-active" data-nfeed="topnews" role="tab" aria-selected="true">Top Stories</button>
+      <button type="button" class="nchip" data-nfeed="local" role="tab" aria-selected="false">Local</button>
+      <button type="button" class="nchip" data-nfeed="sports" role="tab" aria-selected="false">Sports</button>
+      <button type="button" class="nchip" data-nfeed="weather" role="tab" aria-selected="false">Weather</button>
+      <button type="button" class="nchip" data-nfeed="politics" role="tab" aria-selected="false">Politics</button>
+      <button type="button" class="nchip" data-nfeed="entertainment" role="tab" aria-selected="false">Entertainment</button>
+    </div>
+  <!-- DN article pinned Dec 24, 2026 at Derek's ask; auto-expires 48h after publish. -->
+    <article class="dn-article" data-dn-article="pool-champion-dad-2026" data-dn-published="2026-12-24T19:47:00-05:00" data-dn-expires="2026-12-26T19:47:00-05:00">
+      <div class="dn-pin-card" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Derek News article: Dad wins the Christmas Eve Pool Championship. Tap to read">
+        <span class="nkick">⭐ Featured · Derek News · Christmas</span>
+        <h3>🎱 Dad Wins the Christmas Eve Pool Championship 🏆</h3>
+        <img src="images/pool-champion-dad-2026.svg" alt="Christmas Eve Pool Championship final poster — Champion Dad" loading="lazy" decoding="async">
+        <p>Sam pocketed the white ball in the final — and Dad takes the title.</p>
+        <span class="dn-pin-read">Tap to read →</span>
+      </div>
+      <div class="dn-article-overlay" role="dialog" aria-modal="true" aria-label="Dad wins the Christmas Eve Pool Championship" hidden>
+        <div class="dn-article-sheet">
+          <button type="button" class="dn-article-back" aria-label="Back to Top Stories">‹ Back</button>
+          <span class="nkick">⭐ Featured · Derek News · Christmas</span>
+          <h2>🎱 Dad Wins the Christmas Eve Pool Championship 🏆</h2>
+          <img src="images/pool-champion-dad-2026.svg" alt="Christmas Eve Pool Championship final poster — Champion Dad" loading="lazy" decoding="async">
+          <p>The Christmas Eve Pool Championship came down to Sam vs. Dad in the final — and it ended on one shot. Sam pocketed the white ball, and <b>Dad is your champion</b>. 🏆</p>
+          <p><b>Quarterfinals:</b> Sam beat Andrew · Savannah beat Derek · Dad beat Nikki · Mom beat Noah, who sank the 8 ball early.</p>
+          <p><b>Semifinals:</b> Sam beat Savannah, who scratched on the 8-ball shot · Dad beat Mom in the matchup of the night.</p>
+          <p><b>Final:</b> Dad beat Sam — Sam pocketed the white ball with the title on the line.</p>
+          <p>Congratulations to Dad, the 2026 Christmas Eve Pool Champion! 🎄🎱</p>
+        </div>
+      </div>
+    </article>
+    <p class="lstatus" id="newsFeedStatus">Loading top news…</p>
+    <a class="ngas" id="newsGasCard" hidden target="_blank" rel="noopener"></a>
+    <div class="nfeed" id="newsFeedList"></div>
+    <button type="button" class="nfeed-more" id="newsFeedMore" aria-expanded="false" hidden><span class="nfeed-line" aria-hidden="true"></span><span class="nfeed-mid"><span class="nfeed-word">More</span><svg class="nfeed-chev" width="14" height="8" viewBox="0 0 14 8" aria-hidden="true" focusable="false"><polyline points="1,1 7,7 13,1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="nfeed-line" aria-hidden="true"></span></button>
+    <p class="nfeed-updated" id="newsFeedUpdated"></p>
+  </section>
+  <section class="ncard" id="electionCountdownCard" aria-label="Election countdown" hidden>
+    <span class="nkick">Politics · Election Countdown</span><h2>🇺🇸 Election Countdown</h2>
+    <div id="electionCountdown">
+      <p class="ecd-main-lab">2028 Presidential Election · Tue Nov 7, 2028</p>
+      <div class="ecd-tiles" role="timer" aria-label="Countdown to the 2028 presidential election">
+        <div class="ecd-tile"><span class="ecd-num" id="ecdDays">—</span><span class="ecd-unit">Days</span></div>
+        <div class="ecd-tile"><span class="ecd-num" id="ecdHrs">—</span><span class="ecd-unit">Hrs</span></div>
+        <div class="ecd-tile"><span class="ecd-num" id="ecdMin">—</span><span class="ecd-unit">Min</span></div>
+        <div class="ecd-tile"><span class="ecd-num" id="ecdSec">—</span><span class="ecd-unit">Sec</span></div>
+      </div>
+      <div class="ecd-row"><span>NY General Election</span><span class="ecd-when">Tue Nov 2, 2027 · <b id="ecdNy27">—</b></span></div>
+      <div class="ecd-row"><span>2028 Presidential Primaries</span><span class="ecd-when">Early 2028</span></div>
+    </div>
+    <a class="isw" href="https://www.isidewith.com/" target="_blank" rel="noopener">iSideWith →</a>
+  </section>
+  <script>(function(){var card=document.getElementById('electionCountdownCard');if(!card)return;var dates=[new Date(2027,10,2),new Date(2028,10,7)],now=new Date(),show=dates.some(function(d){var days=(d-now)/86400000;return days>=-1&&days<=90;});card.hidden=!show;})();</script>
+  <script>
+  /* Election countdown fail-safe (Dec 15, 2026): ticks independently
+     of the News script so a news error can never leave dashes. */
+  (function(){
+    var dEl=document.getElementById('ecdDays'),hEl=document.getElementById('ecdHrs'),
+        mEl=document.getElementById('ecdMin'),sEl=document.getElementById('ecdSec'),
+        nyEl=document.getElementById('ecdNy27');
+    if(!dEl)return;
+    var target=new Date('2028-11-07T00:00:00-05:00').getTime();
+    var ny27=new Date('2027-11-02T00:00:00-05:00').getTime();
+    function pad(n){return (n<10?'0':'')+n;}
+    function tick(){
+      var now=Date.now(),diff=Math.max(0,target-now);
+      dEl.textContent=Math.floor(diff/86400000);
+      hEl.textContent=pad(Math.floor(diff%86400000/3600000));
+      mEl.textContent=pad(Math.floor(diff%3600000/60000));
+      sEl.textContent=pad(Math.floor(diff%60000/1000));
+      if(nyEl){var nd=Math.ceil((ny27-now)/86400000);nyEl.textContent=nd>0?('in '+nd+' days'):'today';}
+    }
+    tick();setInterval(tick,1000);
+  })();
+  </script>
+</main>
+
+
+<!-- SPORTS -->
+<script>
+// Early logo fallback — defined before any team logo <img> so its onerror
+// handler exists even if a logo fails while the main sports script loads.
+// The sports script redefines this with the identical logic.
+window.__logoErr=function(img){
+  try{
+    var step=img.getAttribute('data-step')||'0';
+    if(step==='0'){img.setAttribute('data-step','1');var alt=img.getAttribute('data-alt');if(alt&&img.src!==alt){img.src=alt;return;}}
+    // static fav logos have no data-alt: retry once on the dark variant
+    if(step==='0'||step==='1'){var ab0=(img.getAttribute('data-abbr')||'').toLowerCase();var lg0=img.getAttribute('data-league')||'nba';if(ab0&&img.src.indexOf('/500-dark/')<0){img.setAttribute('data-step','2');img.src='https://a.espncdn.com/i/teamlogos/'+lg0+'/500-dark/'+ab0+'.png';return;}}
+    var ab=img.getAttribute('data-abbr')||'NBA',sz=img.getAttribute('data-size')||'g';
+    var sp=document.createElement('span');sp.className='tlogo-fb '+sz;sp.textContent=ab;sp.setAttribute('aria-label',ab+' logo unavailable');
+    if(img.parentNode)img.parentNode.replaceChild(sp,img);
+  }catch(e){try{img.style.display='none';}catch(_){}}
+};
+</script>
+<main class="wrap view" id="view-sports">
+
+  <div class="hero"><div class="garland" aria-hidden="true"><svg viewBox="0 0 600 78" role="presentation" focusable="false"><path d="M12 12 Q300 74 588 12" fill="none" stroke="#123b24" stroke-width="11" stroke-linecap="round"/><path d="M12 9 Q300 71 588 9" fill="none" stroke="#1c5a35" stroke-width="6" stroke-linecap="round" opacity=".9"/><use href="#ptn" transform="translate(12 10)"/><use href="#ptn" transform="translate(70 21)"/><use href="#ptn" transform="translate(128 29)"/><use href="#ptn" transform="translate(186 35)"/><use href="#ptn" transform="translate(244 39)"/><use href="#ptn" transform="translate(300 40)"/><use href="#ptn" transform="translate(356 39)"/><use href="#ptn" transform="translate(414 35)"/><use href="#ptn" transform="translate(472 29)"/><use href="#ptn" transform="translate(530 21)"/><use href="#ptn" transform="translate(588 10)"/><use href="#ornn" transform="translate(180 33)"/><use href="#ornn" transform="translate(420 33)"/><use href="#brn" transform="translate(100 25)"/><use href="#brn" transform="translate(300 40)"/><use href="#brn" transform="translate(500 22)"/><use href="#ltn" class="tw" transform="translate(50 15)"/><use href="#ltn" class="tw d1" transform="translate(240 38)"/><use href="#ltn" class="tw d2" transform="translate(460 28)"/></svg></div><h1>🏟️ Sports</h1></div>
+  <div class="teams-overlay" id="teamsPicker" hidden role="dialog" aria-modal="true" aria-label="Choose your favorite teams">
+    <div class="teams-sheet">
+      <h3>⭐ My Teams</h3>
+      <div id="teamsLeagues"></div>
+      <div class="teams-actions"><button type="button" id="teamsCancel">Cancel</button><button type="button" id="teamsReset" hidden>Reset to defaults</button><button type="button" id="teamsSave">Save my teams</button></div>
+    </div>
+  </div>
+  <div id="sportsHome" class="sp2">
+  <section class="sp2-today" aria-label="Today's featured game">
+    <div class="sp2-thead"><b id="sp2TodayTitle">🏀 Today</b><span class="sp2-thead-right"><span class="sp2-datepill" id="sp2DatePill"></span><button type="button" class="sp2-setteams" id="setTeamsBtn" aria-label="Set Teams" title="Set Teams">⚙️</button></span></div>
+    <div class="sp2-featframe"><span class="sp2-feattag" id="sp2FeatTag">⭐ Featured</span><div id="sp2Featured"><p class="sp2-tsub">Loading live games…</p></div></div>
+  </section>
+  <button type="button" class="sp2-open" id="sp2OpenBtn"><span><b>Open Sports</b><small>Your teams first · pick a sport below</small></span><span class="sp2-chev" aria-hidden="true">›</span></button>
+  <p class="sp2-picklabel">PICK A SPORT</p>
+  <div class="sp2-tiles" id="sp2Tiles"></div>
+  <button type="button" class="wxmore-btn" id="sp2MoreBtn" aria-expanded="false" aria-controls="sp2More"><span class="wxmore-line" aria-hidden="true"></span><span class="wxmore-mid"><span class="wxmore-word">More</span><svg class="wxmore-chev" width="14" height="8" viewBox="0 0 14 8" aria-hidden="true" focusable="false"><polyline points="1,1 7,7 13,1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="wxmore-line" aria-hidden="true"></span></button>
+  <div class="wxmore" id="sp2More"><div class="wxmore-inner"><div class="sp2-tiles" id="sp2TilesMore"></div></div></div>
+  </div>
+  <div class="sp2-page" id="sp2Page" role="dialog" aria-modal="true" aria-label="Sports">
+    <div class="sp2-phead">
+      <div class="sp2-prow"><button type="button" class="sp2-back" id="sp2BackBtn">‹ Back</button><div class="sp2-ptitle"><b id="sp2PageTitle">🏟️ Sports</b><small id="sp2PageDate"></small></div><span style="width:86px"></span></div>
+      <div class="sp2-switch" id="sp2Switch"></div>
+    </div>
+    <div class="sp2-pbody" id="sp2PageBody"></div>
+  </div>
+  <div class="sp2-sheetwrap" id="sp2SheetWrap"><div class="sp2-sheet" id="sp2Sheet" role="dialog" aria-modal="true" aria-label="Game details"></div></div>
+  <div class="sport-panel" id="sport-baseball" hidden>
+  <button type="button" class="back-btn" data-sport-back>&larr; Back to Sports</button>
+  <section class="acard" id="springTrainingCard" aria-label="Countdown to Spring Training">
+  <div class="ahead"><h2>🌱 Spring Training</h2><span class="league-pill">2027</span></div>
+  <div class="st-count"><span id="stDays">—</span><span class="st-count-label">days until first games · Fri, Feb 19, 2027</span></div>
+  <div class="st-count"><span id="odDays">—</span><span class="st-count-label">days until Opening Day · Thu, Mar 25, 2027 (Opening Night Mar 24)</span></div>
+  </section>
+  <script>(function(){function set(id,y,m,d){var el=document.getElementById(id);if(!el)return;var now=new Date();var n=Math.round((new Date(y,m-1,d)-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/86400000);el.textContent=n>0?String(n):(n===0?'Today':'Underway');}set('stDays',2027,2,19);set('odDays',2027,3,25);})();</script>
+  <section class="card"><h2>📰 Yankees Latest</h2>
+  <p class="lstatus" id="yankeesLatestStatus">Loading Yankees news…</p>
+  <div id="yankeesLatestList"></div>
+  <p class="nfeed-updated" id="yankeesLatestUpdated"></p>
+  </section>
+  
+  <section class="acard" id="mlbGamesCard" aria-label="MLB games — all teams, favorites first — Yesterday, Today, Upcoming">
+  <div class="daytabs" role="tablist" aria-label="Choose day">
+    <button type="button" role="tab" data-mlb-day="yesterday" aria-selected="false">Yesterday</button>
+    <button type="button" role="tab" data-mlb-day="today" aria-selected="true">Today</button>
+    <button type="button" role="tab" data-mlb-day="upcoming" aria-selected="false">Upcoming</button>
+  </div>
+  <p class="astatus" id="mlbLiveStatus">Loading games…</p>
+  <div id="mlbGames"></div>
+  <div class="aerr" id="mlbLiveErr" hidden>Couldn&rsquo;t load games right now — check <a href="https://www.mlb.com/" target="_blank" rel="noopener">MLB.com</a> and reload.</div>
+  <p class="asrc" id="mlbLiveStamp">Live data: ESPN · All MLB teams · Your favorites first · Times in Eastern · Auto-refreshes every 60 seconds</p>
+  </section>
+  <section class="acard" id="mlbPropsCard" aria-label="MLB Player Props cheat sheet">
+  <button type="button" class="props-toggle" id="mlbPropsToggle" aria-expanded="false" aria-controls="mlbPropsBody"><span class="props-toggle-title">📋 Player Props</span><span class="props-toggle-right"><span class="props-count" id="mlbPropsCount"></span><span class="props-chev" aria-hidden="true">▾</span></span></button>
+  <div class="props-body" id="mlbPropsBody" hidden>
+  <p class="astatus" id="mlbPropsStatus">Loading player props&hellip;</p>
+  <div id="mlbPropsList"></div>
+  <p class="asrc">Model hit % from player game logs.</p>
+  </div>
+  </section>
+
+  <script>(function(){var c=document.getElementById('mlbGamesCard');if(!c)return;var now=new Date();var show=new Date(2027,1,16);if(now<show)c.style.display='none';})();</script>
+  <section class="acard std-togcard" aria-label="Standings view"><div class="std-tog" role="tablist" aria-label="MLB standings view"><button type="button" role="tab" data-std="mlb:conf" aria-selected="true">League</button><button type="button" role="tab" data-std="mlb:div" aria-selected="false">Divisions</button></div></section>
+  <section class="acard" id="mlbConfCard" aria-label="MLB standings">
+  <h2>⚾ MLB Standings</h2>
+  <p class="asrc" style="margin-top:-6px">2027 season — records reset to 0-0 until games begin.</p>
+  <h3 class="div-h">American League</h3>
+  <p class="astatus" id="mlbAlStatus">Loading standings…</p>
+  <div id="mlbStandingsAL"></div>
+  <h3 class="div-h">National League</h3>
+  <p class="astatus" id="mlbNlStatus">Loading standings…</p>
+  <div id="mlbStandingsNL"></div>
+  <p class="asrc">Final standings: ESPN</p>
+  </section>
+  <section class="acard" id="mlbDivCard" hidden aria-label="MLB division standings">
+  <h2>Divisions — Final</h2>
+  <p class="astatus" id="mlbDivStatus">Loading divisions…</p>
+  <div id="mlbDivisions"></div>
+  <p class="asrc">Final standings: ESPN</p>
+  </section>
+  </div>
+  <div class="sport-panel" id="sport-basketball" hidden>
+  <button type="button" class="back-btn" data-sport-back>&larr; Back to Sports</button>
+  <div class="league-tiny" aria-label="NBA"><img src="https://a.espncdn.com/i/teamlogos/leagues/500/nba.png" alt="" loading="eager" onerror="this.style.display='none'"><b>NBA</b><span>2026–27</span><i class="league-live-dot" data-league-dot="nba" aria-hidden="true"></i></div>
+  <section class="acard" aria-label="NBA games — all teams, favorites first — Yesterday, Today, Upcoming">
+  <div class="daytabs" role="tablist" aria-label="Choose day">
+    <button type="button" role="tab" data-day="yesterday" aria-selected="false">Yesterday</button>
+    <button type="button" role="tab" data-day="today" aria-selected="true">Today</button>
+    <button type="button" role="tab" data-day="upcoming" aria-selected="false">Upcoming</button>
+  </div>
+  <p class="astatus" id="nbaLiveStatus">Loading games…</p>
+  <div id="appleGames"></div>
+  <div class="aerr" id="nbaLiveErr" hidden>Couldn&rsquo;t load games right now — check the <a href="https://www.nba.com/lakers" target="_blank" rel="noopener">Lakers</a> or <a href="https://www.nba.com/suns" target="_blank" rel="noopener">Suns</a> on NBA.com and reload.</div>
+  <p class="asrc" id="nbaLiveStamp">Live data: ESPN · All NBA teams · Your favorites first · Times in Eastern · Auto-refreshes every 60 seconds</p>
+  </section>
+  <section class="acard" id="nbaPropsCard" aria-label="NBA Player Props cheat sheet">
+  <button type="button" class="props-toggle" id="nbaPropsToggle" aria-expanded="false" aria-controls="nbaPropsBody"><span class="props-toggle-title">📋 Player Props</span><span class="props-toggle-right"><span class="props-count" id="nbaPropsCount"></span><span class="props-chev" aria-hidden="true">▾</span></span></button>
+  <div class="props-body" id="nbaPropsBody" hidden>
+  <div class="props-filters"><label>Team<select id="nbaPropsTeam" aria-label="Filter by team"><option value="">All teams</option></select></label><label>Stat<select id="nbaPropsStat" aria-label="Filter by stat"><option value="">All stats</option></select></label></div>
+  <p class="astatus" id="nbaPropsStatus">Loading player props&hellip;</p>
+  <div id="nbaPropsList"></div>
+  <p class="asrc">Model hit % from player game logs.</p>
+  </div>
+  </section>
+
+  <section class="acard std-togcard" aria-label="Standings view"><div class="std-tog" role="tablist" aria-label="NBA standings view"><button type="button" role="tab" data-std="nba:conf" aria-selected="true">Conference</button><button type="button" role="tab" data-std="nba:div" aria-selected="false">Divisions</button></div></section>
+  <section class="acard" id="nbaWestCard" aria-label="Western Conference standings">
+  <h2>Western Conference</h2>
+  <p class="astatus" id="westStatus">Loading standings…</p>
+  <div id="standingsWest"></div>
+  <p class="asrc">Standings: ESPN · <span style="color:#ff6b61">★</span> = Lakers &amp; Suns</p>
+  </section>
+  <section class="acard" id="nbaEastCard" aria-label="Eastern Conference standings">
+  <h2>Eastern Conference</h2>
+  <p class="astatus" id="eastStatus">Loading standings…</p>
+  <div id="standingsEast"></div>
+  <p class="asrc">Standings: ESPN</p>
+  </section>
+  <section class="acard" id="nbaDivCard" hidden aria-label="NBA division standings">
+  <h2>Divisions</h2>
+  <p class="astatus" id="nbaDivStatus">Loading divisions…</p>
+  <div id="nbaDivisions"></div>
+  <p class="asrc">Standings: ESPN</p>
+  </section>
+  </div>
+  <div class="sport-panel" id="sport-football" hidden>
+  <button type="button" class="back-btn" data-sport-back>&larr; Back to Sports</button>
+  <div class="league-tiny" aria-label="NFL"><img src="https://a.espncdn.com/i/teamlogos/leagues/500/nfl.png" alt="" loading="eager" onerror="this.style.display='none'"><b>NFL</b><span id="nflWeekLabel">Loading week…</span><i class="league-live-dot" data-league-dot="nfl" aria-hidden="true"></i></div>
+  <section class="acard" aria-label="NFL games — all teams, favorites first — Yesterday, Today, Upcoming">
+  <div class="daytabs" role="tablist" aria-label="Choose day">
+    <button type="button" role="tab" data-nfl-day="yesterday" aria-selected="false">Yesterday</button>
+    <button type="button" role="tab" data-nfl-day="today" aria-selected="true">Today</button>
+    <button type="button" role="tab" data-nfl-day="upcoming" aria-selected="false">Upcoming</button>
+  </div>
+  <p class="astatus" id="nflLiveStatus">Loading games…</p>
+  <div id="nflGames"></div>
+  <div class="aerr" id="nflLiveErr" hidden>Couldn&rsquo;t load games right now — check your teams on <a href="https://www.nfl.com/" target="_blank" rel="noopener">NFL.com</a> and reload.</div>
+  <p class="asrc" id="nflLiveStamp">Live data: ESPN &middot; All NFL teams &middot; Your favorites first &middot; Times in Eastern &middot; Auto-refreshes every 60 seconds</p>
+  </section>
+  <section class="acard" id="nflPropsCard" aria-label="NFL Player Props cheat sheet">
+  <button type="button" class="props-toggle" id="nflPropsToggle" aria-expanded="false" aria-controls="nflPropsBody"><span class="props-toggle-title">📋 Player Props</span><span class="props-toggle-right"><span class="props-count" id="nflPropsCount"></span><span class="props-chev" aria-hidden="true">▾</span></span></button>
+  <div class="props-body" id="nflPropsBody" hidden>
+  <div class="props-filters"><label>Team<select id="nflPropsTeam" aria-label="Filter by team"><option value="">All teams</option></select></label><label>Stat<select id="nflPropsStat" aria-label="Filter by stat"><option value="">All stats</option></select></label></div>
+  <p class="astatus" id="nflPropsStatus">Loading player props&hellip;</p>
+  <div id="nflPropsList"></div>
+  <p class="asrc">Model hit % from player game logs.</p>
+  </div>
+  </section>
+
+  <section class="acard std-togcard" aria-label="Standings view"><div class="std-tog" role="tablist" aria-label="NFL standings view"><button type="button" role="tab" data-std="nfl:conf" aria-selected="true">Conference</button><button type="button" role="tab" data-std="nfl:div" aria-selected="false">Divisions</button></div></section>
+  <section class="acard" id="nflAfcCard" aria-label="AFC standings">
+  <h2>American Football Conference</h2>
+  <p class="astatus" id="nflAfcStatus">Loading standings…</p>
+  <div id="standingsAfc"></div>
+  <p class="asrc">Standings: ESPN &middot; <span style="color:#ff6b61">★</span> = Jaguars, Patriots, Saints &amp; Eagles</p>
+  </section>
+  <section class="acard" id="nflNfcCard" aria-label="NFC standings">
+  <h2>National Football Conference</h2>
+  <p class="astatus" id="nflNfcStatus">Loading standings…</p>
+  <div id="standingsNfc"></div>
+  <p class="asrc">Standings: ESPN</p>
+  </section>
+  <section class="acard" id="nflDivCard" hidden aria-label="NFL division standings">
+  <h2>Divisions</h2>
+  <p class="astatus" id="nflDivStatus">Loading divisions…</p>
+  <div id="nflDivisions"></div>
+  <p class="asrc">Standings: ESPN</p>
+  </section>
+  <section class="acard" aria-label="Projected playoff bracket">
+  <h2>🏆 Projected Playoff Bracket</h2>
+  <p class="astatus" id="nflBracketStatus">Loading projection&hellip;</p>
+  <div id="nflBracket"></div>
+  <p class="asrc">Seeds: ESPN standings &middot; Win chances: ESPN FPI (fpi.json) &middot; <a href="https://www.nflplayoffscenario.com/bracket" target="_blank" rel="noopener" style="color:#9fc0ff;text-decoration:underline">Full simulator &rarr;</a></p>
+  </section>
+  </div>
+  <div class="sport-panel" id="sport-hockey" hidden>
+  <button type="button" class="back-btn" data-sport-back>&larr; Back to Sports</button>
+  <div class="league-tiny" aria-label="NHL"><img src="https://a.espncdn.com/i/teamlogos/leagues/500/nhl.png" alt="" loading="eager" onerror="this.style.display='none'"><b>NHL</b><span>2026–27</span><i class="league-live-dot" data-league-dot="nhl" aria-hidden="true"></i></div>
+  <section class="acard" aria-label="NHL games — all teams, favorites first — Yesterday, Today, Upcoming">
+  <div class="daytabs" role="tablist" aria-label="Choose day">
+    <button type="button" role="tab" data-nhl-day="yesterday" aria-selected="false">Yesterday</button>
+    <button type="button" role="tab" data-nhl-day="today" aria-selected="true">Today</button>
+    <button type="button" role="tab" data-nhl-day="upcoming" aria-selected="false">Upcoming</button>
+  </div>
+  <p class="astatus" id="nhlLiveStatus">Loading games…</p>
+  <div id="nhlGames"></div>
+  <div class="aerr" id="nhlLiveErr" hidden>Couldn&rsquo;t load games right now — check <a href="https://www.nhl.com/" target="_blank" rel="noopener">NHL.com</a> and reload.</div>
+  <p class="asrc" id="nhlLiveStamp">Live data: ESPN &middot; All NHL teams &middot; Your favorites first &middot; Times in Eastern &middot; Auto-refreshes every 60 seconds</p>
+  </section>
+  <section class="acard" id="nhlPropsCard" aria-label="NHL Player Props cheat sheet">
+  <button type="button" class="props-toggle" id="nhlPropsToggle" aria-expanded="false" aria-controls="nhlPropsBody"><span class="props-toggle-title">📋 Player Props</span><span class="props-toggle-right"><span class="props-count" id="nhlPropsCount"></span><span class="props-chev" aria-hidden="true">▾</span></span></button>
+  <div class="props-body" id="nhlPropsBody" hidden>
+  <div class="props-filters"><label>Team<select id="nhlPropsTeam" aria-label="Filter by team"><option value="">All teams</option></select></label><label>Stat<select id="nhlPropsStat" aria-label="Filter by stat"><option value="">All stats</option></select></label></div>
+  <p class="astatus" id="nhlPropsStatus">Loading player props&hellip;</p>
+  <div id="nhlPropsList"></div>
+  <p class="asrc">Model hit % from player game logs.</p>
+  </div>
+  </section>
+
+  <section class="acard" aria-label="Eastern Conference standings">
+  <h2>Eastern Conference</h2>
+  <p class="astatus" id="nhlEastStatus">Loading standings…</p>
+  <div id="nhlStandingsEast"></div>
+  <p class="asrc">Standings: ESPN &middot; W / L / OTL / PTS</p>
+  </section>
+  <section class="acard" aria-label="Western Conference standings">
+  <h2>Western Conference</h2>
+  <p class="astatus" id="nhlWestStatus">Loading standings…</p>
+  <div id="nhlStandingsWest"></div>
+  <p class="asrc">Standings: ESPN &middot; W / L / OTL / PTS</p>
+  </section>
+  </div>
+  <div class="sport-panel" id="sport-syracuse" hidden>
+  <button type="button" class="back-btn" data-sport-back>&larr; Back to Sports</button>
+  <div class="league-tiny league-tiny-syracuse" aria-label="Syracuse featured college teams"><img src="https://a.espncdn.com/i/teamlogos/ncaa/500/183.png" alt="" loading="eager" onerror="this.style.display='none'"><b>Syracuse</b><span>Football · Basketball</span><i class="league-live-dot" data-league-dot="syracuse" aria-hidden="true"></i></div>
+  <section class="acard syr-team-card" aria-label="Syracuse football">
+    <div class="ahead"><h2>🏈 Syracuse Football</h2><span class="league-pill syr-record" id="syrFootballRecord">—</span></div>
+    <div id="syrFootballFeatured"></div>
+    <p class="astatus" id="syrFootballStatus">Loading Syracuse football…</p>
+    <div id="syrFootballSchedule"></div>
+    <p class="asrc" id="syrFootballStamp">Live data: ESPN · Syracuse only · Times in Eastern</p>
+  </section>
+  <section class="acard syr-team-card" aria-label="Syracuse mens basketball">
+    <div class="ahead"><h2>🏀 Syracuse Basketball</h2><span class="league-pill syr-record" id="syrBasketballRecord">—</span></div>
+    <div id="syrBasketballFeatured"></div>
+    <p class="astatus" id="syrBasketballStatus">Loading Syracuse basketball…</p>
+    <div id="syrBasketballSchedule"></div>
+    <p class="asrc" id="syrBasketballStamp">Live data: ESPN · Syracuse only · Times in Eastern</p>
+  </section>
+  </div>
+  <div class="sport-panel" id="sport-ufc" hidden>
+  <button type="button" class="back-btn" data-sport-back>&larr; Back to Sports</button>
+  <section class="acard" aria-label="UFC — this weekend's featured fights">
+  <div class="ahead"><h2>👊 UFC</h2><span class="league-pill">UFC</span></div>
+  </section>
+  <section class="acard"><h2>🔥 This Weekend — UFC 334</h2>
+  <ul class="fight-list">
+    <li><b>Saturday, Nov 14 — Madison Square Garden, New York.</b> Main card 9:00 PM ET on Paramount+.</li>
+    <li><b>Main event:</b> Ciryl Gane vs. Josh Hokit — heavyweight title.</li>
+    <li><b>Co-main:</b> Kayla Harrison vs. Amanda Nunes — women&rsquo;s bantamweight title.</li>
+    <li><b>Also featured:</b> Caio Borralho vs. Yousri Belgaroui · Uroš Medić vs. Kevin Holland · Bilal Hasan vs. Luis Gurule.</li>
+    <li><b>Prelims:</b> 7:00 PM ET · <b>Early prelims:</b> 5:00 PM ET.</li>
+  </ul>
+  <a class="team-btn" href="https://www.ufc.com/news/how-watch-and-stream-ufc" target="_blank" rel="noopener">UFC 334 on UFC.com &rarr;</a>
+  </section>
+  </div>
+  <div class="sport-panel" id="sport-boxing" hidden>
+  <button type="button" class="back-btn" data-sport-back>&larr; Back to Sports</button>
+  <section class="acard" aria-label="Boxing — this weekend's featured fights">
+  <div class="ahead"><h2>🥊 Boxing</h2><span class="league-pill">BOXING</span></div>
+  </section>
+  <section class="acard"><h2>🔥 This Weekend — Saturday, Nov 14</h2>
+  <ul class="fight-list">
+    <li><b>Diego Pacheco vs. Darius Fulghum</b> — WBO International &amp; WBC Silver super middleweight titles · Dignity Health Sports Park, Carson, CA · main card 8:00 PM ET · TNT, truTV &amp; DAZN.</li>
+    <li><b>Anthony Olascuaga vs. Yuberjen Martinez</b> — WBO flyweight title · Carson, CA · DAZN.</li>
+    <li><b>Carlos Adames vs. Gerome Warburton</b> — 10 rounds at 165 lbs, non-title · The Venue, Riyadh · Paramount+.</li>
+    <li><b>Jason Moloney vs. Andres Teran</b> — bantamweight · Riyadh · Paramount+.</li>
+  </ul>
+  <a class="team-btn" href="https://www.dazn.com/en-US/news/boxing/pacheco-fulghum-rws-how-to-watch-combat-sports-weekend-t3r/qvrum1kxeuu11np12ht34vb2c" target="_blank" rel="noopener">This weekend&rsquo;s fights on DAZN &rarr;</a>
+  </section>
+  </div>
+
+
+</main>
+<!-- FAITH / RELIGION -->
+<main class="wrap view" id="view-faith" style="display:none!important" aria-hidden="true">
+
+  <div class="hero"><div class="garland" aria-hidden="true"><svg viewBox="0 0 600 78" role="presentation" focusable="false"><path d="M12 12 Q300 74 588 12" fill="none" stroke="#123b24" stroke-width="11" stroke-linecap="round"/><path d="M12 9 Q300 71 588 9" fill="none" stroke="#1c5a35" stroke-width="6" stroke-linecap="round" opacity=".9"/><use href="#ptn" transform="translate(12 10)"/><use href="#ptn" transform="translate(70 21)"/><use href="#ptn" transform="translate(128 29)"/><use href="#ptn" transform="translate(186 35)"/><use href="#ptn" transform="translate(244 39)"/><use href="#ptn" transform="translate(300 40)"/><use href="#ptn" transform="translate(356 39)"/><use href="#ptn" transform="translate(414 35)"/><use href="#ptn" transform="translate(472 29)"/><use href="#ptn" transform="translate(530 21)"/><use href="#ptn" transform="translate(588 10)"/><use href="#ornn" transform="translate(180 33)"/><use href="#ornn" transform="translate(420 33)"/><use href="#brn" transform="translate(100 25)"/><use href="#brn" transform="translate(300 40)"/><use href="#brn" transform="translate(500 22)"/><use href="#ltn" class="tw" transform="translate(50 15)"/><use href="#ltn" class="tw d1" transform="translate(240 38)"/><use href="#ltn" class="tw d2" transform="translate(460 28)"/></svg></div><h1>🙏 Verse of the Day</h1></div>
+<div class="faith-swipe" id="faithSwipe" aria-label="Verse of the Day">
+<section class="votd" aria-label="Daily Bible verse from YouVersion">
+    <a class="votd-open" href="https://www.bible.com/verse-of-the-day" target="_blank" rel="noopener" aria-label="Open in the YouVersion App" style="display:inline-block;font-size:46px;line-height:1;text-decoration:none;cursor:pointer">📖</a>
+    <h2>Daily Bible Verse</h2>
+    <p class="votd-status" id="votdStatus" role="status">Loading today&rsquo;s verse&hellip;</p>
+    <figure id="votdFig" hidden style="margin:0">
+      <a class="votd-open" id="votdAppBtn" href="https://www.bible.com/verse-of-the-day" target="_blank" rel="noopener" aria-label="Open in the YouVersion App" style="display:block;cursor:pointer"><img id="votdImg" alt="YouVersion Verse of the Day image" loading="eager" style="display:block;width:100%;max-width:520px;margin:14px auto 0;border-radius:14px"></a>
+    </figure>
+    <p id="votdText" style="line-height:1.65;color:var(--soft);max-width:600px;margin:12px auto 0"></p>
+    </section>
+  <script>(function(){function ph(){var h=new Date().getHours();return (h>=5&&h<8)?'dawn':(h>=8&&h<16)?'day':(h>=16&&h<19)?'dusk':'night';}function set(){document.body.setAttribute('data-faith-phase',ph());}set();setInterval(set,60*60*1000);})();</script>
+  </div>
+  <div class="faith-scene" aria-hidden="true"><svg viewBox="0 0 600 90" preserveAspectRatio="xMidYMax slice" role="presentation" focusable="false"><path d="M0 78 Q120 46 240 66 T480 58 T600 70 V90 H0 Z" fill="rgba(0,0,0,.28)"/><path d="M0 86 Q160 62 320 76 T600 80 V90 H0 Z" fill="rgba(0,0,0,.34)"/><g fill="rgba(0,0,0,.45)"><rect x="286" y="34" width="28" height="56"/><path d="M282 36 L300 20 L318 36 Z"/><rect x="297" y="8" width="6" height="16"/><rect x="292" y="2" width="16" height="4"/></g></svg></div>
+  <script>(function(){var sw=document.getElementById('faithSwipe'),dots=document.querySelectorAll('#faithDots .faith-dot');if(!sw)return;function sync(){var w=sw.clientWidth||1,idx=Math.round(sw.scrollLeft/w);dots.forEach(function(b,i){b.classList.toggle('on',i===idx);});}sw.addEventListener('scroll',function(){requestAnimationFrame(sync);},{passive:true});dots.forEach(function(b,i){b.addEventListener('click',function(){sw.scrollTo({left:i*(sw.clientWidth+12),behavior:'smooth'});});});})();</script>
+</main>
+<main class="wrap view dn-coc-block" id="view-coc" style="display:none" hidden>
+
+
+  <div class="hero"><h1>⚔️ Clash of Clans</h1></div>
+  <section class="cs-war coc-featured" id="cocFeaturedWar" aria-label="War in progress" hidden>
+    <div class="cw-score">
+      <div class="cw-side">
+        <img class="cw-badge" src="https://api-assets.clashofclans.com/badges/200/JQwgSULiPlCrIIhzSOzd8yd227E-KtZWh4Pmm2Antn8.png" alt="WAR II clan badge" loading="lazy">
+        <div class="cw-name">WAR II</div>
+        <div class="cw-starbar"><span class="cw-star">★</span><span class="cw-track"><span class="cw-fill" id="cocFeatUsFill"></span></span><span class="cw-count" id="cocFeatUs">0</span></div>
+        <div class="cw-att"><span id="cocFeatUsAtt">0/10</span> attacks</div>
+      </div>
+      <div class="cw-mid">
+        <div class="cw-vs">VS</div>
+        <div class="cw-timelabel" id="cocFeatTimeLabel">Battle ends in</div>
+        <div class="cw-time" id="cocFeatTime">—</div>
+        <div class="cw-day" id="cocFeatDay">Battle Day</div>
+        <div class="cw-live" id="cocFeatLive">LIVE</div>
+      </div>
+      <div class="cw-side">
+        <span class="cw-badge-fb" id="cocFeatThemBadge">🛡️</span>
+        <div class="cw-name" id="cocFeatOppTop">MEMY</div>
+        <div class="cw-starbar"><span class="cw-count" id="cocFeatThem">0</span><span class="cw-track"><span class="cw-fill" id="cocFeatThemFill"></span></span><span class="cw-star">★</span></div>
+        <div class="cw-att"><span id="cocFeatThemAtt">0/10</span> attacks</div>
+      </div>
+    </div>
+    <div class="cw-remain">⚔️ Attacks remaining: <b id="cocFeatRemain">10</b></div>
+  </section>
+  <section class="cs-clan" aria-label="WAR II clan info">
+    <div class="cs-head">
+      <div class="cs-badge"><img src="https://api-assets.clashofclans.com/badges/200/JQwgSULiPlCrIIhzSOzd8yd227E-KtZWh4Pmm2Antn8.png" alt="WAR II clan badge" loading="lazy"><span class="cs-lvl">4</span></div>
+      <div class="cs-id">
+        <div class="cs-name">WAR II</div>
+        <div class="cs-tag">#2JQVGQRC9</div>
+      </div>
+      <div class="cs-right">
+        <span class="cs-loc">🇺🇸 United States</span>
+        <div class="cs-stats">
+          <div class="cs-stat"><span class="cs-ic">🏆</span><span id="cocClanPts">16,250</span></div>
+          <div class="cs-stat"><span class="cs-ic">🔨</span><span id="cocClanBld">12,918</span></div>
+          <div class="cs-stat"><span class="cs-ic">🏰</span><span id="cocClanCap">359</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="cs-labels">
+      <span class="cs-label">⚔️ Clan Wars</span>
+      <span class="cs-label">🏆 Clan War League</span>
+      <span class="cs-label">🐶 Underdog</span>
+      <button type="button" class="cs-more" id="cocMoreBtn" aria-expanded="false">+ more details</button>
+    </div>
+    <p class="cs-desc" id="cocDesc" hidden>"welcome to war clan 2 we take pride in winning wars. you earn leadership roles by participating in wars and donating troops. use both attacks in war and attack bases marked for you"</p>
+    <div class="cs-tabs" role="tablist" aria-label="Clan sections">
+      <button type="button" class="cs-tab" data-cspanel="members" role="tab" aria-selected="false">👥 MEMBERS</button>
+      <button type="button" class="cs-tab" data-cspanel="warstats" role="tab" aria-selected="false">📈 WAR STATS</button>
+      <button type="button" class="cs-tab active" data-cspanel="cw" role="tab" aria-selected="true">⚔️ CW</button>
+      <button type="button" class="cs-tab" data-cspanel="cwl" role="tab" aria-selected="false">🏆 CWL</button>
+    </div>
+    <div class="cs-panel" id="csPanel-members" hidden>
+      <h3 class="cs-h">Members <span id="cocMemberCount" style="color:#9fb2bd;font-size:14px">18 / 50</span></h3>
+      <div id="cocMembersList"></div>
+    </div>
+    <div class="cs-panel" id="csPanel-warstats" hidden>
+      <h3 class="cs-h">War Stats</h3>
+      <div class="cs-statgrid">
+        <div class="cs-sg"><div class="cs-sg-n" id="cocClanWins">9</div><div class="cs-sg-l">War wins</div></div>
+        <div class="cs-sg"><div class="cs-sg-n" id="cocClanStreak">1</div><div class="cs-sg-l">Win streak</div></div>
+        <div class="cs-sg"><div class="cs-sg-n">2×/wk</div><div class="cs-sg-l">War frequency</div></div>
+      </div>
+      <p class="cs-p" id="cocWarStatsCurrent">No war in progress right now.</p>
+      <p class="cs-p" id="cocRaid">Raid Weekend Nov 13–16: 5,218 Capital Gold looted, 6 attacks, 1 district destroyed.</p>
+    </div>
+    <div class="cs-panel" id="csPanel-cw">
+      <h3 class="cs-h">Clan Wars</h3>
+      <p class="cs-p" id="cocCurrentWar" style="margin-bottom:12px">No war in progress right now. Last war ended Nov 23 — a win over MEMY, 14-6 on stars (95.2% vs 40% destruction).</p>
+      <p class="cs-p" id="cocWarStreakLine" style="margin-bottom:12px">Record 4W-4L · Win streak: 1</p>
+      <div class="cs-war">
+        <div class="cs-war-top"><span>🛡️ WAR II</span><span>MEMY 🛡️</span></div>
+        <div class="cs-war-mid"><div class="cs-war-side"><div class="cs-war-score">14 ⭐</div><div class="cs-war-pct">95.2%</div></div><div class="cs-result win">Win</div><div class="cs-war-side"><div class="cs-war-score">⭐ 6</div><div class="cs-war-pct">40%</div></div></div>
+        <div class="cs-war-bot"><span class="cs-size">5</span><span>📅 11/23/26 - 18:32</span></div>
+      </div>
+      <div class="cs-war">
+        <div class="cs-war-top"><span>🛡️ WAR II</span><span>N.∆.Z.I 🛡️</span></div>
+        <div class="cs-war-mid"><div class="cs-war-side"><div class="cs-war-score">14 ⭐</div><div class="cs-war-pct">98%</div></div><div class="cs-result loss">Loss</div><div class="cs-war-side"><div class="cs-war-score">⭐ 15</div><div class="cs-war-pct">100%</div></div></div>
+        <div class="cs-war-bot"><span class="cs-size">5</span><span>📅 11/21/26 - 16:36</span></div>
+      </div>
+      <div class="cs-war">
+        <div class="cs-war-top"><span>🛡️ WAR II</span><span>O Clã 🛡️</span></div>
+        <div class="cs-war-mid"><div class="cs-war-side"><div class="cs-war-score">14 ⭐</div><div class="cs-war-pct">97%</div></div><div class="cs-result loss">Loss</div><div class="cs-war-side"><div class="cs-war-score">⭐ 15</div><div class="cs-war-pct">100%</div></div></div>
+        <div class="cs-war-bot"><span class="cs-size">5</span><span>📅 11/18/26 - 18:26</span></div>
+      </div>
+      <div class="cs-war">
+        <div class="cs-war-top"><span>🛡️ WAR II</span><span>SirangFitu#7 🛡️</span></div>
+        <div class="cs-war-mid"><div class="cs-war-side"><div class="cs-war-score">14 ⭐</div><div class="cs-war-pct">97.8%</div></div><div class="cs-result loss">Loss</div><div class="cs-war-side"><div class="cs-war-score">⭐ 14</div><div class="cs-war-pct">99.4%</div></div></div>
+        <div class="cs-war-bot"><span class="cs-size">5</span><span>📅 11/16/26 - 14:12</span></div>
+      </div>
+      <div class="cs-war">
+        <div class="cs-war-top"><span>🛡️ WAR II</span><span>F22 🛡️</span></div>
+        <div class="cs-war-mid"><div class="cs-war-side"><div class="cs-war-score">13 ⭐</div><div class="cs-war-pct">92.4%</div></div><div class="cs-result loss">Loss</div><div class="cs-war-side"><div class="cs-war-score">⭐ 13</div><div class="cs-war-pct">94.4%</div></div></div>
+        <div class="cs-war-bot"><span class="cs-size">5</span><span>📅 10/31/26 - 23:59</span></div>
+      </div>
+      <div class="cs-war">
+        <div class="cs-war-top"><span>🛡️ WAR II</span><span>Afghanistan 🛡️</span></div>
+        <div class="cs-war-mid"><div class="cs-war-side"><div class="cs-war-score">15 ⭐</div><div class="cs-war-pct">100%</div></div><div class="cs-result win">Win</div><div class="cs-war-side"><div class="cs-war-score">⭐ 14</div><div class="cs-war-pct">94.4%</div></div></div>
+        <div class="cs-war-bot"><span class="cs-size">5</span><span>📅 10/29/26 - 09:17</span></div>
+      </div>
+      <div class="cs-war">
+        <div class="cs-war-top"><span>🛡️ WAR II</span><span>Escopeta ANL 🛡️</span></div>
+        <div class="cs-war-mid"><div class="cs-war-side"><div class="cs-war-score">14 ⭐</div><div class="cs-war-pct">94.2%</div></div><div class="cs-result win">Win</div><div class="cs-war-side"><div class="cs-war-score">⭐ 14</div><div class="cs-war-pct">93%</div></div></div>
+        <div class="cs-war-bot"><span class="cs-size">5</span><span>📅 10/26/26 - 00:13</span></div>
+      </div>
+      <div class="cs-war">
+        <div class="cs-war-top"><span>🛡️ WAR II</span><span>los money wey 🛡️</span></div>
+        <div class="cs-war-mid"><div class="cs-war-side"><div class="cs-war-score">15 ⭐</div><div class="cs-war-pct">100%</div></div><div class="cs-result win">Win</div><div class="cs-war-side"><div class="cs-war-score">⭐ 13</div><div class="cs-war-pct">90%</div></div></div>
+        <div class="cs-war-bot"><span class="cs-size">5</span><span>📅 10/23/26 - 01:13</span></div>
+      </div>
+      <div class="cs-war">
+        <div class="cs-war-top"><span>🛡️ WAR II</span><span>teneme el nene 🛡️</span></div>
+        <div class="cs-war-mid"><div class="cs-war-side"><div class="cs-war-score">14 ⭐</div><div class="cs-war-pct">98.6%</div></div><div class="cs-result win">Win</div><div class="cs-war-side"><div class="cs-war-score">⭐ 7</div><div class="cs-war-pct">54.8%</div></div></div>
+        <div class="cs-war-bot"><span class="cs-size">5</span><span>📅 2/17/25 - 12:54</span></div>
+      </div>
+      <div class="cs-war">
+        <div class="cs-war-top"><span>🛡️ WAR II</span><span>THE BROYS 🛡️</span></div>
+        <div class="cs-war-mid"><div class="cs-war-side"><div class="cs-war-score">14 ⭐</div><div class="cs-war-pct">96%</div></div><div class="cs-result win">Win</div><div class="cs-war-side"><div class="cs-war-score">⭐ 14</div><div class="cs-war-pct">93.6%</div></div></div>
+        <div class="cs-war-bot"><span class="cs-size">5</span><span>📅 1/27/25 - 14:47</span></div>
+      </div>
+    </div>
+    <div class="cs-panel" id="csPanel-cwl" hidden>
+      <h3 class="cs-h">Clan War League 2026</h3>
+      <ul class="cs-list">
+        <li>November, Silver League I — 79 stars · 2 wins, 4 losses, 1 draw</li>
+        <li>October, Gold League III — 65 stars · 1 win, 6 losses</li>
+        <li>September, Gold League III — 136 stars · 3 wins, 4 losses</li>
+        <li>August, Gold League II — 125 stars · 3 wins, 4 losses</li>
+      </ul>
+      <p class="cs-p">Not in Clan War League right now.</p>
+    </div>
+    <p class="cs-updated" id="cocClanUpdated">Checked Nov 18, 2026</p>
+  </section>
+  
+  <section class="card" aria-label="Clash of Titans update">
+    <h2>🔥 Clash of Titans — Town Hall 19 Is Here</h2>
+    <p style="text-align:center;color:var(--soft);margin:0 0 10px">Out since Monday, November 16, 2026</p>
+    <ul style="text-align:left;max-width:600px;margin:0 auto;line-height:1.75;color:var(--soft);font-size:14.5px">
+      <li><b style="color:var(--ink)">Squads</b> — 12 at launch. A fixed group of troops that deploys with one tap and takes less housing space. Unlocks at Town Hall 8 through the new Squad Barracks.</li>
+      <li><b style="color:var(--ink)">Town Hall troops</b> — choose Barbarians, Archers, or Wizards to live in your Town Hall and defend it when attacked.</li>
+      <li><b style="color:var(--ink)">Spiky Tower</b> — a Dark Elixir defense that only attacks when hit; its damage is based on the attacker's max hitpoints.</li>
+      <li><b style="color:var(--ink)">Firecracker Tower</b> — a merge of a max Archer Tower and a max Scattershot. Splash rockets and sparks, ground and air.</li>
+      <li><b style="color:var(--ink)">Guardian Shrine</b> — your Guardian moves off the Town Hall to a free, instant-to-place Shrine.</li>
+      <li><b style="color:var(--ink)">Heroic Spell</b> — unlocks at Town Hall 17. Damage reduction, extra speed, and troops walk straight through walls.</li>
+      <li><b style="color:var(--ink)">Star Bonus rework</b> — rewards now scale with your Town Hall level, not your Ranked League.</li>
+      <li><b style="color:var(--ink)">New levels</b> — heroes to 115 (King/Queen), 100 (Minion Prince), 90 (Warden), 60 (Champion), 30 (Dragon Duke); Lab 17, Hero Hall 13, a 5th Air Defense, a 10th Spring Trap, and 25 more walls (350 total).</li>
+    </ul>
+    <p class="asrc">From Supercell's official Clash of Titans release notes.</p>
+  </section>
+</main>
+<footer style="position:relative;text-align:center;color:var(--soft);font-size:13px;padding:28px 16px 118px"><span id="dnFooterName">Derek News</span><div style="font-size:11.5px;opacity:.65;margin-top:5px">Last updated <span id="footerUpdated"></span></div></footer>
+
+
+
+
+<script>
+(function(){
+  function openSport(name){
+    var home=document.getElementById('sportsHome');
+    if(home) home.hidden=!!name;
+    document.querySelectorAll('#view-sports .sport-panel').forEach(function(p){p.hidden=p.id!=='sport-'+name;});
+    if(document.body.classList.contains('dn-allpage')){var sv=document.getElementById('view-sports');if(sv){try{sv.scrollIntoView({behavior:'smooth',block:'start'});}catch(e){window.scrollTo(0,sv.offsetTop||0);}}}else window.scrollTo(0,0);
+  }
+  function markSport(name){document.querySelectorAll('#sportsHome .sport-row').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-sport')===name?'true':'false');});try{if(name)localStorage.setItem('dn-sport-pick',name);}catch(e){}}
+  try{markSport(localStorage.getItem('dn-sport-pick')||'');}catch(e){}
+  document.querySelectorAll('#view-sports [data-sport]').forEach(function(b){b.addEventListener('click',function(){markSport(b.getAttribute('data-sport'));openSport(b.getAttribute('data-sport'));});});
+  document.querySelectorAll('#view-sports [data-sport-back]').forEach(function(b){b.addEventListener('click',function(){openSport('');});});
+  document.querySelectorAll('[data-go="sports"]').forEach(function(el){el.addEventListener('click',function(){openSport('');});});
+  /* News circle (Derek, Dec 14, 2026): jump to News with the Sports
+     chip selected. Chip click runs selectSection; the bottom-nav
+     News tab click runs show(), which scrolls in stacked mode and
+     switches tabs in tab mode. */
+  document.querySelectorAll('#sportsHome [data-sport-news]').forEach(function(b){b.addEventListener('click',function(){
+    var chip=document.querySelector('#newsFeedCard .nchip[data-nfeed="sports"]');if(chip)chip.click();
+    var tab=document.querySelector('.bottomnav .tab[data-go="news"]');if(tab)tab.click();
+  });});
+})();
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script>
+/* BREAKING NEWS takeover — MANUAL flag, NOT tied to weather / NWS alerts.
+   ============================================================
+   TO TURN THIS OFF when the ground stop lifts, change
+   BREAKING_NEWS_ON to false below and push — the pop-up is gone.
+   ============================================================
+   Shows full-screen on load, must be X'd out, and once dismissed it
+   does not show again in the same browsing session. */
+(function(){
+  var BREAKING_NEWS_ON = false;   /* RETIRED Nov 13: the manual ground-stop takeover is off. The automatic breaking.json feed now owns takeovers — if it detects the nationwide ground stop as still active it fires on its own; flipping this flag is no longer needed. */
+  window.__dnManualBreaking = BREAKING_NEWS_ON ? {id:'faa-nationwide-ground-stop-2026-11-13'} : null;
+  var STORY_ID = 'faa-nationwide-ground-stop-2026-11-13';
+  if(!BREAKING_NEWS_ON) return;
+  var overlay=document.getElementById('breakingOverlay');
+  if(!overlay) return;
+  try{ if(sessionStorage.getItem('dn-breaking-dismissed')===STORY_ID) return; }catch(e){}
+  function close(){
+    overlay.classList.remove('open');overlay.setAttribute('aria-hidden','true');
+    var wx=document.getElementById('severeOverlay');
+    if(!(wx&&wx.classList.contains('open')))document.body.classList.remove('severe-locked');
+    try{ sessionStorage.setItem('dn-breaking-dismissed',STORY_ID); }catch(e){}
+  }
+  var b1=document.getElementById('breakingClose'); if(b1)b1.addEventListener('click',close);
+  var b2=document.getElementById('breakingClose2'); if(b2)b2.addEventListener('click',close);
+  overlay.classList.add('open');overlay.setAttribute('aria-hidden','false');
+  document.body.classList.add('severe-locked');
+})();
+</script>
+
+
+
+  <div class="team-sheet" id="teamSheet" hidden role="dialog" aria-modal="true" aria-label="Team detail">
+    <div class="team-sheet-backdrop" data-team-close></div>
+    <div class="team-sheet-card">
+      <button type="button" class="team-sheet-x" data-team-close aria-label="Close">&times;</button>
+      <h2 id="teamSheetName">Team</h2>
+      <p class="team-sheet-stats" id="teamSheetStats"></p>
+      <button type="button" class="team-sheet-propsbtn" id="teamSheetPropsBtn" aria-expanded="false">📋 Player Props</button>
+      <div class="team-sheet-props" id="teamSheetProps" hidden>
+      <h3>Player Props</h3>
+      <p class="astatus" id="teamSheetPropsStatus">Loading player props&hellip;</p>
+      <div id="teamSheetPropsList"></div>
+      </div>
+      <h3>Upcoming games</h3>
+      <div id="teamSheetUpcoming"><p class="astatus">Loading upcoming games&hellip;</p></div>
+      <h3>Last 5</h3>
+      <div id="teamSheetForm"><p class="astatus">Loading recent form&hellip;</p></div>
+    </div>
+  </div>
+  
+  <div id="dnArchives" hidden role="dialog" aria-modal="true" aria-label="Design archives">
+    <div class="dn-arch-head">
+      <h2>📁 Design Archives</h2>
+      <button type="button" id="dnArchClose" aria-label="Close archives">✕</button>
+    </div>
+    <div id="dnArchList"><p class="dn-arch-status">Loading archives…</p></div>
+    <p class="dn-arch-note">Name a design to restore it.</p>
+  </div>
+<script>
+/* Design archives — hidden page at #dnarchives (not linked anywhere).
+   Lists archives.json; each entry opens a full snapshot of the site
+   as it looked then. Restoring is done by telling Muse the name. */
+(function(){
+  var ov=document.getElementById('dnArchives');
+  if(!ov)return;
+  function esc(s){var d=document.createElement('div');d.textContent=String(s==null?'':s);return d.innerHTML;}
+  function render(list){
+    var el=document.getElementById('dnArchList');
+    if(!el)return;
+    if(!list||!list.length){el.innerHTML='<p class="dn-arch-status">No archives saved yet.</p>';return;}
+    el.innerHTML=list.map(function(a){
+      return '<div class="dn-arch-item"><div class="dn-arch-name">'+esc(a.name)+'</div><div class="dn-arch-date">'+esc(a.date)+'</div>'+(a.notes?'<div class="dn-arch-notes">'+esc(a.notes)+'</div>':'')+'<a class="dn-arch-view" href="'+esc(a.file)+'" target="_blank" rel="noopener">View this design \u2197</a></div>';
+    }).join('');
+  }
+  function load(){
+    fetch('archives.json').then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(d){
+      render(d&&d.archives?d.archives:[]);
+    }).catch(function(){
+      var el=document.getElementById('dnArchList');
+      if(el)el.innerHTML='<p class="dn-arch-status">Couldn\u2019t load the archive list right now.</p>';
+    });
+  }
+  function sync(){
+    if(location.hash==='#dnarchives'){
+      ov.hidden=false;
+      document.body.style.overflow='hidden';
+      load();
+    }else{
+      ov.hidden=true;
+      document.body.style.overflow='';
+    }
+  }
+  window.addEventListener('hashchange',sync);
+  var cb=document.getElementById('dnArchClose');
+  if(cb)cb.addEventListener('click',function(){
+    history.replaceState(null,'',location.pathname+location.search);
+    sync();
+  });
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!ov.hidden){history.replaceState(null,'',location.pathname+location.search);sync();}});
+  sync();
+})();
+</script>
+  <div id="gtaPalms" aria-hidden="true"><span class="pl">🌴</span><span class="pr">🌴</span></div>
+
+</body>
+</html>
