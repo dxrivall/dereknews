@@ -1,9 +1,9 @@
 
-html{background:#0b2e1a}
+html{background:#14151b}
 body.dn-allpage #view-christmas,body.dn-allpage #view-coc,body.dn-allpage #view-sports,body.dn-allpage #view-news,body.dn-allpage #view-faith{content-visibility:auto;contain-intrinsic-size:auto 900px}
 body:not(.dn-ready) .nav-flake,body:not(.dn-ready) .wx-flake{opacity:0!important;animation:none!important}
-:root{--sky1:#8fb0bc;--sky2:#b9d2da;--sky3:#d7e7ec;--ink:#1d2a30;--soft:#3d4f57;--link:#0b46d6;--panel:rgba(255,255,255,.58);--border:rgba(31,54,64,.18);--green:#3f7d12;--orange:#f59a00;--hi:#e63329;--lo:#00a651;--nav:rgba(255,255,255,.78);--shadow:0 1px 4px rgba(20,40,50,.18);--red:#b42318}
-@media(prefers-color-scheme:dark){:root{--sky1:#22343d;--sky2:#2e4753;--sky3:#385664;--ink:#eef5f7;--soft:#c3d4da;--link:#8db4ff;--panel:rgba(10,22,28,.58);--border:rgba(255,255,255,.16);--green:#9ccc4f;--nav:rgba(16,30,37,.86)}}
+:root{--sky1:#8fb0bc;--sky2:#b9d2da;--sky3:#d7e7ec;--ink:#1d2a30;--soft:#3d4f57;--link:#0b46d6;--panel:rgba(255,255,255,.58);--border:rgba(31,54,64,.18);--green:#b8912f;--orange:#f59a00;--hi:#e63329;--lo:#d4af37;--nav:rgba(255,255,255,.78);--shadow:0 1px 4px rgba(20,40,50,.18);--red:#b42318}
+@media(prefers-color-scheme:dark){:root{--sky1:#22343d;--sky2:#2e4753;--sky3:#385664;--ink:#eef5f7;--soft:#c3d4da;--link:#8db4ff;--panel:rgba(10,22,28,.58);--border:rgba(255,255,255,.16);--green:#e8c766;--nav:rgba(16,30,37,.86)}}
 *{box-sizing:border-box}html,body{margin:0;padding:0}
 body{font-family:Roboto,Arial,sans-serif;color:var(--ink);background:linear-gradient(160deg,var(--sky1),var(--sky2) 45%,var(--sky3));min-height:100vh}
 body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse 60% 28% at 18% 12%,rgba(255,255,255,.35),transparent 70%),radial-gradient(ellipse 55% 24% at 82% 30%,rgba(255,255,255,.28),transparent 70%)}
@@ -77,7 +77,7 @@ body.dn-allpage footer{padding-bottom:44px!important}
    below the bar (Dec 10, 2026). */
 body.dn-allpage #onesignal-slidedown-container{margin-top:calc(env(safe-area-inset-top,0px) + 54px)!important}
 body.dn-allpage .pager-viewport{margin-top:50px}
-.dn-allpage-bar .ap-exit{appearance:none;border:1px solid rgba(74,222,128,.55);background:rgba(7,31,18,.82);color:#eafff0;font:inherit;font-weight:700;font-size:12.5px;border-radius:999px;padding:7px 12px;min-height:34px;cursor:pointer;white-space:nowrap;box-shadow:0 6px 18px rgba(2,10,5,.4);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.dn-allpage-bar .ap-exit{appearance:none;border:1px solid rgba(255,209,102,.55);background:rgba(16,17,22,.82);color:#eafff0;font:inherit;font-weight:700;font-size:12.5px;border-radius:999px;padding:7px 12px;min-height:34px;cursor:pointer;white-space:nowrap;box-shadow:0 6px 18px rgba(2,10,5,.4);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 /* Section jump chips (Dec 10, 2026) — one-page mode only. A small
    fixed rail at the top jumps straight to a section so nobody has
    to scroll the whole page to reach Christmas; the active chip
@@ -97,8 +97,8 @@ body.dn-allpage .dn-jump::-webkit-scrollbar{display:none}
 .dn-jump button span{font-size:19px;line-height:1}
 .dn-jump .dn-mini{width:34px;height:34px;border-radius:9px;display:block}
 body.dn-allpage .dn-jump button.dn-near .dn-mini{width:26px;height:26px;border-radius:7px}
-.dn-jump button.is-active{background:rgba(234,255,240,.9)!important;color:#0b2e1a;box-shadow:inset 0 1px 0 #fff,0 4px 14px rgba(2,10,5,.25)}
-.dn-jump button:focus-visible{outline:2px solid #4ade80;outline-offset:2px}
+.dn-jump button.is-active{background:rgba(234,255,240,.9)!important;color:#14151b;box-shadow:inset 0 1px 0 #fff,0 4px 14px rgba(2,10,5,.25)}
+.dn-jump button:focus-visible{outline:2px solid #ffd166;outline-offset:2px}
 body.dn-allpage .dn-coc-block{scroll-margin-top:14px}
 @media(max-width:380px){body.dn-allpage .dn-jump{right:8px}.dn-jump button{width:44px;height:40px}}
 
@@ -110,8 +110,8 @@ body.dn-allpage #view-home{padding-top:calc(env(safe-area-inset-top,0px) + 2px)}
 body.dn-allpage #view-home .hero{padding-top:2px}
 body.dn-allpage #view-weather .wxhero{padding-top:0}
 body.dn-allpage #view-weather .wxhero-main{margin-top:8px}
-body.dn-allpage #view-home{background:radial-gradient(ellipse 110% 36% at 50% -6%,rgba(180,35,24,.45),transparent 62%),linear-gradient(180deg,#0b2e1a 0%,#0d3520 100%);border-radius:26px 26px 0 0;padding-bottom:2px}
-body.dn-allpage #view-weather{background:linear-gradient(180deg,#0d3520 0%,#14532d 26%,#0d3b22 62%,#0a2c1a 100%);color:#fff;border-radius:0 0 26px 26px;margin-top:0;padding-bottom:16px}
+body.dn-allpage #view-home{background:radial-gradient(ellipse 110% 36% at 50% -6%,rgba(180,35,24,.45),transparent 62%),linear-gradient(180deg,#14151b 0%,#1a1c24 100%);border-radius:26px 26px 0 0;padding-bottom:2px}
+body.dn-allpage #view-weather{background:linear-gradient(180deg,#1a1c24 0%,#23252f 26%,#1c1e27 62%,#14151b 100%);color:#fff;border-radius:0 0 26px 26px;margin-top:0;padding-bottom:16px}
 body.dn-allpage #view-weather .wxdetails-toggle{margin:16px 0 6px}
 body.dn-allpage #view-weather #outageHeading{margin-top:16px}
 body.dn-allpage #view-weather .nws-line{margin-top:12px}
@@ -136,86 +136,86 @@ body.dn-allpage #view-coc .hero{padding-top:12px}
 .dx-corner .dx-links{display:flex;flex-wrap:wrap;gap:8px}
 .dx-corner .dx-links a{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:999px;border:1px solid rgba(255,77,90,.6);background:rgba(255,77,90,.14);color:#fff;font-weight:700;font-size:13.5px;text-decoration:none}
 .dx-corner .dx-links a:active{background:rgba(255,77,90,.3)}
-.your-count{background:#fff;border:2px solid #14532d;border-radius:18px;padding:16px 18px;margin:14px 0;color:#0f2419}
-.your-count h2{margin:0 0 8px;color:#0b3d20}
+.your-count{background:#fff;border:2px solid #23252f;border-radius:18px;padding:16px 18px;margin:14px 0;color:#0f2419}
+.your-count h2{margin:0 0 8px;color:#1a1c24}
 .your-count .yc-big{font-size:40px;font-weight:800;color:#b42318;line-height:1.05}
 .your-count .yc-sub{margin:2px 0 10px;color:#24382d;font-weight:600}
 .your-count .yc-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.your-count input[type="text"],.your-count input[type="date"]{padding:9px 11px;border-radius:10px;border:1.5px solid #14532d;font:inherit;font-size:16px;background:#fff;color:#0f2419}
+.your-count input[type="text"],.your-count input[type="date"]{padding:9px 11px;border-radius:10px;border:1.5px solid #23252f;font:inherit;font-size:16px;background:#fff;color:#0f2419}
 .your-count input[type="text"]{flex:1 1 140px;min-width:0}
 .your-count label.yc-year{display:inline-flex;gap:6px;align-items:center;font-size:13.5px;font-weight:600;color:#24382d}
-.your-count button{padding:9px 15px;border-radius:999px;border:1.5px solid #14532d;background:#14532d;color:#fff;font:inherit;font-weight:700;font-size:13.5px;cursor:pointer}
-.your-count button.yc-ghost{background:#fff;color:#0b3d20}
+.your-count button{padding:9px 15px;border-radius:999px;border:1.5px solid #23252f;background:#23252f;color:#fff;font:inherit;font-weight:700;font-size:13.5px;cursor:pointer}
+.your-count button.yc-ghost{background:#fff;color:#1a1c24}
 .your-count .yc-add[hidden]{display:none!important}
 .yc-plus{flex:none;width:34px;height:34px;border-radius:50%;border:1.5px solid rgba(255,255,255,.55);background:rgba(255,255,255,.16);color:#fff;font-size:20px;font-weight:700;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
 #homeThanksgivingWidget .yc-plus{border-color:rgba(146,64,14,.5);background:rgba(255,255,255,.45);color:#92400e}
 .tg-banner{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .your-count.yc-collapsed{text-align:center}
 .yc-add{display:inline-block;width:auto;padding:8px 16px;font-size:13px}
-.your-count .yc-add{display:block;width:100%;padding:13px 16px;border-radius:999px;border:1.5px solid rgba(74,222,128,.5);background:rgba(7,31,18,.55);color:#eafff0;font:inherit;font-weight:800;font-size:15px;cursor:pointer;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.your-count .yc-add{display:block;width:100%;padding:13px 16px;border-radius:999px;border:1.5px solid rgba(255,209,102,.5);background:rgba(16,17,22,.55);color:#eafff0;font:inherit;font-weight:800;font-size:15px;cursor:pointer;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .your-count.yc-collapsed{background:transparent;border:0;padding:0;box-shadow:none}
 .your-count .yc-big{font-size:clamp(30px,8vw,40px)}
-.pool-bracket{background:#fff;border:2px solid #14532d;border-radius:18px;padding:16px 18px;margin:14px 0;color:#0f2419}
-.pool-bracket h2{margin:0 0 10px;color:#0b3d20}
-.pool-bracket .pb-champ{margin:0 0 12px;padding:10px 14px;border-radius:12px;background:#14532d;color:#fff;font-weight:800;font-size:17px;text-align:center}
+.pool-bracket{background:#fff;border:2px solid #23252f;border-radius:18px;padding:16px 18px;margin:14px 0;color:#0f2419}
+.pool-bracket h2{margin:0 0 10px;color:#1a1c24}
+.pool-bracket .pb-champ{margin:0 0 12px;padding:10px 14px;border-radius:12px;background:#23252f;color:#fff;font-weight:800;font-size:17px;text-align:center}
 .pool-bracket .pb-round{margin:0 0 12px}
 .pool-bracket .pb-rname{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#b42318;margin:0 0 6px}
 .pool-bracket .pb-match{display:grid;grid-template-columns:1fr auto 1fr;gap:6px;align-items:stretch;margin:0 0 6px}
 .pool-bracket .pb-vs{align-self:center;font-size:11px;font-weight:800;color:#7a8a80}
-.pool-bracket .pb-p{padding:10px 8px;border-radius:11px;border:1.5px solid #14532d;background:#f4faf5;color:#0f2419;font:inherit;font-size:14.5px;font-weight:700;cursor:pointer;text-align:center;min-height:44px;display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap}
+.pool-bracket .pb-p{padding:10px 8px;border-radius:11px;border:1.5px solid #23252f;background:#f4faf5;color:#0f2419;font:inherit;font-size:14.5px;font-weight:700;cursor:pointer;text-align:center;min-height:44px;display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap}
 .pool-bracket .pb-av{width:28px;height:28px;border-radius:50%;object-fit:cover;flex:none;border:1.5px solid rgba(255,255,255,.55)}
 .pool-bracket .pb-av-gen{display:inline-flex;align-items:center;justify-content:center;background:rgba(255,255,255,.22);color:#eafff0}
-.pool-bracket .pb-p .pb-seed{display:inline-block;min-width:18px;margin-right:5px;padding:1px 5px;border-radius:999px;background:#14532d;color:#fff;font-size:11px;font-weight:800}
-.pool-bracket .pb-p.pb-win{background:#14532d;color:#fff}
+.pool-bracket .pb-p .pb-seed{display:inline-block;min-width:18px;margin-right:5px;padding:1px 5px;border-radius:999px;background:#23252f;color:#fff;font-size:11px;font-weight:800}
+.pool-bracket .pb-p.pb-win{background:#23252f;color:#fff}
 .pool-bracket .pb-p.pb-win .pb-seed{background:#b42318}
 .pool-bracket .pb-p.pb-out{opacity:.45;text-decoration:line-through}
 .pool-bracket .pb-p.pb-result{cursor:default}
 .pool-bracket .pb-p.pb-tbd{border-style:dashed;border-color:#9db3a6;background:#eef3ef;color:#7a8a80;cursor:default}
 .pool-bracket .pb-locked{margin:0;padding:10px 12px;border:1px dashed rgba(255,255,255,.35);border-radius:11px;text-align:center;font-size:13px;font-weight:700;color:rgba(255,255,255,.75)}
 .pool-bracket .pb-foot{text-align:right}
-.pool-bracket .pb-reset{padding:8px 14px;border-radius:999px;border:1.5px solid #14532d;background:#fff;color:#0b3d20;font:inherit;font-weight:700;font-size:13px;cursor:pointer}
-body.dn-allpage{background:#0b2e1a}
-html:has(body.dn-allpage){background:#0b2e1a}
-body.dn-allpage::before{content:"";position:fixed;top:0;left:0;right:0;height:calc(env(safe-area-inset-top,0px) + 64px);z-index:68;pointer-events:none;background:linear-gradient(180deg,#07200f 0%,#0b2e1a 55%,rgba(11,46,26,.5) 82%,rgba(11,46,26,0) 100%)}
+.pool-bracket .pb-reset{padding:8px 14px;border-radius:999px;border:1.5px solid #23252f;background:#fff;color:#1a1c24;font:inherit;font-weight:700;font-size:13px;cursor:pointer}
+body.dn-allpage{background:#14151b}
+html:has(body.dn-allpage){background:#14151b}
+body.dn-allpage::before{content:"";position:fixed;top:0;left:0;right:0;height:calc(env(safe-area-inset-top,0px) + 64px);z-index:68;pointer-events:none;background:linear-gradient(180deg,#07200f 0%,#14151b 55%,rgba(24,25,33,.5) 82%,rgba(24,25,33,0) 100%)}
 body.dn-allpage .wxbg-sun{opacity:.3!important;width:90px;height:90px}
-body.dn-allpage #view-weather .day,body.dn-allpage #view-weather .hour,body.dn-allpage #view-weather .wdet{background:linear-gradient(180deg,rgba(11,46,26,.62),rgba(7,31,18,.50));border-color:rgba(74,222,128,.45)}
-body.dn-allpage #view-weather .wxtrend,body.dn-allpage #view-weather .outage,body.dn-allpage #view-weather .wxday-detail,body.dn-allpage #view-weather .snowday,body.dn-allpage #view-weather .wx-precip60{background:linear-gradient(180deg,rgba(11,46,26,.66),rgba(7,31,18,.55));border-color:rgba(74,222,128,.45)}
-body.dn-allpage #view-weather .wdd-tile,body.dn-allpage #view-weather .wdd-hour,body.dn-allpage #view-weather .wxtrend-stat{background:rgba(11,46,26,.55);border-color:rgba(74,222,128,.35)}
-body.dn-allpage #view-weather .day.today{outline-color:#4ade80}
+body.dn-allpage #view-weather .day,body.dn-allpage #view-weather .hour,body.dn-allpage #view-weather .wdet{background:linear-gradient(180deg,rgba(24,25,33,.62),rgba(16,17,22,.50));border-color:rgba(255,209,102,.45)}
+body.dn-allpage #view-weather .wxtrend,body.dn-allpage #view-weather .outage,body.dn-allpage #view-weather .wxday-detail,body.dn-allpage #view-weather .snowday,body.dn-allpage #view-weather .wx-precip60{background:linear-gradient(180deg,rgba(24,25,33,.66),rgba(16,17,22,.55));border-color:rgba(255,209,102,.45)}
+body.dn-allpage #view-weather .wdd-tile,body.dn-allpage #view-weather .wdd-hour,body.dn-allpage #view-weather .wxtrend-stat{background:rgba(24,25,33,.55);border-color:rgba(255,209,102,.35)}
+body.dn-allpage #view-weather .day.today{outline-color:#ffd166}
 body.dn-allpage #view-weather .wx-hero-hourly .hour.sun{background:rgba(180,35,24,.30);border-color:rgba(255,122,112,.65)}
-body.dn-allpage #view-weather .wx-locbar{background:rgba(7,31,18,.62);border-color:rgba(74,222,128,.55)}
-body.dn-allpage #view-weather .wx-locpop{background:rgba(7,31,18,.95);border-color:rgba(74,222,128,.45)}
-body.dn-allpage #view-weather .wxloc-btn,body.dn-allpage #view-weather .wxradio-mini-btn,body.dn-allpage #view-weather .wxd-locbtn{background:rgba(7,31,18,.55);border-color:rgba(74,222,128,.55)}
-body.dn-allpage #view-weather .wx-locmanual input{background:rgba(7,31,18,.5);border-color:rgba(74,222,128,.55)}
-body.dn-allpage #view-weather .radar{border-color:rgba(74,222,128,.45)}
-body.dn-allpage #view-weather .radar-tint{position:absolute;inset:0;z-index:1;border-radius:18px;pointer-events:none;background:linear-gradient(180deg,rgba(11,46,26,.18),rgba(7,31,18,.28))}
+body.dn-allpage #view-weather .wx-locbar{background:rgba(16,17,22,.62);border-color:rgba(255,209,102,.55)}
+body.dn-allpage #view-weather .wx-locpop{background:rgba(16,17,22,.95);border-color:rgba(255,209,102,.45)}
+body.dn-allpage #view-weather .wxloc-btn,body.dn-allpage #view-weather .wxradio-mini-btn,body.dn-allpage #view-weather .wxd-locbtn{background:rgba(16,17,22,.55);border-color:rgba(255,209,102,.55)}
+body.dn-allpage #view-weather .wx-locmanual input{background:rgba(16,17,22,.5);border-color:rgba(255,209,102,.55)}
+body.dn-allpage #view-weather .radar{border-color:rgba(255,209,102,.45)}
+body.dn-allpage #view-weather .radar-tint{position:absolute;inset:0;z-index:1;border-radius:18px;pointer-events:none;background:linear-gradient(180deg,rgba(24,25,33,.18),rgba(16,17,22,.28))}
 body.dn-allpage #view-weather .wx-herolabel,body.dn-allpage #view-weather .wxsec{color:#eafff0}
-body.dn-allpage #view-news{--ink:#eafff0;--soft:#c8e6d4;--link:#4ade80;--panel:rgba(11,46,26,.62);--border:rgba(74,222,128,.45);--shadow:0 16px 38px rgba(2,10,5,.5)}
+body.dn-allpage #view-news{--ink:#eafff0;--soft:#c8e6d4;--link:#ffd166;--panel:rgba(24,25,33,.62);--border:rgba(255,209,102,.45);--shadow:0 16px 38px rgba(2,10,5,.5)}
 body.dn-allpage #view-news .nfeed-m{color:#c8e6d4}
-body.dn-allpage #view-news .nchip{background:rgba(11,46,26,.55);border-color:rgba(74,222,128,.45)}
-body.dn-allpage #view-news .ntool{background:rgba(11,46,26,.55);border-color:rgba(74,222,128,.45)}
-body.dn-allpage #view-sports{--ink:#eafff0;--soft:#c8e6d4;--link:#4ade80;--panel:rgba(11,46,26,.62);--border:rgba(74,222,128,.45);--shadow:0 16px 38px rgba(2,10,5,.5)}
-body.dn-allpage #view-sports .card{background:linear-gradient(180deg,rgba(11,46,26,.62),rgba(7,31,18,.50));border-color:rgba(74,222,128,.45)}
+body.dn-allpage #view-news .nchip{background:rgba(24,25,33,.55);border-color:rgba(255,209,102,.45)}
+body.dn-allpage #view-news .ntool{background:rgba(24,25,33,.55);border-color:rgba(255,209,102,.45)}
+body.dn-allpage #view-sports{--ink:#eafff0;--soft:#c8e6d4;--link:#ffd166;--panel:rgba(24,25,33,.62);--border:rgba(255,209,102,.45);--shadow:0 16px 38px rgba(2,10,5,.5)}
+body.dn-allpage #view-sports .card{background:linear-gradient(180deg,rgba(24,25,33,.62),rgba(16,17,22,.50));border-color:rgba(255,209,102,.45)}
 body.dn-allpage #view-sports .dateline,body.dn-allpage #view-sports .sport-intro,body.dn-allpage #view-sports .newslist,body.dn-allpage #view-sports .astatus{color:#c8e6d4}
 body.dn-allpage #view-sports .sette-btn-small{color:#c8e6d4!important}
-body.dn-allpage #view-sports .acard{background:linear-gradient(180deg,rgba(11,46,26,.66),rgba(7,31,18,.55));border-color:rgba(74,222,128,.45)}
+body.dn-allpage #view-sports .acard{background:linear-gradient(180deg,rgba(24,25,33,.66),rgba(16,17,22,.55));border-color:rgba(255,209,102,.45)}
 body.dn-allpage #view-sports .props-count,body.dn-allpage #view-sports .props-chev,body.dn-allpage #view-sports .props-filters label{color:#c8e6d4}
-body.dn-allpage #view-sports .props-filters select{background:rgba(7,31,18,.8);border-color:rgba(74,222,128,.45)}
+body.dn-allpage #view-sports .props-filters select{background:rgba(16,17,22,.8);border-color:rgba(255,209,102,.45)}
 body.dn-allpage #view-sports .daytabs button{color:#c8e6d4}
-body.dn-allpage #view-faith{background:radial-gradient(ellipse 110% 26% at 50% -4%,rgba(180,35,24,.45),transparent 60%),linear-gradient(180deg,#0b2e1a 0%,#14532d 30%,#0d3b22 62%,#071f12 100%);border-radius:26px;color:#fff;--ink:#eafff0;--soft:#c8e6d4;--link:#4ade80;--panel:rgba(11,46,26,.62);--border:rgba(74,222,128,.45);--shadow:0 16px 38px rgba(2,10,5,.5)}
-body.dn-allpage #view-faith .hero::after{background:linear-gradient(90deg,#4ade80,#14532d 55%,#b42318)}
-body.dn-allpage #view-faith .fe-event{background:rgba(74,222,128,.12)}
-body.dn-allpage #view-sports .league-pill{background:#14532d}
-body.dn-allpage #view-sports .tlogo-fb{background:#14532d}
-body.dn-allpage #view-sports .stable tr.hl td{background:rgba(74,222,128,.14)}
-body.dn-allpage #view-sports .brk-bye2{background:rgba(74,222,128,.08);border-color:rgba(74,222,128,.4)}
-body.dn-allpage #view-sports .brk-champ{background:rgba(74,222,128,.12);border-color:rgba(74,222,128,.65)}
-body.dn-allpage #view-sports .parlay-hit .hit-best{background:#14532d;color:#fff}
-body.dn-allpage #view-sports .parlay-dot.is-active{background:#4ade80}
-body.dn-allpage #view-sports .pl-badge.live{background:rgba(74,222,128,.18);color:#4ade80}
-body.dn-allpage #view-sports:has(>#sportsHome:not([hidden])) .sette-btn{background:rgba(74,222,128,.14);border-color:rgba(74,222,128,.55);color:#4ade80}
-body.dn-allpage #sportsHome .stoday .league-pill{background:rgba(74,222,128,.15);border-color:rgba(74,222,128,.55);color:#4ade80}
-body.dn-allpage #view-christmas{background:linear-gradient(160deg,#14532d 0%,#0f4a28 46%,#7c241a 80%,#5e1a12 100%);border-radius:26px}
+body.dn-allpage #view-faith{background:radial-gradient(ellipse 110% 26% at 50% -4%,rgba(180,35,24,.45),transparent 60%),linear-gradient(180deg,#14151b 0%,#23252f 30%,#1c1e27 62%,#101116 100%);border-radius:26px;color:#fff;--ink:#eafff0;--soft:#c8e6d4;--link:#ffd166;--panel:rgba(24,25,33,.62);--border:rgba(255,209,102,.45);--shadow:0 16px 38px rgba(2,10,5,.5)}
+body.dn-allpage #view-faith .hero::after{background:linear-gradient(90deg,#ffd166,#23252f 55%,#b42318)}
+body.dn-allpage #view-faith .fe-event{background:rgba(255,209,102,.12)}
+body.dn-allpage #view-sports .league-pill{background:#23252f}
+body.dn-allpage #view-sports .tlogo-fb{background:#23252f}
+body.dn-allpage #view-sports .stable tr.hl td{background:rgba(255,209,102,.14)}
+body.dn-allpage #view-sports .brk-bye2{background:rgba(255,209,102,.08);border-color:rgba(255,209,102,.4)}
+body.dn-allpage #view-sports .brk-champ{background:rgba(255,209,102,.12);border-color:rgba(255,209,102,.65)}
+body.dn-allpage #view-sports .parlay-hit .hit-best{background:#23252f;color:#fff}
+body.dn-allpage #view-sports .parlay-dot.is-active{background:#ffd166}
+body.dn-allpage #view-sports .pl-badge.live{background:rgba(255,209,102,.18);color:#ffd166}
+body.dn-allpage #view-sports:has(>#sportsHome:not([hidden])) .sette-btn{background:rgba(255,209,102,.14);border-color:rgba(255,209,102,.55);color:#ffd166}
+body.dn-allpage #sportsHome .stoday .league-pill{background:rgba(255,209,102,.15);border-color:rgba(255,209,102,.55);color:#ffd166}
+body.dn-allpage #view-christmas{background:linear-gradient(160deg,#23252f 0%,#0f4a28 46%,#7c241a 80%,#5e1a12 100%);border-radius:26px}
 
 .hero{text-align:center;padding:42px 8px 6px}.hero h1{font-size:clamp(28px,5vw,36px);font-weight:400;margin:0 0 10px}
 #view-home .hero h1{font-family:"Archivo Black","Arial Black",Roboto,Arial,sans-serif;font-size:clamp(44px,10vw,68px);font-weight:400;line-height:.95;letter-spacing:-.03em;text-transform:uppercase;margin:0 0 8px;text-shadow:0 2px 0 rgba(255,255,255,.65),0 6px 18px rgba(20,50,35,.20)}
@@ -311,7 +311,7 @@ body.dn-allpage #view-christmas{background:linear-gradient(160deg,#14532d 0%,#0f
 #view-christmas .xmas-panel,#view-christmas .pool-bracket,#view-christmas .polar-post{background:transparent!important;border:0!important;box-shadow:none!important}
 #view-christmas .hero h1{font-size:clamp(38px,9vw,56px)}
 
-#view-christmas .xp-row{background:linear-gradient(145deg,#7c1d12,#14532d)!important;border:2px solid #ffd782!important;border-radius:22px!important;margin:14px!important;padding:20px!important;box-shadow:0 14px 34px rgba(0,0,0,.4)!important}
+#view-christmas .xp-row{background:linear-gradient(145deg,#7c1d12,#23252f)!important;border:2px solid #ffd782!important;border-radius:22px!important;margin:14px!important;padding:20px!important;box-shadow:0 14px 34px rgba(0,0,0,.4)!important}
 #view-christmas .xp-main h2{color:#ffe9a8!important;font-size:24px!important}
 #view-christmas .xp-main p{color:#fff!important}
 #view-christmas .xmas-panel{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
@@ -479,7 +479,7 @@ body>.teams-overlay{z-index:2000}
 #view-weather .wxradio-mini-btn svg{display:block!important;margin:0!important;padding:0!important;transform:none!important}
 .xmas-radio{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:14px}
 @media(max-width:560px){.xp-row{flex-wrap:wrap}.xp-btn{width:100%;text-align:center}.xmas-panel .xmas-radio{margin-left:auto}}
-.xmas-radio-btn{appearance:none;width:36px;height:36px;min-height:36px;flex:none;padding:0!important;line-height:0;border-radius:50%;border:1.5px solid #14532d;background:#fff;color:#14532d;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 2px 10px rgba(11,61,32,.22)}
+.xmas-radio-btn{appearance:none;width:36px;height:36px;min-height:36px;flex:none;padding:0!important;line-height:0;border-radius:50%;border:1.5px solid #23252f;background:#fff;color:#23252f;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 2px 10px rgba(11,61,32,.22)}
 .xmas-radio-btn svg{display:block;width:18px!important;height:18px!important;margin:0!important;padding:0!important;transform:none!important}
 .xmas-radio-status{font-size:13.5px;line-height:1.5;color:#3a4a40;margin:0;min-height:20px}
 /* Christmas tab additions (Nov 27, 2026): advent calendar, Home widget
@@ -487,9 +487,9 @@ body>.teams-overlay{z-index:2000}
    Dec 15, 2026 — see archives/2026-12-15-christmas-checklist.html;
    visitor dn-xmas-checklist localStorage left untouched for restore. */
 .advent-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:8px;max-width:262px}
-.adv-tile{appearance:none;border:1.5px solid #14532d;background:#e9f5ec;color:#14532d;border-radius:8px;min-height:38px;font:inherit;font-weight:700;font-size:13px;cursor:pointer;padding:3px 1px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+.adv-tile{appearance:none;border:1.5px solid #23252f;background:#e9f5ec;color:#23252f;border-radius:8px;min-height:38px;font:inherit;font-weight:700;font-size:13px;cursor:pointer;padding:3px 1px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
 .adv-tile.locked{opacity:.38;cursor:default}
-.adv-tile.opened{background:#b42318;border-color:#14532d;color:#fff}
+.adv-tile.opened{background:#b42318;border-color:#23252f;color:#fff}
 .adv-tile .adv-day{font-size:13px;font-weight:700;line-height:1}
 .adv-tile .adv-line{font-size:8.5px;font-weight:600;line-height:1.15}
 .xp-advent{align-items:flex-start;padding-top:14px;padding-bottom:14px}
@@ -630,7 +630,7 @@ img.nfeed-thumb[src=""],img.nfeed-thumb:not([src]){display:none}
 #breakingSection .brk-src{font-size:12.5px;color:var(--soft);margin-top:8px}
 #breakingSection .brk-calm{font-size:15px;line-height:1.55;margin:6px 0}
 .brk-active{font-size:13px;font-weight:700;color:#166534;background:rgba(34,197,94,.14);border:1px solid rgba(34,197,94,.45);border-radius:10px;padding:8px 11px;line-height:1.45;margin:8px 0}
-.severe-body .brk-active{color:#14532d}
+.severe-body .brk-active{color:#23252f}
 #breakingSection .brk-expired-badge{background:#6b7280}
 #breakingSection.is-expired{border-color:#6b7280}
 #breakingSection .brk-expired .brk-title{color:var(--soft)}
@@ -753,7 +753,7 @@ img.nfeed-thumb[src=""],img.nfeed-thumb:not([src]){display:none}
 .xmas-banner{display:flex;align-items:center;justify-content:space-between;gap:10px;background:linear-gradient(135deg,rgba(176,24,24,.85),rgba(18,94,52,.85));border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:8px 14px;margin:0 0 10px;color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.25)}
 .xmas-banner .xb-text{font-size:16px;font-weight:600;letter-spacing:.01em}
 .xmas-banner .xb-text b{font-size:20px;font-weight:800}
-.xmas-tiles{display:block;background:linear-gradient(135deg,#7f0d18,#14532d);border:2px solid #ffd782;border-radius:22px;padding:16px;box-shadow:0 8px 24px rgba(0,0,0,.28)}
+.xmas-tiles{display:block;background:linear-gradient(135deg,#7f0d18,#23252f);border:2px solid #ffd782;border-radius:22px;padding:16px;box-shadow:0 8px 24px rgba(0,0,0,.28)}
 .xmas-tiles .xb-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .xmas-tiles .xb-text{font-size:15px;font-weight:900;letter-spacing:.08em}
 .xmas-tiles .xb-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:12px}
@@ -998,7 +998,7 @@ body.dn-allpage #view-weather .wx-hero-hourly .hour.sun,body.on-weather #view-we
 .coc-dots{display:flex;justify-content:center;gap:7px;margin-top:9px}
 .coc-dots[hidden]{display:none}
 .coc-dot{appearance:none;width:8px;height:8px;border-radius:50%;border:0;padding:0;background:rgba(255,255,255,.35);cursor:pointer}
-.coc-dot.on{background:#2ecc71;transform:scale(1.25)}
+.coc-dot.on{background:#d4af37;transform:scale(1.25)}
 .hwidget-head{display:flex;align-items:center;gap:8px;margin-bottom:12px}
 .hwidget-head h2{font-size:18px;margin:0;text-align:left}
 .hw-go{margin-left:auto;background:#005dab;color:#fff;border:0;cursor:pointer;font:inherit;font-weight:600;font-size:13px;padding:9px 13px;border-radius:999px;min-height:40px;white-space:nowrap}
@@ -1025,7 +1025,7 @@ body.dn-allpage #view-weather .wx-hero-hourly .hour.sun,body.on-weather #view-we
 .hw-status{font-size:14px;color:var(--soft);line-height:1.55;margin:6px 0}
 .coc-war-widget{background:linear-gradient(160deg,#123a2a,#0d141b);border:1px solid rgba(46,204,113,.45);color:#eef5f7}
 .coc-war-widget .hwidget-head h2{color:#fff}
-.coc-war-widget .hw-go{background:#2ecc71;color:#0d141b}
+.coc-war-widget .hw-go{background:#d4af37;color:#0d141b}
 .hw-war-teams{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:center}
 .hw-war-team{flex:1;font-weight:800;font-size:16px;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .hw-war-score{flex:none;font-size:21px;font-weight:800;color:#fff;background:rgba(255,255,255,.12);border-radius:10px;padding:6px 12px;white-space:nowrap}
@@ -1039,7 +1039,7 @@ body.dn-allpage #view-weather .wx-hero-hourly .hour.sun,body.on-weather #view-we
 .faith-votd{background:#1d2a30;color:#fff}
 .xmas-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .xmas-big{font-size:36px;font-weight:700;line-height:1}
-.santa-link{display:inline-block;margin-top:12px;background:#b42318;color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:12px 16px;border-radius:999px;border:2px solid #14532d}
+.santa-link{display:inline-block;margin-top:12px;background:#b42318;color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:12px 16px;border-radius:999px;border:2px solid #23252f}
 #view-home .tlogo-fb{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;background:#2f5fd0;color:#fff;font-weight:700;flex:none}
 #view-home .tlogo-fb.g{width:36px;height:36px;font-size:11px}
 #view-home .tlogo-fb.f{width:36px;height:36px;font-size:11px}
@@ -1132,20 +1132,20 @@ button.wxalerts-head{width:100%;border:0;cursor:pointer;text-align:left;font:inh
 .wx-band{background:rgba(6,18,26,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.22);border-radius:18px;padding:14px 16px;margin:16px 0 4px;color:#fff}
 .wx-band-head{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:15px}
 .wx-band-badge{font-size:10.5px;font-weight:800;letter-spacing:.06em;padding:4px 10px;border-radius:99px;border:1px solid rgba(255,255,255,.4)}
-.wx-band-badge.low{background:rgba(74,222,128,.2);border-color:rgba(74,222,128,.6)}
+.wx-band-badge.low{background:rgba(255,209,102,.2);border-color:rgba(255,209,102,.6)}
 .wx-band-badge.mod{background:rgba(250,204,21,.22);border-color:rgba(250,204,21,.65)}
 .wx-band-badge.hi{background:rgba(248,113,113,.25);border-color:rgba(248,113,113,.7)}
 .wx-band-body{display:flex;gap:12px;align-items:center;margin-top:8px}
 .wx-band-compass{width:54px;height:54px;flex:none}
 .wx-band-text{margin:0;font-size:13.5px;line-height:1.5}
 .wx-band-meter{height:9px;border-radius:99px;background:rgba(255,255,255,.16);margin:10px 0 5px;overflow:hidden}
-.wx-band-meter span{display:block;height:100%;width:6%;background:linear-gradient(90deg,#4ade80,#facc15,#f87171);border-radius:99px;transition:width .4s ease}
+.wx-band-meter span{display:block;height:100%;width:6%;background:linear-gradient(90deg,#ffd166,#facc15,#f87171);border-radius:99px;transition:width .4s ease}
 .wx-band-scale{display:flex;justify-content:space-between;font-size:9.5px;opacity:.75}
 .wx-storm{background:rgba(6,18,26,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.22);border-radius:18px;padding:14px 16px;margin:16px 0 4px;color:#fff}
 .wx-storm-head{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:800;font-size:15px}
 .wx-storm-head .wx-storm-title{display:flex;align-items:center;gap:7px}
 .wx-storm-emoji{font-size:18px;line-height:1;flex:none}
-.wx-storm-badge{font-size:10.5px;font-weight:800;letter-spacing:.06em;padding:4px 10px;border-radius:99px;border:1px solid rgba(74,222,128,.6);background:rgba(74,222,128,.18);white-space:nowrap}
+.wx-storm-badge{font-size:10.5px;font-weight:800;letter-spacing:.06em;padding:4px 10px;border-radius:99px;border:1px solid rgba(255,209,102,.6);background:rgba(255,209,102,.18);white-space:nowrap}
 .wx-storm-badge.near{border-color:rgba(250,204,21,.65);background:rgba(250,204,21,.2)}
 .wx-storm-badge.here{border-color:rgba(248,113,113,.75);background:rgba(248,113,113,.28)}
 .wx-storm-light{margin:9px 0 0;font-size:14px;line-height:1.5}
@@ -1156,11 +1156,11 @@ button.wxalerts-head{width:100%;border:0;cursor:pointer;text-align:left;font:inh
 .wx-storm-rows .val{text-align:right;opacity:.95}
 .wx-storm-rows .none{opacity:.65}
 .wx-storm-src{margin:10px 0 0;font-size:11px;opacity:.7}
-.wx-uvbar{position:relative;height:6px;border-radius:99px;background:linear-gradient(90deg,#4ade80,#facc15,#f87171,#c084fc);margin:7px 0 2px}
+.wx-uvbar{position:relative;height:6px;border-radius:99px;background:linear-gradient(90deg,#ffd166,#facc15,#f87171,#c084fc);margin:7px 0 2px}
 .wx-uvbar span{position:absolute;top:-2px;width:3px;height:10px;background:#fff;border-radius:2px;transform:translateX(-50%)}
 .wx-radar-map{width:100%;height:320px;border-radius:14px;overflow:hidden;background:#0e2417;z-index:0}
 .wx-radar-bar{display:flex;align-items:center;gap:10px;margin-top:8px}
-.wx-radar-play{appearance:none;border:0;background:#eafff0;color:#0b2e1a;font:inherit;font-weight:800;font-size:12.5px;padding:7px 13px;border-radius:99px;cursor:pointer}
+.wx-radar-play{appearance:none;border:0;background:#eafff0;color:#14151b;font:inherit;font-weight:800;font-size:12.5px;padding:7px 13px;border-radius:99px;cursor:pointer}
 .wx-radar-time{font-size:12px;opacity:.85}
 .cuts-card{background:linear-gradient(155deg,rgba(255,255,255,.14),rgba(255,255,255,.06));-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);border:1px solid rgba(255,255,255,.32);border-radius:20px;padding:16px 18px;margin:14px 0;color:#eafff0;box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
 .cuts-card h2{margin:0 0 4px;color:#fff;font-size:20px}
@@ -1171,13 +1171,13 @@ button.wxalerts-head{width:100%;border:0;cursor:pointer;text-align:left;font:inh
 .cuts-card input{display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box;padding:11px 12px;border-radius:12px;border:1.5px solid rgba(255,255,255,.4);background:rgba(6,18,26,.55);color:#fff;font:inherit;font-size:16px}
 .cuts-card input[type="date"],.cuts-card input[type="time"]{-webkit-appearance:none;appearance:none;min-height:48px}
 .cuts-card input::placeholder{color:rgba(255,255,255,.5)}
-.cuts-send{width:100%;margin-top:14px;padding:13px;border:0;border-radius:99px;background:#eafff0;color:#0b2e1a;font:inherit;font-weight:800;font-size:15px;cursor:pointer}
+.cuts-send{width:100%;margin-top:14px;padding:13px;border:0;border-radius:99px;background:#eafff0;color:#14151b;font:inherit;font-weight:800;font-size:15px;cursor:pointer}
 .cuts-send:disabled{opacity:.55}
 .cuts-msg{margin:9px 0 0;font-size:13px;font-weight:600;min-height:16px}
 .cuts-see{margin-top:10px;padding:8px 14px;border-radius:99px;border:1.5px solid rgba(255,255,255,.45);background:transparent;color:#eafff0;font:inherit;font-weight:700;font-size:13px;cursor:pointer}
 .cuts-sheet-wrap{position:fixed;inset:0;z-index:90;background:rgba(3,12,7,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:flex;align-items:flex-end;justify-content:center}
 .cuts-sheet-wrap[hidden]{display:none}
-.cuts-sheet{width:min(560px,100%);max-height:78vh;overflow-y:auto;background:linear-gradient(180deg,#0d3520,#0a2c1a);border:1px solid rgba(255,255,255,.3);border-bottom:0;border-radius:22px 22px 0 0;padding:16px 18px calc(18px + env(safe-area-inset-bottom,0px));color:#eafff0;box-shadow:0 -12px 40px rgba(0,0,0,.4)}
+.cuts-sheet{width:min(560px,100%);max-height:78vh;overflow-y:auto;background:linear-gradient(180deg,#1a1c24,#14151b);border:1px solid rgba(255,255,255,.3);border-bottom:0;border-radius:22px 22px 0 0;padding:16px 18px calc(18px + env(safe-area-inset-bottom,0px));color:#eafff0;box-shadow:0 -12px 40px rgba(0,0,0,.4)}
 .cuts-sheet-head{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:17px}
 .cuts-sheet-head button{appearance:none;border:0;background:rgba(255,255,255,.14);color:#fff;width:34px;height:34px;border-radius:50%;font-size:15px;cursor:pointer}
 .cuts-list{margin-top:10px;display:flex;flex-direction:column;gap:8px}
@@ -1324,12 +1324,12 @@ svg.wx-fog-ic{vertical-align:-0.14em}
 #view-weather .wx-precip60{border-radius:22px;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 10px 30px rgba(0,0,0,.28);padding:14px 16px 12px}
 /* Combo Step 1 (Dec 7, 2026): Apple hero + TWC Outlook card */
 #view-weather .wxhero-nexthour{font-size:15px;font-weight:400;text-align:center;margin:8px 0 0;color:#fff;opacity:.95;text-shadow:0 1px 6px rgba(0,0,0,.65),0 0 16px rgba(0,0,0,.4)}
-#view-weather .wx-outlook{max-width:680px;margin:18px auto 0;background:linear-gradient(180deg,rgba(11,46,26,.66),rgba(7,31,18,.55));border:1px solid rgba(74,222,128,.45);border-radius:22px;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 10px 30px rgba(0,0,0,.28);padding:16px 16px 14px;color:#fff;text-align:left}
+#view-weather .wx-outlook{max-width:680px;margin:18px auto 0;background:linear-gradient(180deg,rgba(24,25,33,.66),rgba(16,17,22,.55));border:1px solid rgba(255,209,102,.45);border-radius:22px;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 10px 30px rgba(0,0,0,.28);padding:16px 16px 14px;color:#fff;text-align:left}
 #view-weather .wx-outlook-title{font-size:21px;font-weight:800;margin:0 0 6px}
 #view-weather .wx-outlook-text{font-size:16px;line-height:1.45;margin:0 0 12px;opacity:.95}
 #view-weather .wx-outlook-toggle{display:flex;gap:8px;margin:0 0 12px}
 #view-weather .wx-ot-btn{flex:1;appearance:none;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.08);color:#fff;font-size:15px;font-weight:700;border-radius:12px;padding:10px 8px;cursor:pointer}
-#view-weather .wx-ot-btn.on{background:#fff;color:#0b2e1a;border-color:#fff}
+#view-weather .wx-ot-btn.on{background:#fff;color:#14151b;border-color:#fff}
 #view-weather .wx-ot-panel .wx-precip60{background:transparent;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;margin:0;padding:4px 0 0;max-width:none}
 #view-weather .wx-ot-panel .radar.seamless{margin-top:0}
 #view-weather .wx-ot-panel .radar iframe{height:300px}
@@ -1345,35 +1345,35 @@ svg.wx-fog-ic{vertical-align:-0.14em}
    red/green accents, garland + snowflakes on the header. The live-condition
    sky (#wxBg mode gradients + animated canvas) stays and is tinted green;
    the condition still drives it. Red/green only, no gold. */
-body.on-weather{background:radial-gradient(ellipse 110% 46% at 50% -8%,rgba(180,35,24,.45),transparent 60%),linear-gradient(180deg,#0b2e1a 0%,#14532d 30%,#0d3b22 62%,#071f12 100%)}
-body.on-weather .bottomnav{background:rgba(7,31,18,.55);border-color:rgba(74,222,128,.35);box-shadow:0 16px 38px rgba(2,10,5,.5),inset 0 1px 0 rgba(187,247,208,.28)}
+body.on-weather{background:radial-gradient(ellipse 110% 46% at 50% -8%,rgba(180,35,24,.45),transparent 60%),linear-gradient(180deg,#14151b 0%,#23252f 30%,#1c1e27 62%,#101116 100%)}
+body.on-weather .bottomnav{background:rgba(16,17,22,.55);border-color:rgba(255,209,102,.35);box-shadow:0 16px 38px rgba(2,10,5,.5),inset 0 1px 0 rgba(255,233,176,.28)}
 /* Live-condition sky, Christmas-green tints (mode distinctions kept). */
-body.on-weather #wxBg{background:linear-gradient(180deg,#0b2e1a 0%,#14532d 55%,#0d3b22 100%)}
-body.on-weather #wxBg::after{background:linear-gradient(rgba(11,46,26,.30),rgba(7,31,18,.50))}
-body.on-weather #wxBg[data-mode="clear-day"]{background:linear-gradient(180deg,#0b3d20 0%,#14532d 55%,#1e7a44 100%)}
-body.on-weather #wxBg[data-mode="clear-night"]{background:linear-gradient(180deg,#04160c 0%,#0a2e1a 55%,#123f27 100%)}
-body.on-weather #wxBg[data-mode="partly-day"]{background:linear-gradient(180deg,#0d3d22 0%,#175c33 55%,#1f7a45 100%)}
+body.on-weather #wxBg{background:linear-gradient(180deg,#14151b 0%,#23252f 55%,#1c1e27 100%)}
+body.on-weather #wxBg::after{background:linear-gradient(rgba(24,25,33,.30),rgba(16,17,22,.50))}
+body.on-weather #wxBg[data-mode="clear-day"]{background:linear-gradient(180deg,#1a1c24 0%,#23252f 55%,#3a3d4a 100%)}
+body.on-weather #wxBg[data-mode="clear-night"]{background:linear-gradient(180deg,#0d0e13 0%,#0a2e1a 55%,#123f27 100%)}
+body.on-weather #wxBg[data-mode="partly-day"]{background:linear-gradient(180deg,#0d3d22 0%,#2b2e39 55%,#3a3d4a 100%)}
 body.on-weather #wxBg[data-mode="partly-night"]{background:linear-gradient(180deg,#061a0e 0%,#0f3520 55%,#17452c 100%)}
-body.on-weather #wxBg[data-mode="cloudy"]{background:linear-gradient(180deg,#0d2b1a 0%,#17452c 55%,#1f5c3a 100%)}
+body.on-weather #wxBg[data-mode="cloudy"]{background:linear-gradient(180deg,#1a1c24 0%,#17452c 55%,#333642 100%)}
 body.on-weather #wxBg[data-mode="fog"]{background:linear-gradient(180deg,#12291c 0%,#1c4030 55%,#2a5540 100%)}
-body.on-weather #wxBg[data-mode="drizzle"],body.on-weather #wxBg[data-mode="rain"]{background:linear-gradient(180deg,#0a2418 0%,#143d29 55%,#1d5238 100%)}
-body.on-weather #wxBg[data-mode="snow"]{background:linear-gradient(180deg,#143d29 0%,#1f5c3a 55%,#2c7a4e 100%)}
-body.on-weather #wxBg[data-mode="storm"]{background:linear-gradient(180deg,#071a10 0%,#123324 55%,#1d4a32 100%)}
+body.on-weather #wxBg[data-mode="drizzle"],body.on-weather #wxBg[data-mode="rain"]{background:linear-gradient(180deg,#16171f 0%,#23252f 55%,#2e303c 100%)}
+body.on-weather #wxBg[data-mode="snow"]{background:linear-gradient(180deg,#23252f 0%,#333642 55%,#454958 100%)}
+body.on-weather #wxBg[data-mode="storm"]{background:linear-gradient(180deg,#071a10 0%,#1e2028 55%,#1d4a32 100%)}
 body.on-weather #wxBg[data-phase="dawn"]{background:linear-gradient(180deg,#2e1a2e 0%,#7a2e35 52%,#c23b2a 100%)}
 body.on-weather #wxBg[data-phase="dusk"]{background:linear-gradient(180deg,#1c2a1e 0%,#5c2e35 52%,#a83226 100%)}
 /* Cards: deep-green glass, Christmas-green borders. White text stays — it
    is the readable scheme on the dark sky, same as before. */
-body.on-weather #view-weather .day,body.on-weather #view-weather .hour,body.on-weather #view-weather .wdet{background:linear-gradient(180deg,rgba(11,46,26,.62),rgba(7,31,18,.50));border-color:rgba(74,222,128,.45)}
-body.on-weather #view-weather .wxtrend,body.on-weather #view-weather .outage,body.on-weather #view-weather .wxday-detail,body.on-weather #view-weather .snowday,body.on-weather #view-weather .wx-precip60{background:linear-gradient(180deg,rgba(11,46,26,.66),rgba(7,31,18,.55));border-color:rgba(74,222,128,.45)}
-body.on-weather #view-weather .wdd-tile,body.on-weather #view-weather .wdd-hour,body.on-weather #view-weather .wxtrend-stat{background:rgba(11,46,26,.55);border-color:rgba(74,222,128,.35)}
-body.on-weather #view-weather .day.today{outline-color:#4ade80}
+body.on-weather #view-weather .day,body.on-weather #view-weather .hour,body.on-weather #view-weather .wdet{background:linear-gradient(180deg,rgba(24,25,33,.62),rgba(16,17,22,.50));border-color:rgba(255,209,102,.45)}
+body.on-weather #view-weather .wxtrend,body.on-weather #view-weather .outage,body.on-weather #view-weather .wxday-detail,body.on-weather #view-weather .snowday,body.on-weather #view-weather .wx-precip60{background:linear-gradient(180deg,rgba(24,25,33,.66),rgba(16,17,22,.55));border-color:rgba(255,209,102,.45)}
+body.on-weather #view-weather .wdd-tile,body.on-weather #view-weather .wdd-hour,body.on-weather #view-weather .wxtrend-stat{background:rgba(24,25,33,.55);border-color:rgba(255,209,102,.35)}
+body.on-weather #view-weather .day.today{outline-color:#ffd166}
 body.on-weather #view-weather .wx-hero-hourly .hour.sun{background:rgba(180,35,24,.30);border-color:rgba(255,122,112,.65)}
-body.on-weather #view-weather .wx-locbar{background:rgba(7,31,18,.62);border-color:rgba(74,222,128,.55)}
-body.on-weather #view-weather .wx-locpop{background:rgba(7,31,18,.95);border-color:rgba(74,222,128,.45)}
-body.on-weather #view-weather .wxloc-btn,body.on-weather #view-weather .wxradio-mini-btn,body.on-weather #view-weather .wxd-locbtn{background:rgba(7,31,18,.55);border-color:rgba(74,222,128,.55)}
-body.on-weather #view-weather .wx-locmanual input{background:rgba(7,31,18,.5);border-color:rgba(74,222,128,.55)}
-body.on-weather #view-weather .radar{border-color:rgba(74,222,128,.45)}
-body.on-weather #view-weather .radar-tint{position:absolute;inset:0;z-index:1;border-radius:18px;pointer-events:none;background:linear-gradient(180deg,rgba(11,46,26,.18),rgba(7,31,18,.28))}
+body.on-weather #view-weather .wx-locbar{background:rgba(16,17,22,.62);border-color:rgba(255,209,102,.55)}
+body.on-weather #view-weather .wx-locpop{background:rgba(16,17,22,.95);border-color:rgba(255,209,102,.45)}
+body.on-weather #view-weather .wxloc-btn,body.on-weather #view-weather .wxradio-mini-btn,body.on-weather #view-weather .wxd-locbtn{background:rgba(16,17,22,.55);border-color:rgba(255,209,102,.55)}
+body.on-weather #view-weather .wx-locmanual input{background:rgba(16,17,22,.5);border-color:rgba(255,209,102,.55)}
+body.on-weather #view-weather .radar{border-color:rgba(255,209,102,.45)}
+body.on-weather #view-weather .radar-tint{position:absolute;inset:0;z-index:1;border-radius:18px;pointer-events:none;background:linear-gradient(180deg,rgba(24,25,33,.18),rgba(16,17,22,.28))}
 body.on-weather #view-weather .wx-herolabel,body.on-weather #view-weather .wxsec{color:#eafff0}
 /* Header snowflakes (inline SVG, not emoji — the Weather tab stays
    emoji-free for its weather data). Christmas-theme flakes obey
@@ -1916,9 +1916,9 @@ body.on-sports footer{color:#d8b8b2!important}
 /* ===== Christmas Home background (Nov 27, 2026) — deep green + red,
    no gold; replaces the brown Thanksgiving gradient. Title colors are
    brightened on Home so the deep red/green title stays readable. ===== */
-body.on-home{background:radial-gradient(ellipse 110% 46% at 50% -8%,rgba(180,35,24,.5),transparent 60%),radial-gradient(ellipse 80% 34% at 18% 30%,rgba(74,222,128,.20),transparent 70%),radial-gradient(ellipse 80% 34% at 85% 55%,rgba(180,35,24,.22),transparent 70%),linear-gradient(180deg,#0b2e1a 0%,#14532d 30%,#0d3b22 62%,#071f12 100%);color:#fff}
-body.on-home::before{background:radial-gradient(ellipse 60% 30% at 50% 12%,rgba(74,222,128,.16),transparent 70%)}
-body.on-home .bottomnav{background:rgba(7,31,18,.55);border-color:rgba(74,222,128,.35);box-shadow:0 16px 38px rgba(2,10,5,.5),inset 0 1px 0 rgba(187,247,208,.28)}
+body.on-home{background:radial-gradient(ellipse 110% 46% at 50% -8%,rgba(180,35,24,.5),transparent 60%),radial-gradient(ellipse 80% 34% at 18% 30%,rgba(255,209,102,.20),transparent 70%),radial-gradient(ellipse 80% 34% at 85% 55%,rgba(180,35,24,.22),transparent 70%),linear-gradient(180deg,#14151b 0%,#23252f 30%,#1c1e27 62%,#101116 100%);color:#fff}
+body.on-home::before{background:radial-gradient(ellipse 60% 30% at 50% 12%,rgba(255,209,102,.16),transparent 70%)}
+body.on-home .bottomnav{background:rgba(16,17,22,.55);border-color:rgba(255,209,102,.35);box-shadow:0 16px 38px rgba(2,10,5,.5),inset 0 1px 0 rgba(255,233,176,.28)}
 body.on-home .garland{filter:drop-shadow(0 0 8px rgba(255,255,255,.28))}
 /* ===== GTA 6 THEME TAKEOVER (Nov 18, 2026) — Vice City sunset.
    Additive override under body.gta6; the Thanksgiving CSS above is
@@ -2004,11 +2004,11 @@ body.on-faith footer{color:#e8cf9f!important}
 @media(prefers-color-scheme:dark){#view-faith .fe-event{background:rgba(255,205,120,.07)}}
 
 
-body.on-christmas{background:linear-gradient(160deg,#14532d 0%,#0f4a28 46%,#7c241a 80%,#5e1a12 100%)}
+body.on-christmas{background:linear-gradient(160deg,#23252f 0%,#0f4a28 46%,#7c241a 80%,#5e1a12 100%)}
 body.on-christmas::before{background:radial-gradient(circle at 12% 18%,rgba(255,255,255,.9) 0 2px,transparent 3px),radial-gradient(circle at 82% 12%,rgba(255,255,255,.85) 0 2px,transparent 3px),radial-gradient(circle at 22% 55%,rgba(255,255,255,.7) 0 2px,transparent 3px),radial-gradient(circle at 90% 48%,rgba(255,255,255,.7) 0 2px,transparent 3px);background-size:180px 180px,220px 220px,160px 160px,200px 200px}
 #view-christmas .hero h1{color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.35)}
-#view-christmas .dateline{color:#fff;background:#14532d;display:inline-block;padding:6px 14px;border-radius:999px;border:2px solid #fff;font-weight:700}
-#view-christmas .card{background:rgba(255,255,255,.96);border-color:#14532d}
+#view-christmas .dateline{color:#fff;background:#23252f;display:inline-block;padding:6px 14px;border-radius:999px;border:2px solid #fff;font-weight:700}
+#view-christmas .card{background:rgba(255,255,255,.96);border-color:#23252f}
 .xmas{background:#fff;border:1px solid rgba(20,83,45,.25);border-radius:20px;padding:26px 22px 22px;margin-top:34px;color:#0f2419;text-align:center;box-shadow:var(--shadow)}
 .xmas .xmas-count-row{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:nowrap}
 .xmas .xmas-count-label{font-size:12.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#6b7a70;margin:0 0 2px}
@@ -2021,17 +2021,17 @@ body.on-christmas::before{background:radial-gradient(circle at 12% 18%,rgba(255,
 .xmas .xmas-count-slide{flex:0 0 100%;min-width:0;scroll-snap-align:start;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center}
 .xmas .xmas-count-dots{display:flex;justify-content:center;gap:8px;padding:14px 0 0}
 .xmas .xmas-dot{appearance:none;width:8px;height:8px;min-height:0;padding:0;border:0;border-radius:50%;background:rgba(20,83,45,.25);cursor:pointer;transition:width .25s,background .25s}
-.xmas .xmas-dot.on{width:22px;border-radius:5px;background:#14532d}
+.xmas .xmas-dot.on{width:22px;border-radius:5px;background:#23252f}
 .check{text-align:left;max-width:520px;margin:18px auto 0;line-height:1.9;font-size:16px}.check li{margin:8px 0}
-.xmas-panel{margin-top:34px;background:#fff;border:2px solid #14532d;border-radius:20px;box-shadow:var(--shadow);color:#0f2419;overflow:hidden}
+.xmas-panel{margin-top:34px;background:#fff;border:2px solid #23252f;border-radius:20px;box-shadow:var(--shadow);color:#0f2419;overflow:hidden}
 .xp-row{display:flex;align-items:center;gap:16px;padding:24px;border-bottom:1px solid rgba(20,83,45,.25)}
 .xp-row:last-child{border-bottom:0}
 .xp-ic{flex:none;font-size:40px;line-height:1}
 .xp-main{flex:1;min-width:0;text-align:left}
 .xp-main h2{color:#8f1d14;margin:0 0 4px;font-size:clamp(21px,4.5vw,26px)}
 .xp-main p{line-height:1.6;color:#24382d;margin:0}
-.xp-btn{flex:none;background:#b42318;color:#fff;text-decoration:none;font-weight:700;font-size:15px;padding:13px 18px;border-radius:999px;border:2px solid #14532d;box-shadow:0 2px 8px rgba(0,0,0,.2);white-space:nowrap}
-.xp-btn:hover{background:#14532d}
+.xp-btn{flex:none;background:#b42318;color:#fff;text-decoration:none;font-weight:700;font-size:15px;padding:13px 18px;border-radius:999px;border:2px solid #23252f;box-shadow:0 2px 8px rgba(0,0,0,.2);white-space:nowrap}
+.xp-btn:hover{background:#23252f}
 .xp-split{display:grid;grid-template-columns:1fr 1fr;gap:0;padding:0}
 .xp-half{padding:24px 16px;text-align:center;min-width:0}
 .xp-half:first-child{border-right:1px solid rgba(20,83,45,.25)}
@@ -2039,19 +2039,19 @@ body.on-christmas::before{background:radial-gradient(circle at 12% 18%,rgba(255,
 .xp-half h2{color:#8f1d14;margin:0 0 2px;font-size:clamp(19px,4.2vw,24px)}
 .xp-half .xp-date{color:#5a6b60;font-size:14px;margin:0 0 10px}
 .xp-half p{line-height:1.6;color:#24382d;margin:0}
-.xp-wc{font-size:clamp(36px,9vw,48px);font-weight:300;line-height:1.05;color:#14532d}
+.xp-wc{font-size:clamp(36px,9vw,48px);font-weight:300;line-height:1.05;color:#23252f}
 .xp-wc-note{font-size:15px}
 @media(max-width:560px){.xp-half{padding:18px 12px}}
 .xp-check{align-items:flex-start}
 .xmas-panel .xmas-radio{margin-top:0;flex:none}
 body.on-christmas footer{color:#fff!important}
-body.on-christmas{--ink:#0f2419;--soft:#24382d;--link:#0b3d20;--panel:#fff;--border:rgba(20,83,45,.4);--nav:#fff;--sky3:#fff;--green:#14532d}
+body.on-christmas{--ink:#0f2419;--soft:#24382d;--link:#1a1c24;--panel:#fff;--border:rgba(20,83,45,.4);--nav:#fff;--sky3:#fff;--green:#23252f}
 body.on-christmas .bottomnav{background:rgba(255,255,255,.72);border-color:rgba(255,255,255,.9)}
 body.on-christmas .tab{color:#24382d!important;background:transparent!important}
-body.on-christmas .tab[aria-selected="true"]{background:#14532d!important;color:#fff!important}
-#view-christmas{--ink:#0f2419;--soft:#24382d;--link:#0b3d20;--green:#14532d;color:#0f2419}
-#view-christmas .card{background:#fff!important;color:#0f2419!important;border:2px solid #14532d!important}
-#view-christmas .card h2{color:#0b3d20!important}
+body.on-christmas .tab[aria-selected="true"]{background:#23252f!important;color:#fff!important}
+#view-christmas{--ink:#0f2419;--soft:#24382d;--link:#1a1c24;--green:#23252f;color:#0f2419}
+#view-christmas .card{background:#fff!important;color:#0f2419!important;border:2px solid #23252f!important}
+#view-christmas .card h2{color:#1a1c24!important}
 #view-christmas .card p,#view-christmas .card li,#view-christmas .check,#view-christmas .check li{color:#0f2419!important}
 body.on-christmas{color-scheme:light}
 #view-christmas .hero .dateline{color:#fff!important}
@@ -2076,10 +2076,10 @@ body.on-christmas{color-scheme:light}
 .pool-bracket .pb-rname{color:#ffb3ab!important}
 .pool-bracket .pb-p{background:rgba(0,0,0,.30)!important;border:1px solid rgba(255,255,255,.28)!important;color:#fff!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .pool-bracket .pb-p .pb-seed{background:rgba(255,255,255,.22)!important}
-.pool-bracket .pb-p.pb-win{background:rgba(74,222,128,.32)!important;border-color:#4ade80!important;color:#fff!important}
+.pool-bracket .pb-p.pb-win{background:rgba(255,209,102,.32)!important;border-color:#ffd166!important;color:#fff!important}
 .pool-bracket .pb-p.pb-win .pb-seed{background:#b42318!important}
 .pool-bracket .pb-p.pb-tbd{background:rgba(255,255,255,.08)!important;border-color:rgba(255,255,255,.25)!important;color:rgba(255,255,255,.55)!important}
-.pool-bracket .pb-champ{background:rgba(74,222,128,.30)!important;border:1px solid rgba(74,222,128,.65)}
+.pool-bracket .pb-champ{background:rgba(255,209,102,.30)!important;border:1px solid rgba(255,209,102,.65)}
 .pool-bracket .pb-reset{background:rgba(255,255,255,.14)!important;border:1px solid rgba(255,255,255,.4)!important;color:#fff!important}
 .pool-bracket .pb-vs{color:rgba(255,255,255,.65)}
 
@@ -2089,14 +2089,14 @@ body.on-christmas{color-scheme:light}
    reveal over ~2.5s (and back to dim). Red/green only, no gold. */
 .xp-tree{flex-direction:column;align-items:stretch}
 .famtree-cap{margin:0 0 14px}
-.famtree-wrap{position:relative;max-width:420px;margin:0 auto;border-radius:16px;overflow:hidden;border:2px solid #14532d;box-shadow:0 4px 16px rgba(11,61,32,.25)}
+.famtree-wrap{position:relative;max-width:420px;margin:0 auto;border-radius:16px;overflow:hidden;border:2px solid #23252f;box-shadow:0 4px 16px rgba(11,61,32,.25)}
 .famtree-img{display:block;width:100%;height:auto}
 .famtree-dark{position:absolute;inset:0;filter:brightness(.13) saturate(.3);clip-path:inset(0 0 0 0)}
 .famtree-slider{appearance:none;-webkit-appearance:none;width:100%;max-width:420px;margin:14px auto 0;display:block;height:26px;background:transparent;cursor:pointer;touch-action:pan-y}
-.famtree-slider::-webkit-slider-runnable-track{height:8px;border-radius:999px;background:linear-gradient(90deg,#b42318,#14532d)}
-.famtree-slider::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-9px;border-radius:50%;background:#fff;border:3px solid #14532d;box-shadow:0 2px 8px rgba(0,0,0,.3)}
-.famtree-slider::-moz-range-track{height:8px;border-radius:999px;background:linear-gradient(90deg,#b42318,#14532d)}
-.famtree-slider::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid #14532d;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.famtree-slider::-webkit-slider-runnable-track{height:8px;border-radius:999px;background:linear-gradient(90deg,#b42318,#23252f)}
+.famtree-slider::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-9px;border-radius:50%;background:#fff;border:3px solid #23252f;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.famtree-slider::-moz-range-track{height:8px;border-radius:999px;background:linear-gradient(90deg,#b42318,#23252f)}
+.famtree-slider::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid #23252f;box-shadow:0 2px 8px rgba(0,0,0,.3)}
 .famtree-btn{margin-top:14px}
 .famtree-hint{font-size:13px;color:#5a6b60;margin:8px 0 0}
 
@@ -2131,8 +2131,8 @@ body.on-coc .tab[aria-selected="true"]{background:transparent!important;color:#e
 .cs-h{color:#fff;font-size:20px;margin:18px 0 10px}
 .cs-p{color:#c3d4da;line-height:1.6;margin:0 0 10px;font-size:14.5px}
 .cs-list{text-align:left;line-height:1.75;color:#c3d4da;font-size:14.5px;margin:0 0 10px;padding-left:20px}
-.cs-info{border:1px solid #2ecc71;border-radius:8px;padding:14px;display:flex;gap:12px;align-items:flex-start;color:#eef5f7;margin-top:14px;font-size:15px;line-height:1.5}
-.cs-info-ic{flex:none;width:34px;height:34px;border-radius:50%;background:#2ecc71;color:#0d141b;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:19px}
+.cs-info{border:1px solid #d4af37;border-radius:8px;padding:14px;display:flex;gap:12px;align-items:flex-start;color:#eef5f7;margin-top:14px;font-size:15px;line-height:1.5}
+.cs-info-ic{flex:none;width:34px;height:34px;border-radius:50%;background:#d4af37;color:#0d141b;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:19px}
 .cs-war{background:linear-gradient(160deg,#1d4e5f,#123a4a);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:16px;margin-top:14px;color:#fff}
 .cs-war-top{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:800;font-size:17px}
 .cs-war-mid{display:flex;align-items:center;gap:10px;margin-top:14px}
@@ -2140,7 +2140,7 @@ body.on-coc .tab[aria-selected="true"]{background:transparent!important;color:#e
 .cs-war-score{font-size:23px;font-weight:800}
 .cs-war-pct{color:#b8d4de;font-size:14px;margin-top:2px}
 .cs-result{flex:none;border:2px solid;border-radius:6px;padding:9px 16px;font-weight:800;font-size:17px}
-.cs-result.win{border-color:#2ecc71;background:rgba(46,204,113,.16)}
+.cs-result.win{border-color:#d4af37;background:rgba(46,204,113,.16)}
 .cs-result.loss{border-color:#e74c3c;background:rgba(231,76,60,.16)}
 .cs-war-bot{display:flex;justify-content:space-between;align-items:center;margin-top:14px;color:#c3d4da;font-size:14.5px}
 .cs-size{border:1px solid rgba(255,255,255,.3);border-radius:4px;padding:4px 12px;font-weight:700;color:#fff}
@@ -2200,43 +2200,43 @@ body.on-coc .tab[aria-selected="true"]{background:transparent!important;color:#e
    Re-skin only — same layout, structure, data, sources and logic. Deep
    Christmas-green page, deep-green glass cards, white text, red highlights,
    no gold. This block sits after every per-tab rule so it wins. */
-body.on-news{background:radial-gradient(ellipse 110% 46% at 50% -8%,rgba(180,35,24,.45),transparent 60%),linear-gradient(180deg,#0b2e1a 0%,#14532d 30%,#0d3b22 62%,#071f12 100%);color:#fff}
-body.on-news #view-news{--ink:#eafff0;--soft:#c8e6d4;--link:#4ade80;--panel:rgba(11,46,26,.62);--border:rgba(74,222,128,.45);--shadow:0 16px 38px rgba(2,10,5,.5)}
+body.on-news{background:radial-gradient(ellipse 110% 46% at 50% -8%,rgba(180,35,24,.45),transparent 60%),linear-gradient(180deg,#14151b 0%,#23252f 30%,#1c1e27 62%,#101116 100%);color:#fff}
+body.on-news #view-news{--ink:#eafff0;--soft:#c8e6d4;--link:#ffd166;--panel:rgba(24,25,33,.62);--border:rgba(255,209,102,.45);--shadow:0 16px 38px rgba(2,10,5,.5)}
 body.on-news #view-news .nfeed-m{color:#c8e6d4}
-body.on-news #view-news .nchip{background:rgba(11,46,26,.55);border-color:rgba(74,222,128,.45)}
-body.on-news #view-news .ntool{background:rgba(11,46,26,.55);border-color:rgba(74,222,128,.45)}
+body.on-news #view-news .nchip{background:rgba(24,25,33,.55);border-color:rgba(255,209,102,.45)}
+body.on-news #view-news .ntool{background:rgba(24,25,33,.55);border-color:rgba(255,209,102,.45)}
 body.on-news footer,body.on-sports footer,body.on-faith footer{color:#c8e6d4!important}
-body.on-sports{background:radial-gradient(ellipse 110% 46% at 50% -8%,rgba(180,35,24,.45),transparent 60%),linear-gradient(180deg,#0b2e1a 0%,#14532d 30%,#0d3b22 62%,#071f12 100%)}
-body.on-sports #view-sports{--ink:#eafff0;--soft:#c8e6d4;--link:#4ade80;--panel:rgba(11,46,26,.62);--border:rgba(74,222,128,.45);--shadow:0 16px 38px rgba(2,10,5,.5)}
-body.on-sports #view-sports .card{background:linear-gradient(180deg,rgba(11,46,26,.62),rgba(7,31,18,.50));border-color:rgba(74,222,128,.45)}
+body.on-sports{background:radial-gradient(ellipse 110% 46% at 50% -8%,rgba(180,35,24,.45),transparent 60%),linear-gradient(180deg,#14151b 0%,#23252f 30%,#1c1e27 62%,#101116 100%)}
+body.on-sports #view-sports{--ink:#eafff0;--soft:#c8e6d4;--link:#ffd166;--panel:rgba(24,25,33,.62);--border:rgba(255,209,102,.45);--shadow:0 16px 38px rgba(2,10,5,.5)}
+body.on-sports #view-sports .card{background:linear-gradient(180deg,rgba(24,25,33,.62),rgba(16,17,22,.50));border-color:rgba(255,209,102,.45)}
 body.on-sports #view-sports .dateline,body.on-sports #view-sports .sport-intro,body.on-sports #view-sports .newslist,body.on-sports #view-sports .astatus{color:#c8e6d4}
 body.on-sports #view-sports .sette-btn-small{color:#c8e6d4!important}
-body.on-sports .acard{background:linear-gradient(180deg,rgba(11,46,26,.66),rgba(7,31,18,.55));border-color:rgba(74,222,128,.45)}
+body.on-sports .acard{background:linear-gradient(180deg,rgba(24,25,33,.66),rgba(16,17,22,.55));border-color:rgba(255,209,102,.45)}
 body.on-sports .props-count,body.on-sports .props-chev,body.on-sports .props-filters label{color:#c8e6d4}
-body.on-sports .props-filters select{background:rgba(7,31,18,.8);border-color:rgba(74,222,128,.45)}
+body.on-sports .props-filters select{background:rgba(16,17,22,.8);border-color:rgba(255,209,102,.45)}
 body.on-sports .daytabs button{color:#c8e6d4}
-body.on-sports .teams-sheet{background:linear-gradient(180deg,#0b2e1a 0%,#071f12 100%);border-top:1px solid rgba(74,222,128,.45)}
-body.on-sports .teams-lg{color:#4ade80}
+body.on-sports .teams-sheet{background:linear-gradient(180deg,#14151b 0%,#101116 100%);border-top:1px solid rgba(255,209,102,.45)}
+body.on-sports .teams-lg{color:#ffd166}
 body.on-sports .teams-prompt,body.on-sports .teams-note{color:#c8e6d4}
-body.on-sports .team-chip[aria-pressed="true"]{background:#14532d;border-color:#4ade80;color:#fff}
-body.on-sports .teams-actions #teamsSave{background:#14532d;border-color:#14532d}
-body.on-sports .league-pill{background:#14532d}
-body.on-sports .tlogo-fb{background:#14532d}
-body.on-sports .stable tr.hl td{background:rgba(74,222,128,.14)}
-body.on-sports .brk-bye2{background:rgba(74,222,128,.08);border-color:rgba(74,222,128,.4)}
-body.on-sports .brk-champ{background:rgba(74,222,128,.12);border-color:rgba(74,222,128,.65)}
-body.on-sports .parlay-hit .hit-best{background:#14532d;color:#fff}
-body.on-sports .parlay-dot.is-active{background:#4ade80}
-body.on-sports .pl-badge.live{background:rgba(74,222,128,.18);color:#4ade80}
-body.on-sports #view-sports:has(>#sportsHome:not([hidden])) .sette-btn{background:rgba(74,222,128,.14);border-color:rgba(74,222,128,.55);color:#4ade80}
-body.on-sports #sportsHome .stoday .league-pill{background:rgba(74,222,128,.15);border-color:rgba(74,222,128,.55);color:#4ade80}
-body.on-faith,body.on-faith[data-faith-phase]{background:radial-gradient(ellipse 110% 46% at 50% -8%,rgba(180,35,24,.45),transparent 60%),linear-gradient(180deg,#0b2e1a 0%,#14532d 30%,#0d3b22 62%,#071f12 100%)}
-body.on-faith::before{background:radial-gradient(ellipse 60% 30% at 50% 12%,rgba(74,222,128,.16),transparent 70%)}
-body.on-faith #view-faith{--ink:#eafff0;--soft:#c8e6d4;--link:#4ade80;--panel:rgba(11,46,26,.62);--border:rgba(74,222,128,.45);--shadow:0 16px 38px rgba(2,10,5,.5)}
-body.on-faith #view-faith .hero::after{background:linear-gradient(90deg,#4ade80,#14532d 55%,#b42318)}
-body.on-faith #view-faith .fe-event{background:rgba(74,222,128,.12)}
+body.on-sports .team-chip[aria-pressed="true"]{background:#23252f;border-color:#ffd166;color:#fff}
+body.on-sports .teams-actions #teamsSave{background:#23252f;border-color:#23252f}
+body.on-sports .league-pill{background:#23252f}
+body.on-sports .tlogo-fb{background:#23252f}
+body.on-sports .stable tr.hl td{background:rgba(255,209,102,.14)}
+body.on-sports .brk-bye2{background:rgba(255,209,102,.08);border-color:rgba(255,209,102,.4)}
+body.on-sports .brk-champ{background:rgba(255,209,102,.12);border-color:rgba(255,209,102,.65)}
+body.on-sports .parlay-hit .hit-best{background:#23252f;color:#fff}
+body.on-sports .parlay-dot.is-active{background:#ffd166}
+body.on-sports .pl-badge.live{background:rgba(255,209,102,.18);color:#ffd166}
+body.on-sports #view-sports:has(>#sportsHome:not([hidden])) .sette-btn{background:rgba(255,209,102,.14);border-color:rgba(255,209,102,.55);color:#ffd166}
+body.on-sports #sportsHome .stoday .league-pill{background:rgba(255,209,102,.15);border-color:rgba(255,209,102,.55);color:#ffd166}
+body.on-faith,body.on-faith[data-faith-phase]{background:radial-gradient(ellipse 110% 46% at 50% -8%,rgba(180,35,24,.45),transparent 60%),linear-gradient(180deg,#14151b 0%,#23252f 30%,#1c1e27 62%,#101116 100%)}
+body.on-faith::before{background:radial-gradient(ellipse 60% 30% at 50% 12%,rgba(255,209,102,.16),transparent 70%)}
+body.on-faith #view-faith{--ink:#eafff0;--soft:#c8e6d4;--link:#ffd166;--panel:rgba(24,25,33,.62);--border:rgba(255,209,102,.45);--shadow:0 16px 38px rgba(2,10,5,.5)}
+body.on-faith #view-faith .hero::after{background:linear-gradient(90deg,#ffd166,#23252f 55%,#b42318)}
+body.on-faith #view-faith .fe-event{background:rgba(255,209,102,.12)}
 /* Bottom nav: one Christmas-green glass bar on every tab, red active pill. */
-body.on-home .bottomnav,body.on-weather .bottomnav,body.on-news .bottomnav,body.on-sports .bottomnav,body.on-faith .bottomnav,body.on-christmas .bottomnav,body.on-coc .bottomnav{background:rgba(7,31,18,.62);border-color:rgba(74,222,128,.45);box-shadow:0 16px 38px rgba(2,10,5,.5),inset 0 1px 0 rgba(187,247,208,.28)}
+body.on-home .bottomnav,body.on-weather .bottomnav,body.on-news .bottomnav,body.on-sports .bottomnav,body.on-faith .bottomnav,body.on-christmas .bottomnav,body.on-coc .bottomnav{background:rgba(16,17,22,.62);border-color:rgba(255,209,102,.45);box-shadow:0 16px 38px rgba(2,10,5,.5),inset 0 1px 0 rgba(255,233,176,.28)}
 body.on-home .bottomnav .tab,body.on-weather .bottomnav .tab,body.on-news .bottomnav .tab,body.on-sports .bottomnav .tab,body.on-faith .bottomnav .tab,body.on-christmas .bottomnav .tab,body.on-coc .bottomnav .tab{color:#d8f3e3!important;background:transparent!important}
 body.on-home .bottomnav .tab[aria-selected="true"],body.on-weather .bottomnav .tab[aria-selected="true"],body.on-news .bottomnav .tab[aria-selected="true"],body.on-sports .bottomnav .tab[aria-selected="true"],body.on-faith .bottomnav .tab[aria-selected="true"],body.on-christmas .bottomnav .tab[aria-selected="true"],body.on-coc .bottomnav .tab[aria-selected="true"]{background:transparent!important;color:#fff!important}
 body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box-shadow:0 4px 14px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.35)}
@@ -2259,7 +2259,7 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
 .wxdetails-panel .wdet{aspect-ratio:4/3!important}#snowDayWidget{aspect-ratio:4/3!important}#snowDayWidget .snowday-line{display:none!important}#snowDayWidget .snowday-dial{width:84px!important;height:84px!important}#snowDayWidget .snowday-pct{font-size:28px!important}
 #snowDayWidget{overflow:hidden!important}#snowDayWidget .snowday-dial{width:76px!important;height:76px!important}#snowDayWidget .snowday-pct{font-size:25px!important}#snowDayWidget .snowday-label{font-size:11px!important;white-space:nowrap!important}#snowDayWidget .snowday-delay{font-size:11px!important}
 /* Polar Post gold ring like Christmas Village (Derek, Dec 16 2026) */
-#view-christmas .polar-post{background:linear-gradient(145deg,#7c1d12,#14532d)!important;border:2px solid #ffd782!important;border-radius:22px!important;margin:14px!important;padding:20px!important;box-shadow:0 14px 34px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.38)!important}
+#view-christmas .polar-post{background:linear-gradient(145deg,#7c1d12,#23252f)!important;border:2px solid #ffd782!important;border-radius:22px!important;margin:14px!important;padding:20px!important;box-shadow:0 14px 34px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.38)!important}
 
 /* Tiny league labels + NCAA circles (Derek, Dec 16, 2026) */
 #view-sports .league-tiny{display:flex;align-items:center;gap:9px;margin:16px 4px 12px;color:#fff}
@@ -2291,16 +2291,16 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
 @media(max-width:420px){#view-sports .syr-sched-when{flex-basis:88px;font-size:11.5px}#view-sports .syr-sched-row{gap:7px;padding:10px}#sportsHome .sport-row-syracuse b{font-size:10px}}
 
 /* Christmas Spirit Meter (Derek, Dec 18 2026) */
-.spirit-meter{background:linear-gradient(135deg,#7f0d18,#14532d);border:2px solid #ffd782;border-radius:22px;padding:16px;margin:0 0 12px;color:#fff;box-shadow:0 8px 24px rgba(0,0,0,.28)}
+.spirit-meter{background:linear-gradient(135deg,#7f0d18,#23252f);border:2px solid #ffd782;border-radius:22px;padding:16px;margin:0 0 12px;color:#fff;box-shadow:0 8px 24px rgba(0,0,0,.28)}
 .sm-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.sm-head h2{margin:0;font-size:20px}.sm-head b{font-size:28px;font-variant-numeric:tabular-nums}
 .sm-track{position:relative;height:28px;margin:14px 0 10px;border-radius:999px;background:rgba(0,0,0,.38);border:1px solid rgba(255,255,255,.35);overflow:visible}
-.sm-fill{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#16a34a,#ffd782,#ef4444);transition:width .7s ease;box-shadow:0 0 18px rgba(255,215,130,.75)}
+.sm-fill{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#b8912f,#ffd782,#ef4444);transition:width .7s ease;box-shadow:0 0 18px rgba(255,215,130,.75)}
 .sm-santa{position:absolute;top:50%;left:0;transform:translate(-50%,-54%);font-size:30px;transition:left .7s ease;filter:drop-shadow(0 2px 5px rgba(0,0,0,.5))}
 .sm-row{display:flex;align-items:center;justify-content:space-between;gap:12px}.sm-row span{font-weight:800}
 .sm-row button{border:1px solid rgba(255,255,255,.55);background:rgba(255,255,255,.16);color:#fff;border-radius:999px;padding:9px 14px;font:inherit;font-weight:900;cursor:pointer}.sm-row button:active{transform:scale(.97)}
 
 /* Festive equal-size countdown tiles (Derek, Dec 18 2026) */
-#homeChristmasWidget.xmas-tiles{position:relative;overflow:hidden;background:radial-gradient(circle at 8% 12%,rgba(255,215,130,.38) 0 3px,transparent 4px),radial-gradient(circle at 22% 78%,rgba(255,255,255,.34) 0 2px,transparent 3px),radial-gradient(circle at 48% 10%,rgba(255,89,100,.42) 0 3px,transparent 4px),radial-gradient(circle at 72% 82%,rgba(255,215,130,.36) 0 2px,transparent 3px),radial-gradient(circle at 92% 18%,rgba(255,255,255,.36) 0 3px,transparent 4px),linear-gradient(135deg,#8b111e 0%,#14532d 100%);border:2px solid #ffd782;box-shadow:0 10px 28px rgba(0,0,0,.34),inset 0 0 0 1px rgba(255,255,255,.14)}
+#homeChristmasWidget.xmas-tiles{position:relative;overflow:hidden;background:radial-gradient(circle at 8% 12%,rgba(255,215,130,.38) 0 3px,transparent 4px),radial-gradient(circle at 22% 78%,rgba(255,255,255,.34) 0 2px,transparent 3px),radial-gradient(circle at 48% 10%,rgba(255,89,100,.42) 0 3px,transparent 4px),radial-gradient(circle at 72% 82%,rgba(255,215,130,.36) 0 2px,transparent 3px),radial-gradient(circle at 92% 18%,rgba(255,255,255,.36) 0 3px,transparent 4px),linear-gradient(135deg,#8b111e 0%,#23252f 100%);border:2px solid #ffd782;box-shadow:0 10px 28px rgba(0,0,0,.34),inset 0 0 0 1px rgba(255,255,255,.14)}
 #homeChristmasWidget.xmas-tiles:before{content:"● ● ● ● ● ● ● ● ● ●";position:absolute;top:5px;left:0;right:0;text-align:center;font-size:9px;letter-spacing:14px;color:#ffd782;text-shadow:14px 0 #ff5964,28px 0 #7CFC9A,42px 0 #ffd782;opacity:.95;pointer-events:none}
 #homeChristmasWidget .xb-head{margin-top:8px}
 #homeChristmasWidget .xb-tile{padding:12px 2px 10px;box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
@@ -2319,7 +2319,7 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
 .wx-ot-btn[hidden],.wx-ot-panel[hidden]{display:none!important}
 
 /* Derek News Santa Tracker (Dec 18 2026) */
-.santa-tracker{background:linear-gradient(145deg,#7f0d18,#14532d);border:2px solid #ffd782;border-radius:22px;margin:14px;padding:18px;color:#fff;box-shadow:0 14px 34px rgba(0,0,0,.4)}
+.santa-tracker{background:linear-gradient(145deg,#7f0d18,#23252f);border:2px solid #ffd782;border-radius:22px;margin:14px;padding:18px;color:#fff;box-shadow:0 14px 34px rgba(0,0,0,.4)}
 .st-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.st-head h2{margin:0;font-size:23px;color:#ffe9a8}.st-head span{flex:none;background:#fff;color:#8f0f16;border-radius:999px;padding:5px 9px;font-size:10px;font-weight:1000;letter-spacing:.08em}
 .st-status{font-size:17px;font-weight:800;line-height:1.35;margin:12px 0 4px}
 .st-route{position:relative;height:54px;margin:8px 4px 2px;border-bottom:3px dashed rgba(255,255,255,.55)}
@@ -2342,13 +2342,13 @@ body .bottomnav .tab-pill{background:linear-gradient(180deg,#c1271d,#8f1d15);box
 .st-track-btn{display:block;width:100%;margin-top:16px;border:2px solid #ffd782;background:#b42318;color:#fff;border-radius:999px;padding:15px 18px;font:inherit;font-size:17px;font-weight:1000;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.28)}.st-track-btn:active{transform:scale(.98)}
 .santa-page{position:fixed;inset:0;z-index:9998;background:radial-gradient(circle at 50% 18%,#b5121b,#062b18 72%);color:#fff;padding:max(22px,env(safe-area-inset-top)) 18px max(22px,env(safe-area-inset-bottom));overflow:auto}
 .santa-page[hidden]{display:none!important}.santa-page-inner{max-width:680px;margin:0 auto;position:relative}.santa-page h2{font-size:36px;margin:28px 0 18px;color:#ffe9a8}.santa-page-close{position:absolute;right:0;top:18px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.14);color:#fff;font-size:28px;cursor:pointer}
-.santa-choice{display:block;text-decoration:none;color:#fff;border:2px solid rgba(255,215,130,.75);border-radius:24px;padding:22px;margin:14px 0;box-shadow:0 12px 30px rgba(0,0,0,.3)}.santa-choice b{display:block;font-size:24px}.santa-choice span{display:block;margin-top:6px;opacity:.9}.santa-choice.google{background:linear-gradient(135deg,#14532d,#166534)}.santa-choice.norad{background:linear-gradient(135deg,#1e3a5f,#14532d)}.santa-choice.claus{background:linear-gradient(135deg,#8f0f16,#14532d)}
+.santa-choice{display:block;text-decoration:none;color:#fff;border:2px solid rgba(255,215,130,.75);border-radius:24px;padding:22px;margin:14px 0;box-shadow:0 12px 30px rgba(0,0,0,.3)}.santa-choice b{display:block;font-size:24px}.santa-choice span{display:block;margin-top:6px;opacity:.9}.santa-choice.google{background:linear-gradient(135deg,#23252f,#166534)}.santa-choice.norad{background:linear-gradient(135deg,#1e3a5f,#23252f)}.santa-choice.claus{background:linear-gradient(135deg,#8f0f16,#23252f)}
 #view-weather .wxtrend{padding:16px 14px 14px!important}#view-weather .wxtrend-summary{font-size:16px!important;line-height:1.45!important}#view-weather .wxtrend-sub{font-size:13px!important;line-height:1.45!important;margin-top:6px!important}#view-weather .wxtrend-chart{margin:14px 0 4px!important}#view-weather .wxtrend-legend{justify-content:center;gap:14px!important;margin-top:6px!important}#view-weather .wxtrend-stats{gap:8px!important;margin-top:12px!important}#view-weather .wxtrend-stat{padding:10px!important;border-radius:14px!important}
 
 /* Launch/Santa page/Snow Day fixes Dec 18 2026 */
 #snowDayWidget,.wxdetails-panel .wdet{border-radius:24px!important;border:1px solid rgba(255,255,255,.16)!important;background:linear-gradient(180deg,rgba(10,45,38,.58),rgba(8,36,34,.48))!important;box-shadow:0 8px 24px rgba(0,0,0,.16)!important}
 .santa-page{z-index:100000!important}
-.santa-choice{padding:16px!important}.santa-choice-head{display:flex;align-items:center;justify-content:space-between;gap:14px}.santa-visit{flex:none;background:#fff;color:#14532d!important;text-decoration:none;font-weight:1000;border-radius:999px;padding:9px 16px;box-shadow:0 5px 16px rgba(0,0,0,.25)}
+.santa-choice{padding:16px!important}.santa-choice-head{display:flex;align-items:center;justify-content:space-between;gap:14px}.santa-visit{flex:none;background:#fff;color:#23252f!important;text-decoration:none;font-weight:1000;border-radius:999px;padding:9px 16px;box-shadow:0 5px 16px rgba(0,0,0,.25)}
 .santa-preview{position:relative;height:230px;margin-top:14px;border-radius:18px;overflow:hidden;background:rgba(255,255,255,.92);border:1px solid rgba(255,255,255,.55)}
 .santa-preview iframe{position:absolute;left:0;top:0;width:320%;height:320%;border:0;transform:scale(.3125);transform-origin:0 0;pointer-events:none;background:#fff}
 
@@ -2505,8 +2505,8 @@ body.dn-allpage .dn-sec-collapsed .dn-sec-extra{display:block!important}
    big temp bled through behind the blocked-location text. Now it
    spans the hero content width like the cards below it, on a solid
    deep-green background. Weather blend/design otherwise untouched. */
-#view-weather .wx-locpop,body.dn-allpage #view-weather .wx-locpop,body.on-weather #view-weather .wx-locpop{left:0;right:0;width:auto;max-width:none;transform:none;background:#071f12;border:1px solid rgba(74,222,128,.45);border-radius:18px;padding:14px;box-shadow:0 14px 34px rgba(0,0,0,.5)}
-#homeWxWidget .home-locpop{background:#071f12;border-color:rgba(74,222,128,.45);box-shadow:0 14px 34px rgba(0,0,0,.5)}
+#view-weather .wx-locpop,body.dn-allpage #view-weather .wx-locpop,body.on-weather #view-weather .wx-locpop{left:0;right:0;width:auto;max-width:none;transform:none;background:#101116;border:1px solid rgba(255,209,102,.45);border-radius:18px;padding:14px;box-shadow:0 14px 34px rgba(0,0,0,.5)}
+#homeWxWidget .home-locpop{background:#101116;border-color:rgba(255,209,102,.45);box-shadow:0 14px 34px rgba(0,0,0,.5)}
 .wx-locpop .wxloc-status,#homeWxWidget .home-locpop .wxloc-status{font-size:13.5px;line-height:1.55;opacity:1}
 .wx-locmanual input::placeholder{font-size:14px}
 
@@ -2522,7 +2522,7 @@ body.dn-allpage .dn-sec-collapsed .dn-sec-extra{display:block!important}
 .sp2-today{position:relative;overflow:hidden;border-radius:22px;padding:15px 10px 10px;background:linear-gradient(165deg,rgba(180,35,24,.55),rgba(38,34,36,.88) 58%);border:1px solid rgba(255,255,255,.2)}
 .sp2-today:before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#ffd34d,#ff7a6e 45%,#7ee2a8 80%,#4da3ff)}
 .sp2-thead{display:flex;justify-content:space-between;align-items:center;padding:0 6px 10px}.sp2-thead b{font-size:26px}
-.sp2-datepill{background:rgba(74,222,128,.15);border:1px solid rgba(74,222,128,.55);color:#4ade80;font-size:12px;font-weight:800;border-radius:999px;padding:5px 12px}
+.sp2-datepill{background:rgba(255,209,102,.15);border:1px solid rgba(255,209,102,.55);color:#ffd166;font-size:12px;font-weight:800;border-radius:999px;padding:5px 12px}
 .sp2-featframe{border:1.5px solid rgba(255,107,97,.75);border-radius:32px;padding:9px 6px 6px;background:rgba(255,107,97,.07);text-align:center}
 .sp2-feattag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.6px;color:#ff9d94;background:rgba(255,107,97,.16);border:1px solid rgba(255,107,97,.55);border-radius:999px;padding:4px 10px;margin-bottom:8px;text-transform:uppercase}
 .sp2-gamecard{display:block;width:100%;border:0;border-radius:32px;padding:12px 10px 14px;text-align:center;color:#fff}
@@ -2620,11 +2620,11 @@ body.dn-allpage .dn-sec-collapsed .dn-sec-extra{display:block!important}
 #view-news .dn-pin-card p{margin:0 0 8px;line-height:1.5}
 #view-news .dn-pin-read{font-weight:800;color:#b42318}
 .dn-article-overlay{position:fixed;inset:0;z-index:10050;background:#07200f;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
-.dn-article-sheet{max-width:640px;margin:0 auto;min-height:100%;background:#0b2e1a;color:#eafff0;padding:calc(max(env(safe-area-inset-top,0px),54px) + 16px) 20px calc(env(safe-area-inset-bottom,0px) + 28px);box-sizing:border-box;text-align:left}
+.dn-article-sheet{max-width:640px;margin:0 auto;min-height:100%;background:#14151b;color:#eafff0;padding:calc(max(env(safe-area-inset-top,0px),54px) + 16px) 20px calc(env(safe-area-inset-bottom,0px) + 28px);box-sizing:border-box;text-align:left}
 .dn-article-sheet h2{font-size:26px;font-weight:800;line-height:1.2;margin:0 0 12px}
 .dn-article-sheet img{width:100%;height:auto;border-radius:16px;margin:0 0 14px;display:block}
 .dn-article-sheet p{line-height:1.6;margin:0 0 12px;font-size:17px}
-.dn-article-back{position:sticky;top:calc(max(env(safe-area-inset-top,0px),54px) + 10px);z-index:2;display:inline-flex;align-items:center;min-height:44px;border:1px solid rgba(255,255,255,.35);background:#14532d;font:inherit;font-weight:800;font-size:17px;color:#fff;padding:8px 16px;margin:0 0 14px;border-radius:999px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.dn-article-back{position:sticky;top:calc(max(env(safe-area-inset-top,0px),54px) + 10px);z-index:2;display:inline-flex;align-items:center;min-height:44px;border:1px solid rgba(255,255,255,.35);background:#23252f;font:inherit;font-weight:800;font-size:17px;color:#fff;padding:8px 16px;margin:0 0 14px;border-radius:999px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.35)}
 
 /* Home snow day calculator (Dec 21, 2026): slim card on Home,
    blends with Home green; Weather blend untouched. */
@@ -2639,7 +2639,7 @@ body.dn-allpage .dn-sec-collapsed .dn-sec-extra{display:block!important}
 .st-route-fill{bottom:0!important;height:100%!important;border-radius:999px;background:linear-gradient(90deg,#b42318,#ffd782)!important}
 .st-sleigh{width:34px!important;height:34px!important;bottom:50%!important;transform:translate(-50%,50%);background:#fff;border:3px solid #ffd782;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:19px;box-shadow:0 0 18px #ffd782;z-index:2}
 .st-progress-ends{display:flex;justify-content:space-between;margin:6px 2px 0;font-size:11px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;opacity:.85}
-.cookie-plate{background:linear-gradient(145deg,#8f0f16,#14532d);border:2px solid #ffd782;border-radius:22px;margin:14px;padding:18px;color:#fff}.cp-head{display:flex;justify-content:space-between;align-items:center}.cp-head h2{margin:0;font-size:22px;color:#ffe9a8}.cp-head b{font-size:26px}.cookie-plate button{display:block;width:100%;margin-top:12px;border:2px solid #ffd782;background:#b42318;color:#fff;border-radius:999px;padding:14px;font:inherit;font-weight:1000;cursor:pointer}.cookie-plate button:active{transform:scale(.98)}
+.cookie-plate{background:linear-gradient(145deg,#8f0f16,#23252f);border:2px solid #ffd782;border-radius:22px;margin:14px;padding:18px;color:#fff}.cp-head{display:flex;justify-content:space-between;align-items:center}.cp-head h2{margin:0;font-size:22px;color:#ffe9a8}.cp-head b{font-size:26px}.cookie-plate button{display:block;width:100%;margin-top:12px;border:2px solid #ffd782;background:#b42318;color:#fff;border-radius:999px;padding:14px;font:inherit;font-weight:1000;cursor:pointer}.cookie-plate button:active{transform:scale(.98)}
 
 /* DN own Santa tracker map/ETA/gifts (Dec 21 2026) */
 .st-map{margin-top:12px;border:2px solid rgba(255,215,130,.75);border-radius:18px;overflow:hidden;background:#0b2a4a}
@@ -2694,21 +2694,21 @@ body.dn-allpage .dn-sec-collapsed .dn-sec-extra{display:block!important}
    name up top. True-black version of the whole site, saved per
    phone (localStorage dn-dark). */
 #dnTopName{cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;touch-action:manipulation}
-body.dn-dark{color-scheme:dark;--sky1:#020604;--sky2:#04100a;--sky3:#06150d;--ink:#eafff0;--soft:#b9d6c4;--link:#4ade80;--panel:rgba(6,18,11,.78);--border:rgba(74,222,128,.30);--nav:rgba(4,12,7,.92);--green:#4ade80;background:#020604!important;color:#eafff0}
+body.dn-dark{color-scheme:dark;--sky1:#020604;--sky2:#04100a;--sky3:#06150d;--ink:#eafff0;--soft:#b9d6c4;--link:#ffd166;--panel:rgba(6,18,11,.78);--border:rgba(255,209,102,.30);--nav:rgba(4,12,7,.92);--green:#ffd166;background:#020604!important;color:#eafff0}
 body.dn-dark::before{opacity:.25}
 body.dn-dark.dn-allpage #view-home{background:radial-gradient(ellipse 110% 36% at 50% -6%,rgba(120,20,14,.35),transparent 62%),linear-gradient(180deg,#020604 0%,#04120a 100%)}
 body.dn-dark.dn-allpage #view-weather{background:linear-gradient(180deg,#04120a 0%,#061a0f 26%,#04120a 62%,#020805 100%)}
-body.dn-dark.dn-allpage #view-news,body.dn-dark.dn-allpage #view-sports{--ink:#eafff0;--soft:#b9d6c4;--link:#4ade80;--panel:rgba(6,18,11,.78);--border:rgba(74,222,128,.30)}
+body.dn-dark.dn-allpage #view-news,body.dn-dark.dn-allpage #view-sports{--ink:#eafff0;--soft:#b9d6c4;--link:#ffd166;--panel:rgba(6,18,11,.78);--border:rgba(255,209,102,.30)}
 body.dn-dark.dn-allpage #view-faith{background:radial-gradient(ellipse 110% 26% at 50% -4%,rgba(120,20,14,.35),transparent 60%),linear-gradient(180deg,#020604 0%,#061a0f 30%,#04120a 62%,#010402 100%)}
-body.dn-dark.dn-allpage #view-christmas{background:linear-gradient(160deg,#061a0f 0%,#04140b 46%,#2a0d08 80%,#1c0805 100%);--ink:#eafff0;--soft:#c8e6d4;--link:#4ade80;--panel:rgba(6,18,11,.78);--border:rgba(74,222,128,.30)}
+body.dn-dark.dn-allpage #view-christmas{background:linear-gradient(160deg,#061a0f 0%,#04140b 46%,#2a0d08 80%,#1c0805 100%);--ink:#eafff0;--soft:#c8e6d4;--link:#ffd166;--panel:rgba(6,18,11,.78);--border:rgba(255,209,102,.30)}
 body.dn-dark.on-home,body.dn-dark.on-weather,body.dn-dark.on-news{background:radial-gradient(ellipse 110% 46% at 50% -8%,rgba(120,20,14,.35),transparent 60%),linear-gradient(180deg,#020604 0%,#061a0f 30%,#04120a 62%,#010402 100%)!important;color:#fff}
 body.dn-dark.on-sports{background:linear-gradient(180deg,#160807 0,#200b08 32%,#050303 100%)!important;color:#fff}
 body.dn-dark.on-faith{background:linear-gradient(180deg,#140b05 0%,#1d0f07 26%,#120a0e 58%,#080504 100%)!important;color:#fff7e8}
-body.dn-dark.on-christmas{background:linear-gradient(160deg,#061a0f 0%,#04140b 46%,#2a0d08 80%,#1c0805 100%)!important;--ink:#eafff0;--soft:#c8e6d4;--link:#4ade80;--panel:rgba(6,18,11,.78);--border:rgba(74,222,128,.30);--nav:rgba(4,12,7,.92);color-scheme:dark}
-body.dn-dark .bottomnav{background:rgba(4,12,7,.72);border-color:rgba(74,222,128,.30)}
-body.dn-dark .dn-jump{background:rgba(4,12,7,.55);border-color:rgba(74,222,128,.35)}
+body.dn-dark.on-christmas{background:linear-gradient(160deg,#061a0f 0%,#04140b 46%,#2a0d08 80%,#1c0805 100%)!important;--ink:#eafff0;--soft:#c8e6d4;--link:#ffd166;--panel:rgba(6,18,11,.78);--border:rgba(255,209,102,.30);--nav:rgba(4,12,7,.92);color-scheme:dark}
+body.dn-dark .bottomnav{background:rgba(4,12,7,.72);border-color:rgba(255,209,102,.30)}
+body.dn-dark .dn-jump{background:rgba(4,12,7,.55);border-color:rgba(255,209,102,.35)}
 body.dn-dark img{filter:brightness(.94)}
-.dn-dark-toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(8px);z-index:99998;background:rgba(4,12,7,.92);color:#eafff0;border:1px solid rgba(74,222,128,.45);border-radius:999px;padding:9px 16px;font:700 14px Roboto,Arial,sans-serif;opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;white-space:nowrap}
+.dn-dark-toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(8px);z-index:99998;background:rgba(4,12,7,.92);color:#eafff0;border:1px solid rgba(255,209,102,.45);border-radius:999px;padding:9px 16px;font:700 14px Roboto,Arial,sans-serif;opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;white-space:nowrap}
 .dn-dark-toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 
 
@@ -2722,12 +2722,12 @@ body.dn-dark img{filter:brightness(.94)}
 .st-leaflet .leaflet-tile{background:#8fc3d4}
 .st-map.leaflet-on>svg{display:none}
 .st-follow{position:absolute;right:10px;bottom:24px;z-index:600;border:2px solid #ffd782;background:#b42318;color:#fff;border-radius:999px;padding:8px 13px;font:inherit;font-size:13px;font-weight:1000;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.35)}
-.st-follow.on{background:#14532d}
+.st-follow.on{background:#23252f}
 .st-santa-icon{background:transparent;border:0}
 .st-santa-pin{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.92);border:3px solid #ffd782;box-shadow:0 0 0 6px rgba(255,215,130,.35),0 6px 16px rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;font-size:26px}
 .st-home-pin{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.92);border:3px solid #b42318;box-shadow:0 4px 12px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;font-size:18px}
 .st-leaflet .leaflet-control-attribution{font-size:9px;background:rgba(255,255,255,.75)}
-.st-leaflet .leaflet-bar a{color:#14532d}
+.st-leaflet .leaflet-bar a{color:#23252f}
 body.dn-dark .st-leaflet{background:#5f93a6}
 body.dn-dark .st-leaflet .leaflet-tile{background:#5f93a6}
 body.dn-dark .st-leaflet .leaflet-tile-pane{filter:brightness(.88) saturate(1.45) contrast(1.06)}
@@ -2760,7 +2760,7 @@ body.dn-dark #wxLiveSky::before{background:linear-gradient(180deg,rgba(2,8,5,.98
    card in DN design — flag medallion, now/next, gifts/progress/
    countries stat strip. Mirrors to Track Santa page via clone sync
    (all dynamic values are leaf ids). Card still hidden until Dec 24. */
-.st-live{display:block;position:relative;overflow:hidden;margin-top:14px;padding:16px;border-radius:22px;border:2px solid rgba(255,215,130,.8);background:radial-gradient(circle at 88% -10%,rgba(255,215,130,.38),transparent 46%),radial-gradient(circle at 8% 112%,rgba(74,222,128,.30),transparent 52%),linear-gradient(150deg,rgba(143,15,22,.94),rgba(90,10,24,.92) 46%,rgba(10,54,32,.94));box-shadow:0 16px 36px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.22)}
+.st-live{display:block;position:relative;overflow:hidden;margin-top:14px;padding:16px;border-radius:22px;border:2px solid rgba(255,215,130,.8);background:radial-gradient(circle at 88% -10%,rgba(255,215,130,.38),transparent 46%),radial-gradient(circle at 8% 112%,rgba(255,209,102,.30),transparent 52%),linear-gradient(150deg,rgba(143,15,22,.94),rgba(90,10,24,.92) 46%,rgba(10,54,32,.94));box-shadow:0 16px 36px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.22)}
 .st-live::before{content:"❄  ·  ❄     ·    ❄";position:absolute;top:8px;right:14px;font-size:11px;letter-spacing:6px;opacity:.45;pointer-events:none}
 .st-live-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .st-live-kicker{background:#e11d2e;color:#fff;border:1px solid rgba(255,255,255,.65);border-radius:999px;padding:5px 11px;font-size:11px;font-weight:1000;letter-spacing:.1em;box-shadow:0 0 0 4px rgba(225,29,46,.22),0 6px 16px rgba(0,0,0,.3);animation:stLivePulse 1.6s ease-in-out infinite}
@@ -2824,10 +2824,10 @@ body.dn-dark .st-live{border-color:rgba(255,215,130,.65);box-shadow:0 16px 36px 
 
 /* Christmas countdowns on Home (Dec 23, 2026): same compact panel,
    featured under the main countdown tiles; red/green to match them. */
-.widget-stack>.xmas-cd{margin-top:0;background:linear-gradient(135deg,#8b111e,#14532d)!important;border:2px solid #ffd782!important;border-radius:18px!important}
+.widget-stack>.xmas-cd{margin-top:0;background:linear-gradient(135deg,#8b111e,#23252f)!important;border:2px solid #ffd782!important;border-radius:18px!important}
 
 /* Stylish external Santa tracker buttons (Dec 23 2026, Derek); Google preview display unchanged */
-.santa-visit{display:inline-flex!important;align-items:center;gap:7px;background:linear-gradient(135deg,#fff,#ffe9a8)!important;color:#14532d!important;border:1px solid rgba(255,215,130,.9);padding:10px 15px!important;font-size:14px;letter-spacing:.01em;transition:transform .15s ease,box-shadow .15s ease}
+.santa-visit{display:inline-flex!important;align-items:center;gap:7px;background:linear-gradient(135deg,#fff,#ffe9a8)!important;color:#23252f!important;border:1px solid rgba(255,215,130,.9);padding:10px 15px!important;font-size:14px;letter-spacing:.01em;transition:transform .15s ease,box-shadow .15s ease}
 .santa-visit:active{transform:scale(.97)}
 .santa-visit-ico{margin:0!important;opacity:1!important;font-size:16px}
 .santa-visit-arrow{margin:0!important;opacity:1!important;font-weight:1000}
@@ -2892,7 +2892,7 @@ body.dn-dark .st-live{border-color:rgba(255,215,130,.65);box-shadow:0 16px 36px 
 #view-weather .wx-pi-s{font-size:12px;line-height:1.35;opacity:.9}
 #view-weather .wx-pi-note{font-size:13px;margin:10px 0 0;opacity:.9;line-height:1.4}
 #view-weather .wx-pi-loading{grid-column:1/-1;margin:0;opacity:.9}
-.xmas-dinner{background:linear-gradient(145deg,#14532d,#8f0f16);border:2px solid #ffd782;border-radius:18px;padding:16px 18px;margin:14px 0;color:#fff}
+.xmas-dinner{background:linear-gradient(145deg,#23252f,#8f0f16);border:2px solid #ffd782;border-radius:18px;padding:16px 18px;margin:14px 0;color:#fff}
 .xmas-dinner h2{margin:0 0 10px;color:#ffe9a8}
 .xmas-dinner p{margin:6px 0;font-size:16px}
 
@@ -2965,7 +2965,7 @@ body.dn-dark .st-leaflet img{filter:none!important}
 
 /* Weather location centered rounded pill (Derek, Dec 25, 2026) */
 .wx-locbar-wrap{align-items:center!important}
-.wx-locbar{background:rgba(7,31,18,.62)!important;border:1px solid rgba(74,222,128,.55)!important;border-radius:999px!important;padding:9px 18px!important;font-size:15px!important;font-weight:600!important;letter-spacing:0!important;text-transform:none!important;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.wx-locbar{background:rgba(16,17,22,.62)!important;border:1px solid rgba(255,209,102,.55)!important;border-radius:999px!important;padding:9px 18px!important;font-size:15px!important;font-weight:600!important;letter-spacing:0!important;text-transform:none!important;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 
 /* New Year ball drop replacing home garland (Derek, Dec 26, 2026) */
 .balldrop{position:relative;height:92px;width:min(560px,98%);margin:0 auto;pointer-events:none}
@@ -2978,7 +2978,7 @@ body.dn-dark .st-leaflet img{filter:none!important}
 @media(prefers-reduced-motion:reduce){.balldrop-ball,.balldrop-ball span{animation:none}}
 /* Home weather location pill upper-center (Derek, Dec 26, 2026) */
 #homeWxWidget .wxd-toprow{justify-content:center!important}
-#homeWxWidget .wxd-loc.home-locpill{background:rgba(7,31,18,.55)!important;border:1px solid rgba(255,255,255,.45)!important;border-radius:999px!important;padding:7px 16px!important;font-size:14px!important;letter-spacing:.02em;text-transform:none!important;box-shadow:0 2px 8px rgba(0,0,0,.18)!important;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+#homeWxWidget .wxd-loc.home-locpill{background:rgba(16,17,22,.55)!important;border:1px solid rgba(255,255,255,.45)!important;border-radius:999px!important;padding:7px 16px!important;font-size:14px!important;letter-spacing:.02em;text-transform:none!important;box-shadow:0 2px 8px rgba(0,0,0,.18)!important;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .dateline{font-size:16px}
 
 /* Favorite weather locations (Derek, Dec 26, 2026) */
@@ -3045,4 +3045,16 @@ body::before{background:radial-gradient(ellipse 60% 28% at 18% 10%,rgba(255,209,
 /* Gold & silver section backgrounds (Derek, Dec 26, 2026) */
 body.dn-allpage #view-home,body.dn-allpage #view-weather,body.dn-allpage #view-news,body.dn-allpage #view-sports,body.dn-allpage #view-faith,body.dn-allpage #view-coc{background:radial-gradient(ellipse 110% 36% at 50% -6%,rgba(255,209,102,.22),transparent 62%),linear-gradient(180deg,#14151b 0%,#1e2028 55%,#2b2e39 100%)!important;color:#f2f3f7}
 body.on-weather,body.on-home{background:#14151b!important}
-#wxBg,body.on-weather #wxBg{background:linear-gradient(180deg,#14151b,#23252f 55%,#333642)!important}
+
+/* Weather stays live-condition colors, no theme (Derek, Dec 26, 2026) */
+body.on-weather #wxBg[data-mode="clear-day"]{background:linear-gradient(180deg,#2f7fc4,#6db3e8 55%,#a8d4f2)!important}
+body.on-weather #wxBg[data-mode="clear-night"]{background:linear-gradient(180deg,#060b1e,#101a38 55%,#1d2c52)!important}
+body.on-weather #wxBg[data-mode="partly-day"]{background:linear-gradient(180deg,#4a86b8,#8fb8d8 55%,#c4dcee)!important}
+body.on-weather #wxBg[data-mode="partly-night"]{background:linear-gradient(180deg,#0a1226,#1a2748 55%,#2c3c66)!important}
+body.on-weather #wxBg[data-mode="cloudy"]{background:linear-gradient(180deg,#4c5563,#76808e 55%,#a7b0bc)!important}
+body.on-weather #wxBg[data-mode="fog"]{background:linear-gradient(180deg,#6b7280,#9aa1ab 55%,#c3c8cf)!important}
+body.on-weather #wxBg[data-mode="drizzle"],body.on-weather #wxBg[data-mode="rain"]{background:linear-gradient(180deg,#2e3d4d,#46586a 55%,#64788c)!important}
+body.on-weather #wxBg[data-mode="snow"]{background:linear-gradient(180deg,#7d94ad,#b3c6da 55%,#e2ecf5)!important}
+body.on-weather #wxBg[data-mode="storm"]{background:linear-gradient(180deg,#1c2233,#333d55 55%,#4d5a78)!important}
+body.on-weather #wxBg[data-phase="dawn"]{background:linear-gradient(180deg,#2e2a4e,#8a4a5e 52%,#e08a4e)!important}
+body.on-weather #wxBg[data-phase="dusk"]{background:linear-gradient(180deg,#23204a,#6e3a5e 52%,#d97a4a)!important}
