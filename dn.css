@@ -3101,3 +3101,9 @@ body.dn-allpage #view-home::after{background:linear-gradient(180deg,transparent,
 #wxBg::after{background:none!important}
 .ht-red{background:linear-gradient(180deg,#fff3c4,#ffd166 55%,#b8912f)!important;-webkit-background-clip:text!important;background-clip:text!important}
 .ny-countdown{border-color:#ffd166!important;color:#ffe9a8!important;background:rgba(255,209,102,.14)!important}
+
+/* Fix gold band, sparkles on home, tighter gap (Derek, Dec 26, 2026) */
+body.dn-allpage #view-home{background:radial-gradient(ellipse 90% 30% at 50% 18%,rgba(255,209,102,.38),transparent 62%),linear-gradient(180deg,#000,#0d0b06 60%,#141005)!important;position:relative}
+body.dn-allpage #view-home::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(circle,rgba(255,233,168,.95) 1.2px,transparent 1.8px),radial-gradient(circle,rgba(255,255,255,.9) 1px,transparent 1.6px);background-size:80px 80px,120px 120px;background-position:0 0,45px 55px;opacity:.8}
+body.dn-allpage #view-home::after{height:36px!important}
+body.dn-allpage #view-weather:has(#wxBg[data-mode="cloudy"]){background:linear-gradient(180deg,#565e6a,#7d8794 55%,#aeb6c0)!important}
