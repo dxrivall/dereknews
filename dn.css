@@ -3151,3 +3151,9 @@ body.dn-allpage #view-weather{background:linear-gradient(180deg,#565e6a,#7d8794 
 #view-coc{display:none!important}
 #view-news .ncard,#view-news article,#view-sports .scard{background:var(--dn-card)!important;border-color:var(--dn-gold-soft)!important;color:#fff!important}
 a{color:var(--dn-gold)}
+
+/* Kill navy/teal weather, gray blend all modes (Derek, Dec 26, 2026) */
+#wxBg,#wxBg[data-mode],#wxBg[data-phase]{background:linear-gradient(180deg,#565e6a,#7d8794 35%,#aeb6c0 70%,#565e6a)!important}
+#wxBg::after{background:none!important}
+#wxBgCanvas{opacity:.25!important}
+body.dn-allpage #view-weather{background:linear-gradient(180deg,#565e6a,#7d8794 30%,#aeb6c0 62%,#565e6a 88%,#000)!important;border-radius:0!important}
