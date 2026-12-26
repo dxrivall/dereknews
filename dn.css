@@ -3107,3 +3107,10 @@ body.dn-allpage #view-home{background:radial-gradient(ellipse 90% 30% at 50% 18%
 body.dn-allpage #view-home::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(circle,rgba(255,233,168,.95) 1.2px,transparent 1.8px),radial-gradient(circle,rgba(255,255,255,.9) 1px,transparent 1.6px);background-size:80px 80px,120px 120px;background-position:0 0,45px 55px;opacity:.8}
 body.dn-allpage #view-home::after{height:36px!important}
 body.dn-allpage #view-weather:has(#wxBg[data-mode="cloudy"]){background:linear-gradient(180deg,#565e6a,#7d8794 55%,#aeb6c0)!important}
+
+/* Weather live always, CoC hidden no war, News black/gold (Derek, Dec 26, 2026) */
+body.dn-allpage #view-weather:has(#wxBg[data-mode="cloudy"]){background:linear-gradient(180deg,#565e6a,#7d8794 55%,#aeb6c0)!important}
+body.dn-allpage #view-weather:has(#wxBg[data-phase="dusk"]):has(#wxBg[data-mode="cloudy"]){background:linear-gradient(180deg,#565e6a,#7d8794 55%,#aeb6c0)!important}
+#view-coc{background:#000!important}
+body.dn-allpage #view-news{background:radial-gradient(ellipse 90% 26% at 50% 0%,rgba(255,209,102,.35),transparent 60%),linear-gradient(180deg,#000,#0d0b06 60%,#141005)!important}
+#view-news .ncard,#view-news .nfeed,#view-news article{background:rgba(20,18,10,.85)!important;border-color:rgba(255,209,102,.45)!important}
