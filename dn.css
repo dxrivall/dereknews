@@ -3030,7 +3030,6 @@ body.dn-dark .st-leaflet img{filter:none!important}
 .balldrop .happy2027{top:30px}
 
 /* Faster ball drop (Derek, Dec 26, 2026) */
-.balldrop .ball{animation:ballfall 3s ease-in .3s forwards}
-.balldrop .ball i{animation:ballspin 1.1s linear infinite}
-.balldrop .fw{animation:fwburst 1.3s ease-out 3.35s forwards}
-.balldrop .happy2027{animation:happy2027 .6s ease 3.9s forwards}
+.balldrop-ball{animation:dn-ballfall 3s cubic-bezier(.55,.06,.68,.19) .3s forwards}
+.balldrop .fw{animation:dn-fw 1.3s ease-out 3.35s forwards}
+.balldrop .happy2027{animation:dn-happy .6s ease-out 3.9s forwards}
