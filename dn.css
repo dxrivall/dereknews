@@ -3005,3 +3005,14 @@ body.dn-dark .st-leaflet img{filter:none!important}
 .balldrop .fw{position:absolute;left:50%;top:96px;width:6px;height:6px;margin:-3px;border-radius:50%;background:var(--c);box-shadow:0 0 10px 2px var(--c);opacity:0;pointer-events:none;animation:dn-fw 1.5s ease-out var(--dl) forwards}
 @keyframes dn-fw{0%{opacity:0;transform:rotate(var(--a)) translateY(0) scale(1)}12%{opacity:1}100%{opacity:0;transform:rotate(var(--a)) translateY(calc(var(--d)*-1)) scale(.35)}}
 @media(prefers-reduced-motion:reduce){.balldrop-ball{animation:none;transform:translateY(46px)}.balldrop .fw{display:none}}
+
+/* Tighten hero + Happy 2027 after drop (Derek, Dec 26, 2026) */
+#view-home .hero{padding-bottom:6px}
+#view-home .balldrop{height:80px;margin-top:-6px}
+.balldrop-pole{height:80px}
+#view-home .hero h1#dnTopName{margin:-44px 0 2px}
+@keyframes dn-ballfall{0%{transform:translateY(0) rotate(0deg)}14%{transform:translateY(0) rotate(40deg)}100%{transform:translateY(24px) rotate(360deg)}}
+.balldrop .fw{top:74px}
+.balldrop .happy2027{position:absolute;left:50%;top:58px;transform:translateX(-50%) scale(.7);white-space:nowrap;font-weight:800;font-size:17px;letter-spacing:.02em;color:#ffd166;text-shadow:0 0 14px rgba(255,190,40,.9),0 2px 6px rgba(0,0,0,.6);opacity:0;pointer-events:none;animation:dn-happy .8s ease-out 6.7s forwards}
+@keyframes dn-happy{to{opacity:1;transform:translateX(-50%) scale(1)}}
+@media(prefers-reduced-motion:reduce){.balldrop-ball{transform:translateY(24px)}.balldrop .happy2027{animation:none;opacity:1;transform:translateX(-50%)}}
