@@ -2962,3 +2962,7 @@ body.dn-dark .st-leaflet img{filter:none!important}
 
 /* Side nav archived Dec 25, 2026 (Derek); bottom nav restored */
 #dnJump{display:none!important}
+
+/* Weather location centered rounded pill (Derek, Dec 25, 2026) */
+.wx-locbar-wrap{align-items:center!important}
+.wx-locbar{background:rgba(7,31,18,.62)!important;border:1px solid rgba(74,222,128,.55)!important;border-radius:999px!important;padding:9px 18px!important;font-size:15px!important;font-weight:600!important;letter-spacing:0!important;text-transform:none!important;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
