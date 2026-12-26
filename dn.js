@@ -2245,7 +2245,7 @@ window.__dnTeams=(function(){
   function wxLiveBuild(){
     wxLive.parts=[];var skyEl=document.getElementById('wxLiveSky');var W=(skyEl&&skyEl.clientWidth)||window.innerWidth||360,H=(skyEl&&skyEl.clientHeight)||window.innerHeight||640;
     var n=0,kind='';
-    if(wxLive.mode==='snow'){n=120;kind='snow';}
+    if(wxLive.mode==='snow'){n=0;kind='';} /* snow effects removed Dec 25, 2026 (Derek) */
     else if(wxLive.mode==='rain'){n=130;kind='rain';}
     else if(wxLive.mode==='storm'){n=170;kind='rain';}
     else if(wxLive.mode==='drizzle'){n=55;kind='rain';}
@@ -2308,6 +2308,7 @@ window.__dnTeams=(function(){
   }
   function wxLiveStart(){if(wxLive.started)return;wxLive.started=true;wxLiveSize();wxLiveBuild();if(wxLive.reduced){wxLiveDraw(600);return;}requestAnimationFrame(wxLiveTick);}
   function wxSnowIntro(){
+    return; /* snow intro removed Dec 25, 2026 (Derek) */
     if(wxLive.introStart||wxLive.introDone||wxLive.reduced)return;
     /* Christmas-theme header flakes share the 3s intro (Derek,
        Dec 15): start with the canvas snow, fade out over the

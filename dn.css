@@ -2956,3 +2956,6 @@ body.dn-dark .st-leaflet img{filter:none!important}
 #wxLiveSky::before{background:linear-gradient(180deg,rgba(7,54,32,.96) 0,rgba(7,54,32,.72) 10%,rgba(7,54,32,.34) 20%,rgba(7,54,32,.08) 28%,rgba(7,54,32,0) 36%,rgba(7,54,32,0) 64%,rgba(7,54,32,.08) 72%,rgba(7,54,32,.34) 80%,rgba(7,54,32,.72) 90%,rgba(7,54,32,.97) 100%)}
 #view-weather .wx-hero-hourly .hour,#view-weather .days .day{background:linear-gradient(180deg,rgba(24,40,54,.80),rgba(14,28,40,.72))!important}
 #view-weather .wx-hero-hourly .hour.sun{background:linear-gradient(180deg,rgba(170,84,36,.62),rgba(130,56,26,.55))!important}
+
+/* Snow effects removed Dec 25, 2026 (Derek) */
+.garland-snow,.nav-snow,.wx-xmas-snow,#turkeyRain,.xmas-music-pill{display:none!important}
