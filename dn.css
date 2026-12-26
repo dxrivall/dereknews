@@ -3157,3 +3157,7 @@ a{color:var(--dn-gold)}
 #wxBg::after{background:none!important}
 #wxBgCanvas{opacity:.25!important}
 body.dn-allpage #view-weather{background:linear-gradient(180deg,#565e6a,#7d8794 30%,#aeb6c0 62%,#565e6a 88%,#000)!important;border-radius:0!important}
+
+/* Weather center column gray (Derek, Dec 26, 2026) */
+#view-weather .wxhero,#view-weather .wxhero-main,#view-weather .wx-hero{background:transparent!important;box-shadow:none!important;border:none!important}
+#wxLiveSky,#wxLiveSky[data-mode],#wxLiveSky[data-phase]{background:linear-gradient(180deg,#565e6a,#7d8794 35%,#aeb6c0 70%,#565e6a)!important}
