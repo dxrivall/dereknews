@@ -152,7 +152,7 @@ window.OneSignalDeferred=window.OneSignalDeferred||[];
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
 <link rel="stylesheet" href="dn.css?v=98">
 <script defer src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
-<script defer src="dn.js?v=117"></script>
+<script defer src="dn.js?v=118"></script>
 <script>if('serviceWorker' in navigator){var dnHadController=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',function(){if(dnHadController&&!sessionStorage.getItem('dn-sw-reloaded')){sessionStorage.setItem('dn-sw-reloaded','1');sessionStorage.setItem('dn-launch-at',String(Date.now()));location.reload();}});navigator.serviceWorker.register('OneSignalSDKWorker.js',{scope:'/dereknews/',updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});}</script>
 <link rel="preload" as="image" href="icon-512.png" fetchpriority="high"></head>
 <body>
@@ -315,7 +315,7 @@ window.OneSignalDeferred=window.OneSignalDeferred||[];
     <!-- Extended countdowns archived Dec 24, 2026 (Derek: Christmas countdown only) -->
   </section>
   <!-- Thanksgiving widget: above the weather widget -->
-  <section class="tg-banner" id="homeThanksgivingWidget" aria-label="Thanksgiving countdown">
+  <section class="tg-banner" id="homeThanksgivingWidget" style="display:none" aria-label="Thanksgiving countdown">
     <span class="xb-text" id="homeTGBig">🦃 <b id="homeTGDays">—</b><span id="homeTGSuffix"> days until Thanksgiving</span></span><button class="yc-plus" id="ycPlusTg" type="button" aria-label="Add your own countdown">+</button>
   </section>
   <!-- Weather widget: SIMPLE Apple-style (Nov 16) — place + icon on top,
