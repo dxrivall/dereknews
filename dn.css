@@ -3041,3 +3041,8 @@ body{background:linear-gradient(160deg,#101116,#1c1e27 45%,#2e303c)}
 body::before{background:radial-gradient(ellipse 60% 28% at 18% 10%,rgba(255,209,102,.20),transparent 70%),radial-gradient(ellipse 55% 24% at 84% 28%,rgba(220,224,235,.16),transparent 70%)}
 #view-home .hero h1#dnTopName{background:linear-gradient(100deg,#f6e27a,#d4af37 40%,#e8eaf2 65%,#b9bdc9);-webkit-background-clip:text;background-clip:text;color:transparent}
 .dn-sec-title,.dn-coc-title{color:#f2f3f7;text-shadow:0 2px 12px rgba(212,175,55,.35)}
+
+/* Gold & silver section backgrounds (Derek, Dec 26, 2026) */
+body.dn-allpage #view-home,body.dn-allpage #view-weather,body.dn-allpage #view-news,body.dn-allpage #view-sports,body.dn-allpage #view-faith,body.dn-allpage #view-coc{background:radial-gradient(ellipse 110% 36% at 50% -6%,rgba(255,209,102,.22),transparent 62%),linear-gradient(180deg,#14151b 0%,#1e2028 55%,#2b2e39 100%)!important;color:#f2f3f7}
+body.on-weather,body.on-home{background:#14151b!important}
+#wxBg,body.on-weather #wxBg{background:linear-gradient(180deg,#14151b,#23252f 55%,#333642)!important}
