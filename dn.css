@@ -3133,3 +3133,11 @@ body.dn-allpage #view-home::after{background:linear-gradient(180deg,transparent,
 /* Weather inner layers transparent, gray shows through (Derek, Dec 26, 2026) */
 #view-weather .wx-hero,#view-weather .wx-main,#wxBg,#wxBg::before,#wxBg::after{background:transparent!important;box-shadow:none!important}
 body.dn-allpage #view-weather{background:linear-gradient(180deg,#565e6a,#7d8794 35%,#aeb6c0 75%,#565e6a)!important}
+
+/* Beta background takeover (Derek, Dec 26, 2026) */
+body{background:#000!important}
+body.dn-allpage #view-home{background:radial-gradient(ellipse 90% 30% at 50% 18%,rgba(255,209,102,.38),transparent 62%),linear-gradient(180deg,#000 55%,#232830 82%,#565e6a)!important;margin-bottom:0!important;padding-bottom:24px!important}
+body.dn-allpage #view-home::after{display:none!important}
+body.dn-allpage #view-weather{background:linear-gradient(180deg,#565e6a,#7d8794 30%,#aeb6c0 62%,#565e6a 88%,#000)!important;margin-top:0!important}
+#view-weather .wx-hero,#view-weather .wx-main,#wxBg,#wxBg::before,#wxBg::after{background:transparent!important;box-shadow:none!important}
+body.dn-allpage #view-news,body.dn-allpage #view-sports,body.dn-allpage #view-faith{background:radial-gradient(ellipse 90% 22% at 50% 0%,rgba(255,209,102,.32),transparent 60%),linear-gradient(180deg,#000,#0d0b06 60%,#141005)!important}
