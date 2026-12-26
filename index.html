@@ -152,7 +152,7 @@ window.OneSignalDeferred=window.OneSignalDeferred||[];
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
 <link rel="stylesheet" href="dn.css?v=98">
 <script defer src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
-<script defer src="dn.js?v=118"></script>
+<script defer src="dn.js?v=119"></script>
 <script>if('serviceWorker' in navigator){var dnHadController=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',function(){if(dnHadController&&!sessionStorage.getItem('dn-sw-reloaded')){sessionStorage.setItem('dn-sw-reloaded','1');sessionStorage.setItem('dn-launch-at',String(Date.now()));location.reload();}});navigator.serviceWorker.register('OneSignalSDKWorker.js',{scope:'/dereknews/',updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});}</script>
 <link rel="preload" as="image" href="icon-512.png" fetchpriority="high"></head>
 <body>
@@ -1330,7 +1330,7 @@ window.__logoErr=function(img){
   <div class="faith-scene" aria-hidden="true"><svg viewBox="0 0 600 90" preserveAspectRatio="xMidYMax slice" role="presentation" focusable="false"><path d="M0 78 Q120 46 240 66 T480 58 T600 70 V90 H0 Z" fill="rgba(0,0,0,.28)"/><path d="M0 86 Q160 62 320 76 T600 80 V90 H0 Z" fill="rgba(0,0,0,.34)"/><g fill="rgba(0,0,0,.45)"><rect x="286" y="34" width="28" height="56"/><path d="M282 36 L300 20 L318 36 Z"/><rect x="297" y="8" width="6" height="16"/><rect x="292" y="2" width="16" height="4"/></g></svg></div>
   <script>(function(){var sw=document.getElementById('faithSwipe'),dots=document.querySelectorAll('#faithDots .faith-dot');if(!sw)return;function sync(){var w=sw.clientWidth||1,idx=Math.round(sw.scrollLeft/w);dots.forEach(function(b,i){b.classList.toggle('on',i===idx);});}sw.addEventListener('scroll',function(){requestAnimationFrame(sync);},{passive:true});dots.forEach(function(b,i){b.addEventListener('click',function(){sw.scrollTo({left:i*(sw.clientWidth+12),behavior:'smooth'});});});})();</script>
 </main>
-<main class="wrap view" id="view-coc" hidden>
+<main class="wrap view dn-coc-block" id="view-coc" style="display:none" hidden>
 
 
   <div class="hero"><h1>⚔️ Clash of Clans</h1></div>
