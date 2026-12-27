@@ -3193,3 +3193,9 @@ body.dn-allpage #view-home,body.dn-allpage #view-weather{position:relative!impor
 #wxLiveSky .wxbg-clouds,#wxLiveSky .wxbg-sun,#wxLiveSkyCanvas{display:none!important}
 #wxLiveSky::after{display:none!important}
 body.dn-allpage #view-weather{padding-left:20px!important;padding-right:20px!important;box-sizing:border-box!important}
+
+/* Weather full screen, kill white edges (Derek, Dec 27, 2026) */
+html,body{background:#000!important}
+.pager-viewport{max-width:none!important;width:100%!important;background:#000!important}
+body.dn-allpage #view-weather{background:linear-gradient(180deg,#33424f,#526678 55%,#71879a)!important}
+#wxLiveSky{background:transparent!important}
