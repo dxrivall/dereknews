@@ -1640,5 +1640,5 @@ window.__logoErr=function(img){
 /* Weather pill only when Weather section isn't visible (Derek, Dec 25, 2026) */
 (function(){var pill=document.getElementById('wxGlance'),wx=document.getElementById('view-weather');if(!pill||!wx||!window.IntersectionObserver)return;new IntersectionObserver(function(es){es.forEach(function(e){pill.style.visibility=e.isIntersecting?'hidden':'visible';pill.style.pointerEvents=e.isIntersecting?'none':'';});},{threshold:0.02}).observe(wx);})();
 </script>
-</body>
+<script>addEventListener("load",function(){setTimeout(function(){scrollTo(0,0)},50)})</script></body>
 </html>
