@@ -3183,3 +3183,7 @@ body.dn-allpage #view-weather{background:transparent!important}
 /* Full-bleed Home+Weather, no column edges (Derek, Dec 27, 2026) */
 body.dn-allpage #view-home,body.dn-allpage #view-weather{width:100vw!important;max-width:none!important;margin-left:calc(50% - 50vw)!important;margin-right:calc(50% - 50vw)!important;border-radius:0!important}
 #wxLiveSky{left:0!important;right:0!important;width:100%!important;border-radius:0!important}
+
+/* Full-bleed v2 + Happy clear of ball (Derek, Dec 27, 2026) */
+body.dn-allpage #view-home,body.dn-allpage #view-weather{position:relative!important;left:50%!important;transform:translateX(-50%)!important;width:100vw!important;max-width:100vw!important;margin-left:0!important;margin-right:0!important}
+.balldrop .happy2027{top:-30px!important}
