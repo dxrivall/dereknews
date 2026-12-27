@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-27T01:58:13Z",
-  "fetched_at": "2026-12-27T01:58:13.093Z",
+  "updated_at": "2026-12-27T08:37:48Z",
+  "fetched_at": "2026-12-27T08:37:48.032Z",
   "source": "clashboard.gg/clan/2JQVGQRC9",
   "clan": {
     "name": "WAR II",
@@ -16,7 +16,7 @@
     "league": "Silver League I",
     "capitalLeague": "Bronze League III",
     "clanPoints": 15650,
-    "clanBuilderPoints": 12901,
+    "clanBuilderPoints": 12980,
     "clanCapitalPoints": 302,
     "requiredTownhallLevel": 1,
     "requiredTrophies": 5500,
@@ -48,7 +48,7 @@
         "role": "coLeader",
         "th": 19,
         "expLevel": 247,
-        "trophies": 382,
+        "trophies": 482,
         "league": "Legend League",
         "leagueTier": "Electro League 32",
         "donations": 0,
@@ -3267,25 +3267,16 @@
   },
   "capital": {
     "participationAvailable": true,
-    "startTime": "20261218T070000.000Z",
-    "endTime": "20261221T070000.000Z",
-    "state": "ended",
-    "capitalTotalLoot": 5631,
+    "startTime": "20261225T070000.000Z",
+    "endTime": "20261228T070000.000Z",
+    "state": "ongoing",
+    "capitalTotalLoot": 0,
     "raidsCompleted": 0,
-    "totalAttacks": 6,
-    "enemyDistrictsDestroyed": 2,
-    "offensiveReward": 45,
+    "totalAttacks": 0,
+    "enemyDistrictsDestroyed": 0,
+    "offensiveReward": 0,
     "defensiveReward": 0,
-    "members": [
-      {
-        "tag": "#GUVC2U9Q",
-        "name": "Nastypu",
-        "attacks": 6,
-        "attackLimit": 5,
-        "bonusAttackLimit": 1,
-        "capitalResourcesLooted": 5631
-      }
-    ],
+    "members": [],
     "skipped": [
       {
         "tag": "#Q828YPY8J",
@@ -3354,6 +3345,12 @@
         "townHallLevel": 13
       },
       {
+        "tag": "#GUVC2U9Q",
+        "name": "Nastypu",
+        "role": "coLeader",
+        "townHallLevel": 19
+      },
+      {
         "tag": "#R80PGRL0C",
         "name": "NightHawk",
         "role": "admin",
@@ -3392,7 +3389,7 @@
     ],
     "partial": [],
     "rosterSize": 18,
-    "rosterAttacked": 1,
+    "rosterAttacked": 0,
     "rosterCaveat": true
   }
 }
