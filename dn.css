@@ -3161,3 +3161,10 @@ body.dn-allpage #view-weather{background:linear-gradient(180deg,#565e6a,#7d8794 
 /* Weather center column gray (Derek, Dec 26, 2026) */
 #view-weather .wxhero,#view-weather .wxhero-main,#view-weather .wx-hero{background:transparent!important;box-shadow:none!important;border:none!important}
 #wxLiveSky,#wxLiveSky[data-mode],#wxLiveSky[data-phase]{background:linear-gradient(180deg,#565e6a,#7d8794 35%,#aeb6c0 70%,#565e6a)!important}
+
+/* Image2 live everywhere, speed, launch glitch fix (Derek, Dec 26, 2026) */
+html{background:#000}
+body{background:#000!important}
+#wxLiveSky,#wxBg{transition:none!important;animation:none!important}
+body.dn-allpage #view-weather{background:linear-gradient(180deg,#3a4a52,#6b7c8a 35%,#8d9aa8 65%,#565e6a 90%,#000)!important}
+*{will-change:auto}
