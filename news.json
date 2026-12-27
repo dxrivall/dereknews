@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T19:33:49.965115Z",
+  "updated_at": "2026-12-27T19:38:56.913077Z",
   "sections": {
     "topnews": [
       {
@@ -8,6 +8,13 @@
         "link": "https://www.bbc.co.uk/news/articles/cm4gg7p8y42yo?at_medium=RSS&at_campaign=rss",
         "published": "2026-12-27T19:30:25Z",
         "thumb": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/973e/live/c6070a80-020c-11f2-8da9-0d258fad57f6.png"
+      },
+      {
+        "title": "Eisenkot vows a 'firm hand' after violent anti-government protests, and other Middle East news",
+        "source": "PBS NewsHour",
+        "link": "https://www.pbs.org/newshour/world/eisenkot-vows-a-firm-hand-after-violent-anti-government-protests-and-other-middle-east-news",
+        "published": "2026-12-27T19:29:30Z",
+        "thumb": "https://d3i6fh83elv35t.cloudfront.net/static/2026/12/2026-12-27T013510Z_88084312_RC2YFPAFPQKO_RTRMADP_3_ISRAEL-PROTESTS-1024x683.jpg"
       },
       {
         "title": "Rail passengers in parts of UK urged not to travel due to disruption and 'extremely busy' services",
@@ -22,6 +29,13 @@
         "link": "https://www.pbs.org/newshour/health/the-number-of-confirmed-ebola-cases-in-congo-tops-14000-government-says",
         "published": "2026-12-27T19:08:05Z",
         "thumb": "https://d3i6fh83elv35t.cloudfront.net/static/2026/12/2026-12-25T122203Z_1836833206_RC2DEPACX5BR_RTRMADP_3_HEALTH-EBOLA-CONGO-CHRISTMAS-1024x668.jpg"
+      },
+      {
+        "title": "Astronauts complete six-hour spacewalk to fix faulty pump on ISS",
+        "source": "BBC News",
+        "link": "https://www.bbc.co.uk/news/videos/cm700qxlwqylo?at_medium=RSS&at_campaign=rss",
+        "published": "2026-12-27T19:07:14Z",
+        "thumb": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/7872/live/00063900-0225-11f2-857b-116d6e26972c.jpg"
       },
       {
         "title": "Rival protests erupt in Bangladesh over Hasina’s return plans",
@@ -92,20 +106,6 @@
         "link": "https://www.aljazeera.com/video/newsfeed/2026/12/27/ethiopia-insists-rsf-didnt-launch-an-attack-from-ethiopias?traffic_source=rss",
         "published": "2026-12-27T18:04:36Z",
         "thumb": ""
-      },
-      {
-        "title": "Ebola cases soar to 14,000 in DR Congo",
-        "source": "Al Jazeera",
-        "link": "https://www.aljazeera.com/news/2026/12/27/ebola-cases-soar-to-14000-in-dr-congo?traffic_source=rss",
-        "published": "2026-12-27T18:01:45Z",
-        "thumb": ""
-      },
-      {
-        "title": "Rare The Hobbit book found in charity shop sells for £5,200",
-        "source": "BBC News",
-        "link": "https://www.bbc.co.uk/news/articles/c5n44x07mrx8o?at_medium=RSS&at_campaign=rss",
-        "published": "2026-12-27T18:01:34Z",
-        "thumb": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/a7d4/live/9cd24c30-0200-11f2-83aa-1be806eb3ef7.jpg"
       }
     ],
     "local": [
@@ -375,17 +375,24 @@
         "thumb": ""
       },
       {
-        "title": "Powerful Storm Set to Batter the Northeast With Rain, Snow and High Winds",
-        "source": "The New York Times",
-        "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOOVJ2b0NpS2ZKaFNQLWh6MHUwRUJlY2pzNEJUbVdlNFpYTWd1cTJZZ2JjRVBEWmVpd2VvbzNRMmd4UEtHbVlxeUs2bGFvVHBDV0RERzIzUWRoWVE3T1NQZmVycU1oQUNHUl84ZzZSaWtRUnUwT3lVSHVJQVd2eVV5TWJmbUw?oc=5",
-        "published": "2026-12-27T19:14:37Z",
-        "thumb": ""
-      },
-      {
         "title": "Winter weather advisory issued for parts of California",
         "source": "cedarnews.net",
         "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxPMm1KaVBGTzZmTGw0LUtRWjlIMGFnektDU3JHbVdhcW5MUkYtVVNXMU5FMGtiWExtVXFmLUdRR1N6YXRLc3J1NnAxZUEycUJScm9MVVJ2aGMwZEpVOXVvWHJXUWQxVUdWYTk3X3JKX3NQTVZHOHF0aVVPNjVic0JQR1lsSGtKOEM4V2g5eGtCM1NoMDQ5OGcta2N2MFJCQQ?oc=5",
         "published": "2026-12-27T19:08:04Z",
+        "thumb": ""
+      },
+      {
+        "title": "St. Lawrence and Clinton counties under a winter storm warning Monday and Tuesday — as much as 11 inches of snow",
+        "source": "Syracuse.com",
+        "link": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxOZGtUeXBSazlVVnhYeWxCeGQ3dDUwU1FmdHR0NTBvaEcybVRya2EybFFtcDMwUmNsckMzdmdMUDU0VVE4N3M0NVVKX29tSkRXb1R0cEZEX0hoWEkwZXZweUltTVkyZkxTYXNKNnhUZURORnowRExrel9YRGFrelNmNUY5emdJaGk5QlYxZ3Q3a3YwTVZqdklvWDBpR0cxb1ZMUkRTdVBFZEdUUGRTUVB3WFRUVTJEUklmZjlaNzRFTjFGZFZOd0xxbzFqQ2h6d3FIZGdNYlFBM3pzYktod0JIZnBkZkdWVFg0?oc=5",
+        "published": "2026-12-27T19:04:00Z",
+        "thumb": ""
+      },
+      {
+        "title": "Winter storm warning active for Delaware County Monday and Tuesday — may reach 12 inches of snow",
+        "source": "Syracuse.com",
+        "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxPdldiTmRGTmFCbkZnQ2V1QVlvZ1hhTEo2d1NLMzREam1ZcnBJYzdJTkVpQXFQMk51ZWN4UEpNTkh0YmgxSnB6VWg4aUJBNktqRDBFc3BHdUgzUnoxS25ESjlQb0lqYlJHUnYxWkE5WEVGLVdBeU1uR1N6dm5yUm9UazlpSFV1ZjV3UFFXNzBwdTYzUkRIY1BoalZmamZKRWYwdS1XMk1EaFVLdDU0eHFaN1RlN2JpSkVuVkNNWWhySnRnbXFXV3RYRzZvU0FGWGlabkZjdUNrRVgtenZmZ083Yw?oc=5",
+        "published": "2026-12-27T18:59:00Z",
         "thumb": ""
       },
       {
@@ -424,6 +431,13 @@
         "thumb": ""
       },
       {
+        "title": "Powerful Nor'easter will bring flooding & snow to parts of the Hudson Valley",
+        "source": "News12 | Westchester",
+        "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOU05LUWlkQWl0TjE4d1NUV3h4anJtRkxfYm5QRWh2ZU5TYUl0S2RTaEh4Zl85OTA1VHg2ZnQxenJDT2ROSlJaNmlGeWVoNXJjMWZYaDRlWGMyUE1PaTNWTmxEVDI4Z1N4Q1EzYXFlWXM5SzdYV1AwcnFUUHJ5WlItZEpnTkFTcHR6TWVVQnh6elJWV0ZScUw3Sk9PaDRyV1RST0pyZGZhZ0Y3WVFkQTdZ?oc=5",
+        "published": "2026-12-27T17:23:45Z",
+        "thumb": ""
+      },
+      {
         "title": "Quiet today, nor'easter brings rain/snow Monday",
         "source": "LocalSYR",
         "link": "https://www.localsyr.com/weather/storm-team-forecast-for-syracuse/",
@@ -435,20 +449,6 @@
         "source": "Rolling Out",
         "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQUUFzMFphNXg0NUptWE1ScjBFc2J0SGx3SWpHN2IwbFN6QWFoUXVtUFJ2Y2JUZWVzZHB2N1FudUQ3RmFySE94TGJRc1hXZFJqNWdoYU10Y3hMUUZHblMyaEpTTzZLMVZxdEFxU0ltU0hJcG5jaTdObFJFVGN4aFhhZw?oc=5",
         "published": "2026-12-27T15:55:45Z",
-        "thumb": ""
-      },
-      {
-        "title": "US Winter Storm Warning: Up to 15 Inches of Snow, 60 MPH Winds Expected Across Virginia; Travel Disruptions and Power Outages Feared",
-        "source": "The Sunday Guardian",
-        "link": "https://news.google.com/rss/articles/CBMiiAJBVV95cUxQc0E3YnBUQUZFTVRQM043em9wR3dFcmMwMlFwTXZLTzBpdGY5cEpXVVNPVW5PMWt2ZHcwcUVFcmVlaHdlYVp1VlkwTGxyN3NOeVBLeTN1cGktZE5jYjBPaF8zMUx4TXlHUEhKMVlEbkpDazFwd1ZfTUJkUnBxWmtBMEFyc2tOQWl6Rzc2UVh5NWszVmYyS0o3SlFxajVVMGR3aWl3VG83T19PazZCbkJOczFSdmRibnc3S1hYRWpibHBBd29VTDJhTDVkOTZDSDZMMkUxdGNfT3Y2b2F3MEFzUzhZX1VYc1NmV0Y1STRRa3VneTdWMElrRkR3SGpXWl9aYnhxT0E1RUbSAY4CQVVfeXFMTjAzYWdwcnJDclZwanJOeXkxX0dMejFhUEJwNFhBZDctY3ZmUThCb2d0eFIxR1d4TEgyWHZFNFBJRVJocHhDX2pOTTdURlZ2a2ZsODhOdklqcTUwQjRKZG04aTg4bkZrUVY3Uy1RQlF6U3JkRjlNZUlJdU5WTE5DUUo5b3ctX294RnBWeVVkejUtMlV1ejVVU2tPVlVPWC04emhzdFR0cUZHY0dyM0JacWU0OF9zcWU4a3dFaHdoY0pIbXlXYTNFaVRaMlEwZVhOd0dGaVZ6QnJ4ZlZHc3pVVEp0bVpvcmRsRmxKR1c4UzJtWVVvQ29zeExrandGSi10eENOelRlVllVOUNNTjRB?oc=5",
-        "published": "2026-12-27T15:54:34Z",
-        "thumb": ""
-      },
-      {
-        "title": "Winter storm warnings bring up to 15 inches of snow and 60 MPH gusts across Virginia",
-        "source": "ARYnews.tv",
-        "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPdlpxeVR3TFBIdUEtLWlJY2NqYlhFX1JENUVuNzJfX0RKWUlxTC1LZ2xCbmg3MlZibS1rUGNycjBDVnpwRjd3TV9wM3JKRWdhNml0ejQ1Z3gyVlhwNWh2ZThzQ3ZaMkNLbWJ2WTlUZ2hiUnMxejllbnVONWpuQm93alFubVV1XzRkRDlsYUdtM2syNGNrenprX25pd05qUGVkVmxZQ0dB?oc=5",
-        "published": "2026-12-27T15:45:54Z",
         "thumb": ""
       }
     ]
