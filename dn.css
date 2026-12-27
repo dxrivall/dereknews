@@ -3201,3 +3201,9 @@ body.dn-allpage #view-weather{background:linear-gradient(180deg,#33424f,#526678 
 
 /* Weather live sky forced, Happy below ball (Derek, Dec 27, 2026) */
 body.dn-allpage main#view-weather.wrap{background:linear-gradient(180deg,#33424f 0%,#526678 55%,#71879a 100%)!important}
+
+/* Audit fixes: no white top/bottom, weather live top (Derek, Dec 27, 2026) */
+html,body,.pager-viewport,.pager-track{background:#000!important}
+body.dn-allpage main#view-weather.wrap{background:linear-gradient(180deg,#526678 0%,#71879a 55%,#526678 100%)!important}
+#view-home{margin-top:0!important}
+footer,.dn-footer{background:#000!important;color:#fff!important}
