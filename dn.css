@@ -3180,40 +3180,13 @@ body.dn-allpage #view-weather{background:linear-gradient(180deg,#3a4a52,#6b7c8a 
 #wxLiveSky[data-mode="storm"]{background:linear-gradient(180deg,#171430,#332e5c 55%,#544e85)!important}
 body.dn-allpage #view-weather{background:transparent!important}
 
-/* Full-bleed Home+Weather, no column edges (Derek, Dec 27, 2026) */
-body.dn-allpage #view-home,body.dn-allpage #view-weather{width:100vw!important;max-width:none!important;margin-left:calc(50% - 50vw)!important;margin-right:calc(50% - 50vw)!important;border-radius:0!important}
-#wxLiveSky{left:0!important;right:0!important;width:100%!important;border-radius:0!important}
-
-/* Full-bleed v2 + Happy clear of ball (Derek, Dec 27, 2026) */
-body.dn-allpage #view-home,body.dn-allpage #view-weather{position:relative!important;left:50%!important;transform:translateX(-50%)!important;width:100vw!important;max-width:100vw!important;margin-left:0!important;margin-right:0!important}
-
-/* Weather only: flat live sky full width, no cloud column (Derek, Dec 27, 2026) */
-#wxLiveSky{-webkit-mask-image:none!important;mask-image:none!important;inset:0!important}
-#wxLiveSky .wxbg-clouds,#wxLiveSky .wxbg-sun,#wxLiveSkyCanvas{display:none!important}
-#wxLiveSky::after{display:none!important}
-body.dn-allpage #view-weather{padding-left:20px!important;padding-right:20px!important;box-sizing:border-box!important}
-
-/* Weather full screen, kill white edges (Derek, Dec 27, 2026) */
+/* Seamless like Dec 26 image (Derek, Dec 27, 2026) */
 html,body{background:#000!important}
-.pager-viewport{max-width:none!important;width:100%!important;background:#000!important}
-body.dn-allpage #view-weather{background:linear-gradient(180deg,#33424f,#526678 55%,#71879a)!important}
-#wxLiveSky{background:transparent!important}
-
-/* Weather live sky forced, Happy below ball (Derek, Dec 27, 2026) */
-body.dn-allpage main#view-weather.wrap{background:linear-gradient(180deg,#33424f 0%,#526678 55%,#71879a 100%)!important}
-
-/* Audit fixes: no white top/bottom, weather live top (Derek, Dec 27, 2026) */
-html,body,.pager-viewport,.pager-track{background:#000!important}
-body.dn-allpage main#view-weather.wrap{background:linear-gradient(180deg,#526678 0%,#71879a 55%,#526678 100%)!important}
-#view-home{margin-top:0!important}
-footer,.dn-footer{background:#000!important;color:#fff!important}
-
-/* Audit v2: kill grey bands top/bottom (Derek, Dec 27, 2026) */
 body::before{display:none!important}
-body.dn-allpage #view-news,body.dn-allpage #view-sports,body.dn-allpage #view-faith,body.dn-allpage #view-coc{background:#000!important}
-.wrap{background:transparent!important}
-#view-home{background:linear-gradient(180deg,#000 55%,#232830 82%,#526678)!important}
-
-/* Phone audit: black bottom, live weather hero (Derek, Dec 27, 2026) */
+.pager-viewport{max-width:none!important;width:100%!important;background:#000!important}
+body.dn-allpage #view-home{background:linear-gradient(180deg,#000 55%,#232830 82%,#526678)!important}
+body.dn-allpage main#view-weather.wrap{background:linear-gradient(180deg,#526678 0%,#71879a 55%,#526678 100%)!important}
+#wxLiveSky{background:transparent!important;-webkit-mask-image:none!important;mask-image:none!important}
+#wxLiveSky .wxbg-clouds,#wxLiveSky .wxbg-sun,#wxLiveSkyCanvas{display:none!important}
 .cuts-bottom{background:#000!important}
-#view-weather .wxhero{background:linear-gradient(180deg,#526678,#71879a)!important;margin:0 -20px!important;padding-left:20px!important;padding-right:20px!important}
+body.dn-allpage #view-news,body.dn-allpage #view-sports,body.dn-allpage #view-faith{background:#000!important}
