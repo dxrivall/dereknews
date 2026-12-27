@@ -3199,3 +3199,7 @@ html,body{background:#000!important}
 .pager-viewport{max-width:none!important;width:100%!important;background:#000!important}
 body.dn-allpage #view-weather{background:linear-gradient(180deg,#33424f,#526678 55%,#71879a)!important}
 #wxLiveSky{background:transparent!important}
+
+/* Weather live sky forced, Happy below ball (Derek, Dec 27, 2026) */
+body.dn-allpage main#view-weather.wrap{background:linear-gradient(180deg,#33424f 0%,#526678 55%,#71879a 100%)!important}
+.balldrop .happy2027{top:96px!important}
