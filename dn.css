@@ -3213,3 +3213,7 @@ body::before{display:none!important}
 body.dn-allpage #view-news,body.dn-allpage #view-sports,body.dn-allpage #view-faith,body.dn-allpage #view-coc{background:#000!important}
 .wrap{background:transparent!important}
 #view-home{background:linear-gradient(180deg,#000 55%,#232830 82%,#526678)!important}
+
+/* Phone audit: black bottom, live weather hero (Derek, Dec 27, 2026) */
+.cuts-bottom{background:#000!important}
+#view-weather .wxhero{background:linear-gradient(180deg,#526678,#71879a)!important;margin:0 -20px!important;padding-left:20px!important;padding-right:20px!important}
