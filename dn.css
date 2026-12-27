@@ -3179,3 +3179,7 @@ body.dn-allpage #view-weather{background:linear-gradient(180deg,#3a4a52,#6b7c8a 
 #wxLiveSky[data-mode="snow"]{background:linear-gradient(180deg,#42688f,#6d97bb 55%,#97b9d6)!important}
 #wxLiveSky[data-mode="storm"]{background:linear-gradient(180deg,#171430,#332e5c 55%,#544e85)!important}
 body.dn-allpage #view-weather{background:transparent!important}
+
+/* Full-bleed Home+Weather, no column edges (Derek, Dec 27, 2026) */
+body.dn-allpage #view-home,body.dn-allpage #view-weather{width:100vw!important;max-width:none!important;margin-left:calc(50% - 50vw)!important;margin-right:calc(50% - 50vw)!important;border-radius:0!important}
+#wxLiveSky{left:0!important;right:0!important;width:100%!important;border-radius:0!important}
