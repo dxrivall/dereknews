@@ -3207,3 +3207,9 @@ html,body,.pager-viewport,.pager-track{background:#000!important}
 body.dn-allpage main#view-weather.wrap{background:linear-gradient(180deg,#526678 0%,#71879a 55%,#526678 100%)!important}
 #view-home{margin-top:0!important}
 footer,.dn-footer{background:#000!important;color:#fff!important}
+
+/* Audit v2: kill grey bands top/bottom (Derek, Dec 27, 2026) */
+body::before{display:none!important}
+body.dn-allpage #view-news,body.dn-allpage #view-sports,body.dn-allpage #view-faith,body.dn-allpage #view-coc{background:#000!important}
+.wrap{background:transparent!important}
+#view-home{background:linear-gradient(180deg,#000 55%,#232830 82%,#526678)!important}
