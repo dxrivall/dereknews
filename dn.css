@@ -3186,7 +3186,6 @@ body.dn-allpage #view-home,body.dn-allpage #view-weather{width:100vw!important;m
 
 /* Full-bleed v2 + Happy clear of ball (Derek, Dec 27, 2026) */
 body.dn-allpage #view-home,body.dn-allpage #view-weather{position:relative!important;left:50%!important;transform:translateX(-50%)!important;width:100vw!important;max-width:100vw!important;margin-left:0!important;margin-right:0!important}
-.balldrop .happy2027{top:-30px!important}
 
 /* Weather only: flat live sky full width, no cloud column (Derek, Dec 27, 2026) */
 #wxLiveSky{-webkit-mask-image:none!important;mask-image:none!important;inset:0!important}
@@ -3202,4 +3201,3 @@ body.dn-allpage #view-weather{background:linear-gradient(180deg,#33424f,#526678 
 
 /* Weather live sky forced, Happy below ball (Derek, Dec 27, 2026) */
 body.dn-allpage main#view-weather.wrap{background:linear-gradient(180deg,#33424f 0%,#526678 55%,#71879a 100%)!important}
-.balldrop .happy2027{top:96px!important}
