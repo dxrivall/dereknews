@@ -3168,3 +3168,14 @@ body{background:#000!important}
 #wxLiveSky,#wxBg{transition:none!important;animation:none!important}
 body.dn-allpage #view-weather{background:linear-gradient(180deg,#3a4a52,#6b7c8a 35%,#8d9aa8 65%,#565e6a 90%,#000)!important}
 *{will-change:auto}
+
+/* Live weather colors, not gray (Derek, Dec 26, 2026) */
+#wxLiveSky[data-mode="clear-night"]{background:linear-gradient(180deg,#05091a,#14264c 55%,#2c4470)!important}
+#wxLiveSky[data-mode="clear-day"]{background:linear-gradient(180deg,#2b5ea6,#5b9bd9 55%,#93c2ef)!important}
+#wxLiveSky[data-mode="partly-night"]{background:linear-gradient(180deg,#0a1428,#22365c 55%,#3c547e)!important}
+#wxLiveSky[data-mode="partly-day"]{background:linear-gradient(180deg,#38679f,#6393c6 55%,#93b6dd)!important}
+#wxLiveSky[data-mode="cloudy"]{background:linear-gradient(180deg,#33424f,#526678 55%,#71879a)!important}
+#wxLiveSky[data-mode="rain"],#wxLiveSky[data-mode="drizzle"]{background:linear-gradient(180deg,#20303f,#38546d 55%,#55748f)!important}
+#wxLiveSky[data-mode="snow"]{background:linear-gradient(180deg,#42688f,#6d97bb 55%,#97b9d6)!important}
+#wxLiveSky[data-mode="storm"]{background:linear-gradient(180deg,#171430,#332e5c 55%,#544e85)!important}
+body.dn-allpage #view-weather{background:transparent!important}
