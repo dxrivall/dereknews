@@ -1,58 +1,58 @@
 {
- "updated_at": "2026-12-27T09:33:06.672780+00:00",
+ "updated_at": "2026-12-27T16:32:44.640571+00:00",
  "source": "PowerOutage (poweroutage.com), fetched server-side",
  "state": {
   "tracked": 8391718,
-  "out": 79,
-  "pct": 0.0,
-  "source_updated": "2026-12-27T09:23:12+00:00",
+  "out": 917,
+  "pct": 0.01,
+  "source_updated": "2026-12-27T16:23:31+00:00",
   "name": "New York",
   "utilities": [
    {
+    "name": "Con Edison",
+    "tracked": 3626606,
+    "out": 431,
+    "pct": 0.01
+   },
+   {
+    "name": "National Grid",
+    "tracked": 1703486,
+    "out": 205,
+    "pct": 0.01
+   },
+   {
     "name": "PSEG Long Island",
     "tracked": 1159904,
-    "out": 36,
-    "pct": 0.0
+    "out": 145,
+    "pct": 0.01
    },
    {
     "name": "Orange & Rockland Utilities Inc",
     "tracked": 242447,
-    "out": 23,
-    "pct": 0.01
-   },
-   {
-    "name": "Con Edison",
-    "tracked": 3626606,
-    "out": 19,
-    "pct": 0.0
+    "out": 107,
+    "pct": 0.04
    },
    {
     "name": "New York State Electric & Gas",
     "tracked": 919906,
-    "out": 1,
+    "out": 18,
     "pct": 0.0
    },
    {
     "name": "Central Hudson Gas & Electric Corp",
     "tracked": 316630,
-    "out": 0,
-    "pct": 0.0
-   },
-   {
-    "name": "Delaware County Electric Coop",
-    "tracked": 5437,
-    "out": 0,
+    "out": 8,
     "pct": 0.0
    },
    {
     "name": "FirstEnergy",
     "tracked": 3818,
-    "out": 0,
-    "pct": 0.0
+    "out": 3,
+    "pct": 0.08
    },
    {
-    "name": "National Grid",
-    "tracked": 1703486,
+    "name": "Delaware County Electric Coop",
+    "tracked": 5437,
     "out": 0,
     "pct": 0.0
    },
@@ -96,16 +96,16 @@
  },
  "county": {
   "tracked": 213432,
-  "out": 0,
-  "source_updated": "2026-12-27T09:23:11+00:00",
-  "pct": 0.0,
+  "out": 21,
+  "source_updated": "2026-12-27T16:23:30+00:00",
+  "pct": 0.01,
   "name": "Onondaga County",
   "utilities": [
    {
     "name": "National Grid",
     "tracked": 205277,
-    "out": 0,
-    "pct": 0.0
+    "out": 21,
+    "pct": 0.01
    },
    {
     "name": "New York State Electric & Gas",
