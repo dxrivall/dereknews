@@ -3242,3 +3242,6 @@ body.dn-allpage:has(#wxBg[data-mode="cloudy"]) main#view-weather.wrap{background
 /* Top patch Dec27: status bar matches hero */
 html,body{background:#1a2433!important}
 html:has(#wxBg[data-mode="cloudy"]),body:has(#wxBg[data-mode="cloudy"]){background:#2e353d!important}
+/* Gold sparkle top card only, fade before Weather (Derek Dec 27) */
+body.dn-allpage #view-home{position:relative;overflow:hidden}
+body.dn-allpage #view-home::before,body.dn-allpage:has(#wxBg[data-mode="cloudy"]) #view-home::before{display:block!important;content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(circle,rgba(255,215,120,.95) 1.3px,transparent 2px),radial-gradient(circle,rgba(255,233,168,.8) 1px,transparent 1.7px);background-size:72px 72px,110px 110px;background-position:0 0,38px 48px;opacity:.85!important;-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 55%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,#000 55%,transparent 100%)}
