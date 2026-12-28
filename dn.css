@@ -3272,3 +3272,7 @@ body.on-home,body.on-weather,body.dn-allpage,html:has(body.on-home),html:has(bod
 /* Side glitch Dec28: hide page scrollbar thumb */
 html,body{scrollbar-width:none!important}
 html::-webkit-scrollbar,body::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
+/* Side glitch Dec28: verse swipe panel peeking at right edge */
+#dnHeroSwipe{width:100%!important;max-width:100%!important;box-sizing:border-box!important}
+#dnHeroSwipe>*{flex:0 0 100%!important;min-width:100%!important;max-width:100%!important;box-sizing:border-box!important;overflow:hidden!important}
+body.dn-allpage #view-home{overflow:hidden!important}
