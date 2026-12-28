@@ -1290,6 +1290,7 @@ window.__dnTeams=(function(){
          within 48 hours of war end — CWL included, so during the 7-day
          league it shows current war or yesterday's W/L, then goes back
          down 48 hours after the last war ends. */
+      active=false; /* CoC archived Dec 28, 2026 at Derek's ask — stays down even during wars until he says restore. */
       if(active&&war.state==='warEnded'){var __we=parseWarTime(war.endTime||war.battleEndTime);if(!isFinite(__we)||Date.now()-__we>48*3600*1000)active=false;}
       document.body.classList.toggle('dn-coc-on',!!active);
       var cocWrap=document.getElementById('cocSwipeWrap');
@@ -1561,7 +1562,7 @@ window.__dnTeams=(function(){
     var wrap=document.getElementById('cocSwipeWrap'),news=document.getElementById('view-sports');
     if(!wrap||!news)return;
     cocBlock=document.createElement('div');cocBlock.className='dn-coc-block';
-    cocBlock.innerHTML='<h2 class="dn-coc-title">Clash of Clans</h2>';if(window.__dnCocActive===false)cocBlock.style.display='none';
+    cocBlock.innerHTML='<h2 class="dn-coc-title">Clash of Clans</h2>';if(window.__dnCocActive!==true)cocBlock.style.display='none';
     news.parentNode.insertBefore(cocBlock,news);
     cocBlock.appendChild(wrap);
   }
