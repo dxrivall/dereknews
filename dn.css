@@ -3265,3 +3265,5 @@ body.dn-allpage main.cuts-bottom,body.dn-allpage #ycSection,body.dn-allpage foot
 body.dn-allpage #view-faith,body:not(.dn-coc-on) #view-coc{display:none!important}
 .cuts-bottom,footer{content-visibility:auto;contain-intrinsic-size:auto 300px}
 img{content-visibility:auto}
+/* Bottom/side band black Dec28: beat cloudy body patch specificity */
+html:has(#wxBg[data-mode="cloudy"]),body:has(#wxBg[data-mode="cloudy"]),.pager-viewport,.pager-track{background:#000!important}
