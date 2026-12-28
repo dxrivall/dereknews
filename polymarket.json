@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-28T12:15:16.392089+00:00",
+  "updated_at": "2026-12-28T22:42:47.479896+00:00",
   "games": [
     {
       "series": "KXNHLGAME",
       "event": "nhl-las-min-2026-12-28",
       "title": "Vegas Golden Knights vs. Minnesota Wild",
       "teams": {
-        "Vegas Golden Knights": 42,
-        "Minnesota Wild": 58
+        "Vegas Golden Knights": 0,
+        "Minnesota Wild": 100
       }
     },
     {
@@ -15,8 +15,8 @@
       "event": "nhl-nsh-fla-2026-12-28",
       "title": "Nashville Predators vs. Florida Panthers",
       "teams": {
-        "Nashville Predators": 39,
-        "Florida Panthers": 61
+        "Nashville Predators": 38,
+        "Florida Panthers": 62
       }
     },
     {
@@ -24,8 +24,8 @@
       "event": "nhl-edm-wsh-2026-12-28",
       "title": "Edmonton Oilers vs. Washington Capitals",
       "teams": {
-        "Edmonton Oilers": 42,
-        "Washington Capitals": 58
+        "Edmonton Oilers": 40,
+        "Washington Capitals": 60
       }
     },
     {
@@ -33,8 +33,8 @@
       "event": "nhl-tb-car-2026-12-28",
       "title": "Tampa Bay Lightning vs. Carolina Hurricanes",
       "teams": {
-        "Tampa Bay Lightning": 34,
-        "Carolina Hurricanes": 66
+        "Tampa Bay Lightning": 32,
+        "Carolina Hurricanes": 68
       }
     },
     {
@@ -42,8 +42,8 @@
       "event": "nhl-det-buf-2026-12-28",
       "title": "Detroit Red Wings vs. Buffalo Sabres",
       "teams": {
-        "Detroit Red Wings": 44,
-        "Buffalo Sabres": 56
+        "Detroit Red Wings": 46,
+        "Buffalo Sabres": 54
       }
     },
     {
@@ -60,8 +60,8 @@
       "event": "nba-nop-tor-2026-12-28",
       "title": "Pelicans vs. Raptors",
       "teams": {
-        "Pelicans": 36,
-        "Raptors": 64
+        "Pelicans": 38,
+        "Raptors": 62
       }
     },
     {
@@ -69,8 +69,8 @@
       "event": "nba-cle-bos-2026-12-28",
       "title": "Cavaliers vs. Celtics",
       "teams": {
-        "Cavaliers": 22,
-        "Celtics": 78
+        "Cavaliers": 24,
+        "Celtics": 76
       }
     },
     {
@@ -105,8 +105,8 @@
       "event": "nba-min-den-2026-12-28",
       "title": "Timberwolves vs. Nuggets",
       "teams": {
-        "Timberwolves": 34,
-        "Nuggets": 66
+        "Timberwolves": 32,
+        "Nuggets": 68
       }
     },
     {
@@ -123,8 +123,8 @@
       "event": "nba-orl-cha-2026-12-29",
       "title": "Magic vs. Hornets",
       "teams": {
-        "Magic": 49,
-        "Hornets": 51
+        "Magic": 52,
+        "Hornets": 48
       }
     },
     {
@@ -132,8 +132,8 @@
       "event": "nba-lac-ind-2026-12-29",
       "title": "Clippers vs. Pacers",
       "teams": {
-        "Clippers": 24,
-        "Pacers": 76
+        "Clippers": 29,
+        "Pacers": 71
       }
     },
     {
@@ -141,8 +141,8 @@
       "event": "nhl-nsh-tb-2026-12-29",
       "title": "Nashville Predators vs. Tampa Bay Lightning",
       "teams": {
-        "Nashville Predators": 41,
-        "Tampa Bay Lightning": 59
+        "Nashville Predators": 40,
+        "Tampa Bay Lightning": 60
       }
     },
     {
@@ -160,7 +160,7 @@
       "title": "Dallas Stars vs. Ottawa Senators",
       "teams": {
         "Dallas Stars": 46,
-        "Ottawa Senators": 54
+        "Ottawa Senators": 55
       }
     },
     {
@@ -186,8 +186,8 @@
       "event": "nba-mia-dal-2026-12-29",
       "title": "Heat vs. Mavericks",
       "teams": {
-        "Heat": 50,
-        "Mavericks": 50
+        "Heat": 52,
+        "Mavericks": 48
       }
     },
     {
@@ -195,8 +195,8 @@
       "event": "nba-sas-mem-2026-12-29",
       "title": "Spurs vs. Grizzlies",
       "teams": {
-        "Spurs": 58,
-        "Grizzlies": 42
+        "Spurs": 64,
+        "Grizzlies": 36
       }
     },
     {
@@ -204,8 +204,8 @@
       "event": "nba-mil-okc-2026-12-29",
       "title": "Bucks vs. Thunder",
       "teams": {
-        "Bucks": 22,
-        "Thunder": 78
+        "Bucks": 26,
+        "Thunder": 74
       }
     },
     {
@@ -240,8 +240,8 @@
       "event": "nhl-stl-col-2026-12-29",
       "title": "St. Louis Blues vs. Colorado Avalanche",
       "teams": {
-        "St. Louis Blues": 32,
-        "Colorado Avalanche": 68
+        "St. Louis Blues": 34,
+        "Colorado Avalanche": 66
       }
     },
     {
@@ -258,8 +258,8 @@
       "event": "nba-bkn-por-2026-12-29",
       "title": "Nets vs. Trail Blazers",
       "teams": {
-        "Nets": 32,
-        "Trail Blazers": 68
+        "Nets": 34,
+        "Trail Blazers": 66
       }
     },
     {
@@ -277,7 +277,7 @@
       "title": "Toronto Maple Leafs vs. Anaheim Ducks",
       "teams": {
         "Toronto Maple Leafs": 46,
-        "Anaheim Ducks": 55
+        "Anaheim Ducks": 54
       }
     },
     {
@@ -285,8 +285,8 @@
       "event": "nba-hou-lal-2026-12-29",
       "title": "Rockets vs. Lakers",
       "teams": {
-        "Rockets": 52,
-        "Lakers": 48
+        "Rockets": 50,
+        "Lakers": 50
       }
     },
     {
@@ -321,8 +321,8 @@
       "event": "nba-was-tor-2026-12-30",
       "title": "Wizards vs. Raptors",
       "teams": {
-        "Wizards": 36,
-        "Raptors": 64
+        "Wizards": 34,
+        "Raptors": 66
       }
     },
     {
@@ -330,7 +330,7 @@
       "event": "nhl-edm-bos-2026-12-30",
       "title": "Edmonton Oilers vs. Boston Bruins",
       "teams": {
-        "Edmonton Oilers": 55,
+        "Edmonton Oilers": 54,
         "Boston Bruins": 46
       }
     },
@@ -357,8 +357,8 @@
       "event": "nba-nyk-uta-2026-12-30",
       "title": "Knicks vs. Jazz",
       "teams": {
-        "Knicks": 65,
-        "Jazz": 35
+        "Knicks": 67,
+        "Jazz": 33
       }
     },
     {
@@ -375,8 +375,8 @@
       "event": "nba-hou-gsw-2026-12-30",
       "title": "Rockets vs. Warriors",
       "teams": {
-        "Rockets": 62,
-        "Warriors": 38
+        "Rockets": 64,
+        "Warriors": 36
       }
     },
     {
@@ -393,8 +393,8 @@
       "event": "nba-sas-cha-2026-12-31",
       "title": "Spurs vs. Hornets",
       "teams": {
-        "Spurs": 72,
-        "Hornets": 28
+        "Spurs": 71,
+        "Hornets": 29
       }
     },
     {
@@ -438,8 +438,8 @@
       "event": "nba-mil-atl-2026-12-31",
       "title": "Bucks vs. Hawks",
       "teams": {
-        "Bucks": 28,
-        "Hawks": 72
+        "Bucks": 25,
+        "Hawks": 75
       }
     },
     {
@@ -456,8 +456,8 @@
       "event": "nba-orl-ind-2026-12-31",
       "title": "Magic vs. Pacers",
       "teams": {
-        "Magic": 49,
-        "Pacers": 51
+        "Magic": 50,
+        "Pacers": 50
       }
     },
     {
@@ -474,8 +474,8 @@
       "event": "nba-den-min-2026-12-31",
       "title": "Nuggets vs. Timberwolves",
       "teams": {
-        "Nuggets": 54,
-        "Timberwolves": 46
+        "Nuggets": 56,
+        "Timberwolves": 44
       }
     },
     {
@@ -501,8 +501,8 @@
       "event": "nba-lal-nop-2026-12-31",
       "title": "Lakers vs. Pelicans",
       "teams": {
-        "Lakers": 70,
-        "Pelicans": 30
+        "Lakers": 71,
+        "Pelicans": 29
       }
     },
     {
@@ -510,8 +510,8 @@
       "event": "nba-mia-okc-2026-12-31",
       "title": "Heat vs. Thunder",
       "teams": {
-        "Heat": 49,
-        "Thunder": 51
+        "Heat": 52,
+        "Thunder": 48
       }
     },
     {
@@ -520,7 +520,7 @@
       "title": "Winnipeg Jets vs. Calgary Flames",
       "teams": {
         "Winnipeg Jets": 55,
-        "Calgary Flames": 46
+        "Calgary Flames": 45
       }
     },
     {
@@ -537,8 +537,8 @@
       "event": "nba-nyk-phx-2026-12-31",
       "title": "Knicks vs. Suns",
       "teams": {
-        "Knicks": 54,
-        "Suns": 46
+        "Knicks": 56,
+        "Suns": 44
       }
     },
     {
@@ -551,12 +551,57 @@
       }
     },
     {
+      "series": "KXNHLGAME",
+      "event": "nhl-fla-nsh-2027-01-01",
+      "title": "Florida Panthers vs. Nashville Predators",
+      "teams": {
+        "Florida Panthers": 52,
+        "Nashville Predators": 48
+      }
+    },
+    {
+      "series": "KXNHLGAME",
+      "event": "nhl-bos-chi-2027-01-01",
+      "title": "Boston Bruins vs. Chicago Blackhawks",
+      "teams": {
+        "Boston Bruins": 58,
+        "Chicago Blackhawks": 42
+      }
+    },
+    {
+      "series": "KXNHLGAME",
+      "event": "nhl-nj-ana-2027-01-01",
+      "title": "New Jersey Devils vs. Anaheim Ducks",
+      "teams": {
+        "New Jersey Devils": 57,
+        "Anaheim Ducks": 42
+      }
+    },
+    {
+      "series": "KXNHLGAME",
+      "event": "nhl-phi-sj-2027-01-01",
+      "title": "Philadelphia Flyers vs. San Jose Sharks",
+      "teams": {
+        "Philadelphia Flyers": 52,
+        "San Jose Sharks": 48
+      }
+    },
+    {
       "series": "KXNBAGAME",
       "event": "nba-sas-was-2027-01-01",
       "title": "Spurs vs. Wizards",
       "teams": {
-        "Spurs": 70,
-        "Wizards": 30
+        "Spurs": 72,
+        "Wizards": 28
+      }
+    },
+    {
+      "series": "KXNHLGAME",
+      "event": "nhl-min-pit-2027-01-01",
+      "title": "Minnesota Wild vs. Pittsburgh Penguins",
+      "teams": {
+        "Minnesota Wild": 65,
+        "Pittsburgh Penguins": 35
       }
     },
     {
@@ -591,8 +636,8 @@
       "event": "nba-dal-hou-2027-01-01",
       "title": "Mavericks vs. Rockets",
       "teams": {
-        "Mavericks": 34,
-        "Rockets": 66
+        "Mavericks": 35,
+        "Rockets": 65
       }
     },
     {
@@ -645,8 +690,8 @@
       "event": "nba-dal-atl-2027-01-02",
       "title": "Mavericks vs. Hawks",
       "teams": {
-        "Mavericks": 36,
-        "Hawks": 64
+        "Mavericks": 39,
+        "Hawks": 61
       }
     },
     {
@@ -690,8 +735,8 @@
       "event": "nba-bos-por-2027-01-02",
       "title": "Celtics vs. Trail Blazers",
       "teams": {
-        "Celtics": 57,
-        "Trail Blazers": 43
+        "Celtics": 56,
+        "Trail Blazers": 44
       }
     },
     {
@@ -699,8 +744,8 @@
       "event": "nfl-den-ne-2027-01-03",
       "title": "Broncos vs. Patriots",
       "teams": {
-        "Broncos": 61,
-        "Patriots": 39
+        "Broncos": 60,
+        "Patriots": 40
       }
     },
     {
@@ -708,8 +753,8 @@
       "event": "nfl-kc-lac-2027-01-03",
       "title": "Chiefs vs. Chargers",
       "teams": {
-        "Chiefs": 78,
-        "Chargers": 22
+        "Chiefs": 76,
+        "Chargers": 24
       }
     },
     {
@@ -744,8 +789,8 @@
       "event": "nfl-sea-car-2027-01-03",
       "title": "Seahawks vs. Panthers",
       "teams": {
-        "Seahawks": 63,
-        "Panthers": 37
+        "Seahawks": 62,
+        "Panthers": 38
       }
     },
     {
@@ -753,8 +798,8 @@
       "event": "nfl-ind-cle-2027-01-03",
       "title": "Colts vs. Browns",
       "teams": {
-        "Colts": 31,
-        "Browns": 69
+        "Colts": 32,
+        "Browns": 68
       }
     },
     {
@@ -762,8 +807,8 @@
       "event": "nfl-nyg-dal-2027-01-03",
       "title": "Giants vs. Cowboys",
       "teams": {
-        "Giants": 46,
-        "Cowboys": 54
+        "Giants": 44,
+        "Cowboys": 56
       }
     },
     {
@@ -771,8 +816,8 @@
       "event": "nfl-buf-mia-2027-01-03",
       "title": "Bills vs. Dolphins",
       "teams": {
-        "Bills": 91,
-        "Dolphins": 9
+        "Bills": 92,
+        "Dolphins": 8
       }
     },
     {
@@ -780,8 +825,8 @@
       "event": "nfl-min-nyj-2027-01-03",
       "title": "Vikings vs. Jets",
       "teams": {
-        "Vikings": 65,
-        "Jets": 35
+        "Vikings": 66,
+        "Jets": 34
       }
     },
     {
@@ -798,8 +843,8 @@
       "event": "nfl-lv-ari-2027-01-03",
       "title": "Raiders vs. Cardinals",
       "teams": {
-        "Raiders": 71,
-        "Cardinals": 29
+        "Raiders": 70,
+        "Cardinals": 30
       }
     },
     {
@@ -807,8 +852,8 @@
       "event": "nfl-det-chi-2027-01-03",
       "title": "Lions vs. Bears",
       "teams": {
-        "Lions": 37,
-        "Bears": 63
+        "Lions": 36,
+        "Bears": 64
       }
     },
     {
@@ -870,8 +915,8 @@
       "event": "nba-sas-min-2027-01-03",
       "title": "Spurs vs. Timberwolves",
       "teams": {
-        "Spurs": 56,
-        "Timberwolves": 44
+        "Spurs": 62,
+        "Timberwolves": 38
       }
     },
     {
