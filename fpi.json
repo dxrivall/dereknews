@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-28T06:15:13.830137+00:00",
+ "updated_at": "2026-12-28T16:40:33.499847+00:00",
  "source": "ESPN FPI (fitt v3 powerindex), fetched server-side",
  "teams": [
   {
@@ -9,10 +9,10 @@
    "winConf": null,
    "winDiv": 100.0,
    "playoff": 100.0,
-   "makeDiv": 99.7,
-   "makeSB": 58.9,
-   "winTitle": 39.0,
-   "makeConf": 76.0
+   "makeDiv": 99.1,
+   "makeSB": 55.6,
+   "winTitle": 34.0,
+   "makeConf": 73.5
   },
   {
    "id": "2",
@@ -21,10 +21,10 @@
    "winConf": null,
    "winDiv": 100.0,
    "playoff": 100.0,
-   "makeDiv": 99.9,
-   "makeSB": 41.1,
-   "winTitle": 18.6,
-   "makeConf": 68.9
+   "makeDiv": 99.7,
+   "makeSB": 40.7,
+   "winTitle": 20.0,
+   "makeConf": 69.2
   },
   {
    "id": "30",
@@ -33,10 +33,22 @@
    "winConf": null,
    "winDiv": 100.0,
    "playoff": 100.0,
-   "makeDiv": 75.8,
-   "makeSB": 24.9,
-   "winTitle": 11.5,
-   "makeConf": 47.8
+   "makeDiv": 83.1,
+   "makeSB": 26.3,
+   "winTitle": 13.1,
+   "makeConf": 51.5
+  },
+  {
+   "id": "12",
+   "abbr": "KC",
+   "name": "Kansas City Chiefs",
+   "winConf": null,
+   "winDiv": 18.7,
+   "playoff": 100.0,
+   "makeDiv": 60.0,
+   "makeSB": 14.7,
+   "winTitle": 7.6,
+   "makeConf": 28.4
   },
   {
    "id": "26",
@@ -44,23 +56,11 @@
    "name": "Seattle Seahawks",
    "winConf": null,
    "winDiv": 0.0,
-   "playoff": 94.6,
-   "makeDiv": 55.7,
-   "makeSB": 10.7,
+   "playoff": 93.8,
+   "makeDiv": 53.3,
+   "makeSB": 10.4,
    "winTitle": 5.4,
-   "makeConf": 20.8
-  },
-  {
-   "id": "12",
-   "abbr": "KC",
-   "name": "Kansas City Chiefs",
-   "winConf": null,
-   "winDiv": 12.2,
-   "playoff": 99.5,
-   "makeDiv": 56.2,
-   "makeSB": 13.6,
-   "winTitle": 6.0,
-   "makeConf": 27.1
+   "makeConf": 20.2
   },
   {
    "id": "14",
@@ -68,47 +68,47 @@
    "name": "Los Angeles Rams",
    "winConf": null,
    "winDiv": 0.0,
-   "playoff": 3.9,
+   "playoff": 4.4,
    "makeDiv": 2.2,
    "makeSB": 0.4,
    "winTitle": 0.2,
-   "makeConf": 0.6
+   "makeConf": 0.8
   },
   {
    "id": "3",
    "abbr": "CHI",
    "name": "Chicago Bears",
    "winConf": null,
-   "winDiv": 60.4,
+   "winDiv": 61.2,
    "playoff": 100.0,
-   "makeDiv": 58.3,
-   "makeSB": 11.0,
-   "winTitle": 5.1,
-   "makeConf": 33.4
+   "makeDiv": 60.6,
+   "makeSB": 13.1,
+   "winTitle": 5.7,
+   "makeConf": 35.2
   },
   {
    "id": "8",
    "abbr": "DET",
    "name": "Detroit Lions",
    "winConf": null,
-   "winDiv": 39.6,
+   "winDiv": 38.8,
    "playoff": 100.0,
-   "makeDiv": 57.4,
-   "makeSB": 9.2,
-   "winTitle": 3.9,
-   "makeConf": 28.5
+   "makeDiv": 58.9,
+   "makeSB": 10.0,
+   "winTitle": 4.1,
+   "makeConf": 29.2
   },
   {
    "id": "4",
    "abbr": "CIN",
    "name": "Cincinnati Bengals",
    "winConf": null,
-   "winDiv": 90.6,
-   "playoff": 99.3,
-   "makeDiv": 57.6,
-   "makeSB": 9.6,
-   "winTitle": 3.9,
-   "makeConf": 23.4
+   "winDiv": 97.6,
+   "playoff": 99.9,
+   "makeDiv": 57.1,
+   "makeSB": 8.7,
+   "winTitle": 3.4,
+   "makeConf": 21.5
   },
   {
    "id": "9",
@@ -116,52 +116,28 @@
    "name": "Green Bay Packers",
    "winConf": null,
    "winDiv": 0.0,
-   "playoff": 5.4,
-   "makeDiv": 2.1,
-   "makeSB": 0.2,
+   "playoff": 6.2,
+   "makeDiv": 2.5,
+   "makeSB": 0.4,
    "winTitle": 0.1,
-   "makeConf": 0.4
+   "makeConf": 0.6
   },
   {
    "id": "7",
    "abbr": "DEN",
    "name": "Denver Broncos",
    "winConf": null,
-   "winDiv": 87.8,
+   "winDiv": 81.3,
    "playoff": 100.0,
-   "makeDiv": 57.5,
+   "makeDiv": 56.4,
    "makeSB": 7.6,
-   "winTitle": 2.4,
-   "makeConf": 21.8
-  },
-  {
-   "id": "16",
-   "abbr": "MIN",
-   "name": "Minnesota Vikings",
-   "winConf": null,
-   "winDiv": 0.0,
-   "playoff": 96.1,
-   "makeDiv": 45.3,
-   "makeSB": 3.7,
-   "winTitle": 1.3,
-   "makeConf": 13.0
+   "winTitle": 2.8,
+   "makeConf": 21.2
   },
   {
    "id": "34",
    "abbr": "HOU",
    "name": "Houston Texans",
-   "winConf": null,
-   "winDiv": 0.0,
-   "playoff": 0.0,
-   "makeDiv": 0.0,
-   "makeSB": 0.0,
-   "winTitle": 0.0,
-   "makeConf": 0.0
-  },
-  {
-   "id": "6",
-   "abbr": "DAL",
-   "name": "Dallas Cowboys",
    "winConf": null,
    "winDiv": 0.0,
    "playoff": 0.0,
@@ -183,16 +159,40 @@
    "makeConf": 0.0
   },
   {
+   "id": "16",
+   "abbr": "MIN",
+   "name": "Minnesota Vikings",
+   "winConf": null,
+   "winDiv": 0.0,
+   "playoff": 95.6,
+   "makeDiv": 41.1,
+   "makeSB": 3.6,
+   "winTitle": 1.2,
+   "makeConf": 11.9
+  },
+  {
+   "id": "6",
+   "abbr": "DAL",
+   "name": "Dallas Cowboys",
+   "winConf": null,
+   "winDiv": 0.0,
+   "playoff": 0.0,
+   "makeDiv": 0.0,
+   "makeSB": 0.0,
+   "winTitle": 0.0,
+   "makeConf": 0.0
+  },
+  {
    "id": "29",
    "abbr": "CAR",
    "name": "Carolina Panthers",
    "winConf": null,
    "winDiv": 100.0,
    "playoff": 100.0,
-   "makeDiv": 44.1,
-   "makeSB": 3.7,
-   "winTitle": 1.3,
-   "makeConf": 16.6
+   "makeDiv": 47.0,
+   "makeSB": 4.6,
+   "winTitle": 1.6,
+   "makeConf": 18.7
   },
   {
    "id": "19",
@@ -201,10 +201,10 @@
    "winConf": null,
    "winDiv": 89.6,
    "playoff": 89.6,
-   "makeDiv": 31.7,
-   "makeSB": 2.0,
-   "winTitle": 0.5,
-   "makeConf": 9.6
+   "makeDiv": 31.8,
+   "makeSB": 1.7,
+   "winTitle": 0.4,
+   "makeConf": 9.0
   },
   {
    "id": "28",
@@ -213,10 +213,22 @@
    "winConf": null,
    "winDiv": 10.4,
    "playoff": 10.4,
-   "makeDiv": 3.6,
+   "makeDiv": 3.7,
    "makeSB": 0.2,
-   "winTitle": 0.0,
+   "winTitle": 0.1,
    "makeConf": 1.1
+  },
+  {
+   "id": "20",
+   "abbr": "NYJ",
+   "name": "New York Jets",
+   "winConf": null,
+   "winDiv": 0.0,
+   "playoff": 0.0,
+   "makeDiv": 0.0,
+   "makeSB": 0.0,
+   "winTitle": 0.0,
+   "makeConf": 0.0
   },
   {
    "id": "17",
@@ -224,16 +236,16 @@
    "name": "New England Patriots",
    "winConf": null,
    "winDiv": 0.0,
-   "playoff": 84.1,
-   "makeDiv": 28.2,
-   "makeSB": 2.5,
-   "winTitle": 0.6,
-   "makeConf": 7.4
+   "playoff": 84.7,
+   "makeDiv": 23.9,
+   "makeSB": 1.4,
+   "winTitle": 0.3,
+   "makeConf": 5.4
   },
   {
-   "id": "11",
-   "abbr": "IND",
-   "name": "Indianapolis Colts",
+   "id": "33",
+   "abbr": "BAL",
+   "name": "Baltimore Ravens",
    "winConf": null,
    "winDiv": 0.0,
    "playoff": 0.0,
@@ -255,9 +267,9 @@
    "makeConf": 0.0
   },
   {
-   "id": "20",
-   "abbr": "NYJ",
-   "name": "New York Jets",
+   "id": "11",
+   "abbr": "IND",
+   "name": "Indianapolis Colts",
    "winConf": null,
    "winDiv": 0.0,
    "playoff": 0.0,
@@ -265,18 +277,6 @@
    "makeSB": 0.0,
    "winTitle": 0.0,
    "makeConf": 0.0
-  },
-  {
-   "id": "5",
-   "abbr": "CLE",
-   "name": "Cleveland Browns",
-   "winConf": null,
-   "winDiv": 5.7,
-   "playoff": 41.2,
-   "makeDiv": 8.5,
-   "makeSB": 0.2,
-   "winTitle": 0.1,
-   "makeConf": 1.3
   },
   {
    "id": "18",
@@ -291,45 +291,45 @@
    "makeConf": 0.0
   },
   {
-   "id": "23",
-   "abbr": "PIT",
-   "name": "Pittsburgh Steelers",
+   "id": "5",
+   "abbr": "CLE",
+   "name": "Cleveland Browns",
    "winConf": null,
-   "winDiv": 3.7,
-   "playoff": 76.0,
-   "makeDiv": 16.3,
-   "makeSB": 0.6,
-   "winTitle": 0.1,
-   "makeConf": 2.5
-  },
-  {
-   "id": "33",
-   "abbr": "BAL",
-   "name": "Baltimore Ravens",
-   "winConf": null,
-   "winDiv": 0.0,
-   "playoff": 0.0,
-   "makeDiv": 0.0,
-   "makeSB": 0.0,
+   "winDiv": 1.7,
+   "playoff": 33.0,
+   "makeDiv": 5.6,
+   "makeSB": 0.1,
    "winTitle": 0.0,
-   "makeConf": 0.0
-  },
-  {
-   "id": "10",
-   "abbr": "TEN",
-   "name": "Tennessee Titans",
-   "winConf": null,
-   "winDiv": 0.0,
-   "playoff": 0.0,
-   "makeDiv": 0.0,
-   "makeSB": 0.0,
-   "winTitle": 0.0,
-   "makeConf": 0.0
+   "makeConf": 0.7
   },
   {
    "id": "13",
    "abbr": "LV",
    "name": "Las Vegas Raiders",
+   "winConf": null,
+   "winDiv": 0.0,
+   "playoff": 0.0,
+   "makeDiv": 0.0,
+   "makeSB": 0.0,
+   "winTitle": 0.0,
+   "makeConf": 0.0
+  },
+  {
+   "id": "23",
+   "abbr": "PIT",
+   "name": "Pittsburgh Steelers",
+   "winConf": null,
+   "winDiv": 0.7,
+   "playoff": 82.5,
+   "makeDiv": 14.2,
+   "makeSB": 0.4,
+   "winTitle": 0.1,
+   "makeConf": 2.2
+  },
+  {
+   "id": "10",
+   "abbr": "TEN",
+   "name": "Tennessee Titans",
    "winConf": null,
    "winDiv": 0.0,
    "playoff": 0.0,
