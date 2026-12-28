@@ -1290,7 +1290,8 @@ window.__dnTeams=(function(){
          within 48 hours of war end — CWL included, so during the 7-day
          league it shows current war or yesterday's W/L, then goes back
          down 48 hours after the last war ends. */
-      if(active&&war.state==='warEnded'&&Date.now()-parseWarTime(war.endTime||war.battleEndTime)>48*3600*1000)active=false;
+      if(active&&war.state==='warEnded'){var __we=parseWarTime(war.endTime||war.battleEndTime);if(!isFinite(__we)||Date.now()-__we>48*3600*1000)active=false;}
+      document.body.classList.toggle('dn-coc-on',!!active);
       var cocWrap=document.getElementById('cocSwipeWrap');
       if(cocWrap)cocWrap.style.display=active?'':'none';
       window.__dnCocActive=active;document.querySelectorAll('.dn-coc-block,[data-jump="coc"]').forEach(function(el){el.style.display=active?'':'none';});

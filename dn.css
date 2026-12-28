@@ -3250,3 +3250,6 @@ body.dn-allpage #view-home::before,body.dn-allpage:has(#wxBg[data-mode="cloudy"]
 #view-weather .wxalerts:not([hidden]){display:block!important;position:relative;z-index:6;margin:12px 16px 0!important;max-width:none!important}
 #homeAlerts,#homeAlertsErr{display:none!important}
 #view-weather .wxalerts-head{border-radius:10px!important}
+
+/* CoC archived between wars Dec27: hidden unless upcoming/live/48h result */
+body:not(.dn-coc-on) #view-coc,body:not(.dn-coc-on) #cocSwipeWrap,body:not(.dn-coc-on) [data-jump="coc"]{display:none!important}
