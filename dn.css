@@ -3230,3 +3230,15 @@ body.dn-allpage #view-home .wrap,body.dn-allpage #view-weather .wrap{padding-bot
 footer{margin-top:0!important;padding-bottom:16px!important}
 img,iframe,video{max-width:100%}
 .hourly,.wx-hourly,.news-chips,.chips{scrollbar-width:none}
+
+/* Overcast live weather Dec27: cloudy grey, no clear stars, seamless */
+body.dn-allpage:has(#wxBg[data-mode="cloudy"]) #view-home{background:linear-gradient(180deg,#2e353d,#454f59 70%,#5a646e)!important}
+body.dn-allpage:has(#wxBg[data-mode="cloudy"]) #view-home::before{display:none!important;opacity:0!important}
+body.dn-allpage:has(#wxBg[data-mode="cloudy"]) main#view-weather.wrap{background:linear-gradient(180deg,#5a646e,#6e7984 55%,#565e6a)!important}
+#wxBg[data-mode="cloudy"]{background:linear-gradient(180deg,#2e353d,#5a646e 55%,#6e7984)!important}
+#wxBg[data-mode="cloudy"] .wxbg-clouds{opacity:1!important}
+#wxBg[data-mode="cloudy"] .wxbg-sun{opacity:0!important}
+
+/* Top patch Dec27: status bar matches hero */
+html,body{background:#1a2433!important}
+html:has(#wxBg[data-mode="cloudy"]),body:has(#wxBg[data-mode="cloudy"]){background:#2e353d!important}
