@@ -3267,3 +3267,5 @@ body.dn-allpage #view-faith,body:not(.dn-coc-on) #view-coc{display:none!importan
 img{content-visibility:auto}
 /* Bottom/side band black Dec28: beat cloudy body patch specificity */
 html:has(#wxBg[data-mode="cloudy"]),body:has(#wxBg[data-mode="cloudy"]),.pager-viewport,.pager-track{background:#000!important}
+/* Band element named Dec28: body.on-home/on-weather #14151b */
+body.on-home,body.on-weather,body.dn-allpage,html:has(body.on-home),html:has(body.on-weather){background:#000!important}

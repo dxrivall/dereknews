@@ -28,8 +28,10 @@ window.__dnLoc=(function(){
        allowed, else approximate IP — so nobody has to open Weather and
        tap Use my location. A place typed/chosen THIS session wins
        until the app is reopened. */
+    var locating=false;
+    function run(){
     try{if(sessionStorage.getItem('dn-manual-loc')==='1')return;}catch(e){}
-    var s=raw();
+    if(locating)return;locating=true;
     function grab(url){return new Promise(function(res,rej){var done=false;var t=setTimeout(function(){if(!done){done=true;rej(new Error('timeout'));}},4000);fetch(url).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(d){if(!done){done=true;clearTimeout(t);res(d);}}).catch(function(e){if(!done){done=true;clearTimeout(t);rej(e);}});});}
     function apply(d){
       var lat=+d.latitude,lon=+d.longitude;
@@ -41,13 +43,14 @@ window.__dnLoc=(function(){
       var dist=Math.max(Math.abs(lat-base.lat),Math.abs(lon-base.lon));
       try{localStorage.setItem('dn-location-v1',JSON.stringify({lat:+lat.toFixed(4),lon:+lon.toFixed(4),label:label,approx:true,auto:true}));}catch(e){}
       var materiallyDifferent=cur?(dist>0.05||label!==cur.label):(dist>0.05||label!==DEF.label);
+      locating=false;
       if(!materiallyDifferent)return;
       var lastReload=0;try{lastReload=+localStorage.getItem('dn-auto-loc-reloaded-at')||0;}catch(e){}
       if(Date.now()-lastReload>300000){try{localStorage.setItem('dn-auto-loc-reloaded-at',String(Date.now()));}catch(e){}location.reload();}
     }
     function ipLocate(){
       grab('https://ipwho.is/').then(apply).catch(function(){
-        grab('https://ipapi.co/json/').then(apply).catch(function(){/* Lookup failed — saved/Cicero fallback stays. */});
+        grab('https://ipapi.co/json/').then(apply).catch(function(){locating=false;});
       });
     }
     if(navigator.geolocation&&window.isSecureContext!==false){
@@ -60,8 +63,12 @@ window.__dnLoc=(function(){
             var code=(d.principalSubdivisionCode||'').split('-').pop();
             apply({latitude:lat,longitude:lon,city:city||'Your location',region_code:code});
           }).catch(function(){apply({latitude:lat,longitude:lon,city:'Your location'});});
-      },function(){ipLocate();},{timeout:8000,maximumAge:0,enableHighAccuracy:false});
+      },function(){locating=false;ipLocate();},{timeout:10000,maximumAge:0,enableHighAccuracy:true});
     }else ipLocate();
+    }
+    run();
+    window.addEventListener('pageshow',run);
+    document.addEventListener('visibilitychange',function(){if(!document.hidden)run();});
   })();
   /* Local-news place (Dec 14, 2026): null = no saved place (default
      Cicero -> CNY news as before); {cny:true} = saved place inside
