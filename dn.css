@@ -3269,3 +3269,6 @@ img{content-visibility:auto}
 html:has(#wxBg[data-mode="cloudy"]),body:has(#wxBg[data-mode="cloudy"]),.pager-viewport,.pager-track{background:#000!important}
 /* Band element named Dec28: body.on-home/on-weather #14151b */
 body.on-home,body.on-weather,body.dn-allpage,html:has(body.on-home),html:has(body.on-weather){background:#000!important}
+/* Side glitch Dec28: hide page scrollbar thumb */
+html,body{scrollbar-width:none!important}
+html::-webkit-scrollbar,body::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
