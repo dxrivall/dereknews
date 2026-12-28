@@ -3023,7 +3023,7 @@ window.__dnTeams=(function(){
     }
     return null;
   }
-  var __alertsP=fetch('https://api.weather.gov/alerts/active?point='+(window.__dnLocPoint||'43.1713,-76.1250'),{headers:{'Accept':'application/geo+json'}}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();});
+  var __alertsP=fetch('https://api.weather.gov/alerts/active?point='+((window.__dnLoc&&window.__dnLoc.get())?(window.__dnLoc.get().lat+','+window.__dnLoc.get().lon):(window.__dnLocPoint||'43.1713,-76.1250')),{headers:{'Accept':'application/geo+json'}}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();});
   var __localP=(window.__dnLocalItems&&window.__dnLocalItems.length)?Promise.resolve(null):fetch('news.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(d){window.__dnLocalItems=((d&&d.sections&&d.sections.local)||[]);return null;}).catch(function(){return null;});
   Promise.all([__alertsP,__localP]).then(function(res){var d=res[0];
     var feats=(d&&d.features)||[];
