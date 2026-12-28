@@ -852,7 +852,7 @@ window.__dnTeams=(function(){
   var __wgStarted=false,__wgWatch=null;
   function __startwg(){if(__wgStarted)return;__wgStarted=true;if(__wgWatch){clearInterval(__wgWatch);__wgWatch=null;}loadWhatsGoingOn(false);}
   function __chkwg(){var v=document.getElementById('view-news');if(v&&v.classList.contains('pg-on'))__startwg();}
-  __wgWatch=setInterval(__chkwg,1000);__chkwg();
+  __wgWatch=setInterval(__chkwg,2500);__chkwg();
   if(window.requestIdleCallback)requestIdleCallback(__startwg,{timeout:1500});else setTimeout(__startwg,1500);
   setInterval(function(){if(newsTabOpen())loadWhatsGoingOn(true);},5*60*1000);
 })();
@@ -2036,8 +2036,8 @@ window.__dnTeams=(function(){
   }
   updateTGCountdown();
   // Countdowns tick live (minutes) while the page is open.
-  setInterval(updateXmasCountdown,1000);
-  setInterval(updateEveCountdown,1000);
+  setInterval(updateXmasCountdown,30000);
+  setInterval(updateEveCountdown,30000);
   setInterval(function(){updateTGCountdown();updateTreeCountdown();updateSchoolDays();},30000);
   if(location.hash && tabOrder.indexOf(location.hash.slice(1))>=0) show(location.hash.slice(1));
   // Live weather — Open-Meteo, no API key, Cicero NY (43.1713, -76.1250)
@@ -3023,9 +3023,9 @@ window.__dnTeams=(function(){
     }
     return null;
   }
-  var __alertsP=fetch('https://api.weather.gov/alerts/active?point='+((window.__dnLoc&&window.__dnLoc.get())?(window.__dnLoc.get().lat+','+window.__dnLoc.get().lon):(window.__dnLocPoint||'43.1713,-76.1250')),{headers:{'Accept':'application/geo+json'}}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();});
+  var __alertsP=window.__dnAlertsP||fetch('https://api.weather.gov/alerts/active?point='+((window.__dnLoc&&window.__dnLoc.get())?(window.__dnLoc.get().lat+','+window.__dnLoc.get().lon):(window.__dnLocPoint||'43.1713,-76.1250')),{headers:{'Accept':'application/geo+json'}}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();});
   var __localP=(window.__dnLocalItems&&window.__dnLocalItems.length)?Promise.resolve(null):fetch('news.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(d){window.__dnLocalItems=((d&&d.sections&&d.sections.local)||[]);return null;}).catch(function(){return null;});
-  Promise.all([__alertsP,__localP]).then(function(res){var d=res[0];
+  __alertsP.then(function(d){
     var feats=(d&&d.features)||[];
     snowAlerts=feats; updateSnowDay();
     var __wg=document.getElementById('wxGlance');
@@ -3586,7 +3586,7 @@ window.__dnTeams=(function(){
   var __nbaStarted=false,__nbaWatch=null;
   function __startnba(){if(__nbaStarted)return;__nbaStarted=true;if(__nbaWatch){clearInterval(__nbaWatch);__nbaWatch=null;}loadGames();loadStandings();loadBpi();loadNbaDivisions();}
   function __chknba(){var v=document.getElementById('view-sports');if(v&&v.classList.contains('pg-on'))__startnba();}
-  __nbaWatch=setInterval(__chknba,1000);__chknba();
+  __nbaWatch=setInterval(__chknba,2500);__chknba();
   if(window.requestIdleCallback)requestIdleCallback(__startnba,{timeout:1500});else setTimeout(__startnba,1500);
   setInterval(loadGames,60000);
 })();
@@ -4132,7 +4132,7 @@ window.__dnTeams=(function(){
   var __nflStarted=false,__nflWatch=null;
   function __startnfl(){if(__nflStarted)return;__nflStarted=true;if(__nflWatch){clearInterval(__nflWatch);__nflWatch=null;}loadNflGames();loadNflStandings();loadNflDivisions();loadFpi();loadNhlGames();loadNhlStandings();loadAllSyracuse();}
   function __chknfl(){var v=document.getElementById('view-sports');if(v&&v.classList.contains('pg-on'))__startnfl();}
-  __nflWatch=setInterval(__chknfl,1000);__chknfl();
+  __nflWatch=setInterval(__chknfl,2500);__chknfl();
   if(window.requestIdleCallback)requestIdleCallback(__startnfl,{timeout:1500});else setTimeout(__startnfl,1500);
   setInterval(loadNflGames,60000);
   setInterval(loadNhlGames,60000);
@@ -6712,7 +6712,7 @@ window.__dnTeams=(function(){
   var __todayStarted=false,__todayWatch=null;
   function __starttoday(){if(__todayStarted)return;__todayStarted=true;if(__todayWatch){clearInterval(__todayWatch);__todayWatch=null;}loadToday();}
   function __chktoday(){var v=document.getElementById('view-sports');if(v&&v.classList.contains('pg-on'))__starttoday();}
-  __todayWatch=setInterval(__chktoday,1000);__chktoday();
+  __todayWatch=setInterval(__chktoday,2500);__chktoday();
   if(window.requestIdleCallback)requestIdleCallback(__starttoday,{timeout:1500});else setTimeout(__starttoday,1500);
   setInterval(loadToday,60000);
 })();
@@ -8179,7 +8179,7 @@ window.__dnTeams=(function(){
   var __newsStarted=false,__newsWatch=null;
   function __startnews(){if(__newsStarted)return;var __nv=document.getElementById('view-news');if(!__nv||__nv.hidden)return;__newsStarted=true;if(__newsWatch){clearInterval(__newsWatch);__newsWatch=null;}selectSection(active);}
   function __chknews(){var v=document.getElementById('view-news');if(v&&v.classList.contains('pg-on'))__startnews();}
-  __newsWatch=setInterval(__chknews,1000);__chknews();
+  __newsWatch=setInterval(__chknews,2500);__chknews();
   if(window.requestIdleCallback)requestIdleCallback(__startnews,{timeout:1500});else setTimeout(__startnews,1500);
   /* Auto-refresh: every 4 minutes, the ACTIVE section — plus one
      background section in rotation, so a section you haven't tapped
@@ -8965,7 +8965,7 @@ window.__dnTeams=(function(){
   var __mlbStarted=false,__mlbWatch=null;
   function __startmlb(){if(__mlbStarted)return;__mlbStarted=true;if(__mlbWatch){clearInterval(__mlbWatch);__mlbWatch=null;}loadGames();}
   function __chkmlb(){var v=document.getElementById('view-sports');if(v&&v.classList.contains('pg-on'))__startmlb();}
-  __mlbWatch=setInterval(__chkmlb,1000);__chkmlb();
+  __mlbWatch=setInterval(__chkmlb,2500);__chkmlb();
   if(window.requestIdleCallback)requestIdleCallback(__startmlb,{timeout:1500});else setTimeout(__startmlb,1500);
   setInterval(loadGames,60000);
 })();
@@ -9301,7 +9301,7 @@ window.__dnTeams=(function(){
     render();
   }
   document.querySelectorAll('.bottomnav .tab').forEach(function(b){b.addEventListener('click',function(){setTimeout(function(){markSeen(b.getAttribute('data-go'));},450);});});
-  setInterval(function(){var act=activeTab();if(nav[act])markSeen(act);render();},1200);
+  setInterval(function(){var act=activeTab();if(nav[act])markSeen(act);render();},3000);
   setTimeout(function(){checkSports();checkWeatherHome();checkFaithXmas();},2500);
   setTimeout(checkNews,6000);setTimeout(checkNews,20000);
   setInterval(checkSports,120000);
@@ -9621,7 +9621,7 @@ window.__dnTeams=(function(){
     setBar('.st-bar-eta-label','\uD83C\uDFE0 To '+place);
     syncClone();
   }
-  try{tick();}catch(e){}setInterval(tick,200);
+  try{tick();}catch(e){}setInterval(tick,5000);
 })();
 
 (function(){var o=document.getElementById('santaTrackOpen'),p=document.getElementById('santaPage'),c=document.getElementById('santaPageClose');if(!o||!p)return;document.body.appendChild(p);o.addEventListener('click',function(){p.hidden=false;p.scrollTop=0;var now=new Date(),live=(now.getMonth()===11&&(now.getDate()===24||now.getDate()===25));p.querySelectorAll('.santa-visit[data-live-href],.santa-big-btn[data-live-href]').forEach(function(a){if(live){a.href=a.dataset.liveHref;}});var frames=p.querySelectorAll('iframe[data-src]');frames.forEach(function(f,i){setTimeout(function(){if(!p.hidden&&!f.src)f.src=(live&&f.dataset.liveSrc)?f.dataset.liveSrc:f.dataset.src;},i*700);});});if(c)c.addEventListener('click',function(){p.hidden=true;});})();
