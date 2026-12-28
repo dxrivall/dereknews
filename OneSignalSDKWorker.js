@@ -5,8 +5,8 @@ importScripts("https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js");
    Now: cached shell returns immediately, fresh copy caches in
    background for next launch. Assets stale-while-revalidate.
    Data JSON / cross-origin APIs never cached. Push above untouched. */
-var DN_CACHE="dn-shell-v248";
-var SHELL=["/dereknews/","/dereknews/dn.css?v=167","/dereknews/dn.js?v=144","/dereknews/manifest.json","/dereknews/icon-192.png"];
+var DN_CACHE="dn-shell-v249";
+var SHELL=["/dereknews/","/dereknews/dn.css?v=168","/dereknews/dn.js?v=145","/dereknews/manifest.json","/dereknews/icon-192.png"];
 self.addEventListener("install",function(e){
   e.waitUntil(caches.open(DN_CACHE).then(function(c){return c.addAll(SHELL).catch(function(){});}).then(function(){return self.skipWaiting();}));
 });
@@ -31,8 +31,7 @@ self.addEventListener("fetch",function(e){
       return res;
     }).catch(function(){return cached;});
     e.waitUntil(network.catch(function(){}));
-    if(!isNav)return cached||network;
-    /* Navigation: fresh page first so updates actually land; cached shell only if network is slow/down. */
-    return Promise.race([network,new Promise(function(resolve){setTimeout(function(){resolve(cached);},1500);})]).then(function(res){return res||network;});
+    /* Instant launch Dec28: cached shell now, fresh copy caches for next launch. */
+    return cached||network;
   }));
 });

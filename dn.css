@@ -3259,3 +3259,9 @@ html,body,.pager-viewport,.pager-track{background:#000!important}
 #wxBg{display:none!important}
 body.dn-allpage .pager-viewport{margin-top:0!important}
 body.dn-allpage .pager-track>.view+.view{margin-top:0!important}
+
+/* Bottom band black + speed containment Dec28 */
+body.dn-allpage main.cuts-bottom,body.dn-allpage #ycSection,body.dn-allpage footer{background:#000!important}
+body.dn-allpage #view-faith,body:not(.dn-coc-on) #view-coc{display:none!important}
+.cuts-bottom,footer{content-visibility:auto;contain-intrinsic-size:auto 300px}
+img{content-visibility:auto}

@@ -104,6 +104,8 @@ window.OneSignalDeferred=window.OneSignalDeferred||[];
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://api.open-meteo.com" crossorigin>
 <link rel="preconnect" href="https://api.weather.gov" crossorigin>
+<link rel="preconnect" href="https://site.api.espn.com" crossorigin>
+<link rel="preconnect" href="https://api.rss2json.com" crossorigin>
 <script>try{var __al=JSON.parse(localStorage.getItem('dn-location-v1')||'null');var __ap=(__al&&isFinite(__al.lat)&&isFinite(__al.lon))?__al.lat+','+__al.lon:'43.1713,-76.1250';window.__dnAlertsP=fetch('https://api.weather.gov/alerts/active?point='+__ap,{headers:{'Accept':'application/geo+json'},priority:'high'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();});window.__dnAlertsP.catch(function(){});}catch(e){}</script>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Italianno&family=Pinyon+Script&family=Roboto:ital,wght@0,400;0,500;0,700;1,400;1,700&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Italianno&family=Pinyon+Script&family=Roboto:ital,wght@0,400;0,500;0,700;1,400;1,700&display=swap" rel="stylesheet"></noscript>
 
@@ -136,8 +138,8 @@ window.OneSignalDeferred=window.OneSignalDeferred||[];
 <style>
 @keyframes dnSantaFly{0%{transform:translate(-92vw,22px) rotate(-2deg)}48%{transform:translate(8vw,-10px) rotate(1deg)}100%{transform:translate(112vw,8px) rotate(-1deg)}}
 </style>
-<link rel="stylesheet" href="dn.css?v=167">
-<script>if(location.hash&&["#dnarchives","#dnusage"].indexOf(location.hash)<0)history.replaceState(null,"",location.pathname+location.search);if("scrollRestoration"in history)history.scrollRestoration="manual";</script><script defer src="dn.js?v=144"></script>
+<link rel="stylesheet" href="dn.css?v=168">
+<script>if(location.hash&&["#dnarchives","#dnusage"].indexOf(location.hash)<0)history.replaceState(null,"",location.pathname+location.search);if("scrollRestoration"in history)history.scrollRestoration="manual";</script><script defer src="dn.js?v=145"></script>
 <script>if('serviceWorker' in navigator){var dnHadController=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',function(){if(dnHadController&&!sessionStorage.getItem('dn-sw-reloaded')){sessionStorage.setItem('dn-sw-reloaded','1');sessionStorage.setItem('dn-launch-at',String(Date.now()));location.reload();}});navigator.serviceWorker.register('OneSignalSDKWorker.js',{scope:'/dereknews/',updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});}</script>
 <link rel="apple-touch-startup-image" media="(device-width:375px) and (device-height:667px) and (-webkit-device-pixel-ratio:2)" href="images/splash-750x1334.jpg">
 <link rel="apple-touch-startup-image" media="(device-width:414px) and (device-height:896px) and (-webkit-device-pixel-ratio:2)" href="images/splash-828x1792.jpg">

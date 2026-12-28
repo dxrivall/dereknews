@@ -209,6 +209,20 @@
    "date": "2026-12-26",
    "file": "archives/2026-12-26-charcoal-gold-home.html",
    "notes": "Charcoal gold/silver home before black foil theme"
+  },
+  {
+   "id": "2026-12-27-pre-final-build",
+   "name": "Pre Final Build Dec 27 2026",
+   "date": "Dec 27, 2026",
+   "file": "archives/2026-12-27-pre-final-build.html",
+   "notes": "Snapshot before Dec 27 2026 final-build cleanup while site blocked maintenance. Ball drop, Happy 2027, seamless hero-Weather target."
+  },
+  {
+   "id": "2026-12-28-before-speed-location",
+   "name": "Before Speed + Location Dec 28 2026",
+   "date": "Dec 28, 2026",
+   "file": "archives/2026-12-28-before-speed-location/index.html",
+   "notes": "Exact revert snapshot (index.html, dn.css, dn.js, OneSignalSDKWorker.js) of commit cdf14dc before Dec 28 speed/location changes. Restore all four files to revert."
   }
  ]
 }
