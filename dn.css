@@ -3192,3 +3192,41 @@ body.dn-allpage main#view-weather.wrap{background:linear-gradient(180deg,#526678
 body.dn-allpage #view-news,body.dn-allpage #view-sports,body.dn-allpage #view-faith{background:#000!important}
 footer{background:#000!important}
 .pager-track,.pager-track>.view,.cuts-bottom{background:#000!important}
+
+/* FINAL Dec27 local: seamless hero+weather, no gaps/overflow */
+html,body{overflow-x:hidden!important;background:#000}
+.pager-track>.view{visibility:visible!important}
+#view-home{background:linear-gradient(180deg,#1a2433,#526678)!important;min-height:0!important}
+main#view-weather.wrap{background:linear-gradient(180deg,#526678,#71879a 55%,#526678)!important;padding-top:0!important;margin-top:0!important}
+#view-weather .wxhero,#view-weather .wx-main{background:transparent!important;padding-top:0!important;margin-top:0!important}
+#view-coc:empty{display:none!important}
+.news-chips,.chips{overflow-x:auto!important;max-width:100vw}
+.hourly,.wx-hourly{overflow-x:auto!important;max-width:100vw}
+.cuts-bottom,footer{background:#000!important}
+
+/* FINAL2 Dec27 local: gold/silver title, ball falls once, fireworks, Happy on ball */
+.ht-red{background:linear-gradient(90deg,#f5c542,#ffe9a8)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important}
+.ht-green{background:linear-gradient(90deg,#c0c8d0,#ffffff)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important}
+.balldrop-ball{animation:dn-ballfall 3s cubic-bezier(.55,.06,.68,.19) .3s forwards!important;transform:none}
+.balldrop .fw{display:block!important;animation-delay:3.3s!important}
+.balldrop .happy2027{top:30px!important;opacity:0;animation:dn-happy .8s ease-out 3.5s forwards!important}
+
+/* FINAL3 Dec27 local test fixes: specificity, gap, garland, full-bleed */
+body.dn-allpage #view-home{background:linear-gradient(180deg,#1a2433,#3d5266 70%,#526678)!important;padding-bottom:0!important;margin-bottom:0!important;max-width:none!important;width:100%!important}
+body.dn-allpage main#view-weather.wrap{background:linear-gradient(180deg,#526678,#71879a 55%,#526678)!important;padding-top:0!important;margin-top:0!important;max-width:none!important;width:100%!important}
+#wxLiveSky{display:none!important}
+#view-weather .garland,.nav-garland{display:none!important}
+body.dn-allpage .bottomnav{display:none!important}
+.wrap{padding-bottom:24px}
+body.dn-allpage #view-home .wrap,body.dn-allpage #view-weather .wrap{padding-bottom:0!important}
+
+/* FINAL4 Dec27 local: radar not black, grey card, bottom gap, overflow */
+.radar-tint{display:none!important}
+.radar.seamless{background:#526678!important}
+.radar iframe{background:#526678!important;max-width:100%}
+#view-news .ncard img,#view-news article img{max-width:100%;height:auto;object-fit:cover;background:#0a0a0a}
+#view-news img[src=""],#view-news img:not([src]){display:none!important}
+.cuts-bottom{padding-bottom:8px!important;margin-bottom:0!important}
+footer{margin-top:0!important;padding-bottom:16px!important}
+img,iframe,video{max-width:100%}
+.hourly,.wx-hourly,.news-chips,.chips{scrollbar-width:none}
