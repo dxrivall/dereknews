@@ -3253,3 +3253,9 @@ body.dn-allpage #view-home::before,body.dn-allpage:has(#wxBg[data-mode="cloudy"]
 
 /* CoC archived between wars Dec27: hidden unless upcoming/live/48h result */
 body:not(.dn-coc-on) #view-coc,body:not(.dn-coc-on) #cocSwipeWrap,body:not(.dn-coc-on) [data-jump="coc"]{display:none!important}
+
+/* Gap fill black Dec28: no grey strips above Home or between sections */
+html,body,.pager-viewport,.pager-track{background:#000!important}
+#wxBg{display:none!important}
+body.dn-allpage .pager-viewport{margin-top:0!important}
+body.dn-allpage .pager-track>.view+.view{margin-top:0!important}
