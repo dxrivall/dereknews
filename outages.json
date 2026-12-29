@@ -1,60 +1,54 @@
 {
- "updated_at": "2026-12-29T16:39:22.558583+00:00",
+ "updated_at": "2026-12-29T22:23:07.995856+00:00",
  "source": "PowerOutage (poweroutage.com), fetched server-side",
  "state": {
   "tracked": 8391892,
-  "out": 32255,
-  "pct": 0.38,
-  "source_updated": "2026-12-29T16:33:56+00:00",
+  "out": 18464,
+  "pct": 0.22,
+  "source_updated": "2026-12-29T22:13:44+00:00",
   "name": "New York",
   "utilities": [
    {
     "name": "Central Hudson Gas & Electric Corp",
     "tracked": 316728,
-    "out": 19750,
-    "pct": 6.24
+    "out": 12327,
+    "pct": 3.89
    },
    {
     "name": "New York State Electric & Gas",
     "tracked": 919953,
-    "out": 5553,
-    "pct": 0.6
+    "out": 4034,
+    "pct": 0.44
    },
    {
     "name": "National Grid",
     "tracked": 1703486,
-    "out": 5221,
-    "pct": 0.31
+    "out": 931,
+    "pct": 0.05
    },
    {
     "name": "Orange & Rockland Utilities Inc",
     "tracked": 242447,
-    "out": 1225,
-    "pct": 0.51
-   },
-   {
-    "name": "PSEG Long Island",
-    "tracked": 1159904,
-    "out": 271,
-    "pct": 0.02
+    "out": 539,
+    "pct": 0.22
    },
    {
     "name": "Con Edison",
     "tracked": 3626606,
-    "out": 230,
+    "out": 404,
     "pct": 0.01
    },
    {
-    "name": "Otsego Electric Coop",
-    "tracked": 5172,
-    "out": 4,
-    "pct": 0.08
+    "name": "Rochester Gas & Electric Corp",
+    "tracked": 392653,
+    "out": 170,
+    "pct": 0.04
    },
    {
-    "name": "Sussex REC",
-    "tracked": 202,
-    "out": 1,
-    "pct": 0.5
+    "name": "PSEG Long Island",
+    "tracked": 1159904,
+    "out": 59,
+    "pct": 0.01
    },
    {
     "name": "Delaware County Electric Coop",
@@ -69,14 +63,20 @@
     "pct": 0.0
    },
    {
-    "name": "Rochester Gas & Electric Corp",
-    "tracked": 392653,
+    "name": "Otsego Electric Coop",
+    "tracked": 5172,
     "out": 0,
     "pct": 0.0
    },
    {
     "name": "Steuben Rural Electric Coop",
     "tracked": 6697,
+    "out": 0,
+    "pct": 0.0
+   },
+   {
+    "name": "Sussex REC",
+    "tracked": 202,
     "out": 0,
     "pct": 0.0
    },
@@ -96,9 +96,9 @@
  },
  "county": {
   "tracked": 213432,
-  "out": 30,
-  "source_updated": "2026-12-29T16:33:54+00:00",
-  "pct": 0.01,
+  "out": 1,
+  "source_updated": "2026-12-29T22:13:43+00:00",
+  "pct": 0.0,
   "name": "Onondaga County",
   "utilities": [
    {
@@ -110,8 +110,8 @@
    {
     "name": "New York State Electric & Gas",
     "tracked": 8154,
-    "out": 29,
-    "pct": 0.36
+    "out": 0,
+    "pct": 0.0
    },
    {
     "name": "Rochester Gas & Electric Corp",
