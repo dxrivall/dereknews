@@ -8366,20 +8366,31 @@ window.__dnTeams=(function(){
        10-min buckets), height = precip rate in mm/h scaled to the
        7.6 mm/h "heavy" line. Home keeps the text line. */
     function wxPrecipChartHtml(msg){
-      /* Minute-by-minute next 60 (Derek, Dec 28): 60 bars, one per
-         minute, rates interpolated between the live 15-min nowcast
-         buckets so starts/stops ramp minute by minute. */
+      /* Apple Weather style 60-min precip (Derek, Dec 28): smooth
+         filled curve, one point per minute interpolated between
+         the live 15-min nowcast buckets. */
       var rates=idx.map(function(x){return amt(x)*4;});
       while(rates.length<5)rates.push(rates[rates.length-1]||0);
-      var cols='';
-      for(var m=0;m<60;m++){
+      var W=600,H=110,base=104,pts=[];
+      for(var m=0;m<=60;m++){
         var seg=Math.min(3,Math.floor(m/15)),f=(m-seg*15)/15;
         var rate=rates[seg]*(1-f)+rates[seg+1]*f;
-        var pct=rate>0?Math.max(8,Math.min(100,rate/7.6*100)):3;
-        var px=Math.max(3,Math.round(pct/100*44));
-        cols+='<div class="wx-precip-min" title="+'+m+' min"><div class="wx-precip-bar" style="height:'+px+'px"></div></div>';
+        var y=base-Math.max(rate>0?7:2,Math.min(96,rate/7.6*96));
+        pts.push([m/60*W,y]);
       }
-      return '<div class="wx-precip-chart wx-precip-minute" role="img" aria-label="Minute by minute precipitation for the next 60 minutes">'+cols+'</div><div class="wx-precip-scale"><span>Now</span><span>+15</span><span>+30</span><span>+45</span><span>+60 min</span></div><div class="wx-precip-cap">'+msg+'</div>';
+      var d='M'+pts[0][0].toFixed(1)+' '+pts[0][1].toFixed(1);
+      for(var i=1;i<pts.length;i++){
+        var p0=pts[i-1],p1=pts[i],mx=(p0[0]+p1[0])/2;
+        d+=' Q'+p0[0].toFixed(1)+' '+p0[1].toFixed(1)+' '+mx.toFixed(1)+' '+((p0[1]+p1[1])/2).toFixed(1);
+      }
+      d+=' L'+W+' '+pts[60][1].toFixed(1);
+      var gid='wxPrecipGrad'+Math.floor(Math.random()*1e9);
+      var svg='<svg class="wx-precip-svg" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" role="img" aria-label="Minute by minute precipitation for the next 60 minutes">'
+        +'<defs><linearGradient id="'+gid+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7dd3fc" stop-opacity=".95"/><stop offset="1" stop-color="#0284c7" stop-opacity=".25"/></linearGradient></defs>'
+        +'<line x1="0" y1="'+base+'" x2="'+W+'" y2="'+base+'" stroke="rgba(255,255,255,.35)" stroke-width="1"/>'
+        +'<path d="'+d+' L'+W+' '+base+' L0 '+base+' Z" fill="url(#'+gid+')"/>'
+        +'<path d="'+d+'" fill="none" stroke="#bae6fd" stroke-width="3" stroke-linecap="round"/></svg>';
+      return svg+'<div class="wx-precip-scale"><span>Now</span><span>+15</span><span>+30</span><span>+45</span><span>+60 min</span></div><div class="wx-precip-cap">'+msg+'</div>';
     }
     function setOutlook(t){var o=document.getElementById('wxOutlookText');if(o)o.textContent=t;}
     var wet=idx.map(function(x){return amt(x)>0;});
