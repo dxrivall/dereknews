@@ -2268,10 +2268,10 @@ window.__dnTeams=(function(){
   }
   var wxLive={mode:'cloudy',day:1,wind:0,gust:0,parts:[],clouds:[],flash:0,nextFlash:3000,started:false,reduced:false,introStart:0,introDone:false,introParts:[]};
   try{wxLive.reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){}
-  function wxLiveCanvas(){return document.getElementById('wxLiveSkyCanvas');}
-  function wxLiveSize(){var c=wxLiveCanvas();if(!c)return null;var sky=document.getElementById('wxLiveSky');var d=Math.min(1.5,window.devicePixelRatio||1);var w=sky?sky.clientWidth:window.innerWidth,h=sky?sky.clientHeight:window.innerHeight;c.width=Math.round(w*d);c.height=Math.round(h*d);return c;}
+  function wxLiveCanvas(){var c=document.getElementById('wxLiveSkyCanvas');if(c&&c.parentNode&&c.parentNode.id==='wxLiveSky'){var sec=document.getElementById('view-weather');if(sec)sec.appendChild(c);}return c;}
+  function wxLiveSize(){var c=wxLiveCanvas();if(!c)return null;var sec=document.getElementById('view-weather');var d=Math.min(2,window.devicePixelRatio||1);var w=sec?sec.clientWidth:window.innerWidth,h=620;c.style.width=w+'px';c.style.height=h+'px';c.width=Math.round(w*d);c.height=Math.round(h*d);return c;}
   function wxLiveBuild(){
-    wxLive.parts=[];var skyEl=document.getElementById('wxLiveSky');var W=(skyEl&&skyEl.clientWidth)||window.innerWidth||360,H=(skyEl&&skyEl.clientHeight)||window.innerHeight||640;
+    wxLive.parts=[];var secEl=document.getElementById('view-weather');var W=(secEl&&secEl.clientWidth)||window.innerWidth||360,H=620;
     var n=0,kind='';
     if(wxLive.mode==='snow'){n=150;kind='snow';} /* live snow restored Dec 28, 2026 (Derek) */
     else if(wxLive.mode==='rain'){n=220;kind='rain';}
@@ -2293,8 +2293,8 @@ window.__dnTeams=(function(){
   function wxLiveDraw(ts){
     var c=wxLiveCanvas();if(!c)return;
     var ctx=c.getContext('2d');if(!ctx)return;
-    var d=Math.min(1.5,window.devicePixelRatio||1),W=c.width,H=c.height;
-    ctx.clearRect(0,0,W,H);
+    var d=Math.min(2,window.devicePixelRatio||1),W=c.width/d,H=c.height/d;
+    ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,W,H);
     var tsec=ts/1000,i,p;
     /* Snow intro (Derek, Dec 14): decorative snow for ~3s when
        Weather first appears, fading into the live-condition
@@ -2314,18 +2314,18 @@ window.__dnTeams=(function(){
     ctx.globalAlpha=liveA;
     if(wxLive.kind==='snow'){
       ctx.fillStyle='rgba(255,255,255,.92)';
-      for(i=0;i<wxLive.parts.length;i++){p=wxLive.parts[i];p.y+=p.v*d;p.x+=Math.sin(tsec*1.2+p.ph)*p.sw*.4*d;if(p.y>H+6){p.y=-6;p.x=Math.random()*W;}ctx.beginPath();ctx.arc(p.x,p.y,p.r*d,0,6.283);ctx.fill();}
+      for(i=0;i<wxLive.parts.length;i++){p=wxLive.parts[i];p.y+=p.v;p.x+=Math.sin(tsec*1.2+p.ph)*p.sw*.4;if(p.y>H+6){p.y=-6;p.x=Math.random()*W;}ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.283);ctx.fill();}
     }else if(wxLive.kind==='rain'){
       ctx.strokeStyle=wxLive.mode==='storm'?'rgba(205,228,255,.9)':'rgba(195,222,250,.85)';ctx.lineWidth=Math.max(1.6,1.8*d);ctx.beginPath();
       var sl=wxLive.mode==='drizzle'?.35:1;
-      for(i=0;i<wxLive.parts.length;i++){p=wxLive.parts[i];p.y+=p.v*d;p.x-=2*d;if(p.y>H+20){p.y=-20;p.x=Math.random()*(W+80);}ctx.moveTo(p.x,p.y);ctx.lineTo(p.x-p.l*.22*d,p.y+p.l*d*sl+4);}
+      for(i=0;i<wxLive.parts.length;i++){p=wxLive.parts[i];p.y+=p.v;p.x-=2;if(p.y>H+20){p.y=-20;p.x=Math.random()*(W+80);}ctx.moveTo(p.x,p.y);ctx.lineTo(p.x-p.l*.22,p.y+p.l*sl+4);}
       ctx.stroke();
       if(wxLive.mode==='storm'){
         if(ts>wxLive.nextFlash){wxLive.flash=.28;wxLive.nextFlash=ts+2600+Math.random()*4200;}
         if(wxLive.flash>.01){ctx.fillStyle='rgba(235,240,255,'+wxLive.flash+')';ctx.fillRect(0,0,W,H);wxLive.flash*=.86;}
       }
     }else if(wxLive.kind==='star'){
-      for(i=0;i<wxLive.parts.length;i++){p=wxLive.parts[i];var a=.35+.65*Math.abs(Math.sin(tsec*.8+p.ph));ctx.fillStyle='rgba(255,255,255,'+a.toFixed(2)+')';ctx.beginPath();ctx.arc(p.x,p.y,p.r*d,0,6.283);ctx.fill();}
+      for(i=0;i<wxLive.parts.length;i++){p=wxLive.parts[i];var a=.35+.65*Math.abs(Math.sin(tsec*.8+p.ph));ctx.fillStyle='rgba(255,255,255,'+a.toFixed(2)+')';ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.283);ctx.fill();}
     }
     /* Moving sun, drifting clouds, fog, wind (Derek, Dec 28) */
     if(wxLive.day&&(wxLive.mode==='clear'||wxLive.mode==='partly')){
@@ -2351,7 +2351,7 @@ window.__dnTeams=(function(){
     if(introA>0){
       ctx.globalAlpha=introA;
       ctx.fillStyle='rgba(255,255,255,.92)';
-      for(i=0;i<wxLive.introParts.length;i++){p=wxLive.introParts[i];p.y+=p.v*d;p.x+=Math.sin(tsec*1.2+p.ph)*p.sw*.4*d;if(p.y>H+6){p.y=-6;p.x=Math.random()*W;}ctx.beginPath();ctx.arc(p.x,p.y,p.r*d,0,6.283);ctx.fill();}
+      for(i=0;i<wxLive.introParts.length;i++){p=wxLive.introParts[i];p.y+=p.v;p.x+=Math.sin(tsec*1.2+p.ph)*p.sw*.4;if(p.y>H+6){p.y=-6;p.x=Math.random()*W;}ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.283);ctx.fill();}
     }
     ctx.globalAlpha=1;
   }

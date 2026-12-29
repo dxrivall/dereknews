@@ -3291,3 +3291,6 @@ body.dn-allpage #view-home{overflow:hidden!important}
 
 /* Apple-style precip curve Dec 28 */
 .wx-precip-svg{display:block;width:100%;height:74px}
+
+/* Live effects overlay above Weather hero Dec 28 */
+#view-weather>#wxLiveSkyCanvas{position:absolute;top:0;left:0;height:620px;z-index:3;pointer-events:none;display:block}
