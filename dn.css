@@ -3276,3 +3276,15 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{display:none!important;width:0!i
 #dnHeroSwipe{width:100%!important;max-width:100%!important;box-sizing:border-box!important}
 #dnHeroSwipe>*{flex:0 0 100%!important;min-width:100%!important;max-width:100%!important;box-sizing:border-box!important;overflow:hidden!important}
 body.dn-allpage #view-home{overflow:hidden!important}
+
+/* Minute-by-minute precip + icon popup Dec 28 */
+.wx-precip-minute{display:flex;align-items:flex-end;gap:1px;height:52px;justify-content:stretch}
+.wx-precip-min{flex:1 1 0;display:flex;align-items:flex-end;height:100%}
+.wx-precip-min .wx-precip-bar{width:100%;min-width:2px;border-radius:2px 2px 0 0}
+.wx-precip-scale{display:flex;justify-content:space-between;font-size:11px;font-weight:600;opacity:.85;margin-top:4px}
+.dn-iconpop{position:fixed;inset:0;z-index:2147483001;background:rgba(0,0,0,.68);display:flex;align-items:center;justify-content:center;padding:22px}
+.dn-iconpop-card{background:#101116;border:1px solid rgba(255,209,102,.65);border-radius:24px;max-width:360px;width:100%;padding:24px 22px;text-align:center;color:#fff;box-shadow:0 24px 70px rgba(0,0,0,.6)}
+.dn-iconpop-card img{width:84px;height:84px;border-radius:20px}
+.dn-iconpop-card h3{margin:14px 0 8px;font-size:21px}
+.dn-iconpop-card p{margin:0 0 18px;line-height:1.5;color:#e8e8ee}
+.dn-iconpop-card button{background:linear-gradient(180deg,#ffe08a,#f5b921);color:#14151b;border:0;border-radius:999px;padding:12px 34px;font:inherit;font-weight:800;cursor:pointer}

@@ -2274,9 +2274,9 @@ window.__dnTeams=(function(){
     wxLive.parts=[];var skyEl=document.getElementById('wxLiveSky');var W=(skyEl&&skyEl.clientWidth)||window.innerWidth||360,H=(skyEl&&skyEl.clientHeight)||window.innerHeight||640;
     var n=0,kind='';
     if(wxLive.mode==='snow'){n=150;kind='snow';} /* live snow restored Dec 28, 2026 (Derek) */
-    else if(wxLive.mode==='rain'){n=130;kind='rain';}
+    else if(wxLive.mode==='rain'){n=220;kind='rain';}
     else if(wxLive.mode==='storm'){n=170;kind='rain';}
-    else if(wxLive.mode==='drizzle'){n=55;kind='rain';}
+    else if(wxLive.mode==='drizzle'){n=110;kind='rain';}
     else if(wxLive.mode==='clear'&&!wxLive.day){n=80;kind='star';}
     for(var i=0;i<n;i++){
       if(kind==='snow')wxLive.parts.push({x:Math.random()*W,y:Math.random()*H,r:.8+Math.random()*2.2,v:.35+Math.random()*.85,ph:Math.random()*6.28,sw:.3+Math.random()*.9});
@@ -2285,7 +2285,7 @@ window.__dnTeams=(function(){
     }
     wxLive.clouds=[];
     var cn=(wxLive.mode==='cloudy'||wxLive.mode==='fog')?9:(wxLive.mode==='partly'?6:(wxLive.mode==='rain'||wxLive.mode==='storm'||wxLive.mode==='snow'||wxLive.mode==='drizzle')?5:0);
-    for(var ci=0;ci<cn;ci++)wxLive.clouds.push({x:Math.random()*W,y:Math.random()*H*.55,r:46+Math.random()*74,v:.12+Math.random()*.3,a:.10+Math.random()*.16});
+    for(var ci=0;ci<cn;ci++)wxLive.clouds.push({x:Math.random()*W,y:Math.random()*H*.55,r:46+Math.random()*74,v:.12+Math.random()*.3,a:.20+Math.random()*.22});
     wxLive.windParts=[];
     if(wxLive.wind>=12||wxLive.gust>=22){var wn=Math.min(46,Math.round(wxLive.wind+wxLive.gust*.5));for(var wi=0;wi<wn;wi++)wxLive.windParts.push({x:Math.random()*W,y:Math.random()*H,l:34+Math.random()*70,v:3+Math.random()*5+wxLive.wind*.12});}
     wxLive.kind=kind;
@@ -2316,7 +2316,7 @@ window.__dnTeams=(function(){
       ctx.fillStyle='rgba(255,255,255,.92)';
       for(i=0;i<wxLive.parts.length;i++){p=wxLive.parts[i];p.y+=p.v*d;p.x+=Math.sin(tsec*1.2+p.ph)*p.sw*.4*d;if(p.y>H+6){p.y=-6;p.x=Math.random()*W;}ctx.beginPath();ctx.arc(p.x,p.y,p.r*d,0,6.283);ctx.fill();}
     }else if(wxLive.kind==='rain'){
-      ctx.strokeStyle=wxLive.mode==='storm'?'rgba(190,215,245,.65)':'rgba(180,210,240,.55)';ctx.lineWidth=Math.max(1,d);ctx.beginPath();
+      ctx.strokeStyle=wxLive.mode==='storm'?'rgba(205,228,255,.9)':'rgba(195,222,250,.85)';ctx.lineWidth=Math.max(1.6,1.8*d);ctx.beginPath();
       var sl=wxLive.mode==='drizzle'?.35:1;
       for(i=0;i<wxLive.parts.length;i++){p=wxLive.parts[i];p.y+=p.v*d;p.x-=2*d;if(p.y>H+20){p.y=-20;p.x=Math.random()*(W+80);}ctx.moveTo(p.x,p.y);ctx.lineTo(p.x-p.l*.22*d,p.y+p.l*d*sl+4);}
       ctx.stroke();
@@ -2344,7 +2344,7 @@ window.__dnTeams=(function(){
       for(var fi=0;fi<5;fi++){var fy=H*(.18+fi*.16)+Math.sin(tsec*.35+fi)*8*d;var fg=ctx.createLinearGradient(0,fy-26*d,0,fy+26*d);fg.addColorStop(0,'rgba(220,228,238,0)');fg.addColorStop(.5,'rgba(220,228,238,.20)');fg.addColorStop(1,'rgba(220,228,238,0)');ctx.fillStyle=fg;ctx.fillRect(0,fy-26*d,W,52*d);}
     }
     if(wxLive.windParts&&wxLive.windParts.length){
-      ctx.strokeStyle='rgba(225,238,255,.42)';ctx.lineWidth=Math.max(1,1.4*d);ctx.lineCap='round';ctx.beginPath();
+      ctx.strokeStyle='rgba(230,242,255,.65)';ctx.lineWidth=Math.max(1,1.4*d);ctx.lineCap='round';ctx.beginPath();
       for(i=0;i<wxLive.windParts.length;i++){p=wxLive.windParts[i];p.x+=p.v*d;if(p.x-p.l>W){p.x=-p.l;p.y=Math.random()*H;}ctx.moveTo(p.x,p.y);ctx.quadraticCurveTo(p.x+p.l*.55,p.y-7*d,p.x+p.l,p.y);}
       ctx.stroke();
     }
@@ -8366,17 +8366,20 @@ window.__dnTeams=(function(){
        10-min buckets), height = precip rate in mm/h scaled to the
        7.6 mm/h "heavy" line. Home keeps the text line. */
     function wxPrecipChartHtml(msg){
+      /* Minute-by-minute next 60 (Derek, Dec 28): 60 bars, one per
+         minute, rates interpolated between the live 15-min nowcast
+         buckets so starts/stops ramp minute by minute. */
+      var rates=idx.map(function(x){return amt(x)*4;});
+      while(rates.length<5)rates.push(rates[rates.length-1]||0);
       var cols='';
-      for(var b=0;b<idx.length;b++){
-        var x=idx[b],rate=amt(x)*4;
-        var pct=rate>0?Math.max(10,Math.min(100,rate/7.6*100)):3;
-        var px=Math.max(6,Math.round(pct/100*36));
-        var t=m15.time[x]||'';
-        var lab='Now';
-        if(b>0){var dt=new Date(t);lab=isNaN(dt)?'':dt.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});}
-        cols+='<div class="wx-precip-col"><div class="wx-precip-bar" style="height:'+px+'px"></div><div class="wx-precip-t">'+lab+'</div></div>';
+      for(var m=0;m<60;m++){
+        var seg=Math.min(3,Math.floor(m/15)),f=(m-seg*15)/15;
+        var rate=rates[seg]*(1-f)+rates[seg+1]*f;
+        var pct=rate>0?Math.max(8,Math.min(100,rate/7.6*100)):3;
+        var px=Math.max(3,Math.round(pct/100*44));
+        cols+='<div class="wx-precip-min" title="+'+m+' min"><div class="wx-precip-bar" style="height:'+px+'px"></div></div>';
       }
-      return '<div class="wx-precip-chart" role="img" aria-label="Precipitation intensity for the next hour">'+cols+'</div><div class="wx-precip-cap">'+msg+'</div>';
+      return '<div class="wx-precip-chart wx-precip-minute" role="img" aria-label="Minute by minute precipitation for the next 60 minutes">'+cols+'</div><div class="wx-precip-scale"><span>Now</span><span>+15</span><span>+30</span><span>+45</span><span>+60 min</span></div><div class="wx-precip-cap">'+msg+'</div>';
     }
     function setOutlook(t){var o=document.getElementById('wxOutlookText');if(o)o.textContent=t;}
     var wet=idx.map(function(x){return amt(x)>0;});
@@ -10728,3 +10731,15 @@ window.__dnTeams=(function(){
 
 /* Speed Dec28: lazy/async images below the hero, incl. later news cards */
 (function(){function fix(img){if(img.closest&&img.closest('#view-home .hero'))return;if(!img.loading)img.loading='lazy';img.decoding='async';}function scan(r){(r.querySelectorAll?r.querySelectorAll('img'):[]).forEach(fix);}scan(document);if(window.MutationObserver){var mo=new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1){if(n.tagName==='IMG')fix(n);scan(n);}});});});mo.observe(document.body,{childList:true,subtree:true});}})();
+
+/* Reinstall-for-updated-icon popup, once on first reopen (Derek, Dec 28) */
+(function(){
+  try{if(localStorage.getItem('dn-icon-reinstall-20261228'))return;}catch(e){return;}
+  setTimeout(function(){
+    var o=document.createElement('div');o.className='dn-iconpop';o.setAttribute('role','dialog');o.setAttribute('aria-label','Updated Derek News icon');
+    o.innerHTML='<div class="dn-iconpop-card"><img src="icon-192.png" alt="New Derek News icon"><h3>New Derek News icon</h3><p>Delete the old Derek News icon from your home screen, then open Derek News in Safari and tap Share, then <b>Add to Home Screen</b> to get the updated icon. Your notifications stay on.</p><button type="button" id="dnIconPopOk">Got it</button></div>';
+    document.body.appendChild(o);
+    function close(){try{localStorage.setItem('dn-icon-reinstall-20261228','1');}catch(e){}o.remove();}
+    o.addEventListener('click',function(e){if(e.target===o||e.target.id==='dnIconPopOk')close();});
+  },1400);
+})();
