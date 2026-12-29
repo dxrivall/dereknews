@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29T16:53:41.700918Z",
+  "updated_at": "2026-12-29T16:58:47.040222Z",
   "sections": {
     "topnews": [
       {
@@ -15,6 +15,20 @@
         "link": "https://abcnews.com/video/139232873/",
         "published": "2026-12-29T16:51:01Z",
         "thumb": "https://s.abcnews.com/images/GMA/261229_gma_roberts_theyear1_838_hpMain_4x3_384.jpg"
+      },
+      {
+        "title": "Vatican confirms chow chow puppy is part of Pope Leo's household",
+        "source": "PBS NewsHour",
+        "link": "https://www.pbs.org/newshour/world/vatican-confirms-chow-chow-puppy-is-part-of-pope-leos-household",
+        "published": "2026-12-29T16:50:18Z",
+        "thumb": "https://d3i6fh83elv35t.cloudfront.net/static/2026/12/AP26363389009849-1024x768.jpg"
+      },
+      {
+        "title": "Finland's president tells BBC how Putin apologised for downed Russian missile",
+        "source": "BBC News",
+        "link": "https://www.bbc.co.uk/news/videos/c64gg0w0x2j3o?at_medium=RSS&at_campaign=rss",
+        "published": "2026-12-29T16:44:33Z",
+        "thumb": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/ec6b/live/bec1b310-03a1-11f2-857b-116d6e26972c.jpg"
       },
       {
         "title": "Ro Khanna calls for Democrats to impeach Trump over U.S. strikes on Cuba",
@@ -92,20 +106,6 @@
         "link": "https://www.cbsnews.com/video/markets-eye-trumps-comments-on-cuba-possible-increase-on-canada-auto-tariffs/",
         "published": "2026-12-29T16:04:49Z",
         "thumb": ""
-      },
-      {
-        "title": "Nor'easter causes flooding, power outages and major damage",
-        "source": "CBS News",
-        "link": "https://www.cbsnews.com/video/noreaster-causes-flooding-power-outages-and-major-damage/",
-        "published": "2026-12-29T16:03:52Z",
-        "thumb": ""
-      },
-      {
-        "title": "WATCH LIVE: United Nations Security Council holds emergency meeting on U.S. strike in Cuba",
-        "source": "PBS NewsHour",
-        "link": "https://www.pbs.org/newshour/world/watch-live-united-nations-security-council-holds-emergency-meeting-on-u-s-strike-in-cuba",
-        "published": "2026-12-29T16:03:13Z",
-        "thumb": "https://d3i6fh83elv35t.cloudfront.net/static/2026/12/2026-12-29T155517Z_2132956170_RC2RHPAHJI8T_RTRMADP_3_CUBA-CRISIS-USA-UN-1024x683.jpg"
       }
     ],
     "local": [
@@ -196,6 +196,13 @@
     ],
     "politics": [
       {
+        "title": "Finland's president tells BBC how Putin apologised for downed Russian missile",
+        "source": "BBC News",
+        "link": "https://www.bbc.co.uk/news/videos/c64gg0w0x2j3o?at_medium=RSS&at_campaign=rss",
+        "published": "2026-12-29T16:44:33Z",
+        "thumb": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/ec6b/live/bec1b310-03a1-11f2-857b-116d6e26972c.jpg"
+      },
+      {
         "title": "Ro Khanna calls for Democrats to impeach Trump over U.S. strikes on Cuba",
         "source": "CBS News",
         "link": "https://www.cbsnews.com/video/ro-khanna-calls-for-democrats-to-impeach-trump-over-u-s-strikes-on-cuba/",
@@ -271,13 +278,6 @@
         "link": "https://www.npr.org/2026/12/29/nx-s1-6094079/rep-nicole-malliotakis-r-n-y-discusses-her-support-of-the-u-s-strikes-on-cuba",
         "published": "2026-12-29T11:47:58Z",
         "thumb": ""
-      },
-      {
-        "title": "Record-high gas prices, AI and inflation: the 2026 US economy in six charts",
-        "source": "The Guardian",
-        "link": "https://www.theguardian.com/business/2026/dec/29/us-economy-in-charts-2026",
-        "published": "2026-12-29T11:00:50Z",
-        "thumb": "https://i.guim.co.uk/img/media/2b65aa4d95b0c1a7511955dd159cca09df6019cb/0_0_3000_2400/master/3000.jpg?width=140&quality=85&auto=format&fit=max&s=7f2e5f5eb72b736f657f5f5eb5d374c0"
       }
     ],
     "entertainment": [
@@ -368,6 +368,13 @@
     ],
     "weather": [
       {
+        "title": "Snow and ice warnings for parts of UK as colder weather set to arrive",
+        "source": "BBC",
+        "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9JWklaYkVkclRxSDdhdXlEc0preEpwUms2d1FVNVdPaDNtbWF1QzZHWjBjZklUR05QQWY4amRkN2ZiZk1iYkdkTnQ0ZDRBZ3Fyb2VuT2R3RmlnN1ZmQndrUHBB?oc=5",
+        "published": "2026-12-29T16:09:29Z",
+        "thumb": ""
+      },
+      {
         "title": "Numerous warnings take effect as major storm approaches California",
         "source": "KSBW",
         "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOUGpOemNsMkk1d2tPMEJLaGZOZXVzZmFhQ25jU3MwWVdGZTVNa2xiNm4tUktrTHJWMlQ4MUQwOWgwX0d3emNhVWdTeWpLb2FyN1owRTk3ODBvbXFrSWVsblQ3cEh5NlZRSG5yajVTa0oydXB1WTh6TjNYV3FGS2NyU2pobDVUbWJqekNfNmZRSHNIVFl2VWo3Vnc5ODhBd1lmM1lfYkNzZw?oc=5",
@@ -442,13 +449,6 @@
         "source": "Syracuse.com",
         "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxONnpodkI1LWI2OERkc19DSzdGcWxpWTVTVGoyTEllcC1MUVB6WEtEVjkxUjg5dDRLcGNaTWVfN0xDT2hwNktTNFpKTlM3QWh2RV8tRVNkVkdMd2tyVjFvWWpKQUUyRHRpenh1ZDdfZ1h1RXlNZUdSeVQ5dk1hdFZSTHJsQXZ1UEhxUXI4ZUJjV0xsUzJydjg2ZW1lczV0OEIxMG1Sd3JBU1ZOckYtWjVsQzdR?oc=5",
         "published": "2026-12-29T12:42:00Z",
-        "thumb": ""
-      },
-      {
-        "title": "N.Y. Weather: Nor’easter leaves snow upstate, flooding on Long Island",
-        "source": "SILive.com",
-        "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOcjQ3Y2RxSlRDQ1VxcE5TY0xIUHpCQldNQUhiTHFhMThQdlRkckNQOXBtMmVIdjdYQUFERlQ1T190U3BFRTR2MF9vb2RCaXdPMXpWOVlkU2kwVVkwbFVSV05hWG4wRFBrM3NTVTZUUElMWXJjZXpHWHdMU2pPTnNTYWlUd0VDM196RUkxelBCVFBKcU9xRjcwS3ByWGxJbFF3MGRvTnZ0TExGWC1kTlE?oc=5",
-        "published": "2026-12-29T12:41:00Z",
         "thumb": ""
       }
     ]
