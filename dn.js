@@ -2418,7 +2418,7 @@ window.__dnTeams=(function(){
     var phase='';
     if(isDay&&(base==='clear'||base==='partly')){if(hr>=6&&hr<9)phase='dawn';else if(hr>=16&&hr<19)phase='dusk';}
     if(bg){bg.style.backgroundImage='';bg.style.background='';bg.setAttribute('data-mode',full);if(phase)bg.setAttribute('data-phase',phase);else bg.removeAttribute('data-phase');}
-    var heroSky=document.getElementById('wxLiveSky');if(heroSky){heroSky.setAttribute('data-mode',full);if(phase)heroSky.setAttribute('data-phase',phase);else heroSky.removeAttribute('data-phase');wxLiveSkyFit();}
+    var heroSky=document.getElementById('wxLiveSky');if(heroSky){heroSky.setAttribute('data-mode',full);heroSky.setAttribute('data-wind',((windMph||0)>=12||(gustMph||0)>=22)?'high':'low');if(phase)heroSky.setAttribute('data-phase',phase);else heroSky.removeAttribute('data-phase');wxLiveSkyFit();}
     wxLive.mode=base;wxLive.day=isDay?1:0;wxLive.wind=windMph||0;wxLive.gust=gustMph||0;wxLiveSize();wxLiveBuild();wxLiveStart();
     var th=wxThemeClass(code,isDay);
     var hw=document.getElementById('homeWxWidget');if(hw){hw.classList.remove('wxth-clear-day','wxth-clear-night','wxth-partly-day','wxth-partly-night','wxth-cloudy-day','wxth-cloudy-night','wxth-fog-day','wxth-fog-night','wxth-rain-day','wxth-rain-night','wxth-snow-day','wxth-snow-night','wxth-storm-day','wxth-storm-night','wxth-cloudy','wxth-fog','wxth-rain','wxth-snow','wxth-storm');hw.classList.add(th);}

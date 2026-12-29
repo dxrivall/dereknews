@@ -3294,3 +3294,16 @@ body.dn-allpage #view-home{overflow:hidden!important}
 
 /* Live effects overlay above Weather hero Dec 28 */
 #view-weather>#wxLiveSkyCanvas{position:absolute;top:0;left:0;height:620px;z-index:3;pointer-events:none;display:block}
+/* Guaranteed-visible live weather effects Dec 28 */
+#wxLiveSky::before{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;opacity:0}
+#wxLiveSky[data-mode="rain"]::before,#wxLiveSky[data-mode="storm"]::before,#wxLiveSky[data-mode="drizzle"]::before{opacity:.85;background-image:repeating-linear-gradient(105deg,transparent 0 34px,rgba(205,230,255,.75) 34px 36px,transparent 36px 72px),repeating-linear-gradient(105deg,transparent 0 52px,rgba(180,215,250,.5) 52px 53px,transparent 53px 104px);background-size:220px 220px,300px 300px;animation:dn-rain-fall .55s linear infinite}
+#wxLiveSky[data-mode="drizzle"]::before{opacity:.5;animation-duration:.9s}
+#wxLiveSky[data-mode="snow"]::before{opacity:.95;background-image:radial-gradient(circle,rgba(255,255,255,.95) 2.2px,transparent 2.8px),radial-gradient(circle,rgba(255,255,255,.75) 1.6px,transparent 2.2px),radial-gradient(circle,rgba(255,255,255,.55) 1.2px,transparent 1.8px);background-size:120px 120px,180px 180px,260px 260px;animation:dn-snow-fall 5s linear infinite}
+@keyframes dn-rain-fall{from{background-position:0 -220px,40px -300px}to{background-position:-58px 0,-38px 0}}
+@keyframes dn-snow-fall{from{background-position:0 -120px,30px -180px,70px -260px}to{background-position:26px 0,-18px 0,34px 0}}
+#wxLiveSky .wxbg-clouds{animation:dn-cloud-drift 26s ease-in-out infinite alternate}
+@keyframes dn-cloud-drift{from{transform:translateX(-26px)}to{transform:translateX(26px)}}
+#wxLiveSky[data-mode="clear-day"] .wxbg-sun,#wxLiveSky[data-mode="partly-day"] .wxbg-sun{animation:dn-sun-pulse 4.5s ease-in-out infinite}
+@keyframes dn-sun-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+#wxLiveSky[data-wind="high"]::after{background-image:repeating-linear-gradient(92deg,transparent 0 90px,rgba(230,242,255,.28) 90px 92px,transparent 92px 180px);background-size:340px 180px;animation:dn-wind-blow 1.1s linear infinite}
+@keyframes dn-wind-blow{from{background-position:-340px 0}to{background-position:0 0}}
