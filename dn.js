@@ -9951,24 +9951,67 @@ window.__dnTeams=(function(){
      newest 12 burying everything else. UFC team tags are junk
      cross-sport categories, so UFC stories carry no teams. */
   var NEWSF={sport:'all',team:null,shown:15};
+  /* Relevance sort (Derek, Dec 30 2026): big stories first, not just
+     newest — a LeBron triple-double or a trade must not get buried
+     under fresh filler. Score = recency + ESPN prominence (feed
+     order + editorial star rating) + star names + big-event keywords
+     (trades/signings and star performances weighted highest) +
+     favorite-team boost, minus opinion/rankings/fantasy filler. */
+  var NEWS_STARS=['lebron','curry','durant','giannis','jokic','doncic','tatum','embiid','wembanyama','shai gilgeous','anthony edwards','mahomes','josh allen','lamar jackson','jalen hurts','saquon','burrow','aaron rodgers','travis kelce','justin jefferson','ja\'marr chase','ohtani','aaron judge','soto','mookie betts','mcdavid','matthews','ovechkin','crosby','mackinnon','draisaitl','jon jones','islam makhachev','alex pereira'];
+  function newsScore(n,now){
+    var txt=(n.headline+' '+(n.description||'')).toLowerCase();
+    var ageH=Math.max(0,(now-new Date(n.published).getTime())/36e5);
+    var score=34*Math.exp(-ageH/20); /* recency, ~half gone in 14h */
+    score+=(25-(n.espnIdx||25))/25*14; /* ESPN feed prominence */
+    score+=(n.stars||0)*7; /* ESPN editorial star rating */
+    var fresh=ageH>72?0.35:ageH>36?0.65:1; /* old news can't ride keywords forever */
+    var kw=0;
+    if(/\b(trade|traded|trades|acquire|acquires|acquired|blockbuster)\b/.test(txt))kw+=58;
+    if(/\b(signs|signed|signing|agree[sd]? to|deal with|contract extension|extends|re-sign|free agent)\b/.test(txt))kw+=52;
+    if(/triple-double|triple double/.test(txt))kw+=56;
+    if(/\b(record|all-time|career-high|career high|franchise record)\b/.test(txt))kw+=44;
+    if(/\b(50-point|60-point|40-point|four-touchdown|five-touchdown|hat trick|no-hitter|perfect game|cycle)\b/.test(txt))kw+=42;
+    if(/\b(waived|released|cut by|fired|hired|retires|retirement|suspended)\b/.test(txt))kw+=40;
+    if(/\b(out for the season|season-ending|surgery|torn acl|achilles|concussion protocol)\b/.test(txt))kw+=38;
+    if(/\b(super bowl|championship|playoff|finals|world series|stanley cup|title game)\b/.test(txt))kw+=30;
+    if(/\b(buzzer|game-winner|game-winning|walk-off|upset|stunner|comeback)\b/.test(txt))kw+=28;
+    if(/\b(injur|questionable|doubtful|ruled out)\b/.test(txt))kw+=16;
+    score+=kw*fresh;
+    for(var i=0;i<NEWS_STARS.length;i++)if(txt.indexOf(NEWS_STARS[i])>=0){score+=34*fresh;break;}
+    if((n.teams||[]).some(function(t){return isFav(n.league,t.id);}))score+=30;
+    if(/\b(power rankings|mock draft|fantasy|betting|odds|predictions?|rankings|grades?)\b/.test(txt))score-=30;
+    if(/^(which|who|what|how many)\b.*\ball[- ]time\b/.test(txt))score-=38; /* evergreen listicle, not news */
+    if(/practice squad/.test(txt))score-=26; /* minor signing, not a headline deal */
+    if(n.type&&/media|video/i.test(n.type))score-=8;
+    return score;
+  }
   function loadNews(){
     NEWS=[];
     return Promise.all(['nfl','nba','nhl','mlb','ufc'].map(function(k){
       return fetchJSON('https://site.api.espn.com/apis/site/v2/sports/'+LEAGUES[k].path+'/news?limit=25')
-        .then(function(d){(d.articles||[]).forEach(function(a){
+        .then(function(d){(d.articles||[]).forEach(function(a,idx){
           if(!a.headline)return;
-          var teams=[];
-          if(k!=='ufc')(a.categories||[]).forEach(function(c){
-            if(c&&c.type==='team'&&c.team&&c.team.id!=null)
+          var teams=[],athletes=[],stars=0;
+          (a.categories||[]).forEach(function(c){
+            if(!c)return;
+            if(k!=='ufc'&&c.type==='team'&&c.team&&c.team.id!=null)
               teams.push({id:String(c.team.id),name:c.team.displayName||c.description||'',abbr:c.team.abbreviation||''});
+            else if(c.type==='athlete'&&c.description)athletes.push(c.description);
+            else if(c.type==='editorialindicator'){var m=/([1-5]) Star/.exec(c.description||'');if(m)stars=parseInt(m[1],10);}
           });
-          NEWS.push({league:k,headline:a.headline,published:a.published,teams:teams,
+          var img=(a.images||[]).filter(function(i){return i&&i.url;})[0];
+          NEWS.push({league:k,headline:a.headline,description:a.description||'',
+            published:a.published,teams:teams,athletes:athletes,stars:stars,
+            type:a.type||'',espnIdx:idx,image:img?img.url:'',
             link:(a.links&&a.links.web&&a.links.web.href)||''});});})
         .catch(function(){});
     })).then(function(){
       var seen={};
       NEWS=NEWS.filter(function(n){var key=n.link||n.headline;if(seen[key])return false;seen[key]=1;return true;});
-      NEWS.sort(function(a,b){return new Date(b.published)-new Date(a.published);});
+      var now=Date.now();
+      NEWS.forEach(function(n){n.score=newsScore(n,now);});
+      NEWS.sort(function(a,b){return (b.score-a.score)||(new Date(b.published)-new Date(a.published));});
+      NEWS.forEach(function(n,i){n.idx=i;});
     });
   }
   function newsFiltered(){
@@ -9979,9 +10022,31 @@ window.__dnTeams=(function(){
       return true;
     });
   }
+  /* DN preview first (Derek, Dec 30 2026): tapping a story opens an
+     in-site preview sheet; ESPN opens only from the button inside. */
   function newsItemHTML(n){
-    return '<a class="sp2-newsitem" href="'+esc(n.link)+'" target="_blank" rel="noopener"><span class="sp2-ticon">'+LEAGUES[n.league].icon+'</span>'
-      +'<span><span class="sp2-meta">'+LEAGUES[n.league].name+' · '+fmtDay(n.published)+'</span><div class="sp2-hl">'+esc(n.headline)+'</div></span></a>';
+    return '<button type="button" class="sp2-newsitem" data-sp2-story="'+n.idx+'"><span class="sp2-ticon">'+LEAGUES[n.league].icon+'</span>'
+      +'<span><span class="sp2-meta">'+LEAGUES[n.league].name+' · '+fmtDay(n.published)+'</span><div class="sp2-hl">'+esc(n.headline)+'</div></span>'
+      +'<span class="sp2-newschev">›</span></button>';
+  }
+  function openStory(idx){
+    var n=NEWS[idx]; if(!n)return;
+    var sheet=$('#sp2Sheet');
+    sheetWrap.classList.add('on');
+    var tags=[LEAGUES[n.league].icon+' '+LEAGUES[n.league].name]
+      .concat((n.teams||[]).map(function(t){return (isFav(n.league,t.id)?'⭐ ':'')+(t.abbr||t.name);}))
+      .concat((n.athletes||[]).slice(0,4));
+    var desc=(n.description&&n.description!==n.headline)?n.description:'';
+    sheet.innerHTML='<div class="sp2-grab"></div>'
+      +'<div style="display:flex;justify-content:space-between;align-items:center"><small style="color:#9db3a4;font-weight:800">📰 DEREK NEWS PREVIEW</small><button type="button" class="sp2-x" data-sp2-close>✕</button></div>'
+      +(n.image?'<img class="sp2-storyimg" src="'+esc(n.image)+'" alt="" onerror="this.remove()">':'')
+      +'<div class="sp2-storymeta">'+LEAGUES[n.league].name+' · ESPN · '+fmtDay(n.published)+' · '+fmtTime(n.published)+' ET</div>'
+      +'<h2 class="sp2-storyhl">'+esc(n.headline)+'</h2>'
+      +(desc?'<p class="sp2-storydesc">'+esc(desc)+'</p>':'')
+      +'<div class="sp2-storytags">'+tags.map(function(t){return '<span>'+esc(t)+'</span>';}).join('')+'</div>'
+      +(n.link?'<a class="sp2-storyopen" href="'+esc(n.link)+'" target="_blank" rel="noopener">Open full story on ESPN ›</a>':'')
+      +'<p class="sp2-storynote">Preview from ESPN’s feed — full story, video and stats live on ESPN.</p>';
+    sheet.scrollTop=0;
   }
   function newsPageHTML(){
     var sports=['all','nfl','nba','nhl','mlb','ufc'];
@@ -10494,6 +10559,8 @@ window.__dnTeams=(function(){
     var ntm=t.closest&&t.closest('[data-sp2-newsteam]');
     if(ntm){NEWSF.team=ntm.getAttribute('data-sp2-newsteam')||null;NEWSF.shown=15;
       var nb2=$('#sp2NewsBox');if(nb2)nb2.innerHTML=newsPageHTML();return;}
+    var story=t.closest&&t.closest('[data-sp2-story]');
+    if(story){openStory(parseInt(story.getAttribute('data-sp2-story'),10));return;}
     var nmr=t.closest&&t.closest('[data-sp2-newsmore]');
     if(nmr){NEWSF.shown+=15;var nb3=$('#sp2NewsBox');if(nb3)nb3.innerHTML=newsPageHTML();return;}
     var sm=t.closest&&t.closest('[data-sp2-standmode]');
