@@ -3560,3 +3560,22 @@ body.dn-allpage main#view-weather.wrap{background:linear-gradient(180deg,#2a4a68
 #view-weather[data-wxmode="snow"]::before{animation-name:dn-snow-fall}
 #view-weather[data-wxmode="fog"]::before{opacity:.75;background-image:repeating-linear-gradient(180deg,transparent 0 54px,rgba(225,233,242,.20) 54px 86px,transparent 86px 140px);background-size:100% 140px;animation:dn-fog-drift 7s ease-in-out infinite alternate}
 @media(prefers-reduced-motion:reduce){#view-weather::before{animation:none!important}}
+
+/* Around the World globe (Derek, Dec 30, 2026) */
+.dn-globe-card{background:rgba(10,28,52,.55);border:1px solid rgba(255,255,255,.22);border-radius:20px;padding:14px 10px 10px;margin:0 0 18px;overflow:hidden}
+.dn-globe-wrap{position:relative;width:min(88vw,360px);aspect-ratio:1;margin:0 auto;touch-action:pan-y;cursor:grab}
+.dn-globe-wrap:active{cursor:grabbing}
+#dnGlobeCanvas{width:100%;height:100%;display:block}
+.dn-globe-pins{position:absolute;inset:0;pointer-events:none}
+.dn-globe-pin{position:absolute;transform:translate(-50%,-130%);pointer-events:auto;background:rgba(4,16,34,.78);color:#fff;border:1px solid rgba(255,215,106,.65);border-radius:999px;padding:2px 8px;font-size:11px;font-weight:700;white-space:nowrap;cursor:pointer}
+.dn-globe-pin b{color:#ffd76a}
+.dn-globe-pin::after{content:"";position:absolute;left:50%;top:100%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:#ffd76a}
+.dn-globe-hint{text-align:center;color:rgba(255,255,255,.75);font-size:12px;margin:6px 0 2px}
+.dn-globe-row{display:flex;gap:8px;overflow-x:auto;padding:10px 4px 4px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.dn-globe-row::-webkit-scrollbar{display:none}
+.dn-globe-city{min-width:92px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:10px 6px;text-align:center;color:#fff;cursor:pointer;font:inherit}
+.dn-globe-city .n{font-size:12px;opacity:.9}
+.dn-globe-city .tmp{font-size:23px;font-weight:800;line-height:1.15}
+.dn-globe-city .cond{font-size:11px;opacity:.8}
+.dn-globe-loading{color:rgba(255,255,255,.8);font-size:13px;margin:4px}
+@media(prefers-reduced-motion:reduce){.dn-globe-hint{display:none}}

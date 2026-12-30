@@ -171,8 +171,8 @@ window.OneSignalDeferred=window.OneSignalDeferred||[];
   }
   if(mode)document.documentElement.setAttribute('data-dn-wxmode',mode);
 }catch(e){}})();</script>
-<link rel="stylesheet" href="dn.css?v=197">
-<script>if(location.hash&&["#dnarchives","#dnusage"].indexOf(location.hash)<0)history.replaceState(null,"",location.pathname+location.search);if("scrollRestoration"in history)history.scrollRestoration="manual";</script><script defer src="dn.js?v=171"></script>
+<link rel="stylesheet" href="dn.css?v=198">
+<script>if(location.hash&&["#dnarchives","#dnusage"].indexOf(location.hash)<0)history.replaceState(null,"",location.pathname+location.search);if("scrollRestoration"in history)history.scrollRestoration="manual";</script><script defer src="dn.js?v=172"></script>
 <script>if('serviceWorker' in navigator){var dnHadController=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',function(){if(dnHadController&&!sessionStorage.getItem('dn-sw-reloaded')){sessionStorage.setItem('dn-sw-reloaded','1');sessionStorage.setItem('dn-launch-at',String(Date.now()));location.reload();}});navigator.serviceWorker.register('OneSignalSDKWorker.js',{scope:'/dereknews/',updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});}</script>
 <link rel="apple-touch-startup-image" media="(device-width:375px) and (device-height:667px) and (-webkit-device-pixel-ratio:2)" href="images/splash-750x1334.jpg">
 <link rel="apple-touch-startup-image" media="(device-width:414px) and (device-height:896px) and (-webkit-device-pixel-ratio:2)" href="images/splash-828x1792.jpg">
@@ -853,6 +853,16 @@ try{var io=new IntersectionObserver(function(es){for(var i=0;i<es.length;i++){if
   <div class="wdetails" id="wxDetails" aria-label="Today's weather details"></div>
   </div>
 
+
+  <h3 class="wxsec">🌍 Around the World</h3>
+  <section class="dn-globe-card" id="dnGlobeCard" aria-label="Around the World — current conditions in popular cities">
+    <div class="dn-globe-wrap" id="dnGlobeWrap">
+      <canvas id="dnGlobeCanvas" aria-label="Spinning Earth — drag to spin, tap a city" role="img"></canvas>
+      <div class="dn-globe-pins" id="dnGlobePins"></div>
+      <p class="dn-globe-hint" id="dnGlobeHint">Drag to spin · tap a city</p>
+    </div>
+    <div class="dn-globe-row" id="dnGlobeRow" aria-label="Popular cities right now"><p class="dn-globe-loading">Loading cities around the world…</p></div>
+  </section>
 
   <!-- Power Outages: Cicero-exclusive (see the script below the widget).
        The outage feed is NY-only (Onondaga County / New York State via

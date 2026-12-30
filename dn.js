@@ -11092,3 +11092,165 @@ window.__dnTeams=(function(){
     o.addEventListener('click',function(e){if(e.target===o||e.target.id==='dnIconPopOk')close();});
   },1400);
 })();
+
+/* Around the World globe (Derek, Dec 30, 2026): real Earth texture
+   (NASA Blue Marble via three.js examples, public domain), WebGL
+   sphere, drag to spin + slow auto-spin, opens centered on the US
+   so all of it is visible, then spins on. City pins at real lat/lon
+   appear/disappear as their side of Earth rotates into view. One
+   Open-Meteo multi-location call for current temp/conditions.
+   Lazy: texture + data load only when Weather nears the card;
+   animation pauses off-screen. Tap a pin/card jumps Weather there. */
+(function(){
+  var card=document.getElementById('dnGlobeCard'); if(!card)return;
+  var wrap=document.getElementById('dnGlobeWrap'), canvas=document.getElementById('dnGlobeCanvas');
+  var pinsEl=document.getElementById('dnGlobePins'), row=document.getElementById('dnGlobeRow');
+  var CITIES=[
+    {name:'New York',label:'New York, NY',lat:40.71,lon:-74.01},
+    {name:'Chicago',label:'Chicago, IL',lat:41.88,lon:-87.63},
+    {name:'Miami',label:'Miami, FL',lat:25.76,lon:-80.19},
+    {name:'Los Angeles',label:'Los Angeles, CA',lat:34.05,lon:-118.24},
+    {name:'Toronto',label:'Toronto, Canada',lat:43.65,lon:-79.38},
+    {name:'Vancouver',label:'Vancouver, Canada',lat:49.28,lon:-123.12},
+    {name:'Mexico City',label:'Mexico City, Mexico',lat:19.43,lon:-99.13},
+    {name:'Cancun',label:'Cancun, Mexico',lat:21.16,lon:-86.85},
+    {name:'London',label:'London, UK',lat:51.51,lon:-0.13},
+    {name:'Paris',label:'Paris, France',lat:48.85,lon:2.35},
+    {name:'Dubai',label:'Dubai, UAE',lat:25.20,lon:55.27},
+    {name:'Tokyo',label:'Tokyo, Japan',lat:35.68,lon:139.69},
+    {name:'Sydney',label:'Sydney, Australia',lat:-33.87,lon:151.21},
+    {name:'Rio',label:'Rio de Janeiro, Brazil',lat:-22.91,lon:-43.17},
+    {name:'Honolulu',label:'Honolulu, HI',lat:21.31,lon:-157.86},
+    {name:'Anchorage',label:'Anchorage, AK',lat:61.22,lon:-149.90}
+  ];
+  var COND={0:['☀️','Clear'],1:['🌤️','Mostly clear'],2:['⛅','Partly cloudy'],3:['☁️','Overcast'],45:['🌫️','Fog'],48:['🌫️','Fog'],51:['🌦️','Drizzle'],53:['🌦️','Drizzle'],55:['🌦️','Drizzle'],56:['🌧️','Freezing drizzle'],57:['🌧️','Freezing drizzle'],61:['🌧️','Rain'],63:['🌧️','Rain'],65:['🌧️','Heavy rain'],66:['🌧️','Freezing rain'],67:['🌧️','Freezing rain'],71:['🌨️','Snow'],73:['🌨️','Snow'],75:['❄️','Heavy snow'],77:['🌨️','Snow grains'],80:['🌦️','Showers'],81:['🌧️','Showers'],82:['⛈️','Downpour'],85:['🌨️','Snow showers'],86:['❄️','Snow showers'],95:['⛈️','Thunderstorm'],96:['⛈️','Storm, hail'],99:['⛈️','Storm, hail']};
+  function cond(code,isDay){var c=COND[code]||['🌡️','—'];return[(code===0&&!isDay)?'🌙':c[0],c[1]];}
+  function jump(c){try{sessionStorage.setItem('dn-manual-loc','1');}catch(e){}
+    if(window.__dnLoc)window.__dnLoc.save({lat:c.lat,lon:c.lon,label:c.label});location.reload();}
+  /* view center: opens on the US (all of it visible), then spins */
+  var lon0=-98, lat0=38, dragging=false, lastX=0, lastY=0, moved=0, resumeAt=0, visible=false, started=false;
+  var reduce=false; try{reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){}
+  /* orthographic projection of a lat/lon for the current view */
+  function project(lat,lon){
+    var d=Math.PI/180, la=lat*d, lo=(lon-lon0)*d, la0=lat0*d;
+    var x=Math.cos(la)*Math.sin(lo);
+    var y=Math.sin(la)*Math.cos(la0)-Math.cos(la)*Math.cos(lo)*Math.sin(la0);
+    var z=Math.sin(la)*Math.sin(la0)+Math.cos(la)*Math.cos(lo)*Math.cos(la0);
+    return{x:x,y:y,z:z}; /* z>0 = facing us */
+  }
+  var pinBtns=CITIES.map(function(c){
+    var b=document.createElement('button');b.type='button';b.className='dn-globe-pin';
+    b.innerHTML=c.name+' <b>—°</b>';b.setAttribute('aria-label',c.label+' weather');
+    b.addEventListener('click',function(){if(moved<6)jump(c);});
+    pinsEl.appendChild(b);return b;
+  });
+  function placePins(){
+    var w=wrap.clientWidth,h=wrap.clientHeight,R=Math.min(w,h)*0.47;
+    CITIES.forEach(function(c,i){
+      var p=project(c.lat,c.lon),b=pinBtns[i];
+      if(p.z<0.18){b.style.display='none';return;}
+      b.style.display='';b.style.opacity=Math.min(1,(p.z-0.18)/0.25+0.35);
+      b.style.left=(w/2+p.x*R)+'px';b.style.top=(h/2-p.y*R)+'px';
+    });
+  }
+  /* WebGL sphere with day/night terminator + atmosphere rim */
+  var gl=null,prog=null,tex=null,texReady=false;
+  function initGL(){
+    gl=canvas.getContext('webgl',{alpha:true,antialias:true})||canvas.getContext('experimental-webgl');
+    if(!gl)return false;
+    var vs='attribute vec2 p;varying vec2 v;void main(){v=p;gl_Position=vec4(p,0.,1.);}';
+    var fs=['precision mediump float;varying vec2 v;uniform sampler2D t;uniform float lon0;uniform float lat0;uniform vec3 sun;uniform float ready;',
+    'void main(){float r2=dot(v,v);if(r2>1.){gl_FragColor=vec4(0.);return;}',
+    'float z=sqrt(1.-r2);vec3 n=vec3(v.x,v.y,z);',
+    /* un-rotate view tilt then spin to earth-fixed coords */
+    'float cl=cos(lat0),sl=sin(lat0);vec3 e=vec3(n.x,n.y*cl+n.z*sl,-n.y*sl+n.z*cl);',
+    'float lat=asin(clamp(e.y,-1.,1.));float lon=atan(e.x,e.z)+lon0;',
+    'vec2 uv=vec2(lon/6.2831853+0.5,0.5-lat/3.14159265);',
+    'vec3 col=ready>0.5?texture2D(t,uv).rgb:vec3(0.08,0.22,0.45);',
+    /* sun direction in view space: day/night shading */
+    'float d=dot(n,sun);float day=smoothstep(-0.12,0.25,d);',
+    'col*=mix(0.28,1.06,day);',
+    /* limb shading + atmosphere rim */
+    'col*=0.72+0.28*z;',
+    'float rim=pow(1.-z,2.6);col+=vec3(0.35,0.6,1.0)*rim*0.55;',
+    'gl_FragColor=vec4(col,1.);}'].join('');
+    function sh(type,src){var s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);return s;}
+    prog=gl.createProgram();gl.attachShader(prog,sh(gl.VERTEX_SHADER,vs));gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,fs));
+    gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))return false;
+    gl.useProgram(prog);
+    var buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+    gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+    var loc=gl.getAttribLocation(prog,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+    tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.REPEAT);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+    var img=new Image();img.crossOrigin='anonymous';
+    img.onload=function(){gl.bindTexture(gl.TEXTURE_2D,tex);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);
+      gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,img);texReady=true;};
+    img.src='https://cdn.jsdelivr.net/gh/mrdoob/three.js@r160/examples/textures/planets/earth_atmos_2048.jpg';
+    return true;
+  }
+  function sunDir(){
+    /* subsolar point from UTC time (approx): lon = 180-15*UTC hours */
+    var now=new Date(),utc=now.getUTCHours()+now.getUTCMinutes()/60;
+    var slon=180-15*utc; if(slon>180)slon-=360;
+    var doy=Math.floor((now-Date.UTC(now.getUTCFullYear(),0,0))/864e5);
+    var slat=-23.44*Math.cos((doy+10)/365*2*Math.PI);
+    var p=project(slat,slon); /* view-space direction toward sun */
+    var m=Math.sqrt(p.x*p.x+p.y*p.y+p.z*p.z)||1;return[p.x/m,p.y/m,p.z/m];
+  }
+  function draw(){
+    var dpr=Math.min(2,window.devicePixelRatio||1),size=wrap.clientWidth;
+    if(canvas.width!==Math.round(size*dpr)){canvas.width=canvas.height=Math.round(size*dpr);}
+    if(gl&&prog){
+      gl.viewport(0,0,canvas.width,canvas.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
+      var d=Math.PI/180;
+      gl.uniform1f(gl.getUniformLocation(prog,'lon0'),lon0*d);
+      gl.uniform1f(gl.getUniformLocation(prog,'lat0'),lat0*d);
+      var s=sunDir();gl.uniform3f(gl.getUniformLocation(prog,'sun'),s[0],s[1],s[2]);
+      gl.uniform1f(gl.getUniformLocation(prog,'ready'),texReady?1:0);
+      gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+    }
+    placePins();
+  }
+  var lastT=0;
+  function frame(t){
+    if(!visible)return;
+    if(!dragging&&!reduce&&t>resumeAt){lon0+= (t-lastT)*0.004; if(lon0>180)lon0-=360;}
+    lastT=t;draw();requestAnimationFrame(frame);
+  }
+  wrap.addEventListener('pointerdown',function(e){dragging=true;moved=0;lastX=e.clientX;lastY=e.clientY;});
+  window.addEventListener('pointermove',function(e){
+    if(!dragging)return;var dx=e.clientX-lastX,dy=e.clientY-lastY;
+    moved+=Math.abs(dx)+Math.abs(dy);lastX=e.clientX;lastY=e.clientY;
+    lon0-=dx*0.35;lat0=Math.max(-60,Math.min(75,lat0+dy*0.25));
+    if(lon0>180)lon0-=360;if(lon0<-180)lon0+=360;draw();
+  });
+  window.addEventListener('pointerup',function(){if(dragging){dragging=false;resumeAt=performance.now()+3000;}});
+  function loadCities(){
+    var lats=CITIES.map(function(c){return c.lat;}).join(','),lons=CITIES.map(function(c){return c.lon;}).join(',');
+    fetch('https://api.open-meteo.com/v1/forecast?latitude='+lats+'&longitude='+lons+'&current=temperature_2m,weather_code,is_day&temperature_unit=fahrenheit')
+      .then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
+      .then(function(d){
+        var arr=Array.isArray(d)?d:[d];row.innerHTML='';
+        CITIES.forEach(function(c,i){
+          var cur=(arr[i]&&arr[i].current)||{},tmp=Math.round(cur.temperature_2m);
+          var cc=cond(cur.weather_code,cur.is_day);
+          pinBtns[i].innerHTML=c.name+' <b>'+tmp+'°</b>';
+          var b=document.createElement('button');b.type='button';b.className='dn-globe-city';
+          b.innerHTML='<div class="n">'+c.name+'</div><div class="tmp">'+cc[0]+' '+tmp+'°</div><div class="cond">'+cc[1]+'</div>';
+          b.setAttribute('aria-label',c.label+': '+tmp+' degrees, '+cc[1]+'. Tap to see its weather.');
+          b.addEventListener('click',function(){jump(c);});row.appendChild(b);
+        });
+      }).catch(function(){row.innerHTML='<p class="dn-globe-loading">Couldn’t load world cities right now.</p>';});
+  }
+  function start(){if(started)return;started=true;initGL();loadCities();draw();}
+  if(window.IntersectionObserver){
+    new IntersectionObserver(function(es){es.forEach(function(e){
+      visible=e.isIntersecting;if(visible){start();lastT=performance.now();requestAnimationFrame(frame);}
+    });},{rootMargin:'600px 0px'}).observe(card);
+  }else{visible=true;start();requestAnimationFrame(frame);}
+  window.__dnGlobeProject=project; /* test hook */
+})();
