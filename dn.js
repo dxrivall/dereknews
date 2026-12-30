@@ -3076,6 +3076,49 @@ window.__dnTeams=(function(){
     }
     return null;
   }
+  /* TV-style alert ticker (Derek, Dec 30, 2026): the same small red
+     banner, but the text inside scrolls and says WHAT the alert is —
+     event, area, expiry — cycling every active alert. Tap pauses the
+     scroll and opens the full alert details below. */
+  function alertTickerItem(p){
+    var ev=String(p.event||'Weather Alert').trim();
+    var bits=[ev.toUpperCase()];
+    var head=String(p.headline||'').replace(/^\.+/,'').replace(/\s+/g,' ').trim();
+    /* NWS headlines usually repeat the event in caps ("...WINTER STORM
+       WARNING IN EFFECT UNTIL 7 PM EST THURSDAY...") — keep the part
+       after the event name so the ticker isn't the same words twice. */
+    if(head){
+      var hi=head.toLowerCase().indexOf(ev.toLowerCase());
+      if(hi>-1)head=head.slice(hi+ev.length).replace(/^[\s\.\-]+/,'').trim();
+      head=head.replace(/\.\.\.$/,'').trim();
+      if(head.length>110)head=head.slice(0,107).trim()+'…';
+      if(/^issued\b/i.test(head))head=''; /* "issued Dec 29...until..." duplicates event+expiry */
+      if(head){
+        var letters=head.replace(/[^A-Za-z]/g,''),upper=head.replace(/[^A-Z]/g,'').length;
+        if(letters.length&&upper/letters.length>0.7)head=head.charAt(0).toUpperCase()+head.slice(1).toLowerCase().replace(/\b(est|edt|cst|cdt|mst|mdt|pst|pdt|akst|akdt|hst)\b/g,function(m){return m.toUpperCase();});
+        bits.push(head);
+      }
+    }
+    if(p.areaDesc){
+      var areas=String(p.areaDesc).split(';').map(function(a){return a.trim();}).filter(Boolean);
+      if(areas.length)bits.push(areas.slice(0,3).join(', ')+(areas.length>3?' +'+(areas.length-3)+' more areas':''));
+    }
+    var end=fmtT(p.expires||p.ends);
+    if(end)bits.push('Until '+end);
+    return bits.join(' — ');
+  }
+  function fillAlertTicker(trackId,feats){
+    var track=document.getElementById(trackId);if(!track)return;
+    var items=feats.map(function(f){return alertTickerItem(f.properties||{});});
+    var one=items.map(function(t){return '<span class="dn-alert-ticker-item">'+esc(t)+'</span><span class="dn-alert-ticker-sep" aria-hidden="true">⚠️</span>';}).join('');
+    /* Two identical halves = seamless -50% loop. */
+    track.innerHTML='<span class="dn-alert-ticker-half">'+one+'</span><span class="dn-alert-ticker-half" aria-hidden="true">'+one+'</span>';
+    var chars=items.join(' ').length;
+    var dur=Math.max(14,Math.min(75,Math.round(chars*8/68)));
+    track.style.setProperty('--dn-ticker-dur',dur+'s');
+    var head=track.closest('.wxalerts-head');
+    if(head)head.setAttribute('aria-label',items.join('. ')+'. Tap for full alert details.');
+  }
   var __alertsP=window.__dnAlertsP||fetch('https://api.weather.gov/alerts/active?point='+((window.__dnLoc&&window.__dnLoc.get())?(window.__dnLoc.get().lat+','+window.__dnLoc.get().lon):(window.__dnLocPoint||'43.1713,-76.1250')),{headers:{'Accept':'application/geo+json'}}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();});
   var __localP=(window.__dnLocalItems&&window.__dnLocalItems.length)?Promise.resolve(null):fetch('news.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(d){window.__dnLocalItems=((d&&d.sections&&d.sections.local)||[]);return null;}).catch(function(){return null;});
   __alertsP.then(function(d){
@@ -3103,6 +3146,8 @@ window.__dnTeams=(function(){
       if(cov) html+='<a class="sev-cov" href="'+esc(cov.link)+'" target="_blank" rel="noopener"><b>Local coverage:</b> '+esc(cov.title)+' — '+esc(cov.source||'Local news')+'</a>';
       html+='</article>';
     });
+    fillAlertTicker('wxAlertsTicker',feats);
+    fillAlertTicker('homeAlertsTicker',feats);
     document.getElementById('wxAlertsList').innerHTML=html;
     document.getElementById('wxAlertsCount').textContent=feats.length+(feats.length===1?' active':' active');
     document.getElementById('wxAlerts').hidden=false;

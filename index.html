@@ -171,8 +171,8 @@ window.OneSignalDeferred=window.OneSignalDeferred||[];
   }
   if(mode)document.documentElement.setAttribute('data-dn-wxmode',mode);
 }catch(e){}})();</script>
-<link rel="stylesheet" href="dn.css?v=200">
-<script>if(location.hash&&["#dnarchives","#dnusage"].indexOf(location.hash)<0)history.replaceState(null,"",location.pathname+location.search);if("scrollRestoration"in history)history.scrollRestoration="manual";</script><script defer src="dn.js?v=174"></script>
+<link rel="stylesheet" href="dn.css?v=201">
+<script>if(location.hash&&["#dnarchives","#dnusage"].indexOf(location.hash)<0)history.replaceState(null,"",location.pathname+location.search);if("scrollRestoration"in history)history.scrollRestoration="manual";</script><script defer src="dn.js?v=175"></script>
 <script>if('serviceWorker' in navigator){var dnHadController=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',function(){if(dnHadController&&Date.now()-(+sessionStorage.getItem('dn-sw-reloaded')||0)>30000){sessionStorage.setItem('dn-sw-reloaded',String(Date.now()));sessionStorage.setItem('dn-launch-at',String(Date.now()));location.reload();}});navigator.serviceWorker.register('OneSignalSDKWorker.js',{scope:'/dereknews/',updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});}</script>
 <link rel="apple-touch-startup-image" media="(device-width:375px) and (device-height:667px) and (-webkit-device-pixel-ratio:2)" href="images/splash-750x1334.jpg">
 <link rel="apple-touch-startup-image" media="(device-width:414px) and (device-height:896px) and (-webkit-device-pixel-ratio:2)" href="images/splash-828x1792.jpg">
@@ -268,7 +268,7 @@ window.OneSignalDeferred=window.OneSignalDeferred||[];
 <main class="wrap view active" id="view-home">
 
   <div class="wxalerts" id="homeAlerts" hidden role="alert" aria-live="polite">
-    <button type="button" class="wxalerts-head" aria-expanded="false"><span aria-hidden="true">⚠️</span><span>Weather Alerts</span><span class="count" id="homeAlertsCount"></span><span class="wxalerts-chev" aria-hidden="true">▾</span></button>
+    <button type="button" class="wxalerts-head" aria-expanded="false" aria-label="Weather alerts — tap for details"><span aria-hidden="true">⚠️</span><span class="dn-alert-ticker" aria-hidden="true"><span class="dn-alert-ticker-track" id="homeAlertsTicker"><span class="dn-alert-ticker-item">Weather Alerts</span></span></span><span class="count" id="homeAlertsCount"></span><span class="wxalerts-chev" aria-hidden="true">▾</span></button>
     <div id="homeAlertsList"></div>
   </div>
   <div class="wxalerts-err" id="homeAlertsErr">Couldn&rsquo;t check for weather alerts right now — check <a href="https://www.weather.gov/" target="_blank" rel="noopener">weather.gov</a> for the latest.</div>
@@ -756,7 +756,7 @@ window.OneSignalDeferred=window.OneSignalDeferred||[];
   </div>
   <script>(function(){var p=document.getElementById('wxLocBar'),pop=document.getElementById('wxLocPop');if(!p||!pop)return;function close(){pop.hidden=true;p.setAttribute('aria-expanded','false');}p.addEventListener('click',function(e){e.stopPropagation();var open=pop.hidden;if(open){pop.hidden=false;p.setAttribute('aria-expanded','true');}else{close();}});pop.addEventListener('click',function(e){e.stopPropagation();});document.addEventListener('click',function(){if(!pop.hidden)close();});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!pop.hidden)close();});})();</script>
   <div class="wxalerts" id="wxAlerts" hidden role="alert" aria-live="polite">
-    <button type="button" class="wxalerts-head" aria-expanded="false"><span aria-hidden="true">⚠️</span><span>Weather Alerts</span><span class="count" id="wxAlertsCount"></span><span class="wxalerts-chev" aria-hidden="true">▾</span></button>
+    <button type="button" class="wxalerts-head" aria-expanded="false" aria-label="Weather alerts — tap for details"><span aria-hidden="true">⚠️</span><span class="dn-alert-ticker" aria-hidden="true"><span class="dn-alert-ticker-track" id="wxAlertsTicker"><span class="dn-alert-ticker-item">Weather Alerts</span></span></span><span class="count" id="wxAlertsCount"></span><span class="wxalerts-chev" aria-hidden="true">▾</span></button>
     <div id="wxAlertsList"></div>
   </div>
   <div class="wxalerts-err" id="wxAlertsErr">Couldn&rsquo;t check for weather alerts right now — check <a href="https://www.weather.gov/" target="_blank" rel="noopener" style="color:#fff;text-decoration:underline">weather.gov</a> for the latest.</div>

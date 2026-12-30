@@ -3626,3 +3626,24 @@ body.dn-allpage:has(#wxBg) main#view-weather.wrap{background:linear-gradient(180
 .dn-globe-legend-scale{display:flex;flex-direction:column;justify-content:space-between;height:112px;font-size:10px;font-weight:700;color:rgba(255,255,255,.92)}
 .dn-globe-pin{font-size:10px;padding:1px 6px;line-height:1.5}
 .dn-globe-city{min-width:88px}
+
+/* TV alert ticker inside the same small red banner (Derek, Dec 30,
+   2026): banner size/position unchanged, text scrolls inside it and
+   names the actual alert. Tap pauses (details open) / hover pauses.
+   Reduced motion = static first alert. */
+.wxalerts-head .dn-alert-ticker{flex:1 1 auto;min-width:0;overflow:hidden;white-space:nowrap;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 14px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 14px),transparent 100%)}
+.dn-alert-ticker-track{display:inline-flex;white-space:nowrap;will-change:transform;animation:dn-alert-ticker var(--dn-ticker-dur,28s) linear infinite}
+.dn-alert-ticker-half{display:inline-flex;align-items:center;white-space:nowrap}
+.dn-alert-ticker-item{white-space:nowrap}
+.dn-alert-ticker-sep{margin:0 18px;font-size:13px}
+@keyframes dn-alert-ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.wxalerts-head:hover .dn-alert-ticker-track,.wxalerts-head:focus-visible .dn-alert-ticker-track,.wxalerts-head:active .dn-alert-ticker-track,.wxalerts:not(.collapsed) .dn-alert-ticker-track{animation-play-state:paused}
+.wxalerts-head .count{flex:0 0 auto}
+.wxalerts-head .wxalerts-chev{flex:0 0 auto}
+@media(prefers-reduced-motion:reduce){
+  .dn-alert-ticker-track{animation:none!important;transform:none!important;max-width:100%}
+  .dn-alert-ticker-half[aria-hidden="true"]{display:none}
+  .dn-alert-ticker-half{max-width:100%;overflow:hidden}
+  .dn-alert-ticker-item{overflow:hidden;text-overflow:ellipsis}
+  .wxalerts-head .dn-alert-ticker{-webkit-mask-image:none;mask-image:none}
+}
