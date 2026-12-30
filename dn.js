@@ -2073,81 +2073,106 @@ window.__dnTeams=(function(){
      markup; the label still comes from infoAt, so wording and the
      after-sunset moon rule are unchanged. The Weather tab keeps
      its emoji icons. */
-  function wxSvgWrap(inner){return '<svg class="wx-ic-svg" viewBox="0 0 48 48" fill="none" aria-hidden="true" focusable="false">'+inner+'</svg>';}
+  /* Modern filled-gradient weather icons (Dec 30, 2026, Derek: previous
+     flat set was ugly). Apple Weather style: rich gold sun, soft shaded
+     clouds, blue drops, white flakes, storm cloud + gold bolt. */
+  var wxIcUid=0,wxIcG='w0';
+  function wxDefs(){
+    var g=wxIcG;
+    return '<defs>'
+    +'<radialGradient id="'+g+'sun" cx="38%" cy="34%" r="78%"><stop offset="0%" stop-color="#FFF3B0"/><stop offset="45%" stop-color="#FFD23F"/><stop offset="100%" stop-color="#FF9500"/></radialGradient>'
+    +'<linearGradient id="'+g+'cl" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="55%" stop-color="#E3EBF5"/><stop offset="100%" stop-color="#A9BCD2"/></linearGradient>'
+    +'<linearGradient id="'+g+'cld" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#EDF1F7"/><stop offset="55%" stop-color="#B4C0D2"/><stop offset="100%" stop-color="#7E8DA6"/></linearGradient>'
+    +'<linearGradient id="'+g+'storm" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#D5DAEA"/><stop offset="55%" stop-color="#8B95B4"/><stop offset="100%" stop-color="#525C7C"/></linearGradient>'
+    +'<linearGradient id="'+g+'rain" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#9FE3FF"/><stop offset="100%" stop-color="#1E8CFF"/></linearGradient>'
+    +'<linearGradient id="'+g+'moon" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFF6CF"/><stop offset="100%" stop-color="#F2BE4E"/></linearGradient>'
+    +'<linearGradient id="'+g+'bolt" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFE873"/><stop offset="100%" stop-color="#FFA200"/></linearGradient>'
+    +'</defs>';
+  }
+  function wxSvgWrap(inner){return '<svg class="wx-ic-svg" viewBox="0 0 48 48" fill="none" aria-hidden="true" focusable="false">'+wxDefs()+inner+'</svg>';}
   function wxSunAt(x,y,r){
-    var s='<g stroke="#FFD166" stroke-width="3" stroke-linecap="round">';
-    var pts=[[0,-1],[1,-1],[1,0],[1,1],[0,1],[-1,1],[-1,0],[-1,-1]];
-    for(var i=0;i<pts.length;i++){
-      var ux=pts[i][0],uy=pts[i][1];
-      if(ux!==0&&uy!==0){ux*=0.7071;uy*=0.7071;}
-      s+='<line x1="'+(x+ux*(r+2.6)).toFixed(1)+'" y1="'+(y+uy*(r+2.6)).toFixed(1)+'" x2="'+(x+ux*(r+6.2)).toFixed(1)+'" y2="'+(y+uy*(r+6.2)).toFixed(1)+'"/>';
+    var s='<g stroke="#FFB340" stroke-width="'+(r*0.34).toFixed(1)+'" stroke-linecap="round">';
+    for(var i=0;i<8;i++){
+      var a=i*Math.PI/4,ux=Math.cos(a),uy=Math.sin(a);
+      s+='<line x1="'+(x+ux*(r+2.4)).toFixed(1)+'" y1="'+(y+uy*(r+2.4)).toFixed(1)+'" x2="'+(x+ux*(r+6)).toFixed(1)+'" y2="'+(y+uy*(r+6)).toFixed(1)+'"/>';
     }
-    return s+'</g><circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#FFC53D"/>';
+    return s+'</g><circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="url(#'+wxIcG+'sun)"/>'
+      +'<ellipse cx="'+(x-r*0.34).toFixed(1)+'" cy="'+(y-r*0.4).toFixed(1)+'" rx="'+(r*0.42).toFixed(1)+'" ry="'+(r*0.26).toFixed(1)+'" fill="#FFFFFF" opacity=".5" transform="rotate(-24 '+x+' '+y+')"/>';
   }
   function wxMoonAt(x,y,r){
     var dx=(r*0.574).toFixed(1),dy=(r*0.819).toFixed(1),ri=(r*0.82).toFixed(1);
     var top=(x+ +dx)+','+(y- +dy),bot=(x+ +dx)+','+(y+ +dy);
-    return '<path d="M '+top+' A '+r+' '+r+' 0 1 0 '+bot+' A '+ri+' '+ri+' 0 1 1 '+top+' Z" fill="#F7E7B4"/>';
+    return '<path d="M '+top+' A '+r+' '+r+' 0 1 0 '+bot+' A '+ri+' '+ri+' 0 1 1 '+top+' Z" fill="url(#'+wxIcG+'moon)"/>';
   }
   function wxSparkle(x,y,s){
-    return '<path d="M '+x+' '+(y-s)+' C '+(x+s*0.16)+' '+(y-s*0.16)+' '+(x+s*0.16)+' '+(y-s*0.16)+' '+(x+s)+' '+y+' C '+(x+s*0.16)+' '+(y+s*0.16)+' '+(x+s*0.16)+' '+(y+s*0.16)+' '+x+' '+(y+s)+' C '+(x-s*0.16)+' '+(y+s*0.16)+' '+(x-s*0.16)+' '+(y+s*0.16)+' '+(x-s)+' '+y+' C '+(x-s*0.16)+' '+(y-s*0.16)+' '+(x-s*0.16)+' '+(y-s*0.16)+' '+x+' '+(y-s)+' Z" fill="#FFFFFF"/>';
+    return '<path d="M '+x+' '+(y-s)+' C '+(x+s*0.16)+' '+(y-s*0.16)+' '+(x+s*0.16)+' '+(y-s*0.16)+' '+(x+s)+' '+y+' C '+(x+s*0.16)+' '+(y+s*0.16)+' '+(x+s*0.16)+' '+(y+s*0.16)+' '+x+' '+(y+s)+' C '+(x-s*0.16)+' '+(y+s*0.16)+' '+(x-s*0.16)+' '+(y+s*0.16)+' '+(x-s)+' '+y+' C '+(x-s*0.16)+' '+(y-s*0.16)+' '+(x-s*0.16)+' '+(y-s*0.16)+' '+x+' '+(y-s)+' Z" fill="#FFE9A8"/>';
   }
-  function wxCloudShapes(){
-    return '<circle cx="17" cy="28" r="6.8"/><circle cx="26" cy="21.5" r="9"/><circle cx="34.5" cy="27.5" r="6.2"/><rect x="10.2" y="26.5" width="30.6" height="9" rx="4.5"/>';
+  function wxCloudPath(){
+    return 'M15.8 37.6h18.6a8.6 8.6 0 0 0 1.1-17.1A12.4 12.4 0 0 0 12.4 17 9.8 9.8 0 0 0 15.8 37.6Z';
   }
-  /* Fog icon (Nov 21, 2026): a dedicated inline SVG — cloud with three
-     mist lines below it — drawn in currentColor so it matches the
-     surface. Never an emoji (Weather tab no-emoji rule). */
-  function wxFogSvg(){return '<svg class="wx-fog-ic" viewBox="0 0 48 48" width="1em" height="1em" fill="currentColor" aria-hidden="true" focusable="false"><g transform="translate(6,1) scale(0.75)">'+wxCloudShapes()+'</g><g stroke="currentColor" stroke-width="2.8" stroke-linecap="round" fill="none"><line x1="13" y1="35.5" x2="35" y2="35.5"/><line x1="17" y1="40.5" x2="31" y2="40.5"/><line x1="13" y1="45" x2="35" y2="45"/></g></svg>';}
-  function wxCloud(tx,ty,s){
-    return '<g transform="translate('+tx+' '+ty+') scale('+s+')" fill="#FFFFFF">'+wxCloudShapes()+'</g>';
+  function wxCloudShapes(){return '<path d="'+wxCloudPath()+'"/>';}
+  function wxFogSvg(){wxIcG='w'+(++wxIcUid);return '<svg class="wx-fog-ic" viewBox="0 0 48 48" width="1em" height="1em" aria-hidden="true" focusable="false">'+wxDefs()+'<g transform="translate(5,-3) scale(0.8)"><path d="'+wxCloudPath()+'" fill="url(#'+wxIcG+'cl)"/></g><g stroke="#D7E2EF" stroke-width="3" stroke-linecap="round" fill="none"><line x1="13" y1="36" x2="35" y2="36"/><line x1="17" y1="41" x2="31" y2="41"/><line x1="13" y1="45.5" x2="35" y2="45.5"/></g></svg>';}
+  function wxCloud(tx,ty,s,kind){
+    var fill='url(#'+wxIcG+(kind||'cl')+')';
+    return '<g transform="translate('+tx+' '+ty+') scale('+s+')">'
+      +'<path d="'+wxCloudPath()+'" fill="'+fill+'"/>'
+      +'<ellipse cx="22" cy="16.5" rx="7.5" ry="3.6" fill="#FFFFFF" opacity=".55" transform="rotate(-14 22 16.5)"/>'
+      +'<path d="M12 33.5a9.8 9.8 0 0 0 3.8 4.1h18.6a8.6 8.6 0 0 0 6-3.4c-4.8 1.7-9.6 2.4-14.4 2.2-5-.2-9.6-1.1-14-2.9Z" fill="#5E718C" opacity=".22"/>'
+      +'</g>';
   }
   function wxDrops(cx,cy,n,heavy){
-    var s='';var len=heavy?9:7.5;
-    
+    var s='',len=heavy?8.6:7;
     for(var i=0;i<n;i++){
-      var dx=cx+(i-(n-1)/2)*8.5;
-      s+='<line x1="'+dx+'" y1="'+cy+'" x2="'+(dx-2.6)+'" y2="'+(cy+len)+'" stroke="#7DD3FC" stroke-width="3.2" stroke-linecap="round"/>';
+      var dx=cx+(i-(n-1)/2)*8.6;
+      s+='<path d="M '+dx+' '+cy+' l -2.4 '+len+'" stroke="url(#'+wxIcG+'rain)" stroke-width="4" stroke-linecap="round"/>'
+        +'<path d="M '+(dx-0.9)+' '+(cy+1.2)+' l -1.2 '+(len-3.4)+'" stroke="#E3F6FF" stroke-width="1.3" stroke-linecap="round" opacity=".85"/>';
     }
     return s;
   }
-  function wxFlakeAt(x,y){
-    var s='<g stroke="#FFFFFF" stroke-width="2" stroke-linecap="round">';
-    var a=[[3.4,0],[1.7,2.94],[-1.7,2.94]];
-    for(var i=0;i<3;i++){s+='<line x1="'+(x-a[i][0])+'" y1="'+(y-a[i][1])+'" x2="'+(x+a[i][0])+'" y2="'+(y+a[i][1])+'"/>';}
-    return s+'</g>';
+  function wxFlakeAt(x,y,r){
+    r=r||4;var s='<g stroke="#F4FAFF" stroke-width="1.55" stroke-linecap="round">';
+    for(var i=0;i<6;i++){
+      var a=i*Math.PI/3,ux=Math.cos(a),uy=Math.sin(a);
+      s+='<line x1="'+x+'" y1="'+y+'" x2="'+(x+ux*r).toFixed(1)+'" y2="'+(y+uy*r).toFixed(1)+'"/>';
+      var bx=x+ux*r*0.66,by=y+uy*r*0.66;
+      for(var j=-1;j<=1;j+=2){
+        var ba=a+j*0.85;
+        s+='<line x1="'+bx.toFixed(1)+'" y1="'+by.toFixed(1)+'" x2="'+(bx+Math.cos(ba)*r*0.34).toFixed(1)+'" y2="'+(by+Math.sin(ba)*r*0.34).toFixed(1)+'"/>';
+      }
+    }
+    return s+'</g><circle cx="'+x+'" cy="'+y+'" r="1.15" fill="#FFFFFF"/>';
   }
   function wxFlakes(cx,cy,n){
-    var s='';for(var i=0;i<n;i++){s+=wxFlakeAt(cx+(i-(n-1)/2)*9,cy);}return s;
+    var s='';for(var i=0;i<n;i++){s+=wxFlakeAt(cx+(i-(n-1)/2)*9.4,cy);}return s;
   }
   function wxAppleIcon(c,isDay){
+    wxIcG='w'+(++wxIcUid);
     var night=(isDay===0||isDay===false);
     if(c===0||c===1){
-      return night?wxSvgWrap(wxMoonAt(20,24,13)+wxSparkle(37,11,4.4))
-                  :wxSvgWrap(wxSunAt(24,24,9.5));
+      return night?wxSvgWrap(wxMoonAt(20,24,13.5)+wxSparkle(37.5,10.5,4.6)+wxSparkle(40,20,2.6))
+                  :wxSvgWrap(wxSunAt(24,24,9.8));
     }
     if(c===2){
-      return night?wxSvgWrap(wxMoonAt(34.5,12,6.5)+wxCloud(3,10,0.92))
-                  :wxSvgWrap(wxSunAt(15.5,14.5,6)+wxCloud(3,10,0.92));
+      return night?wxSvgWrap(wxMoonAt(35,11.5,6.8)+wxSparkle(42,20,2.4)+wxCloud(2.5,9.5,0.94))
+                  :wxSvgWrap(wxSunAt(15,14,6.2)+wxCloud(2.5,9.5,0.94));
     }
-    if(c===3){return wxSvgWrap(wxCloud(-1.5,0,1));}
+    if(c===3){return wxSvgWrap(wxCloud(7,-4.5,0.82,'cld')+wxCloud(-1.5,1.5,1,'cl'));}
     if(c===45||c===48){
-      return wxSvgWrap(wxCloud(-1.5,-3,1)+'<g stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"><line x1="13" y1="38.5" x2="35" y2="38.5"/><line x1="17" y1="44" x2="31" y2="44"/></g>');
+      return wxSvgWrap(wxCloud(-1.5,-4,1)+'<g stroke="#D7E2EF" stroke-width="3.2" stroke-linecap="round"><line x1="12" y1="39" x2="36" y2="39"/><line x1="16.5" y1="44.5" x2="31.5" y2="44.5"/></g>');
     }
-    if(c>=51&&c<=57){return wxSvgWrap(wxCloud(-1.5,-4,1)+wxDrops(24,35,2,false));}
-    if(c===71||c===85){return wxSvgWrap(wxCloud(-1.5,-4,1)+wxFlakes(24,39,3));}
-    if(c===73||c===86){return wxSvgWrap(wxCloud(-1.5,-5,1)+wxFlakes(24,36.5,3)+wxFlakeAt(19.5,43.5)+wxFlakeAt(28.5,43.5));}
-    if(c===75||c===77){return wxSvgWrap(wxCloud(-1.5,-5,1)+wxFlakes(24,36.5,3)+wxFlakeAt(19.5,43.5)+wxFlakeAt(28.5,43.5));}
+    if(c>=51&&c<=57){return wxSvgWrap(wxCloud(-1.5,-4.5,1)+wxDrops(24,34.5,2,false));}
+    if(c===71||c===85){return wxSvgWrap(wxCloud(-1.5,-4.5,1)+wxFlakes(24,39.5,3));}
+    if(c===73||c===86||c===75||c===77){return wxSvgWrap(wxCloud(-1.5,-5.5,1)+wxFlakes(24,36.5,3)+wxFlakeAt(19.3,44,3.2)+wxFlakeAt(28.7,44,3.2));}
     if(c===95||c===96||c===99){
-      var hail=(c===96||c===99)?'<circle cx="12.5" cy="41" r="2.3" fill="#FFFFFF"/><circle cx="36" cy="41" r="2.3" fill="#FFFFFF"/>':'';
-      return wxSvgWrap(wxCloud(-1.5,-5,1)+'<path d="M 26.5 27 L 18.5 39.5 h 5.2 L 20.8 47 L 31.5 34.5 h -5.8 L 29.5 27 Z" fill="#FFD166"/>'+hail);
+      var hail=(c===96||c===99)?'<circle cx="11.5" cy="42" r="2.4" fill="#EAF6FF"/><circle cx="37" cy="42" r="2.4" fill="#EAF6FF"/>':'';
+      return wxSvgWrap(wxCloud(-1.5,-5.5,1,'storm')+'<path d="M 27 25.5 L 17.8 40 h 5.4 L 20.2 47.5 L 32 33.6 h -6 L 30 25.5 Z" fill="url(#'+wxIcG+'bolt)" stroke="#FFF3B0" stroke-width="0.8" stroke-linejoin="round"/>'+hail);
     }
-    if(c===66||c===67){return wxSvgWrap(wxCloud(-1.5,-4,1)+wxDrops(20,35,2,false)+wxFlakeAt(29,39));}
+    if(c===66||c===67){return wxSvgWrap(wxCloud(-1.5,-4.5,1,'cld')+wxDrops(19,34.5,2,false)+wxFlakeAt(30,39.5));}
     if((c>=61&&c<=65)||(c>=80&&c<=82)){
       var heavy=(c===65||c===82);
-      return wxSvgWrap(wxCloud(-1.5,-4,1)+wxDrops(24,35,3,heavy));
+      return wxSvgWrap(wxCloud(-1.5,-4.5,1,heavy?'cld':'cl')+wxDrops(24,34.5,3,heavy));
     }
-    return wxSvgWrap(wxCloud(-1.5,2,1));
+    return wxSvgWrap(wxCloud(-1.5,1.5,1));
   }
   function infoApple(c,isDay){var base=infoAt(c,isDay);return [wxAppleIcon(c,isDay?1:0),base[1]];}
 
@@ -3000,7 +3025,7 @@ window.__dnTeams=(function(){
         var pp=d.hourly.precipitation_probability?d.hourly.precipitation_probability[j]:null;
         var strip='<div class="wxd-h"><div class="t">'+lbl+'</div><div class="i">'+wxHomeIcon(d.hourly.weather_code[j],isDayAt(d,j))+'</div><div class="tp">'+Math.round(d.hourly.temperature_2m[j])+'°</div></div>';
         if(j<hi+6)hs+=strip; /* Home widget: 6 hours only (simple Apple-style, Nov 16) */
-        heroCards.push({t:new Date(d.hourly.time[j]).getTime(),temp:Math.round(d.hourly.temperature_2m[j]),pp:(pp==null?null:Math.round(pp)),sun:false,html:'<div class="hour'+(j===hi?' now':'')+'"><div class="hh">'+lbl+'</div><div class="ic">'+hii[0]+'</div><div class="ht">'+Math.round(d.hourly.temperature_2m[j])+'°F</div><div class="hp"><svg class="wx-drop" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3c3.5 4.2 6 7.6 6 10.6A6 6 0 0 1 6 13.6C6 10.6 8.5 7.2 12 3z" fill="#7DD3FC"/></svg> '+(pp==null?'—':Math.round(pp)+'%')+'</div></div>'});
+        heroCards.push({t:new Date(d.hourly.time[j]).getTime(),temp:Math.round(d.hourly.temperature_2m[j]),pp:(pp==null?null:Math.round(pp)),sun:false,html:'<div class="hour'+(j===hi?' now':'')+'"><div class="hh">'+lbl+'</div><div class="ic">'+hii[0]+'</div><div class="ht">'+Math.round(d.hourly.temperature_2m[j])+'°F</div><div class="hp"><svg class="wx-drop" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3c3.5 4.2 6 7.6 6 10.6A6 6 0 0 1 6 13.6C6 10.6 8.5 7.2 12 3z" fill="#2E9BFF"/><ellipse cx="9.6" cy="14.6" rx="1.7" ry="2.6" fill="#DFF5FF" opacity=".8" transform="rotate(-18 9.6 14.6)"/></svg> '+(pp==null?'—':Math.round(pp)+'%')+'</div></div>'});
       }
       var hHour=document.getElementById('homeHourly');if(hHour)hHour.innerHTML=hs;
       var wHour=document.getElementById('wxHeroHourly');
@@ -3063,12 +3088,12 @@ window.__dnTeams=(function(){
       var dt=new Date(t+'T12:00:00'), dIcon=wxDayIcon(d,i), di=[dIcon.icon,dIcon.label];
       var ppmax=(d.daily.precipitation_probability_max&&d.daily.precipitation_probability_max[i]!=null)?Math.round(d.daily.precipitation_probability_max[i]):null;
       var dLo=Math.round(d.daily.temperature_2m_min[i]),dHi=Math.round(d.daily.temperature_2m_max[i]);
-      var dSum=wxDaySummary(d,i);html+='<button type="button" class="day'+(i===0?' today':'')+'" data-wxday="'+i+'" aria-expanded="false" aria-controls="wxDayDetail" aria-label="'+(i===0?'Today':dt.toLocaleDateString('en-US',{weekday:'long'}))+': '+di[1]+'. '+dSum+'" title="'+di[1]+'"><div class="d">'+(i===0?'Today':dt.toLocaleDateString('en-US',{weekday:'short'}))+'</div><div class="ic">'+di[0]+'</div><div class="hi">'+dHi+'°</div><div class="lo">'+dLo+'°</div>'+(ppmax!=null&&ppmax>0?'<div class="pp"><svg class="wx-drop" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3c3.5 4.2 6 7.6 6 10.6A6 6 0 0 1 6 13.6C6 10.6 8.5 7.2 12 3z" fill="#7DD3FC"/></svg> '+ppmax+'%</div>':'<div class="pp">&nbsp;</div>')+'<div class="day-detail">'+dSum+'</div></button>';
+      var dSum=wxDaySummary(d,i);html+='<button type="button" class="day'+(i===0?' today':'')+'" data-wxday="'+i+'" aria-expanded="false" aria-controls="wxDayDetail" aria-label="'+(i===0?'Today':dt.toLocaleDateString('en-US',{weekday:'long'}))+': '+di[1]+'. '+dSum+'" title="'+di[1]+'"><div class="d">'+(i===0?'Today':dt.toLocaleDateString('en-US',{weekday:'short'}))+'</div><div class="ic">'+di[0]+'</div><div class="hi">'+dHi+'°</div><div class="lo">'+dLo+'°</div>'+(ppmax!=null&&ppmax>0?'<div class="pp"><svg class="wx-drop" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3c3.5 4.2 6 7.6 6 10.6A6 6 0 0 1 6 13.6C6 10.6 8.5 7.2 12 3z" fill="#2E9BFF"/><ellipse cx="9.6" cy="14.6" rx="1.7" ry="2.6" fill="#DFF5FF" opacity=".8" transform="rotate(-18 9.6 14.6)"/></svg> '+ppmax+'%</div>':'<div class="pp">&nbsp;</div>')+'<div class="day-detail">'+dSum+'</div></button>';
     });
     document.getElementById('wxDays').innerHTML=html;
     renderWxTrend(d);renderWxPrecipInches(d);
     var hmd=document.getElementById('homeMiniDays');
-    if(hmd){var mh='';var mCount=Math.min(3,d.daily.time.length);for(var mi=0;mi<mCount;mi++){var mdt=new Date(d.daily.time[mi]+'T12:00:00'),mIcon=wxDayIcon(d,mi),mdi=[mIcon.icon,mIcon.label];var mpp=(d.daily.precipitation_probability_max&&d.daily.precipitation_probability_max[mi]!=null)?Math.round(d.daily.precipitation_probability_max[mi]):null;var mdLo=Math.round(d.daily.temperature_2m_min[mi]),mdHi=Math.round(d.daily.temperature_2m_max[mi]);var mbL=Math.max(0,Math.min(100,(mdLo-gLo)/gRg*100)),mbW=Math.max(6,Math.min(100-mbL,(mdHi-mdLo)/gRg*100));var mName=(mi===0?'Today':mdt.toLocaleDateString('en-US',{weekday:'short'}));mh+='<div class="wxd-day"><span class="wxd-dname">'+mName+'</span><span class="wxd-dic">'+mdi[0]+'<span class="wxd-pp"><svg class="wx-drop" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3c3.5 4.2 6 7.6 6 10.6A6 6 0 0 1 6 13.6C6 10.6 8.5 7.2 12 3z" fill="#7DD3FC"/></svg> '+(mpp==null?'—':mpp+'%')+'</span></span><span class="wxd-dlo">'+mdLo+'°</span><span class="wxd-bar"><span class="wxd-barfill" style="left:'+mbL.toFixed(1)+'%;width:'+mbW.toFixed(1)+'%;background:linear-gradient(90deg,'+wxTempColor(mdLo)+','+wxTempColor(mdHi)+')"></span></span><span class="wxd-dhi">'+mdHi+'°</span></div>';}hmd.innerHTML=mh;}
+    if(hmd){var mh='';var mCount=Math.min(3,d.daily.time.length);for(var mi=0;mi<mCount;mi++){var mdt=new Date(d.daily.time[mi]+'T12:00:00'),mIcon=wxDayIcon(d,mi),mdi=[mIcon.icon,mIcon.label];var mpp=(d.daily.precipitation_probability_max&&d.daily.precipitation_probability_max[mi]!=null)?Math.round(d.daily.precipitation_probability_max[mi]):null;var mdLo=Math.round(d.daily.temperature_2m_min[mi]),mdHi=Math.round(d.daily.temperature_2m_max[mi]);var mbL=Math.max(0,Math.min(100,(mdLo-gLo)/gRg*100)),mbW=Math.max(6,Math.min(100-mbL,(mdHi-mdLo)/gRg*100));var mName=(mi===0?'Today':mdt.toLocaleDateString('en-US',{weekday:'short'}));mh+='<div class="wxd-day"><span class="wxd-dname">'+mName+'</span><span class="wxd-dic">'+mdi[0]+'<span class="wxd-pp"><svg class="wx-drop" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3c3.5 4.2 6 7.6 6 10.6A6 6 0 0 1 6 13.6C6 10.6 8.5 7.2 12 3z" fill="#2E9BFF"/><ellipse cx="9.6" cy="14.6" rx="1.7" ry="2.6" fill="#DFF5FF" opacity=".8" transform="rotate(-18 9.6 14.6)"/></svg> '+(mpp==null?'—':mpp+'%')+'</span></span><span class="wxd-dlo">'+mdLo+'°</span><span class="wxd-bar"><span class="wxd-barfill" style="left:'+mbL.toFixed(1)+'%;width:'+mbW.toFixed(1)+'%;background:linear-gradient(90deg,'+wxTempColor(mdLo)+','+wxTempColor(mdHi)+')"></span></span><span class="wxd-dhi">'+mdHi+'°</span></div>';}hmd.innerHTML=mh;}
     var hwm=document.getElementById('homeWxMeta');if(hwm)hwm.textContent='Feels like '+Math.round(cur.apparent_temperature)+'° · Wind '+Math.round(cur.wind_speed_10m)+' mph '+compass(cur.wind_direction_10m);
     document.getElementById('wxStamp').textContent='Live data: Open-Meteo · Alerts: NWS · '+__wxLoc.label+' · Loaded '+new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
   }

@@ -3325,7 +3325,7 @@ body.dn-allpage #view-home{overflow:hidden!important}
 #view-weather[data-wxwind="high"]::after{display:none!important}
 
 /* Weather SVG icons + daily details (Dec 30, 2026) */
-.wx-ic-svg{width:1.18em;height:1.18em;display:inline-block;vertical-align:-0.2em;flex:none}
+.wx-ic-svg{width:1.18em;height:1.18em;display:inline-block;vertical-align:-0.2em;flex:none;filter:drop-shadow(0 1.5px 2.5px rgba(0,0,0,.38))}
 #view-weather .wxhero-icon .wx-ic-svg{width:1em;height:1em}
 .wx-drop{width:.72em;height:.72em;display:inline-block;vertical-align:-0.08em}
 #view-weather .wx-hero-hourly,#view-weather .wdd-hours{overscroll-behavior-x:contain}
