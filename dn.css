@@ -1314,7 +1314,7 @@ svg.wx-fog-ic{vertical-align:-0.14em}
 .wx-compass{display:block}
 .wx-sunarc{display:block}
 #view-weather .wxhero-main{flex-direction:column;align-items:center;justify-content:center;text-align:center;margin:12px 0 0;gap:0}
-#view-weather .wxhero-main .temp{font-size:clamp(110px,32vw,164px);font-weight:100;letter-spacing:-.03em;line-height:.92}
+#view-weather .wxhero-main .temp{font-size:clamp(55px,16vw,82px);font-weight:100;letter-spacing:-.03em;line-height:.92}
 #view-weather .wxhero-cond{padding-top:8px;text-align:center}
 #view-weather .wxhero-icon{font-size:clamp(44px,12vw,60px)}
 #view-weather .wxhero-condword{font-weight:200}
