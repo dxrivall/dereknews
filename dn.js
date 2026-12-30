@@ -3314,8 +3314,8 @@ window.__dnTeams=(function(){
       (function(job){
         fetchSummary(job.lg,job.id,'in').then(function(d){
           var hw=homeWP(d);
-    if(hw==null&&card.getAttribute('data-state')==='pre'&&d.predictor&&d.predictor.homeTeam&&d.predictor.homeTeam.gameProjection!=null){
-      var gp=parseFloat(d.predictor.homeTeam.gameProjection);if(!isNaN(gp))hw=Math.max(0,Math.min(1,gp>1?gp/100:gp));}
+          if(hw==null&&d&&d.predictor&&d.predictor.homeTeam&&d.predictor.homeTeam.gameProjection!=null){
+            var gp=parseFloat(d.predictor.homeTeam.gameProjection);if(!isNaN(gp))hw=Math.max(0,Math.min(1,gp>1?gp/100:gp));}
           document.querySelectorAll('#view-sports .agame-fx[data-game-id="'+job.id+'"][data-league="'+job.lg+'"] [data-live-wp]').forEach(function(slot){
             var card=slot.closest('.agame-fx');
             var away=card.getAttribute('data-away')||'',home=card.getAttribute('data-home')||'';
@@ -3353,11 +3353,15 @@ window.__dnTeams=(function(){
     if(!d)return '<p class="ag-venue">Stats couldn’t load right now — tap again in a moment.</p>';
     var awayAb=card.getAttribute('data-away')||'Away',homeAb=card.getAttribute('data-home')||'Home';
     var h='',ct=compTeams(d);
-    var hw=homeWP(d);
+    var hw=homeWP(d),hwSrc='live ESPN model';
+    if(hw==null&&card.getAttribute('data-state')==='pre'&&d.predictor&&d.predictor.homeTeam&&d.predictor.homeTeam.gameProjection!=null){
+      var gp2=parseFloat(d.predictor.homeTeam.gameProjection);
+      if(!isNaN(gp2)){hw=Math.max(0,Math.min(1,gp2>1?gp2/100:gp2));hwSrc='ESPN Matchup Predictor';}}
     if(hw!=null&&card.getAttribute('data-state')!=='post'){
       var ap=Math.round((1-hw)*100),hp=100-ap;
       h+='<h4>Win chance</h4><div class="ag-wpbar"><i style="width:'+ap+'%"></i></div>'
-        +'<div class="ag-wplab"><span>'+esc(awayAb)+' '+ap+'%</span><span>'+esc(homeAb)+' '+hp+'%</span></div>';
+        +'<div class="ag-wplab"><span>'+esc(awayAb)+' '+ap+'%</span><span>'+esc(homeAb)+' '+hp+'%</span></div>'
+        +'<p class="ag-venue">'+hwSrc+'</p>';
     }
     function lineRow(c,ab){
       if(!c)return '';
@@ -9946,7 +9950,8 @@ window.__dnTeams=(function(){
     var away=mk(cs.filter(function(x){return x.homeAway==='away';})[0]||cs[0]);
     var home=mk(cs.filter(function(x){return x.homeAway==='home';})[0]||cs[1]);
     var st=ev.status||c.status||{};
-    return{id:ev.id,league:lg,path:path||(LEAGUES[lg]&&LEAGUES[lg].path),date:ev.date,
+    var ml=null;(c.odds||[]).forEach(function(od){if(ml||!od)return;function pk(side,to){var m=od.moneyline&&od.moneyline[side];var v=null;if(m){['close','current','open'].forEach(function(k){if(v==null&&m[k]&&m[k].odds!=null)v=m[k].odds;});}if(v==null&&to&&to.moneyLine!=null)v=to.moneyLine;return v;}var ho=pk('home',od.homeTeamOdds),ao=pk('away',od.awayTeamOdds);if(ho!=null&&ao!=null&&String(ho)!=='0'&&String(ao)!=='0')ml={home:String(ho),away:String(ao)};});
+    return{id:ev.id,league:lg,path:path||(LEAGUES[lg]&&LEAGUES[lg].path),date:ev.date,ml:ml,
       state:(st.type&&st.type.state)||'pre',detail:(st.type&&st.type.shortDetail)||'',
       away:away,home:home,situation:(c.situation&&(c.situation.shortDownDistanceText||c.situation.possessionText))||'',
       link:(ev.links&&ev.links[0]&&ev.links[0].href)||''};
@@ -10347,8 +10352,13 @@ window.__dnTeams=(function(){
       +'<div class="sp2-tname">'+esc(t.name)+(t.record?' '+esc(t.record):'')+'</div></div>';
   }
   function gameCard(g){
+    var wpLine='';
+    if(g.state==='pre'){
+      wpLine=window.__dnFx?window.__dnFx.winLine(g,g.away,g.home):'';
+      if(!wpLine&&g.path)wpLine='<span class="winpct" data-sp2-prewp="'+g.league+':'+g.id+'"></span>';
+    }
     var mid=g.state==='pre'
-      ?'<div><div class="sp2-score" style="font-size:26px">'+fmtTime(g.date)+'</div><div class="sp2-clock" style="color:#d5e2da">'+fmtDay(g.date)+' ET</div></div>'
+      ?'<div><div class="sp2-score" style="font-size:26px">'+fmtTime(g.date)+'</div><div class="sp2-clock" style="color:#d5e2da">'+fmtDay(g.date)+' ET</div>'+wpLine+'</div>'
       :'<div><div class="sp2-score">'+esc(g.away.score)+'–'+esc(g.home.score)+'</div><div class="sp2-clock">'+(g.state==='in'?'● '+esc(g.detail):esc(g.detail||'Final'))+'</div></div>';
     return '<button type="button" class="sp2-gamecard" style="'+grad(g)+'" data-sp2-game="'+g.league+':'+g.id+'">'
       +'<div class="sp2-gtop"><span>'+LEAGUES[g.league].name+'</span><span class="'+(g.state==='in'?'sp2-liveTxt':'')+'">'+(g.state==='in'?'● LIVE':g.state==='post'?'FINAL':fmtDay(g.date))+'</span></div>'
@@ -10731,6 +10741,7 @@ window.__dnTeams=(function(){
       h+='<div id="sp2StandBox"></div>';
     }
     $('#sp2PageBody').innerHTML=h;
+    try{fillPreWp();}catch(e){}
     page.scrollTop=0;
     var box=$('#sp2StandBox');
     if(box)standingsHTML(filter).then(function(s){var b=$('#sp2StandBox');if(b)b.innerHTML=s;});
@@ -10817,15 +10828,38 @@ window.__dnTeams=(function(){
     if(!g.path){$('#sp2SheetExtra').innerHTML='<div class="sp2-card">Detailed sheet unavailable for this event.</div>';return;}
     fetchJSON('https://site.api.espn.com/apis/site/v2/sports/'+g.path+'/summary?event='+id).then(function(d){
       var h='';
+      /* Win % both teams (Derek, Dec 30 2026): live winprobability
+         is empty pregame, so fall back to ESPN Matchup Predictor
+         (exists even when tomorrow's moneyline does not), then
+         pickcenter/scoreboard moneyline implied %. No source =
+         no card, never guessed. No betting numbers shown. */
+      var homePct=null,wpSrc='';
       var wp=(d.winprobability||[]).slice(-1)[0];
-      if(wp){
-        var favHome=isFav(lg,g.home.id),favAway=isFav(lg,g.away.id);
-        var pct=Math.round((wp.homeWinPercentage||0)*100);
-        var showTeam=favAway&&!favHome?g.away:g.home;
-        var showPct=favAway&&!favHome?100-pct:pct;
-        h+='<div class="sp2-card"><h3>Win probability</h3><div style="font-size:34px;font-weight:800">'+showPct+'%</div>'
-          +'<div class="sp2-tsub">'+esc(showTeam.name)+' to win · live ESPN model</div>'
-          +'<div class="sp2-winbar"><i style="width:'+showPct+'%;background:'+showTeam.alt+'"></i></div></div>';
+      if(wp&&wp.homeWinPercentage!=null&&!isNaN(wp.homeWinPercentage)){
+        var wv=wp.homeWinPercentage;if(wv>1)wv=wv/100;
+        homePct=Math.max(0,Math.min(1,wv))*100;wpSrc='live ESPN model';
+      }
+      if(homePct==null&&g.state==='pre'&&d.predictor&&d.predictor.homeTeam&&d.predictor.awayTeam){
+        var ph=parseFloat(d.predictor.homeTeam.gameProjection),pa=parseFloat(d.predictor.awayTeam.gameProjection);
+        if(!isNaN(ph)&&!isNaN(pa)&&(ph+pa)>0){homePct=ph/(ph+pa)*100;wpSrc='ESPN Matchup Predictor';}
+      }
+      if(homePct==null&&g.state!=='post'){
+        var pc=(d.pickcenter||[])[0],ml2=g.ml||null;
+        if(!ml2&&pc&&pc.homeTeamOdds&&pc.awayTeamOdds&&pc.homeTeamOdds.moneyLine!=null&&pc.awayTeamOdds.moneyLine!=null)
+          ml2={home:String(pc.homeTeamOdds.moneyLine),away:String(pc.awayTeamOdds.moneyLine)};
+        if(ml2){
+          var imp=function(o){if(String(o).toUpperCase()==='EVEN')o=100;o=parseInt(o,10);if(isNaN(o)||o===0)return null;return o<0?(-o)/((-o)+100):100/(o+100);};
+          var ia=imp(ml2.away),ih=imp(ml2.home);
+          if(ia!=null&&ih!=null&&(ia+ih)>0){homePct=ih/(ia+ih)*100;wpSrc='pregame win %';}
+        }
+      }
+      if(homePct!=null&&g.state!=='post'){
+        var hpR=Math.round(homePct),apR=100-hpR;
+        h+='<div class="sp2-card"><h3>Win probability</h3>'
+          +'<div style="display:flex;justify-content:space-between;align-items:baseline;font-weight:800">'
+          +'<span>'+esc(g.away.abbr||g.away.name)+' '+apR+'%</span><span>'+esc(g.home.abbr||g.home.name)+' '+hpR+'%</span></div>'
+          +'<div class="sp2-winbar"><i style="width:'+apR+'%;background:'+g.away.alt+'"></i><i style="width:'+hpR+'%;background:'+g.home.alt+'"></i></div>'
+          +'<div class="sp2-tsub">'+esc(g.away.name)+' at '+esc(g.home.name)+' · '+wpSrc+'</div></div>';
       }
       var plays=d.scoringPlays||[];
       h+='<div class="sp2-card"><h3>Scoring plays</h3>'+(plays.length
@@ -10844,7 +10878,41 @@ window.__dnTeams=(function(){
       var ex=$('#sp2SheetExtra'); if(ex)ex.innerHTML='<div class="sp2-card">Detailed sheet unavailable for this game right now.</div>';
     });
   }
-  function paint(){try{renderFeatured();}catch(e){}try{renderTiles();}catch(e){}
+  /* Pregame win % fill (Derek, Dec 30 2026): tomorrow's games often
+     have no ESPN moneyline yet (Dec 31 NBA odds=null) but the summary
+     Matchup Predictor does (NY 59.8 / PHX 40.2) — fill card
+     placeholders from it. No predictor = stays blank, never guessed. */
+  var preWpCache={},preWpQueue=[],preWpActive=0;
+  function fillPreWp(){
+    document.querySelectorAll('[data-sp2-prewp]').forEach(function(el){
+      if(el.textContent||el.getAttribute('data-done'))return;
+      var key=el.getAttribute('data-sp2-prewp');
+      if(preWpCache[key]){el.textContent=preWpCache[key];el.setAttribute('data-done','1');return;}
+      if(preWpCache[key]==='')return;
+      if(preWpQueue.indexOf(key)<0)preWpQueue.push(key);
+    });
+    while(preWpActive<3&&preWpQueue.length){
+      (function(key){
+        preWpActive++;
+        var parts=key.split(':'),lg=parts[0],id=parts.slice(1).join(':');
+        var g=allGames().filter(function(x){return x.league===lg&&String(x.id)===String(id);})[0];
+        if(!g||!g.path){preWpCache[key]='';preWpActive--;return;}
+        fetchJSON('https://site.api.espn.com/apis/site/v2/sports/'+g.path+'/summary?event='+id).then(function(d){
+          var pr=d&&d.predictor,txt='';
+          if(pr&&pr.homeTeam&&pr.awayTeam){
+            var hp=parseFloat(pr.homeTeam.gameProjection),ap=parseFloat(pr.awayTeam.gameProjection);
+            if(!isNaN(hp)&&!isNaN(ap)&&(hp+ap)>0){
+              var fav=hp>=ap?g.home:g.away,fp=Math.round(Math.max(hp,ap)/(hp+ap)*100);
+              txt=fp===50?'50/50':(fav.abbr||fav.name)+' '+fp+'% to win';
+            }
+          }
+          preWpCache[key]=txt;
+          document.querySelectorAll('[data-sp2-prewp="'+key+'"]').forEach(function(el){el.textContent=txt;el.setAttribute('data-done','1');});
+        }).catch(function(){preWpCache[key]='';}).then(function(){preWpActive--;fillPreWp();});
+      })(preWpQueue.shift());
+    }
+  }
+  function paint(){try{renderFeatured();}catch(e){}try{renderTiles();}catch(e){}try{fillPreWp();}catch(e){}
     if(page.classList.contains('on')){try{renderPage();}catch(e){}}}
   function refresh(){
     /* Paint tiles immediately and again as each league lands, so one
