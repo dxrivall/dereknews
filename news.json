@@ -1,7 +1,14 @@
 {
-  "updated_at": "2026-12-30T19:42:16.932030Z",
+  "updated_at": "2026-12-30T19:47:20.759673Z",
   "sections": {
     "topnews": [
+      {
+        "title": "Nvidia staff \"paid off\" in smuggling scheme, investor lawsuit says",
+        "source": "CBS News",
+        "link": "https://www.cbsnews.com/news/smugglers-nvidia-scheme-china-chips-lawsuit/",
+        "published": "2026-12-30T19:42:39Z",
+        "thumb": ""
+      },
       {
         "title": "Massive storm floods northern California – video",
         "source": "The Guardian",
@@ -99,13 +106,6 @@
         "link": "https://www.bbc.co.uk/news/videos/c6233085kvjpo?at_medium=RSS&at_campaign=rss",
         "published": "2026-12-30T18:33:47Z",
         "thumb": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/c41f/live/62ff1740-047b-11f2-857b-116d6e26972c.jpg"
-      },
-      {
-        "title": "Storm expected to drench California; Yosemite to temporarily close",
-        "source": "ABC News",
-        "link": "https://abcnews.com/US/yosemite-close-storm-expected-drench-california/story?id=139254888",
-        "published": "2026-12-30T18:24:41Z",
-        "thumb": "https://s.abcnews.com/images/US/cali-storm-2-ap-gmh-261230_1798654668248_hpMain_4x3t_384.jpg"
       }
     ],
     "local": [
@@ -368,6 +368,20 @@
     ],
     "weather": [
       {
+        "title": "Late-week snow could return to parts of the Northeast as millions kick off the new year",
+        "source": "FOX Weather",
+        "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQWEp1eGM4TDY1ZmhIejBwRlJvWF9Sc3VDY2tNc2F0UDhkT05UR29JN3EwT2RHTWZWMncwRjFBaExFbzNIS192dUZJU3gyMmtVbkJEYmRJd19YUVVTWGFTbkhIQ0s0bjI3bHhiY2ZYMFFXTm8wWlkxUW5qZGp5ZU04RWNIS0xPdkZkRjVXOEotOUMweTd1NTFSRng4cDk4elpD0gGmAUFVX3lxTFBsaGRZVVZBTGJMeGZRSUVkdmtmaFpTSXgweXhRNUs3eHpSZ1pZSXJOd2RQcnhhVGtrcVBqS2xrODl4cjZja0FIbmNIMnpJQ0JUYnJwNldJdkt2QmZVTGVMNFdKbVlKNjMzbVlQcTFyTUpzOHNfWURzeDlNTUdZTm43em5hQm1TcWJRSEZ6eUZkbXA1Mkw4WGMxanJyZkdGenBiei1zeEE?oc=5",
+        "published": "2026-12-30T19:40:00Z",
+        "thumb": ""
+      },
+      {
+        "title": "Wednesday storm update: Avalanche danger 'extreme,' 2 ft. of snow at Tahoe",
+        "source": "Reno Gazette Journal",
+        "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxORG5Cam0zY2RGSUwwY3lQWE41ZjlWanVhMURSVmV2WWdVNGJsVVVEUG94RFhXSHpsMkp2d3BQT2tjYlZIcjFreFZhQ2FQT3BXRkM5dUZOMlhFWlU0M0lCTEZNbE96WXFWNWQteGpiNlN1YktIdUt0TmxaMDVQUk9UQmpWZkp2bk9RbF9USGlfY2M3TmlqLWlVOTllN2xOUzJnTHdtcC1XX3NHNEM2RTJQU2RoTlJfNkdTQXZnVmNKcw?oc=5",
+        "published": "2026-12-30T18:16:00Z",
+        "thumb": ""
+      },
+      {
         "title": "Major winter storm brings ski resort closures, travel dangers and widespread disruptions to Nevada and California",
         "source": "KTVN",
         "link": "https://news.google.com/rss/articles/CBMimAJBVV95cUxQYlpqYUI0MTRDUUJaV3hadFZmcG5sdHpuVEdBSFRmT0ZSYnFQbDI1UjJLQ3UxcmxTb005aFViM3JMZkJ1SXZteGlSUzZmTVFVMGtwc1QzLTkxTWxHUnIzcjIyOEF0SDR4Q0hUMWNRcEhrTUJzSENRaTdsSl96TDF1NVdRN2h0VFE2VzBwV0RUWjhJcDRmcnJKa0VrUFpkRFFPM2ZaNGhNNDB0VXJrckVhRkYzaWZuQU9sMGN4Z0xjbUk4VEhVSDhtVDYwSTdieVVyc0lmYzhkZE9QTlVKd3RjREhrdTd4YndocE90R1lmaWgzMENEUDd4VExYb0dVTXduS21lX3FhV1hvcy1VQ2VMdXN6aVBDQnhl?oc=5",
@@ -386,13 +400,6 @@
         "source": "Visalia Times-Delta",
         "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPLXhFdk1ic2RfLUtSZjRTUWJ2ckVQOGZwX3RQcWJUcW5DN0Z1ek5qMmdGR0EwOGdPRmdhZjhpdElvOWppX0ZXSFJnS1hCRTNRZVdma3F4NEpPdk4waVBzRi0tM2NHei03b0dhaDhrOHdYTnZmaXEzdXZoSG96dFp1TVVtck45dHZoeUFRT0pYZ0NLQXBDZloxRVM1b3JVclZDU0FieFFYSVlBWUxKQzZQVmh6ZWkyMERvYWxscG45SjNDVGxIRFR2OGVCM2V1bEhzMnc?oc=5",
         "published": "2026-12-30T17:30:00Z",
-        "thumb": ""
-      },
-      {
-        "title": "Massive storm inflicts flooding in Bay Area as Southern California braces for heavy rain",
-        "source": "AP News",
-        "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQTk96S1FSWEFpSUdIOG9OZUNTaUpaNUQwUl9MX0U0UC1FQnhJeWxKQkdfOTJfOHpSRjdaLTFpaXlia2dpMzQ4eUJrdjBUcGxtZHhQNWVCbEZVdW5BVEV6X1VxTHo4WEdiZFhLNmY4bjN0N09XNjFHZ19DSnFBUjUtVXdlSHJsX2NwVV83d2F2bFJRclNhMzEycmZkWkNVVDZRVWxfUlVwal80SFZoV25F?oc=5",
-        "published": "2026-12-30T16:28:00Z",
         "thumb": ""
       },
       {
@@ -442,13 +449,6 @@
         "source": "USA Today",
         "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNSlZjaEhiMVFGVXBNV20zMEhhenBFelJPVGw2cTN2ZkZxb2pYVGYxdmg2Vkgzamw3QXNPUE43cXJIV1FjTFNkdmFobjk1enkzSnBQQlp2M2NZN2piSnBPUXcxbEo5bl9Bb2cyUDFncEJKUTR5YzRJZmhZR1B2b0pXbUF0ZlRYTnM1TTdKWG8tZjZJc3E1QXNBdUZia0lFbS0xN1c2WUVqT29Kdl9YOFN2c2pybGlNV2c5N3ZzcnZxM0o0QWlkemxqQ05Idjh6SENs?oc=5",
         "published": "2026-12-30T14:19:00Z",
-        "thumb": ""
-      },
-      {
-        "title": "Tahoe Blizzard Forces Ski Resort Closures and Triggers Supply Rush",
-        "source": "Limapagi",
-        "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE40dEdpUEZ0ZXlaMHBOeWw3T25pV1Q5ZmVBbU9PeWZaeXB2N1VKUjVMTHZuWjFWeEFxSkpUSnB0ZUs2U2NUdXNiMXVuS0k0WHBKdXlac1d4SVV2QmZXR3YwLVNIZWQxa2hi?oc=5",
-        "published": "2026-12-30T14:14:23Z",
         "thumb": ""
       }
     ]
