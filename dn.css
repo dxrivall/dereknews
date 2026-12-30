@@ -3682,3 +3682,20 @@ body.dn-allpage:has(#wxBg) main#view-weather.wrap{background:linear-gradient(180
 #view-weather .wx-range{position:relative;display:block;height:5px;border-radius:999px;background:rgba(0,0,0,.38)}
 #view-weather .wx-range-fill{position:absolute;top:0;height:5px;border-radius:999px;background:linear-gradient(90deg,#2f7fe0 0%,#35c4d8 34%,#2fd8c8 52%,#2fd8c8 58%,#ffd23f 66%,#ff9a3d 84%,#ff5f45 100%)}
 #view-weather .wx-range-dot{position:absolute;top:50%;width:9px;height:9px;border-radius:50%;background:#fff;transform:translate(-50%,-50%)}
+
+/* Dec 30 Derek: hourly/daily more centered, 10-day smaller above
+   Around the World, globe inside Weather More. No green/shadows. */
+#view-weather .wx-cond-head{align-items:center}
+#view-weather .wx-cond-title,#view-weather .wx-cond-sub{text-align:center}
+#view-weather .wx-cond-card .hour{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+#view-weather .wx-cond-card .hour .hh,#view-weather .wx-cond-card .hour .ht,#view-weather .wx-cond-card .hour .hp{width:100%;text-align:center}
+#view-weather .wx-cond-card .hour .ic{width:100%}
+#view-weather .wx-daily-card{padding:4px 14px;margin:10px auto}
+#view-weather .wx-day-row{grid-template-columns:58px 44px 36px 1fr 36px;gap:6px;padding:8px 0;align-items:center;text-align:center}
+#view-weather .wx-day-row .d{font-size:15px;text-align:center}
+#view-weather .wx-day-row .ic{font-size:20px;justify-content:center}
+#view-weather .wx-day-row .ic img,#view-weather .wx-day-row .ic svg{width:24px;height:24px}
+#view-weather .wx-day-row .ic .pp{font-size:10px;margin-top:1px}
+#view-weather .wx-day-row .lo,#view-weather .wx-day-row .hi{font-size:15px;text-align:center}
+#view-weather .wx-range{align-self:center}
+#view-weather #wxMore .wxsec{text-align:center}

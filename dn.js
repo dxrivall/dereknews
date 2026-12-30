@@ -11509,10 +11509,19 @@ window.__dnTeams=(function(){
       }).catch(function(){row.innerHTML='<p class="dn-globe-loading">Couldn’t load world cities right now.</p>';});
   }
   function start(){if(started)return;started=true;initGL();loadCities();draw();}
+  function globeInClosedMore(){var m=document.getElementById('wxMore');return !!(m&&m.contains(card)&&!m.classList.contains('open'));}
+  function globeWake(){if(globeInClosedMore()){visible=false;return;}visible=true;start();lastT=performance.now();requestAnimationFrame(frame);draw();}
   if(window.IntersectionObserver){
     new IntersectionObserver(function(es){es.forEach(function(e){
-      visible=e.isIntersecting;if(visible){start();lastT=performance.now();requestAnimationFrame(frame);}
+      if(e.isIntersecting&&!globeInClosedMore())globeWake();else visible=false;
     });},{rootMargin:'600px 0px'}).observe(card);
-  }else{visible=true;start();requestAnimationFrame(frame);}
+  }else if(!globeInClosedMore()){globeWake();}
+  /* Globe lives in Weather More (Derek Dec 30): collapsed panel must
+     not strand it blank — wake + redraw as the panel opens. */
+  var moreBtn=document.getElementById('wxMoreBtn');
+  if(moreBtn)moreBtn.addEventListener('click',function(){
+    requestAnimationFrame(globeWake);
+    setTimeout(globeWake,120);setTimeout(globeWake,480);
+  });
   window.__dnGlobeProject=project; /* test hook */
 })();
