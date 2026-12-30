@@ -2394,6 +2394,7 @@ window.__dnTeams=(function(){
     var phase='';
     if(isDay&&(base==='clear'||base==='partly')){if(hr>=6&&hr<9)phase='dawn';else if(hr>=16&&hr<19)phase='dusk';}
     if(bg){bg.style.backgroundImage='';bg.style.background='';bg.setAttribute('data-mode',full);if(phase)bg.setAttribute('data-phase',phase);else bg.removeAttribute('data-phase');}
+    try{localStorage.setItem('dn-wx-mode',full);document.documentElement.setAttribute('data-dn-wxmode',full);}catch(e){}
     var heroSky=document.getElementById('wxLiveSky');if(heroSky){heroSky.setAttribute('data-mode',full);heroSky.setAttribute('data-wind',((windMph||0)>=12||(gustMph||0)>=22)?'high':'low');var wxSec=document.getElementById('view-weather');if(wxSec){wxSec.setAttribute('data-wxmode',full);wxSec.setAttribute('data-wxwind',((windMph||0)>=12||(gustMph||0)>=22)?'high':'low');}if(phase)heroSky.setAttribute('data-phase',phase);else heroSky.removeAttribute('data-phase');wxLiveSkyFit();}
     wxLive.mode=base;wxLive.day=isDay?1:0;wxLive.wind=windMph||0;wxLive.gust=gustMph||0;wxLiveSize();wxLiveBuild();wxLiveStart();
     var th=wxThemeClass(code,isDay);
@@ -10121,20 +10122,81 @@ window.__dnTeams=(function(){
       +'<span class="sp2-newstext"><span class="sp2-meta">'+LEAGUES[n.league].name+' · '+fmtDay(n.published)+'</span><div class="sp2-hl">'+esc(n.headline)+'</div></span>'
       +'<span class="sp2-newschev">›</span></button>';
   }
+  /* Trade deal details (Derek, Dec 30, 2026): the AD/Draymond preview
+     never said who goes where — headline/description were vague and
+     tags were bare GS/WSH. For trade stories, pull the clearest
+     deal sentence verbatim from the related cluster in the feed
+     (same league, shared athlete, within 4 days) — e.g. the trade
+     grades description "sent Anthony Davis to the Warriors for
+     Draymond Green, Kristaps Porzingis, Moses Moody and a 2032
+     first-rounder". Feed text only, never invented; no clear
+     sentence -> teams involved named plainly. */
+  function newsDealDetail(n,all){
+    var hl=(n.headline||'')+' '+(n.description||'');
+    if(!/\b(trade|traded|trading|blockbuster|acquire[sd]?|acquiring|deal)\b/i.test(hl))return '';
+    var teamNames=(n.teams||[]).map(function(t){return t.name||t.abbr;}).filter(Boolean);
+    var athletes=(n.athletes||[]).slice();
+    var t0=new Date(n.published).getTime();
+    var cluster=(all||[]).filter(function(m){
+      if(m.league!==n.league)return false;
+      if(Math.abs(new Date(m.published).getTime()-t0)>4*864e5)return false;
+      return m===n||(m.athletes||[]).some(function(a){return athletes.indexOf(a)>=0;});
+    });
+    /* team mention tokens: full name, short name (last word), city */
+    var tokens=[];
+    cluster.forEach(function(m){(m.teams||[]).forEach(function(t){
+      [t.name,t.abbr].forEach(function(x){if(x&&tokens.indexOf(x.toLowerCase())<0)tokens.push(x.toLowerCase());});
+      if(t.name){var w=t.name.split(' ');[w[w.length-1],w[0]].forEach(function(x){
+        if(x&&x.length>2&&tokens.indexOf(x.toLowerCase())<0)tokens.push(x.toLowerCase());});}
+    });});
+    var best='',bestScore=0;
+    cluster.forEach(function(m){
+      [m.description||'',m.headline||''].forEach(function(text){
+        String(text).split(/(?<=[.!?])\s+/).forEach(function(sent){
+          var t=sent.trim(); if(t.length<25||t.length>260)return;
+          var low=t.toLowerCase();
+          if(!/\b(trade|traded|sent|headed|acquire[sd]?|deal|for)\b/.test(low))return;
+          var teamHits=tokens.filter(function(x){return low.indexOf(x)>=0;}).length;
+          if(!teamHits)return;
+          var athHits=athletes.filter(function(a){return low.indexOf(a.toLowerCase())>=0;}).length;
+          var score=teamHits*6+athHits*8;
+          if(/\bsent\b.+\bto\b.+\bfor\b/.test(low))score+=50;
+          if(/\bheaded to\b.+\bheaded to\b/.test(low))score+=42;
+          if(/\bto (the )?[a-z]+,/.test(low)&&/\bto (the )?[a-z]+\b/.test(low.slice(low.indexOf(',')+1)))score+=34;
+          if(/\btraded from\b.+\bto\b/.test(low))score+=30;
+          if(/\b(first-rounder|first-round|draft pick|picks?)\b/.test(low))score+=14;
+          if(/\?/.test(t))score-=20;
+          if(/\b(fantasy|buzzing|surprises|shocks|react)/.test(low))score-=18;
+          if(score>bestScore){bestScore=score;best=t;}
+        });
+      });
+    });
+    if(best&&bestScore>=34){
+      /* trim a lead-in clause before the deal verb, keep the rest verbatim */
+      var cut=best.search(/\b(sent|traded)\b/i);
+      if(cut>0&&cut<70)best=best.slice(cut).replace(/^./,function(ch){return ch.toUpperCase();});
+      return best.replace(/\s+$/,'');
+    }
+    if(teamNames.length)return 'Teams involved: '+teamNames.join(' · ');
+    return '';
+  }
   function openStory(idx){
     var n=NEWS[idx]; if(!n)return;
     var sheet=$('#sp2Sheet');
     sheetWrap.classList.add('on');
     var tags=[LEAGUES[n.league].icon+' '+LEAGUES[n.league].name]
-      .concat((n.teams||[]).map(function(t){return (isFav(n.league,t.id)?'⭐ ':'')+(t.abbr||t.name);}))
+      .concat((n.teams||[]).slice(0,4).map(function(t){return (isFav(n.league,t.id)?'⭐ ':'')+(t.name||t.abbr);}))
       .concat((n.athletes||[]).slice(0,4));
     var desc=(n.description&&n.description!==n.headline)?n.description:'';
+    var deal=newsDealDetail(n,NEWS);
+    if(deal&&desc&&desc.toLowerCase().indexOf(deal.toLowerCase().replace(/\.$/,''))>=0)deal=''; /* already in the description */
     sheet.innerHTML='<div class="sp2-grab"></div>'
       +'<div style="display:flex;justify-content:space-between;align-items:center"><small style="color:#9db3a4;font-weight:800">📰 DEREK NEWS PREVIEW</small><button type="button" class="sp2-x" data-sp2-close>✕</button></div>'
       +newsPicHTML(n,'sp2-storyhero',false)
       +'<div class="sp2-storymeta">'+LEAGUES[n.league].name+' · ESPN · '+fmtDay(n.published)+' · '+fmtTime(n.published)+' ET</div>'
       +'<h2 class="sp2-storyhl">'+esc(n.headline)+'</h2>'
       +(desc?'<p class="sp2-storydesc">'+esc(desc)+'</p>':'')
+      +(deal?'<div class="sp2-deal"><b>The deal</b><span>'+esc(deal)+'</span></div>':'')
       +'<div class="sp2-storytags">'+tags.map(function(t){return '<span>'+esc(t)+'</span>';}).join('')+'</div>'
       +(n.link?'<a class="sp2-storyopen" href="'+esc(n.link)+'" target="_blank" rel="noopener">Open full story on ESPN ›</a>':'')
       +'<p class="sp2-storynote">Preview from ESPN’s feed — full story, video and stats live on ESPN.</p>';

@@ -101,6 +101,7 @@ window.OneSignalDeferred=window.OneSignalDeferred||[];
 })();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/italianno/v18/dg4n_p3sv6gCJkwzT6RXiJwoYQAugw.woff2">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://api.open-meteo.com" crossorigin>
 <link rel="preconnect" href="https://api.weather.gov" crossorigin>
@@ -138,8 +139,40 @@ window.OneSignalDeferred=window.OneSignalDeferred||[];
 <style>
 @keyframes dnSantaFly{0%{transform:translate(-92vw,22px) rotate(-2deg)}48%{transform:translate(8vw,-10px) rotate(1deg)}100%{transform:translate(112vw,8px) rotate(-1deg)}}
 </style>
-<link rel="stylesheet" href="dn.css?v=195">
-<script>if(location.hash&&["#dnarchives","#dnusage"].indexOf(location.hash)<0)history.replaceState(null,"",location.pathname+location.search);if("scrollRestoration"in history)history.scrollRestoration="manual";</script><script defer src="dn.js?v=170"></script>
+<script>/* Launch-glitch fix (Derek, Dec 30, 2026): apply the cached live
+   weather mode BEFORE first paint. Before this, Home painted dark/gray
+   and the Weather section gray, then dn.js (deferred, ~800KB) rendered
+   the cached forecast seconds later and the whole top flipped blue
+   with the sun glare popping in — "top glitches, fixes after 5s".
+   Mode saved by applyWxBg in dn.js; first launch after this ships
+   derives it from the cached forecast instead. */
+(function(){try{
+  var modes=['clear-day','partly-day','cloudy','fog','drizzle','rain','snow','storm','clear-night','partly-night'];
+  var mode=localStorage.getItem('dn-wx-mode')||'';
+  if(modes.indexOf(mode)<0){
+    mode='';
+    var c=JSON.parse(localStorage.getItem('dn-wx-cache')||'null');
+    var loc=JSON.parse(localStorage.getItem('dn-location-v1')||'null');
+    var key=(loc&&isFinite(loc.lat)&&isFinite(loc.lon))?loc.lat+','+loc.lon:'43.1713,-76.125';
+    if(c&&c.loc===key&&c.d&&c.d.current&&(Date.now()-c.t)<6*60*60*1000){
+      var cur=c.d.current,code=cur.weather_code,day=1;
+      var daily=c.d.daily;
+      if(cur.time&&daily&&daily.sunrise&&daily.sunrise[0]&&daily.sunset&&daily.sunset[0]){
+        var t=String(cur.time).slice(0,16);
+        day=(t>=String(daily.sunrise[0]).slice(0,16)&&t<String(daily.sunset[0]).slice(0,16))?1:0;
+      }else if(cur.is_day!=null)day=cur.is_day?1:0;
+      var base=(code===0||code===1)?'clear':code===2?'partly':code===3?'cloudy'
+        :(code===45||code===48)?'fog':(code>=51&&code<=57)?'drizzle'
+        :(code===71||code===73||code===75||code===77||code===85||code===86)?'snow'
+        :(code===95||code===96||code===99)?'storm'
+        :((code>=61&&code<=67)||(code>=80&&code<=82))?'rain':'cloudy';
+      mode=(base==='clear'||base==='partly')?base+(day?'-day':'-night'):base;
+    }
+  }
+  if(mode)document.documentElement.setAttribute('data-dn-wxmode',mode);
+}catch(e){}})();</script>
+<link rel="stylesheet" href="dn.css?v=196">
+<script>if(location.hash&&["#dnarchives","#dnusage"].indexOf(location.hash)<0)history.replaceState(null,"",location.pathname+location.search);if("scrollRestoration"in history)history.scrollRestoration="manual";</script><script defer src="dn.js?v=171"></script>
 <script>if('serviceWorker' in navigator){var dnHadController=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',function(){if(dnHadController&&!sessionStorage.getItem('dn-sw-reloaded')){sessionStorage.setItem('dn-sw-reloaded','1');sessionStorage.setItem('dn-launch-at',String(Date.now()));location.reload();}});navigator.serviceWorker.register('OneSignalSDKWorker.js',{scope:'/dereknews/',updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});}</script>
 <link rel="apple-touch-startup-image" media="(device-width:375px) and (device-height:667px) and (-webkit-device-pixel-ratio:2)" href="images/splash-750x1334.jpg">
 <link rel="apple-touch-startup-image" media="(device-width:414px) and (device-height:896px) and (-webkit-device-pixel-ratio:2)" href="images/splash-828x1792.jpg">
@@ -289,8 +322,19 @@ window.OneSignalDeferred=window.OneSignalDeferred||[];
   </script>
   <div class="hero"><div class="title-wrap"><div class="balldrop" aria-hidden="true"><div class="balldrop-pole"></div><div class="balldrop-ball"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><span class="fw" style="--a:0deg;--d:64px;--c:#ffd166;--dl:6.1s"></span><span class="fw" style="--a:30deg;--d:58px;--c:#ef476f;--dl:6.1s"></span><span class="fw" style="--a:60deg;--d:66px;--c:#06d6a0;--dl:6.1s"></span><span class="fw" style="--a:90deg;--d:54px;--c:#4cc9f0;--dl:6.1s"></span><span class="fw" style="--a:120deg;--d:66px;--c:#f72585;--dl:6.1s"></span><span class="fw" style="--a:150deg;--d:58px;--c:#ffd166;--dl:6.1s"></span><span class="fw" style="--a:180deg;--d:64px;--c:#06d6a0;--dl:6.1s"></span><span class="fw" style="--a:210deg;--d:56px;--c:#4cc9f0;--dl:6.1s"></span><span class="fw" style="--a:240deg;--d:66px;--c:#ef476f;--dl:6.1s"></span><span class="fw" style="--a:270deg;--d:52px;--c:#ffd166;--dl:6.1s"></span><span class="fw" style="--a:300deg;--d:64px;--c:#f72585;--dl:6.1s"></span><span class="fw" style="--a:330deg;--d:58px;--c:#06d6a0;--dl:6.1s"></span><span class="fw" style="--a:15deg;--d:44px;--c:#fff;--dl:6.9s"></span><span class="fw" style="--a:75deg;--d:48px;--c:#ffd166;--dl:6.9s"></span><span class="fw" style="--a:135deg;--d:44px;--c:#4cc9f0;--dl:6.9s"></span><span class="fw" style="--a:195deg;--d:48px;--c:#ef476f;--dl:6.9s"></span><span class="fw" style="--a:255deg;--d:44px;--c:#06d6a0;--dl:6.9s"></span><span class="fw" style="--a:315deg;--d:48px;--c:#fff;--dl:6.9s"></span><div class="happy2027">Happy 2027!</div></div><button type="button" id="wxGlance" class="wx-glance" data-go="weather" aria-label="Weather — tap for forecast"><span id="wxGlanceIcon" aria-hidden="true"></span><span id="wxGlanceTemp">--°</span><span id="wxGlanceAlert" class="wx-glance-alert" aria-hidden="true">!</span></button>
 <h1 id="dnTopName" aria-label="Derek News"><span class="ht-red">derek</span> <span class="ht-green">news</span></h1><div id="nyCountdown" class="ny-countdown" aria-live="off"></div></div>
-  <div class="dateline" id="todayLine">Loading date…</div></div>
-<script>(function(){var hero=document.querySelector('#view-home .hero');if(!hero||document.getElementById('dnHeroSwipe'))return;var date=document.getElementById('todayLine');var sw=document.createElement('div');sw.id='dnHeroSwipe';sw.style.cssText='display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-x;overscroll-behavior-x:contain;transition:height .3s ease';var p1=document.createElement('div');p1.style.cssText='flex:0 0 100%;scroll-snap-align:start;position:relative;padding-top:28px';var p2=document.createElement('div');p2.style.cssText='flex:0 0 100%;scroll-snap-align:start;text-align:center;padding:18px 14px 8px';p2.innerHTML='<h2 style="margin:4px 0 10px"><a id="heroVotdOpen" href="https://www.bible.com/verse-of-the-day" target="_blank" rel="noopener" aria-label="Open verse in Bible app" style="text-decoration:none">🙏</a> Verse of the Day</h2><img id="heroVotdImg" alt="Verse of the Day" style="display:none;width:100%;max-width:520px;margin:8px auto;border-radius:14px"><p id="heroVotdText" style="line-height:1.65;max-width:600px;margin:8px auto">Loading today\u2019s verse\u2026</p><div class="faith-scene" aria-hidden="true"><svg viewBox="0 0 600 90" preserveAspectRatio="xMidYMax slice" style="width:100%;display:block"><path d="M0 78 Q120 46 240 66 T480 58 T600 70 V90 H0 Z" fill="rgba(0,0,0,.28)"/><path d="M0 86 Q160 62 320 76 T600 80 V90 H0 Z" fill="rgba(0,0,0,.34)"/><g fill="rgba(0,0,0,.45)"><rect x="286" y="34" width="28" height="56"/><path d="M282 36 L300 20 L318 36 Z"/><rect x="297" y="8" width="6" height="16"/><rect x="292" y="2" width="16" height="4"/></g></svg></div>';hero.parentNode.insertBefore(sw,hero);p1.appendChild(hero);if(date){date.style.cssText='position:absolute;top:2px;left:10px;font-size:15px;font-weight:600;opacity:.85;text-align:left;margin:0;z-index:3';p1.appendChild(date);}sw.appendChild(p1);sw.appendChild(p2);var dots=document.createElement('div');dots.id='dnHeroDots';dots.style.cssText='text-align:center;margin:2px 0 8px';dots.innerHTML='<button type="button" aria-label="Derek News" style="background:none;border:0;color:inherit;font-size:16px;padding:6px">●</button><button type="button" aria-label="Verse of the Day" style="background:none;border:0;color:inherit;font-size:16px;padding:6px;opacity:.35">●</button>';sw.parentNode.insertBefore(dots,sw.nextSibling);var btns=dots.querySelectorAll('button');btns.forEach(function(b,j){b.addEventListener('click',function(){sw.scrollTo({left:j*sw.clientWidth,behavior:'smooth'});});});['touchstart','touchmove'].forEach(function(ev){sw.addEventListener(ev,function(e){e.stopPropagation();},{passive:true});});function fit(){var i=Math.round(sw.scrollLeft/(sw.clientWidth||1));var el=i?p2:hero;sw.style.height=(i?p2.scrollHeight:hero.offsetHeight+34)+'px';}sw.addEventListener('scroll',function(){var i=Math.round(sw.scrollLeft/(sw.clientWidth||1));btns.forEach(function(b,j){b.style.opacity=j===i?'1':'.35';});fit();},{passive:true});setTimeout(fit,50);function copy(){var t=document.getElementById('votdText'),ht=document.getElementById('heroVotdText'),im=document.getElementById('votdImg'),hi=document.getElementById('heroVotdImg');if(t&&ht&&t.textContent.trim()&&!/Loading/.test(t.textContent))ht.textContent=t.textContent;var b=document.getElementById('votdAppBtn'),o=document.getElementById('heroVotdOpen');if(b&&o&&b.href)o.href=b.href;var st=document.getElementById('votdStatus');if(st&&ht&&!/Loading/.test(ht.textContent))st.style.display='none';if(im&&hi&&im.src&&im.naturalWidth){hi.src=im.src;hi.style.display='block';if(ht&&/Loading/.test(ht.textContent))ht.style.display='none';}}copy();setInterval(function(){copy();fit();},3000);})();</script>
+  <div class="dateline" id="todayLine">Loading date…</div></div><script>/* Launch-glitch fix (Dec 30, 2026): date + New Year countdown
+   filled inline at parse time — both used to pop in when dn.js ran,
+   shoving the hero down. Same text dn.js keeps ticking. */
+(function(){try{
+  var dl=document.getElementById('todayLine');
+  if(dl)dl.textContent=new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'});
+  var el=document.getElementById('nyCountdown');
+  if(el){var now=new Date(),target=new Date(now.getFullYear()+1,0,1,0,0,0),ms=target-now;
+    if(ms<=0)el.textContent='🎉 Happy '+target.getFullYear()+'!';
+    else{var sec=Math.floor(ms/1000),d=Math.floor(sec/86400),hh=Math.floor(sec%86400/3600),mm=Math.floor(sec%3600/60),ss=sec%60;
+      el.textContent='🎉 '+target.getFullYear()+' in '+(d>0?d+'d ':'')+hh+'h '+String(mm).padStart(2,'0')+'m '+String(ss).padStart(2,'0')+'s';}}
+}catch(e){}})();</script>
+<script>(function(){var hero=document.querySelector('#view-home .hero');if(!hero||document.getElementById('dnHeroSwipe'))return;var date=document.getElementById('todayLine');var sw=document.createElement('div');sw.id='dnHeroSwipe';sw.style.cssText='display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-x;overscroll-behavior-x:contain';var p1=document.createElement('div');p1.style.cssText='flex:0 0 100%;scroll-snap-align:start;position:relative;padding-top:28px';var p2=document.createElement('div');p2.style.cssText='flex:0 0 100%;scroll-snap-align:start;text-align:center;padding:18px 14px 8px';p2.innerHTML='<h2 style="margin:4px 0 10px"><a id="heroVotdOpen" href="https://www.bible.com/verse-of-the-day" target="_blank" rel="noopener" aria-label="Open verse in Bible app" style="text-decoration:none">🙏</a> Verse of the Day</h2><img id="heroVotdImg" alt="Verse of the Day" style="display:none;width:100%;max-width:520px;margin:8px auto;border-radius:14px"><p id="heroVotdText" style="line-height:1.65;max-width:600px;margin:8px auto">Loading today\u2019s verse\u2026</p><div class="faith-scene" aria-hidden="true"><svg viewBox="0 0 600 90" preserveAspectRatio="xMidYMax slice" style="width:100%;display:block"><path d="M0 78 Q120 46 240 66 T480 58 T600 70 V90 H0 Z" fill="rgba(0,0,0,.28)"/><path d="M0 86 Q160 62 320 76 T600 80 V90 H0 Z" fill="rgba(0,0,0,.34)"/><g fill="rgba(0,0,0,.45)"><rect x="286" y="34" width="28" height="56"/><path d="M282 36 L300 20 L318 36 Z"/><rect x="297" y="8" width="6" height="16"/><rect x="292" y="2" width="16" height="4"/></g></svg></div>';hero.parentNode.insertBefore(sw,hero);p1.appendChild(hero);if(date){date.style.cssText='position:absolute;top:2px;left:10px;font-size:15px;font-weight:600;opacity:.85;text-align:left;margin:0;z-index:3';p1.appendChild(date);}sw.appendChild(p1);sw.appendChild(p2);var dots=document.createElement('div');dots.id='dnHeroDots';dots.style.cssText='text-align:center;margin:2px 0 8px';dots.innerHTML='<button type="button" aria-label="Derek News" style="background:none;border:0;color:inherit;font-size:16px;padding:6px">●</button><button type="button" aria-label="Verse of the Day" style="background:none;border:0;color:inherit;font-size:16px;padding:6px;opacity:.35">●</button>';sw.parentNode.insertBefore(dots,sw.nextSibling);var btns=dots.querySelectorAll('button');btns.forEach(function(b,j){b.addEventListener('click',function(){sw.scrollTo({left:j*sw.clientWidth,behavior:'smooth'});});});['touchstart','touchmove'].forEach(function(ev){sw.addEventListener(ev,function(e){e.stopPropagation();},{passive:true});});function fit(){var i=Math.round(sw.scrollLeft/(sw.clientWidth||1));var h=(i?p2.scrollHeight:hero.offsetHeight+34)+'px';if(sw.style.height!==h)sw.style.height=h;}sw.addEventListener('scroll',function(){var i=Math.round(sw.scrollLeft/(sw.clientWidth||1));btns.forEach(function(b,j){b.style.opacity=j===i?'1':'.35';});fit();},{passive:true});fit();function copy(){var t=document.getElementById('votdText'),ht=document.getElementById('heroVotdText'),im=document.getElementById('votdImg'),hi=document.getElementById('heroVotdImg');if(t&&ht&&t.textContent.trim()&&!/Loading/.test(t.textContent))ht.textContent=t.textContent;var b=document.getElementById('votdAppBtn'),o=document.getElementById('heroVotdOpen');if(b&&o&&b.href)o.href=b.href;var st=document.getElementById('votdStatus');if(st&&ht&&!/Loading/.test(ht.textContent))st.style.display='none';if(im&&hi&&im.src&&im.naturalWidth){hi.src=im.src;hi.style.display='block';if(ht&&/Loading/.test(ht.textContent))ht.style.display='none';}}copy();setInterval(function(){copy();fit();},3000);})();</script>
   <div class="widget-stack">
 
   <!-- Andrew's birthday banner (Dec 9, 2026, Derek's ask): slim
@@ -683,7 +727,13 @@ window.OneSignalDeferred=window.OneSignalDeferred||[];
   </section>
 </main>
 <!-- WEATHER -->
-<main class="wrap view" id="view-weather">
+<main class="wrap view" id="view-weather"><script>/* Launch-glitch fix (Dec 30, 2026): stamp the cached weather mode
+   on the section as it parses so its sky/sun layer is right before
+   first paint instead of popping in when dn.js renders. */
+(function(){try{var m=document.documentElement.getAttribute('data-dn-wxmode');if(!m)return;
+  var w=document.getElementById('view-weather');if(w)w.setAttribute('data-wxmode',m);
+  var sky=document.getElementById('wxLiveSky');if(sky)sky.setAttribute('data-mode',m);
+}catch(e){}})();</script>
 <div id="wxLiveSky" aria-hidden="true" data-mode="cloudy"><div class="wxbg-sun"></div><div class="wxbg-clouds"></div><canvas id="wxLiveSkyCanvas"></canvas></div>
 
 

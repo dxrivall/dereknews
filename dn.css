@@ -3471,3 +3471,38 @@ body.dn-allpage main#view-weather.wrap[data-wxmode="storm"]{background:linear-gr
 #view-weather .wx-ic-svg,#view-weather .wx-drop{filter:none!important}
 #view-weather .days .day .ic,#view-weather .wx-hero-hourly .hour .ic{background:none!important}
 #view-weather .wx-outlook,#view-weather .wxtrend,#view-weather .outage,#view-weather .wxday-detail,#view-weather .snowday,#view-weather .wx-precip60,#view-weather .wx-band,#view-weather .leo-card,#view-weather .wx-hero-hourly .hour,#view-weather .days .day{box-shadow:none!important;background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.09))!important}
+
+/* Trade deal box in DN preview (Derek, Dec 30, 2026) */
+.sp2-deal{margin-top:16px;border:1px solid rgba(201,168,76,.55);background:rgba(201,168,76,.10);border-radius:14px;padding:12px 14px}
+.sp2-deal b{display:block;font-size:11px;font-weight:900;letter-spacing:1px;text-transform:uppercase;color:#c9a84c;margin-bottom:5px}
+.sp2-deal span{display:block;font-size:15.5px;line-height:1.5;color:#fff}
+
+/* Launch-glitch fix (Derek, Dec 30, 2026): cached weather mode is
+   stamped on <html> before first paint (inline script in index.html),
+   so Home + Weather paint in the right sky immediately instead of
+   flipping gray->blue seconds later. Gradients match the final
+   darker-blue mode rules above; dn.js keeps them in sync live. */
+html[data-dn-wxmode="clear-day"] body.dn-allpage #view-home{background:linear-gradient(180deg,#16202e 0%,#1b3f6e 62%,#144a86 100%)!important}
+html[data-dn-wxmode="clear-day"] body.dn-allpage main#view-weather.wrap{background:linear-gradient(180deg,#144a86 0,#1f5fa3 240px,#3d7fb8 46%,#5f97c4 68%,#3a5f80 90%,#0b1220 100%)!important}
+html[data-dn-wxmode="partly-day"] body.dn-allpage #view-home{background:linear-gradient(180deg,#16202e 0%,#1d4068 62%,#1c558c 100%)!important}
+html[data-dn-wxmode="partly-day"] body.dn-allpage main#view-weather.wrap{background:linear-gradient(180deg,#1c558c 0,#336fa8 240px,#5b8db8 52%,#476a88 88%,#0b1220 100%)!important}
+html[data-dn-wxmode="cloudy"] body.dn-allpage #view-home{background:linear-gradient(180deg,#1e252d 0%,#323e49 62%,#3d4a57 100%)!important}
+html[data-dn-wxmode="cloudy"] body.dn-allpage main#view-weather.wrap{background:linear-gradient(180deg,#3d4a57 0,#526270 240px,#768696 60%,#4c5a66 88%,#0b1220 100%)!important}
+html[data-dn-wxmode="fog"] body.dn-allpage #view-home{background:linear-gradient(180deg,#252d35 0%,#414d58 62%,#57646f 100%)!important}
+html[data-dn-wxmode="fog"] body.dn-allpage main#view-weather.wrap{background:linear-gradient(180deg,#57646f 0,#6e7c88 240px,#93a1ab 62%,#626f7a 88%,#0b1220 100%)!important}
+html[data-dn-wxmode="rain"] body.dn-allpage #view-home,html[data-dn-wxmode="drizzle"] body.dn-allpage #view-home{background:linear-gradient(180deg,#141e29 0%,#1c2f42 62%,#23384c 100%)!important}
+html[data-dn-wxmode="rain"] body.dn-allpage main#view-weather.wrap,html[data-dn-wxmode="drizzle"] body.dn-allpage main#view-weather.wrap{background:linear-gradient(180deg,#23384c 0,#324e66 240px,#526f88 62%,#32485e 88%,#0b1220 100%)!important}
+html[data-dn-wxmode="snow"] body.dn-allpage #view-home{background:linear-gradient(180deg,#1e3044 0%,#375672 62%,#4a6f92 100%)!important}
+html[data-dn-wxmode="snow"] body.dn-allpage main#view-weather.wrap{background:linear-gradient(180deg,#4a6f92 0,#6489ac 240px,#8fb0cb 62%,#5f7f9c 88%,#0b1220 100%)!important}
+html[data-dn-wxmode="storm"] body.dn-allpage #view-home{background:linear-gradient(180deg,#121024 0%,#1a1732 62%,#1e1b38 100%)!important}
+html[data-dn-wxmode="storm"] body.dn-allpage main#view-weather.wrap{background:linear-gradient(180deg,#1e1b38 0,#2c2850 240px,#484274 62%,#2a2746 88%,#070714 100%)!important}
+html[data-dn-wxmode="clear-night"] body.dn-allpage #view-home,html[data-dn-wxmode="partly-night"] body.dn-allpage #view-home{background:linear-gradient(180deg,#0a1122 0%,#0a1834 62%,#050b20 100%)!important}
+html[data-dn-wxmode="clear-night"] body.dn-allpage main#view-weather.wrap,html[data-dn-wxmode="partly-night"] body.dn-allpage main#view-weather.wrap{background:linear-gradient(180deg,#050b20 0,#0e2148 240px,#24406e 62%,#16283f 88%,#04060f 100%)!important}
+/* Reserve hero space so late text/font/weather never shoves the top */
+.ny-countdown{min-height:31px;min-width:min(300px,86vw);box-sizing:border-box;text-align:center;vertical-align:top}
+#view-home .hero h1#dnTopName{min-height:1.05em}
+.wx-glance{min-width:88px;min-height:34px;box-sizing:border-box;justify-content:center}
+#wxGlanceIcon{display:inline-flex;width:22px;height:22px;align-items:center;justify-content:center;flex:0 0 22px}
+#wxGlanceIcon svg{width:22px;height:22px;display:block}
+#wxGlanceTemp{font-variant-numeric:tabular-nums;min-width:34px;text-align:left}
+#dnHeroSwipe{transition:none!important}
