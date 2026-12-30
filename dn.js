@@ -3565,7 +3565,7 @@ window.__dnTeams=(function(){
   function fmtPct(s){if(!s)return'';var v=s.displayValue||'';if(v.charAt(0)==='0'&&v.charAt(1)==='.')v=v.slice(1);return v;}
   function renderConf(entries,divMode){
     if(divMode){entries.sort(function(a,b){var sa=statMap(a),sb=statMap(b);return (parseFloat((sb.winPercent||{}).value)||0)-(parseFloat((sa.winPercent||{}).value)||0)||(parseFloat((sb.wins||{}).value)||0)-(parseFloat((sa.wins||{}).value)||0);});}
-    else{entries.sort(function(a,b){var sa=statMap(a),sb=statMap(b);return (parseFloat((sa.playoffSeed||{}).value)||99)-(parseFloat((sb.playoffSeed||{}).value)||99);});}
+    else{entries.sort(function(a,b){var sa=statMap(a),sb=statMap(b);return (parseFloat((sa.playoffSeed||{}).value)||99)-(parseFloat((sb.playoffSeed||{}).value)||99)||(parseFloat((sb.winPercent||{}).value)||0)-(parseFloat((sa.winPercent||{}).value)||0)||(parseFloat((sb.wins||{}).value)||0)-(parseFloat((sa.wins||{}).value)||0);});}
     var h='<table class="stable"><thead><tr><th>Team</th><th></th><th>W</th><th>L</th><th>PCT</th><th>GB</th><th>Playoff %</th></tr></thead><tbody>';
     entries.forEach(function(e,i){
       var m=statMap(e),t=e.team||{};
@@ -3780,7 +3780,7 @@ window.__dnTeams=(function(){
   var NFL_SEEDS={afc:[],nfc:[]};
   function renderNflConf(entries,confKey,divMode){
     if(divMode){entries.sort(function(a,b){var sa=statMap(a),sb=statMap(b);return (parseFloat((sb.winPercent||{}).value)||0)-(parseFloat((sa.winPercent||{}).value)||0)||(parseFloat((sb.wins||{}).value)||0)-(parseFloat((sa.wins||{}).value)||0);});}
-    else{entries.sort(function(a,b){var sa=statMap(a),sb=statMap(b);return (parseFloat((sa.playoffSeed||{}).value)||99)-(parseFloat((sb.playoffSeed||{}).value)||99);});}
+    else{entries.sort(function(a,b){var sa=statMap(a),sb=statMap(b);return (parseFloat((sa.playoffSeed||{}).value)||99)-(parseFloat((sb.playoffSeed||{}).value)||99)||(parseFloat((sb.winPercent||{}).value)||0)-(parseFloat((sa.winPercent||{}).value)||0)||(parseFloat((sb.wins||{}).value)||0)-(parseFloat((sa.wins||{}).value)||0);});}
     var seeds=[];
     var h='<table class="stable"><thead><tr><th>Team</th><th></th><th>W</th><th>L</th><th>T</th><th>PCT</th><th>Playoff %</th></tr></thead><tbody>';
     entries.forEach(function(e,i){
@@ -3997,7 +3997,7 @@ window.__dnTeams=(function(){
     }).catch(function(){nhlLoading=false;var e=document.getElementById('nhlLiveErr');if(e)e.hidden=false;});
   }
   function renderNhlConf(entries){
-    entries.sort(function(a,b){var sa=statMap(a),sb=statMap(b);return (parseFloat((sa.playoffSeed||{}).value)||99)-(parseFloat((sb.playoffSeed||{}).value)||99);});
+    entries.sort(function(a,b){var sa=statMap(a),sb=statMap(b);return (parseFloat((sa.playoffSeed||{}).value)||99)-(parseFloat((sb.playoffSeed||{}).value)||99)||(parseFloat((sb.points||{}).value)||0)-(parseFloat((sa.points||{}).value)||0)||(parseFloat((sb.wins||{}).value)||0)-(parseFloat((sa.wins||{}).value)||0);});
     var h='<table class="stable"><thead><tr><th>Team</th><th></th><th>W</th><th>L</th><th>OTL</th><th>PTS</th></tr></thead><tbody>';
     entries.forEach(function(e,i){
       var m=statMap(e),t=e.team||{};
@@ -8731,58 +8731,7 @@ window.__dnTeams=(function(){
       if(manual)pop.insertBefore(box,manual);else pop.appendChild(box);
     });
     render();
-    /* Swipe through favorite locations (Derek, Dec 26, 2026) — left/right
-       on the home weather card or Weather section, like iPhone Weather.
-       Dots show where you are in the list. */
-    (function swipeLocs(){
-      var favs=load();if(!favs.length)return;
-      var list=favs.some(isFav)?favs:[{lat:+L.lat,lon:+L.lon,label:L.label}].concat(favs);
-      if(list.length<2)return;
-      var idx=0;list.forEach(function(f,i){if(isFav(f))idx=i;});
-      function dots(host){
-        if(!host||host.querySelector('.dn-locdots'))return;
-        var d=document.createElement('div');d.className='dn-locdots';d.setAttribute('aria-hidden','true');
-        list.forEach(function(f,i){var s=document.createElement('span');if(i===idx)s.className='on';d.appendChild(s);});
-        host.appendChild(d);
-      }
-      dots(document.getElementById('homeWxWidget'));
-      var wrap=document.querySelector('.wx-locbar-wrap');dots(wrap);
-      function go(dir){
-        var n=(idx+dir+list.length)%list.length;var f=list[n];
-        try{sessionStorage.setItem('dn-manual-loc','1');}catch(e){}
-        window.__dnLoc.save({lat:f.lat,lon:f.lon,label:f.label});location.reload();
-      }
-      /* Never steal a swipe that starts inside a horizontal scroller
-         (hourly strip, day cards, day-detail hours) or a control:
-         scrolling the hourly forecast must not switch locations
-         (Derek, Dec 30, 2026). */
-      function inHScroller(node){
-        while(node&&node!==document.body){
-          if(node.classList&&(node.classList.contains('wx-hero-hourly')||node.classList.contains('wdd-hours')||node.classList.contains('days')||node.classList.contains('wxd-hourly')||node.classList.contains('hourly')))return true;
-          if(node.tagName==='INPUT'||node.tagName==='TEXTAREA'||node.tagName==='SELECT'||node.tagName==='IFRAME')return true;
-          if(node.scrollWidth&&node.clientWidth&&node.scrollWidth>node.clientWidth+8){
-            var ox='';try{ox=getComputedStyle(node).overflowX;}catch(_){}
-            if(ox==='auto'||ox==='scroll')return true;
-          }
-          node=node.parentElement;
-        }
-        return false;
-      }
-      ['homeWxWidget','view-weather'].forEach(function(id){
-        var el=document.getElementById(id);if(!el)return;
-        var x0=null,y0=null;
-        el.addEventListener('touchstart',function(e){
-          if(e.touches&&e.touches.length>1){x0=null;return;}
-          if(inHScroller(e.target)){x0=null;return;}
-          var t=e.changedTouches[0];x0=t.clientX;y0=t.clientY;
-        },{passive:true});
-        el.addEventListener('touchcancel',function(){x0=null;},{passive:true});
-        el.addEventListener('touchend',function(e){
-          if(x0===null)return;var t=e.changedTouches[0];var dx=t.clientX-x0,dy=t.clientY-y0;x0=null;
-          if(Math.abs(dx)>64&&Math.abs(dx)>Math.abs(dy)*1.6)go(dx<0?1:-1);
-        },{passive:true});
-      });
-    })();
+    /* Location swipe removed Dec 30, 2026 (Derek): change place via the dropdown. */
   })();
   /* ---- My Teams picker ---- */
   var T=window.__dnTeams; if(!T)return;
@@ -8890,16 +8839,16 @@ window.__dnTeams=(function(){
   var FAVS=(window.__dnTeams?window.__dnTeams.favs('mlb'):{});
   var CONF={al:null,nl:null},DIVS=null;
   function render(entries,divMode){
-    entries.sort(function(a,b){var na=((a.team||{}).name||(a.team||{}).shortDisplayName||'');var nb=((b.team||{}).name||(b.team||{}).shortDisplayName||'');return na<nb?-1:(na>nb?1:0);});
+    entries.sort(function(a,b){var sa=statMap(a),sb=statMap(b);return (parseFloat((sb.winPercent||{}).value)||0)-(parseFloat((sa.winPercent||{}).value)||0)||(parseFloat((sb.wins||{}).value)||0)-(parseFloat((sa.wins||{}).value)||0)||(parseFloat((sa.losses||{}).value)||0)-(parseFloat((sb.losses||{}).value)||0);});
     var h='<table class="stable"><thead><tr><th>Team</th><th></th><th>W</th><th>L</th><th>PCT</th><th>GB</th></tr></thead><tbody>';
     entries.forEach(function(e,i){
       var m=statMap(e),t=e.team||{};
-      var gb='-';
+      var gb=sv(m,'gamesBehind')||'-';if(gb!==''&&parseFloat(gb)===0)gb='-';
       var rank=String(i+1);
       var hl=FAVS[String(t.id||'')]?' class="hl"':'';
       var logo=t.abbreviation?'<img src="https://a.espncdn.com/i/teamlogos/mlb/500/'+esc(String(t.abbreviation).toLowerCase())+'.png" alt="" loading="lazy" onerror="this.style.display=\'none\'">':'';
-      var stTxt='0-0 \u00b7 .000 \u00b7 Leader';
-      h+='<tr data-team-id="'+esc(String(t.id||''))+'" data-league="mlb" data-team-name="'+esc(t.name||t.shortDisplayName||'')+'" data-stats="'+esc(stTxt)+'"'+hl+'><td class="rank">'+esc(rank)+'</td><td class="team">'+logo+esc(t.name||t.shortDisplayName||'')+(FAVS[String(t.id||'')]?' <span class="star">\u2605</span>':'')+'</td><td>0</td><td>0</td><td>.000</td><td>-</td></tr>';
+      var stTxt=sv(m,'wins')+'-'+sv(m,'losses')+' \u00b7 '+fmtPct(m.winPercent)+(gb&&gb!=='-'?' \u00b7 '+gb+' GB':' \u00b7 Leader');
+      h+='<tr data-team-id="'+esc(String(t.id||''))+'" data-league="mlb" data-team-name="'+esc(t.name||t.shortDisplayName||'')+'" data-stats="'+esc(stTxt)+'"'+hl+'><td class="rank">'+esc(rank)+'</td><td class="team">'+logo+esc(t.name||t.shortDisplayName||'')+(FAVS[String(t.id||'')]?' <span class="star">\u2605</span>':'')+'</td><td>'+esc(sv(m,'wins'))+'</td><td>'+esc(sv(m,'losses'))+'</td><td>'+esc(fmtPct(m.winPercent))+'</td><td>'+esc(gb)+'</td></tr>';
     });
     return h+'</tbody></table>';
   }
@@ -9831,6 +9780,10 @@ window.__dnTeams=(function(){
   function pctFmt(v){if(v&&v.charAt(0)==='0'&&v.charAt(1)==='.')return v.slice(1);return v||'';}
   function standTable(title,entries,lg){
     var favs=(window.__dnTeams?window.__dnTeams.favs(lg):{});
+    entries=entries.slice().sort(function(a,b){
+      function sv(e,n){var v=0;(e.stats||[]).forEach(function(x){if(x.name===n)v=parseFloat(x.value!=null?x.value:x.displayValue)||0;});return v;}
+      return (sv(b,'winPercent')-sv(a,'winPercent'))||(sv(b,'wins')-sv(a,'wins'))||(sv(a,'losses')-sv(b,'losses'));
+    });
     var rows=entries.map(function(e,i){
       var t=e.team||{};var mine=!!favs[String(t.id||'')];
       var logo=t.abbreviation?'<img src="https://a.espncdn.com/i/teamlogos/'+lg+'/500/'+esc(String(t.abbreviation).toLowerCase())+'.png" alt="" loading="lazy" onerror="this.style.display=\'none\'">':'';
@@ -10309,7 +10262,14 @@ window.__dnTeams=(function(){
       return sb
         +'<div class="sp2-label"><b>Standings</b><span>'+LEAGUES[k].name+(hasProj?' · playoff %: ESPN '+(k==='nfl'?'FPI':'BPI'):'')+' · tap a team</span></div>'
         +groups.map(function(g){
-          var rows=g.standings.entries.map(function(e,i){
+          /* ESPN level=3 entries arrive worst-first; sort best-first:
+             NHL by points, others by win pct (then wins, fewer losses). */
+          var sortedEntries=(g.standings.entries||[]).slice().sort(function(a,b){
+            function sv(e,n){var v=0;(e.stats||[]).forEach(function(x){if(x.name===n)v=parseFloat(x.value!=null?x.value:x.displayValue)||0;});return v;}
+            if(k==='nhl')return (sv(b,'points')-sv(a,'points'))||(sv(b,'wins')-sv(a,'wins'))||(sv(a,'losses')-sv(b,'losses'));
+            return (sv(b,'winPercent')-sv(a,'winPercent'))||(sv(b,'wins')-sv(a,'wins'))||(sv(a,'losses')-sv(b,'losses'));
+          });
+          var rows=sortedEntries.map(function(e,i){
             var st={};(e.stats||[]).forEach(function(s){st[s.name]=s.displayValue;});
             var tid=e.team&&e.team.id;
             var pr=proj?proj[String(tid||'')]:null;

@@ -2993,9 +2993,6 @@ body.dn-dark .st-leaflet img{filter:none!important}
 .dn-favloc-add{background:rgba(255,255,255,.12);border:1px dashed rgba(255,255,255,.55);color:inherit;border-radius:999px;font:inherit;font-size:13.5px;font-weight:700;padding:7px 13px;cursor:pointer}
 .dn-favloc-add:disabled{opacity:.65;cursor:default}
 
-.dn-locdots{display:flex;justify-content:center;gap:6px;margin:8px 0 2px}
-.dn-locdots span{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.35)}
-.dn-locdots span.on{background:#fff;box-shadow:0 0 6px rgba(255,255,255,.8)}
 
 /* Ball drop centered in title, falls once + fireworks (Derek, Dec 26, 2026) */
 #view-home .title-wrap{position:relative}
