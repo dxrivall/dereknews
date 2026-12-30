@@ -3346,3 +3346,41 @@ body.dn-allpage #view-home{overflow:hidden!important}
 .sp2-teamchips{padding-top:0}
 .sp2-teamchips .sp2-newschip{font-size:12px;min-height:34px;padding:5px 10px}
 .sp2-newsmore{display:block;width:100%;margin:2px 0 10px;background:#111;border:1px solid rgba(212,175,55,.45);color:#e8c87a}
+
+/* Apple Weather live sky + frosted cards (Derek, Dec 30, 2026) */
+body.dn-allpage main#view-weather.wrap{background:linear-gradient(180deg,#3d6ea8 0%,#6ea3d4 34%,#8fb8dd 62%,#3c5a78 88%,#0b1220 100%)!important}
+body.dn-allpage main#view-weather.wrap[data-wxmode="clear-day"]{background:linear-gradient(180deg,#1c5fae 0%,#3f8fd2 30%,#79b4e6 58%,#a8cdf0 78%,#4a7396 92%,#0b1220 100%)!important}
+body.dn-allpage main#view-weather.wrap[data-wxmode="partly-day"]{background:linear-gradient(180deg,#2a6cae 0%,#5796cf 32%,#8ab9e2 60%,#5d84a8 88%,#0b1220 100%)!important}
+body.dn-allpage main#view-weather.wrap[data-wxmode="cloudy"]{background:linear-gradient(180deg,#4a5866 0%,#6d7d8c 34%,#93a3b1 60%,#5c6a76 88%,#0b1220 100%)!important}
+body.dn-allpage main#view-weather.wrap[data-wxmode="fog"]{background:linear-gradient(180deg,#6b7885 0%,#8d99a5 36%,#b3bec7 62%,#77828d 88%,#0b1220 100%)!important}
+body.dn-allpage main#view-weather.wrap[data-wxmode="drizzle"],body.dn-allpage main#view-weather.wrap[data-wxmode="rain"]{background:linear-gradient(180deg,#2c4258 0%,#47637e 36%,#68839c 62%,#3d556e 88%,#0b1220 100%)!important}
+body.dn-allpage main#view-weather.wrap[data-wxmode="snow"]{background:linear-gradient(180deg,#5d84ab 0%,#87aacd 36%,#b4cde4 62%,#7494b4 88%,#0b1220 100%)!important}
+body.dn-allpage main#view-weather.wrap[data-wxmode="storm"]{background:linear-gradient(180deg,#232040 0%,#3d3866 36%,#5a548c 62%,#332f52 88%,#070714 100%)!important}
+body.dn-allpage main#view-weather.wrap[data-wxmode="clear-night"],body.dn-allpage main#view-weather.wrap[data-wxmode="partly-night"]{background:linear-gradient(180deg,#050b20 0%,#12264c 36%,#24406e 62%,#16283f 88%,#04060f 100%)!important}
+/* Home blends into Weather top color, no seam */
+body.dn-allpage:has(#view-weather[data-wxmode="clear-day"]) #view-home{background:linear-gradient(180deg,#1a2433,#2c5f96 70%,#1c5fae)!important}
+body.dn-allpage:has(#view-weather[data-wxmode="partly-day"]) #view-home{background:linear-gradient(180deg,#1a2433,#2c5f8e 70%,#2a6cae)!important}
+body.dn-allpage:has(#view-weather[data-wxmode="cloudy"]) #view-home{background:linear-gradient(180deg,#232a32,#3d4954 70%,#4a5866)!important}
+body.dn-allpage:has(#view-weather[data-wxmode="fog"]) #view-home{background:linear-gradient(180deg,#2c343c,#525e69 70%,#6b7885)!important}
+body.dn-allpage:has(#view-weather[data-wxmode="rain"]) #view-home,body.dn-allpage:has(#view-weather[data-wxmode="drizzle"]) #view-home{background:linear-gradient(180deg,#18222e,#24384c 70%,#2c4258)!important}
+body.dn-allpage:has(#view-weather[data-wxmode="snow"]) #view-home{background:linear-gradient(180deg,#24384c,#47688c 70%,#5d84ab)!important}
+body.dn-allpage:has(#view-weather[data-wxmode="storm"]) #view-home{background:linear-gradient(180deg,#141226,#1e1b38 70%,#232040)!important}
+body.dn-allpage:has(#view-weather[data-wxmode="clear-night"]) #view-home,body.dn-allpage:has(#view-weather[data-wxmode="partly-night"]) #view-home{background:linear-gradient(180deg,#0a1122,#08142c 70%,#050b20)!important}
+/* Sun glare top-right + wispy cirrus (clear), softer + puffy (partly) */
+#view-weather[data-wxmode="clear-day"]::before{opacity:1;background-image:radial-gradient(circle at 86% 9%,rgba(255,255,255,1) 0 16px,rgba(255,248,214,.95) 30px,rgba(255,238,180,.45) 64px,rgba(255,238,180,0) 150px),radial-gradient(circle at 72% 22%,rgba(190,220,255,.20) 0 26px,transparent 40px),radial-gradient(circle at 62% 32%,rgba(255,255,255,.14) 0 14px,transparent 24px),radial-gradient(ellipse 240px 26px at 22% 14%,rgba(255,255,255,.55),transparent 70%),radial-gradient(ellipse 300px 20px at 58% 24%,rgba(255,255,255,.42),transparent 70%),radial-gradient(ellipse 200px 16px at 34% 36%,rgba(255,255,255,.34),transparent 70%),radial-gradient(ellipse 260px 18px at 76% 44%,rgba(255,255,255,.26),transparent 70%);animation:dn-cirrus 34s ease-in-out infinite alternate}
+#view-weather[data-wxmode="partly-day"]::before{opacity:1;background-image:radial-gradient(circle at 84% 10%,rgba(255,255,255,.98) 0 14px,rgba(255,246,205,.85) 30px,rgba(255,238,180,.35) 76px,rgba(255,238,180,0) 150px),radial-gradient(ellipse 190px 52px at 20% 18%,rgba(255,255,255,.72),transparent 70%),radial-gradient(ellipse 150px 44px at 34% 24%,rgba(255,255,255,.58),transparent 70%),radial-gradient(ellipse 230px 56px at 66% 34%,rgba(255,255,255,.52),transparent 70%),radial-gradient(ellipse 170px 42px at 44% 46%,rgba(255,255,255,.38),transparent 70%);animation:dn-cirrus 28s ease-in-out infinite alternate}
+@keyframes dn-cirrus{from{background-position:0 0,0 0,0 0,-30px 0,24px 0,-18px 0,20px 0}to{background-position:0 0,0 0,0 0,30px 0,-24px 0,18px 0,-20px 0}}
+/* Overcast layered clouds */
+#view-weather[data-wxmode="cloudy"]::before{opacity:1;background-image:radial-gradient(ellipse 280px 70px at 18% 12%,rgba(255,255,255,.50),transparent 70%),radial-gradient(ellipse 320px 80px at 74% 20%,rgba(240,245,250,.44),transparent 70%),radial-gradient(ellipse 260px 64px at 42% 34%,rgba(220,230,240,.38),transparent 70%),radial-gradient(ellipse 300px 72px at 84% 46%,rgba(205,216,228,.30),transparent 70%),radial-gradient(ellipse 240px 58px at 16% 54%,rgba(195,208,222,.26),transparent 70%);animation:dn-cirrus 30s ease-in-out infinite alternate}
+/* Night moon + stars */
+#view-weather[data-wxmode="clear-night"]::before,#view-weather[data-wxmode="partly-night"]::before{opacity:1;background-image:radial-gradient(circle at 84% 10%,rgba(245,248,255,.98) 0 17px,rgba(210,224,248,.55) 26px,rgba(210,224,248,0) 72px),radial-gradient(circle,rgba(255,255,255,.9) 1.2px,transparent 1.8px),radial-gradient(circle,rgba(255,255,255,.65) .9px,transparent 1.5px),radial-gradient(ellipse 220px 48px at 26% 30%,rgba(180,198,228,.26),transparent 70%),radial-gradient(ellipse 260px 54px at 70% 44%,rgba(180,198,228,.20),transparent 70%);background-size:auto,130px 130px,190px 190px,auto,auto;animation:none}
+/* Frosted translucent Weather cards, Apple style */
+#view-weather .wx-outlook,#view-weather .wxtrend,#view-weather .outage,#view-weather .wxday-detail,#view-weather .snowday,#view-weather .wx-precip60,#view-weather .wx-band,#view-weather .leo-card{background:linear-gradient(180deg,rgba(255,255,255,.20),rgba(255,255,255,.12))!important;border:1px solid rgba(255,255,255,.30)!important;box-shadow:0 10px 28px rgba(10,30,60,.18)!important;-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);color:#fff!important;border-radius:20px}
+#view-weather .wdet,#view-weather .wdd-tile,#view-weather .wdd-hour,#view-weather .wxtrend-stat{background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,.10))!important;border:1px solid rgba(255,255,255,.26)!important;-webkit-backdrop-filter:blur(14px) saturate(1.35);backdrop-filter:blur(14px) saturate(1.35);color:#fff!important}
+#view-weather .wx-hero-hourly .hour,#view-weather .days .day{background:linear-gradient(180deg,rgba(255,255,255,.20),rgba(255,255,255,.11))!important;border:1px solid rgba(255,255,255,.28)!important;box-shadow:0 6px 18px rgba(10,30,60,.14)!important;color:#fff!important}
+#view-weather .days .day.selected{background:linear-gradient(180deg,rgba(255,255,255,.34),rgba(255,255,255,.20))!important;border-color:rgba(255,255,255,.55)!important}
+#view-weather .wx-hero-hourly .hour.sun{background:linear-gradient(180deg,rgba(255,214,130,.34),rgba(255,190,90,.20))!important;border-color:rgba(255,226,160,.55)!important}
+#view-weather .wx-locbar{background:rgba(255,255,255,.18)!important;border:1px solid rgba(255,255,255,.34)!important;-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);color:#fff!important}
+#view-weather .wx-herolabel,#view-weather .wxsec{color:rgba(255,255,255,.92)!important;text-shadow:0 1px 8px rgba(10,30,60,.35)}
+#view-weather .wdet .wl,#view-weather .wdet .ws{color:rgba(255,255,255,.78)!important}
+@media(prefers-reduced-motion:reduce){#view-weather::before{animation:none!important}}
