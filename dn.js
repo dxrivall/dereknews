@@ -2899,7 +2899,7 @@ window.__dnTeams=(function(){
   function __wxCacheSave(d){try{localStorage.setItem('dn-wx-cache',JSON.stringify({t:Date.now(),loc:__wxLocKey,d:d}));}catch(e){}}
   function __wxCacheLoad(){try{var c=JSON.parse(localStorage.getItem('dn-wx-cache')||'null');if(c&&c.loc===__wxLocKey&&c.d&&c.d.current&&(Date.now()-c.t)<6*60*60*1000)return c;}catch(e){}return null;}
   var __wxCacheShown=false;
-  function __wxRender(d){
+  function __wxRender(d){window.__wxLastData=d;
     snowWx=d; wxData=d; __wxTry=0; document.getElementById('wxError').style.display='none'; updateSnowDay(); 
     var cur=d.current, dayNow=wxIsDayNow(cur,d.daily), ci=infoAt(cur.weather_code,dayNow);
     document.getElementById('wxIcon').innerHTML=ci[0];
@@ -2947,7 +2947,7 @@ window.__dnTeams=(function(){
         var pp=d.hourly.precipitation_probability?d.hourly.precipitation_probability[j]:null;
         var strip='<div class="wxd-h"><div class="t">'+lbl+'</div><div class="i">'+wxHomeIcon(d.hourly.weather_code[j],isDayAt(d,j))+'</div><div class="tp">'+Math.round(d.hourly.temperature_2m[j])+'°</div></div>';
         if(j<hi+6)hs+=strip; /* Home widget: 6 hours only (simple Apple-style, Nov 16) */
-        heroCards.push({t:new Date(d.hourly.time[j]).getTime(),temp:Math.round(d.hourly.temperature_2m[j]),pp:(pp==null?null:Math.round(pp)),sun:false,html:'<div class="hour'+(j===hi?' now':'')+'"><div class="hh">'+lbl+'</div><div class="ic">'+hii[0]+'</div><div class="ht">'+Math.round(d.hourly.temperature_2m[j])+'°F</div><div class="hp">'+wxDropImg()+' '+(pp==null?'—':Math.round(pp)+'%')+'</div></div>'});
+        heroCards.push({t:new Date(d.hourly.time[j]).getTime(),temp:Math.round(d.hourly.temperature_2m[j]),pp:(pp==null?null:Math.round(pp)),sun:false,lbl:lbl,ic:hii[0],amt:(d.hourly.precipitation&&d.hourly.precipitation[j]!=null)?d.hourly.precipitation[j]/25.4:null,wind:(d.hourly.wind_speed_10m&&d.hourly.wind_speed_10m[j]!=null)?Math.round(d.hourly.wind_speed_10m[j]):null});
       }
       var hHour=document.getElementById('homeHourly');if(hHour)hHour.innerHTML=hs;
       var wHour=document.getElementById('wxHeroHourly');
@@ -2959,12 +2959,30 @@ window.__dnTeams=(function(){
           [['sunrise',SUNRISE_SVG,'Sunrise'],['sunset',SUNSET_SVG,'Sunset']].forEach(function(kind){
             (d.daily[kind[0]]||[]).forEach(function(iso){
               var mt=new Date(iso).getTime();
-              if(mt>=winStart&&mt<=winEnd)heroCards.push({t:mt,temp:null,sun:true,html:'<div class="hour sun"><div class="hh">'+kind[2]+'</div><div class="ic">'+kind[1]+'</div><div class="ht">'+fmtClock(iso)+'</div><div class="hp">&nbsp;</div></div>'});
+              if(mt>=winStart&&mt<=winEnd)heroCards.push({t:mt,temp:null,sun:true,lbl:kind[2],ic:kind[1],clock:fmtClock(iso)});
             });
           });
           heroCards.sort(function(a,b){return a.t-b.t;});
         }
-        wHour.innerHTML=wxHourCurveSvg(heroCards)+heroCards.map(function(c){return c.html;}).join('');
+        window.__wxHeroCards=heroCards;
+        var __mode=window.__wxCondMode||'temp';
+        wHour.innerHTML=heroCards.map(function(c){
+          var val,sub='';
+          if(c.sun){val=c.clock;}
+          else if(__mode==='precip'){val=(c.pp==null?'\u2014':c.pp+'%');sub=(c.amt!=null&&c.amt>0)?c.amt.toFixed(2)+' in':'';}
+          else if(__mode==='wind'){val=(c.wind==null?'\u2014':c.wind+' mph');}
+          else{val=c.temp+'\u00B0';}
+          return '<div class="hour'+(c.sun?' sun':'')+(c.lbl==='Now'?' now':'')+'"><div class="hh">'+c.lbl+'</div><div class="ic">'+c.ic+'</div><div class="ht">'+val+'</div>'+(sub?'<div class="hp">'+sub+'</div>':'')+'</div>';
+        }).join('');
+        if(!window.__wxCondWired){window.__wxCondWired=true;
+          document.querySelectorAll('[data-wxcond]').forEach(function(b){b.addEventListener('click',function(){
+            window.__wxCondMode=b.getAttribute('data-wxcond');
+            document.querySelectorAll('[data-wxcond]').forEach(function(x){var on=x===b;x.classList.toggle('is-on',on);x.setAttribute('aria-selected',on?'true':'false');});
+            var sub=document.getElementById('wxCondSub');
+            if(sub)sub.textContent=window.__wxCondMode==='precip'?'Precipitation chance':(window.__wxCondMode==='wind'?'Wind (mph)':'Temperature (\u00B0F)');
+            var wh=document.getElementById('wxHeroHourly'),sl=wh?wh.scrollLeft:0;if(window.__wxLastData)__wxRender(window.__wxLastData);var wh2=document.getElementById('wxHeroHourly');if(wh2)wh2.scrollLeft=sl;
+          });});
+        }
       }
     }
     if(typeof hi==='number'&&d.hourly&&d.hourly.precipitation_probability&&d.hourly.time){var __ni=Math.min(hi+1,d.hourly.time.length-1);var __pp=d.hourly.precipitation_probability[__ni];var __nc=d.hourly.weather_code?d.hourly.weather_code[__ni]:0;var __kind=(__nc===71||__nc===73||__nc===75||__nc===77||__nc===85||__nc===86)?'snow':(__nc===95||__nc===96||__nc===99)?'storm':((__nc>=51&&__nc<=67)||(__nc>=80&&__nc<=82))?'rain':'precip';/* Home widget: the next-hour chance rides on the Feels like | H | L line
@@ -3028,7 +3046,10 @@ window.__dnTeams=(function(){
       var dt=new Date(t+'T12:00:00'), dIcon=wxDayIcon(d,i), di=[dIcon.icon,dIcon.label];
       var ppmax=(d.daily.precipitation_probability_max&&d.daily.precipitation_probability_max[i]!=null)?Math.round(d.daily.precipitation_probability_max[i]):null;
       var dLo=Math.round(d.daily.temperature_2m_min[i]),dHi=Math.round(d.daily.temperature_2m_max[i]);
-      html+='<button type="button" class="day'+(i===0?' today':'')+'" data-wxday="'+i+'" aria-expanded="false" aria-controls="wxDayDetail" aria-label="'+(i===0?'Today':dt.toLocaleDateString('en-US',{weekday:'long'}))+': '+di[1]+'" title="'+di[1]+'"><div class="d">'+(i===0?'Today':dt.toLocaleDateString('en-US',{weekday:'short'}))+'</div><div class="ic">'+di[0]+'</div><div class="hi">'+dHi+'°</div><div class="lo">'+dLo+'°</div>'+(ppmax!=null&&ppmax>0?'<div class="pp">'+wxDropImg()+' '+ppmax+'%</div>':'<div class="pp">&nbsp;</div>')+'</button>';
+      var bL=Math.max(0,Math.min(100,(dLo-gLo)/gRg*100)),bW=Math.max(4,Math.min(100-bL,(dHi-dLo)/gRg*100));
+      var dot='';
+      if(i===0&&cur&&cur.temperature_2m!=null){var dp=Math.max(0,Math.min(100,(cur.temperature_2m-gLo)/gRg*100));dot='<span class="wx-range-dot" style="left:'+dp.toFixed(1)+'%"></span>';}
+      html+='<button type="button" class="day wx-day-row'+(i===0?' today':'')+'" data-wxday="'+i+'" aria-expanded="false" aria-controls="wxDayDetail" aria-label="'+(i===0?'Today':dt.toLocaleDateString('en-US',{weekday:'long'}))+': '+di[1]+'" title="'+di[1]+'"><span class="d">'+(i===0?'Today':dt.toLocaleDateString('en-US',{weekday:'short'}))+'</span><span class="ic">'+di[0]+(ppmax!=null&&ppmax>0?'<span class="pp">'+ppmax+'%</span>':'')+'</span><span class="lo">'+dLo+'\u00B0</span><span class="wx-range"><span class="wx-range-fill" style="left:'+bL.toFixed(1)+'%;width:'+bW.toFixed(1)+'%"></span>'+dot+'</span><span class="hi">'+dHi+'\u00B0</span></button>';
     });
     document.getElementById('wxDays').innerHTML=html;
     renderWxTrend(d);renderWxPrecipInches(d);

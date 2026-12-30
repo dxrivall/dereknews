@@ -3647,3 +3647,38 @@ body.dn-allpage:has(#wxBg) main#view-weather.wrap{background:linear-gradient(180
   .dn-alert-ticker-item{overflow:hidden;text-overflow:ellipsis}
   .wxalerts-head .dn-alert-ticker{-webkit-mask-image:none;mask-image:none}
 }
+
+/* Dec 30 Apple-style hourly Conditions + daily rows (Derek screenshot).
+   Frosted translucent cards, NO shadows in Weather, NO green. */
+#view-weather .wx-cond-card,#view-weather .wx-daily-card{background:rgba(18,38,62,.42)!important;border:1px solid rgba(255,255,255,.16)!important;border-radius:20px!important;box-shadow:none!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);padding:16px 16px 8px;margin:14px auto;max-width:680px;box-sizing:border-box}
+#view-weather .wx-cond-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+#view-weather .wx-cond-title{margin:0;font-size:21px;font-weight:700;color:#fff}
+#view-weather .wx-cond-sub{margin:2px 0 0;font-size:14px;color:rgba(255,255,255,.72)}
+#view-weather .wx-cond-toggle{display:flex;background:rgba(255,255,255,.14);border-radius:999px;padding:3px;flex:none}
+#view-weather .wx-cond-btn{border:0;background:transparent;color:#fff;font-size:16px;width:42px;height:32px;border-radius:999px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#view-weather .wx-cond-btn.is-on{background:rgba(255,255,255,.34)}
+#view-weather .wx-cond-card .wx-hero-hourly{display:flex;gap:6px;overflow-x:auto;padding:12px 0 10px;margin:0;scroll-snap-type:none;overscroll-behavior-x:contain;scrollbar-width:none}
+#view-weather .wx-cond-card .wx-hero-hourly::-webkit-scrollbar{display:none}
+#view-weather .wx-cond-card .hour{flex:0 0 58px;width:58px;min-width:58px;max-width:58px;background:transparent!important;border:0!important;box-shadow:none!important;outline:none!important;padding:4px 0;margin:0!important;text-align:center;color:#fff}
+#view-weather .wx-cond-card .hour .hh{font-size:15px;font-weight:600;white-space:nowrap}
+#view-weather .wx-cond-card .hour .ic{display:flex;align-items:center;justify-content:center;min-height:36px;margin:6px 0}
+#view-weather .wx-cond-card .hour .ic img,#view-weather .wx-cond-card .hour .ic svg{width:32px;height:32px}
+#view-weather .wx-cond-card .hour .ht{font-size:17px;font-weight:700;white-space:nowrap}
+#view-weather .wx-cond-card .hour .hp{font-size:11px;color:#9fd8ff;margin-top:2px;white-space:nowrap}
+#view-weather .wx-cond-card .hour.sun .hh{font-size:12px;color:#ffd9a0}
+#view-weather .wx-cond-card .hour.sun .ht{font-size:13px}
+#view-weather .wx-daily-card{padding:6px 16px}
+#view-weather .wx-daily-card .days{display:block;margin:0;padding:0;overflow:visible}
+#view-weather .wx-daily-card .days::after{display:none}
+#view-weather .wx-day-row{display:grid!important;grid-template-columns:64px 52px 42px 1fr 42px;align-items:center;gap:8px;width:100%;max-width:none;flex:none;background:transparent!important;border:0!important;border-bottom:1px solid rgba(255,255,255,.16)!important;border-radius:0!important;box-shadow:none!important;outline:none!important;padding:13px 0;text-align:left;color:#fff;font:inherit;cursor:pointer;box-sizing:border-box}
+#view-weather .wx-day-row:last-child{border-bottom:0!important}
+#view-weather .wx-day-row.selected{background:rgba(255,255,255,.10)!important;border-radius:12px!important}
+#view-weather .wx-day-row .d{font-size:17px;font-weight:600;white-space:nowrap}
+#view-weather .wx-day-row .ic{display:flex;flex-direction:column;align-items:center;font-size:24px;line-height:1;margin:0}
+#view-weather .wx-day-row .ic img,#view-weather .wx-day-row .ic svg{width:30px;height:30px}
+#view-weather .wx-day-row .ic .pp{font-size:12px;font-weight:700;color:#5fd4ff;margin-top:3px}
+#view-weather .wx-day-row .lo{font-size:17px;color:rgba(255,255,255,.62);text-align:right}
+#view-weather .wx-day-row .hi{font-size:17px;font-weight:600;color:#fff;text-align:right}
+#view-weather .wx-range{position:relative;display:block;height:5px;border-radius:999px;background:rgba(0,0,0,.38)}
+#view-weather .wx-range-fill{position:absolute;top:0;height:5px;border-radius:999px;background:linear-gradient(90deg,#2f7fe0 0%,#35c4d8 34%,#2fd8c8 52%,#2fd8c8 58%,#ffd23f 66%,#ff9a3d 84%,#ff5f45 100%)}
+#view-weather .wx-range-dot{position:absolute;top:50%;width:9px;height:9px;border-radius:50%;background:#fff;transform:translate(-50%,-50%)}

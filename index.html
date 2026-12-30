@@ -171,8 +171,8 @@ window.OneSignalDeferred=window.OneSignalDeferred||[];
   }
   if(mode)document.documentElement.setAttribute('data-dn-wxmode',mode);
 }catch(e){}})();</script>
-<link rel="stylesheet" href="dn.css?v=202">
-<script>if(location.hash&&["#dnarchives","#dnusage"].indexOf(location.hash)<0)history.replaceState(null,"",location.pathname+location.search);if("scrollRestoration"in history)history.scrollRestoration="manual";</script><script defer src="dn.js?v=176"></script>
+<link rel="stylesheet" href="dn.css?v=203">
+<script>if(location.hash&&["#dnarchives","#dnusage"].indexOf(location.hash)<0)history.replaceState(null,"",location.pathname+location.search);if("scrollRestoration"in history)history.scrollRestoration="manual";</script><script defer src="dn.js?v=177"></script>
 <script>if('serviceWorker' in navigator){var dnHadController=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',function(){if(dnHadController&&Date.now()-(+sessionStorage.getItem('dn-sw-reloaded')||0)>30000){sessionStorage.setItem('dn-sw-reloaded',String(Date.now()));sessionStorage.setItem('dn-launch-at',String(Date.now()));location.reload();}});navigator.serviceWorker.register('OneSignalSDKWorker.js',{scope:'/dereknews/',updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});}</script>
 <link rel="apple-touch-startup-image" media="(device-width:375px) and (device-height:667px) and (-webkit-device-pixel-ratio:2)" href="images/splash-750x1334.jpg">
 <link rel="apple-touch-startup-image" media="(device-width:414px) and (device-height:896px) and (-webkit-device-pixel-ratio:2)" href="images/splash-828x1792.jpg">
@@ -810,8 +810,15 @@ try{var io=new IntersectionObserver(function(es){for(var i=0;i<es.length;i++){if
     <p class="wx-storm-src">National Weather Service · NHC · Open-Meteo</p>
   </section>
 
-  <h3 class="wx-herolabel">Next 24 hours</h3>
-  <div class="wx-hero-hourly" id="wxHeroHourly" aria-label="Hourly forecast for the next 24 hours"><p style="margin:2px;font-size:14px;opacity:.9">Loading hourly…</p></div>
+  <section class="wx-cond-card" aria-label="Hourly conditions">
+    <div class="wx-cond-head"><div><h3 class="wx-cond-title">Conditions</h3><p class="wx-cond-sub" id="wxCondSub">Temperature (&deg;F)</p></div>
+    <div class="wx-cond-toggle" role="tablist" aria-label="Hourly view">
+      <button type="button" class="wx-cond-btn is-on" data-wxcond="temp" role="tab" aria-selected="true" aria-label="Temperature"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 18a4.5 4.5 0 1 1 .6-8.96A5.5 5.5 0 0 1 18.3 11 3.8 3.8 0 0 1 17.5 18Z"/><circle cx="18" cy="6" r="2.4" fill="#ffd23f" stroke="none"/></svg></button>
+      <button type="button" class="wx-cond-btn" data-wxcond="precip" role="tab" aria-selected="false" aria-label="Precipitation"><svg width="18" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3c3.2 4.1 6 7.6 6 11a6 6 0 1 1-12 0c0-3.4 2.8-6.9 6-11Z"/></svg></button>
+      <button type="button" class="wx-cond-btn" data-wxcond="wind" role="tab" aria-selected="false" aria-label="Wind"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 8h9a3 3 0 1 0-3-3M2 12h13a3 3 0 1 1-3 3M3 16h6"/></svg></button>
+    </div></div>
+    <div class="wx-hero-hourly" id="wxHeroHourly" aria-label="Hourly forecast for the next 24 hours"><p style="margin:2px;font-size:14px;opacity:.9">Loading hourly&hellip;</p></div>
+  </section>
   <h3 class="wxsec">🌍 Around the World</h3>
   <section class="dn-globe-card" id="dnGlobeCard" aria-label="Around the World — current conditions in popular cities">
     <div class="dn-globe-layers" id="dnGlobeLayers" role="tablist" aria-label="Globe map layer">
@@ -837,8 +844,7 @@ try{var io=new IntersectionObserver(function(es){for(var i=0;i<es.length;i++){if
     <p class="wx-pi-note" id="wxPiNote"></p>
   </section>
 
-<h3 class="wx-herolabel">10-day outlook</h3>
-  <div class="days" id="wxDays" aria-label="10-day forecast"></div>
+<section class="wx-daily-card" aria-label="10-day forecast"><div class="days" id="wxDays"></div></section>
   <div class="wxday-detail" id="wxDayDetail" hidden role="region" aria-label="Day detail" aria-live="polite"></div>
   <section class="leo-card" id="leoForecast" aria-label="Leonida forecast — GTA VI">
     <div class="leo-head"><h3>🌴 Leonida Forecast</h3><span class="leo-tag">GTA VI · Vice City</span></div>
