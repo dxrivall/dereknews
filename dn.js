@@ -11106,22 +11106,41 @@ window.__dnTeams=(function(){
   var wrap=document.getElementById('dnGlobeWrap'), canvas=document.getElementById('dnGlobeCanvas');
   var pinsEl=document.getElementById('dnGlobePins'), row=document.getElementById('dnGlobeRow');
   var CITIES=[
-    {name:'New York',label:'New York, NY',lat:40.71,lon:-74.01},
-    {name:'Chicago',label:'Chicago, IL',lat:41.88,lon:-87.63},
-    {name:'Miami',label:'Miami, FL',lat:25.76,lon:-80.19},
-    {name:'Los Angeles',label:'Los Angeles, CA',lat:34.05,lon:-118.24},
-    {name:'Toronto',label:'Toronto, Canada',lat:43.65,lon:-79.38},
-    {name:'Vancouver',label:'Vancouver, Canada',lat:49.28,lon:-123.12},
-    {name:'Mexico City',label:'Mexico City, Mexico',lat:19.43,lon:-99.13},
-    {name:'Cancun',label:'Cancun, Mexico',lat:21.16,lon:-86.85},
-    {name:'London',label:'London, UK',lat:51.51,lon:-0.13},
-    {name:'Paris',label:'Paris, France',lat:48.85,lon:2.35},
-    {name:'Dubai',label:'Dubai, UAE',lat:25.20,lon:55.27},
-    {name:'Tokyo',label:'Tokyo, Japan',lat:35.68,lon:139.69},
-    {name:'Sydney',label:'Sydney, Australia',lat:-33.87,lon:151.21},
-    {name:'Rio',label:'Rio de Janeiro, Brazil',lat:-22.91,lon:-43.17},
-    {name:'Honolulu',label:'Honolulu, HI',lat:21.31,lon:-157.86},
-    {name:'Anchorage',label:'Anchorage, AK',lat:61.22,lon:-149.90}
+    {name:'New York',short:'NYC',p:1,label:'New York, NY',lat:40.71,lon:-74.01},
+    {name:'Chicago',short:'Chicago',p:1,label:'Chicago, IL',lat:41.88,lon:-87.63},
+    {name:'Miami',short:'Miami',p:2,label:'Miami, FL',lat:25.76,lon:-80.19},
+    {name:'Los Angeles',short:'LA',p:1,label:'Los Angeles, CA',lat:34.05,lon:-118.24},
+    {name:'Toronto',short:'Toronto',p:2,label:'Toronto, Canada',lat:43.65,lon:-79.38},
+    {name:'Vancouver',short:'Vancouver',p:3,label:'Vancouver, Canada',lat:49.28,lon:-123.12},
+    {name:'Mexico City',short:'Mexico City',p:2,label:'Mexico City, Mexico',lat:19.43,lon:-99.13},
+    {name:'Cancun',short:'Cancun',p:3,label:'Cancun, Mexico',lat:21.16,lon:-86.85},
+    {name:'London',short:'London',p:1,label:'London, UK',lat:51.51,lon:-0.13},
+    {name:'Paris',short:'Paris',p:3,label:'Paris, France',lat:48.85,lon:2.35},
+    {name:'Dubai',short:'Dubai',p:2,label:'Dubai, UAE',lat:25.20,lon:55.27},
+    {name:'Tokyo',short:'Tokyo',p:1,label:'Tokyo, Japan',lat:35.68,lon:139.69},
+    {name:'Sydney',short:'Sydney',p:2,label:'Sydney, Australia',lat:-33.87,lon:151.21},
+    {name:'Rio',short:'Rio',p:2,label:'Rio de Janeiro, Brazil',lat:-22.91,lon:-43.17},
+    {name:'Honolulu',short:'Honolulu',p:3,label:'Honolulu, HI',lat:21.31,lon:-157.86},
+    {name:'Anchorage',short:'Anchorage',p:3,label:'Anchorage, AK',lat:61.22,lon:-149.90},
+    {name:'Dallas',short:'Dallas',p:2,label:'Dallas, TX',lat:32.78,lon:-96.80},
+    {name:'Denver',short:'Denver',p:3,label:'Denver, CO',lat:39.74,lon:-104.99},
+    {name:'Seattle',short:'Seattle',p:3,label:'Seattle, WA',lat:47.61,lon:-122.33},
+    {name:'Atlanta',short:'Atlanta',p:3,label:'Atlanta, GA',lat:33.75,lon:-84.39},
+    {name:'Montreal',short:'Montreal',p:3,label:'Montreal, Canada',lat:45.50,lon:-73.57},
+    {name:'Bogota',short:'Bogota',p:3,label:'Bogota, Colombia',lat:4.71,lon:-74.07},
+    {name:'Buenos Aires',short:'Buenos Aires',p:2,label:'Buenos Aires, Argentina',lat:-34.60,lon:-58.38},
+    {name:'Reykjavik',short:'Reykjavik',p:3,label:'Reykjavik, Iceland',lat:64.15,lon:-21.94},
+    {name:'Madrid',short:'Madrid',p:3,label:'Madrid, Spain',lat:40.42,lon:-3.70},
+    {name:'Berlin',short:'Berlin',p:2,label:'Berlin, Germany',lat:52.52,lon:13.40},
+    {name:'Cairo',short:'Cairo',p:2,label:'Cairo, Egypt',lat:30.04,lon:31.24},
+    {name:'Lagos',short:'Lagos',p:3,label:'Lagos, Nigeria',lat:6.52,lon:3.37},
+    {name:'Johannesburg',short:'Joburg',p:3,label:'Johannesburg, South Africa',lat:-26.20,lon:28.05},
+    {name:'Mumbai',short:'Mumbai',p:2,label:'Mumbai, India',lat:19.08,lon:72.88},
+    {name:'Bangkok',short:'Bangkok',p:3,label:'Bangkok, Thailand',lat:13.76,lon:100.50},
+    {name:'Singapore',short:'Singapore',p:3,label:'Singapore',lat:1.35,lon:103.82},
+    {name:'Beijing',short:'Beijing',p:2,label:'Beijing, China',lat:39.90,lon:116.40},
+    {name:'Seoul',short:'Seoul',p:3,label:'Seoul, South Korea',lat:37.57,lon:126.98},
+    {name:'Auckland',short:'Auckland',p:3,label:'Auckland, New Zealand',lat:-36.85,lon:174.76}
   ];
   var COND={0:['☀️','Clear'],1:['🌤️','Mostly clear'],2:['⛅','Partly cloudy'],3:['☁️','Overcast'],45:['🌫️','Fog'],48:['🌫️','Fog'],51:['🌦️','Drizzle'],53:['🌦️','Drizzle'],55:['🌦️','Drizzle'],56:['🌧️','Freezing drizzle'],57:['🌧️','Freezing drizzle'],61:['🌧️','Rain'],63:['🌧️','Rain'],65:['🌧️','Heavy rain'],66:['🌧️','Freezing rain'],67:['🌧️','Freezing rain'],71:['🌨️','Snow'],73:['🌨️','Snow'],75:['❄️','Heavy snow'],77:['🌨️','Snow grains'],80:['🌦️','Showers'],81:['🌧️','Showers'],82:['⛈️','Downpour'],85:['🌨️','Snow showers'],86:['❄️','Snow showers'],95:['⛈️','Thunderstorm'],96:['⛈️','Storm, hail'],99:['⛈️','Storm, hail']};
   function cond(code,isDay){var c=COND[code]||['🌡️','—'];return[(code===0&&!isDay)?'🌙':c[0],c[1]];}
@@ -11140,26 +11159,42 @@ window.__dnTeams=(function(){
   }
   var pinBtns=CITIES.map(function(c){
     var b=document.createElement('button');b.type='button';b.className='dn-globe-pin';
-    b.innerHTML=c.name+' <b>—°</b>';b.setAttribute('aria-label',c.label+' weather');
+    b.innerHTML=c.short+' <b>—°</b>';b.setAttribute('aria-label',c.label+' weather');
     b.addEventListener('click',function(){if(moved<6)jump(c);});
     pinsEl.appendChild(b);return b;
   });
+  var pinW=CITIES.map(function(c){return c.short.length*4.8+42;});
   function placePins(){
-    var w=wrap.clientWidth,h=wrap.clientHeight,R=Math.min(w,h)*0.47;
+    var w=wrap.clientWidth,h=wrap.clientHeight,R=Math.min(w,h)*0.47,cand=[],placed=[];
     CITIES.forEach(function(c,i){
-      var p=project(c.lat,c.lon),b=pinBtns[i];
-      if(p.z<0.18){b.style.display='none';return;}
-      b.style.display='';b.style.opacity=Math.min(1,(p.z-0.18)/0.25+0.35);
-      b.style.left=(w/2+p.x*R)+'px';b.style.top=(h/2-p.y*R)+'px';
+      var p=project(c.lat,c.lon);
+      if(p.z<0.22){pinBtns[i].style.display='none';return;}
+      cand.push({c:c,i:i,x:w/2+p.x*R,y:h/2-p.y*R,z:p.z});
+    });
+    /* crowded side (US/Europe): highest priority pins win, lower ones
+       hide until the spin gives them room — no overlapping labels */
+    cand.sort(function(a,b){return (a.c.p-b.c.p)||(b.z-a.z);});
+    cand.forEach(function(o){
+      var pw=pinW[o.i],b=pinBtns[o.i],offs=[0,-21,15,-42],done=false;
+      for(var j=0;j<offs.length&&!done;j++){
+        var dy=offs[j],x0=o.x-pw/2-1,x1=o.x+pw/2+1,y0=o.y+dy-26,y1=o.y+dy-6,hit=false;
+        for(var k=0;k<placed.length;k++){var q=placed[k];
+          if(x0<q.x1&&x1>q.x0&&y0<q.y1&&y1>q.y0){hit=true;break;}}
+        if(hit)continue;
+        placed.push({x0:x0,x1:x1,y0:y0,y1:y1});done=true;
+        b.style.display='';b.style.opacity=Math.min(1,(o.z-0.22)/0.25+0.35);
+        b.style.left=o.x+'px';b.style.top=(o.y+dy)+'px';b.style.zIndex=String(40-o.c.p*10+Math.round(o.z*5));
+      }
+      if(!done)b.style.display='none';
     });
   }
   /* WebGL sphere with day/night terminator + atmosphere rim */
-  var gl=null,prog=null,tex=null,texReady=false;
+  var gl=null,prog=null,tex=null,ltex=null,texReady=false,layer='earth',layerNum=0,grid=null,gridLoading=false;
   function initGL(){
     gl=canvas.getContext('webgl',{alpha:true,antialias:true})||canvas.getContext('experimental-webgl');
     if(!gl)return false;
     var vs='attribute vec2 p;varying vec2 v;void main(){v=p;gl_Position=vec4(p,0.,1.);}';
-    var fs=['precision mediump float;varying vec2 v;uniform sampler2D t;uniform float lon0;uniform float lat0;uniform vec3 sun;uniform float ready;',
+    var fs=['precision mediump float;varying vec2 v;uniform sampler2D t;uniform sampler2D lt;uniform float layer;uniform float tm;uniform float lon0;uniform float lat0;uniform vec3 sun;uniform float ready;',
     'void main(){float r2=dot(v,v);if(r2>1.){gl_FragColor=vec4(0.);return;}',
     'float z=sqrt(1.-r2);vec3 n=vec3(v.x,v.y,z);',
     /* un-rotate view tilt then spin to earth-fixed coords */
@@ -11170,6 +11205,11 @@ window.__dnTeams=(function(){
     /* sun direction in view space: day/night shading */
     'float d=dot(n,sun);float day=smoothstep(-0.12,0.25,d);',
     'col*=mix(0.28,1.06,day);',
+    /* map layer overlay (temp/precip/clouds/wind), Apple-style */
+    'if(layer>0.5){vec4 lc=texture2D(lt,uv);',
+    'if(layer>2.5&&layer<3.5){col=mix(col,vec3(0.97),lc.a);}',
+    'else{col=mix(col*0.5,lc.rgb,lc.a);}',
+    'if(layer>3.5){col+=vec3(1.0)*sin(lon*22.0-tm*2.4+lat*9.0)*0.035*lc.a;}}',
     /* limb shading + atmosphere rim */
     'col*=0.72+0.28*z;',
     'float rim=pow(1.-z,2.6);col+=vec3(0.35,0.6,1.0)*rim*0.55;',
@@ -11181,13 +11221,21 @@ window.__dnTeams=(function(){
     var buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);
     gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
     var loc=gl.getAttribLocation(prog,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
-    tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);
+    gl.uniform1i(gl.getUniformLocation(prog,'t'),0);gl.uniform1i(gl.getUniformLocation(prog,'lt'),1);
+    tex=gl.createTexture();gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tex);
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.REPEAT);
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
     var img=new Image();img.crossOrigin='anonymous';
-    img.onload=function(){gl.bindTexture(gl.TEXTURE_2D,tex);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);
+    ltex=gl.createTexture();gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,ltex);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.REPEAT);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([0,0,0,0]));
+    gl.activeTexture(gl.TEXTURE0);
+    img.onload=function(){gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tex);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);
       gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,img);texReady=true;};
     img.src='https://cdn.jsdelivr.net/gh/mrdoob/three.js@r160/examples/textures/planets/earth_atmos_2048.jpg';
     return true;
@@ -11211,6 +11259,8 @@ window.__dnTeams=(function(){
       gl.uniform1f(gl.getUniformLocation(prog,'lat0'),lat0*d);
       var s=sunDir();gl.uniform3f(gl.getUniformLocation(prog,'sun'),s[0],s[1],s[2]);
       gl.uniform1f(gl.getUniformLocation(prog,'ready'),texReady?1:0);
+      gl.uniform1f(gl.getUniformLocation(prog,'layer'),layerNum);
+      gl.uniform1f(gl.getUniformLocation(prog,'tm'),performance.now()/1000);
       gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
     }
     placePins();
@@ -11229,6 +11279,83 @@ window.__dnTeams=(function(){
     if(lon0>180)lon0-=360;if(lon0<-180)lon0+=360;draw();
   });
   window.addEventListener('pointerup',function(){if(dragging){dragging=false;resumeAt=performance.now()+3000;}});
+
+  /* Map layers like Apple Weather: one lazy Open-Meteo grid call
+     (12-degree grid, 360 points) only when a layer is first tapped,
+     bilinear-interpolated into an equirectangular overlay texture. */
+  var LEGENDS={
+    temp:{title:'Temperature °F',grad:'linear-gradient(180deg,#dc2626,#f97316 18%,#facc15 38%,#2dd4bf 58%,#22d3ee 75%,#2563eb 88%,#581c87)',scale:['130','90','60','30','0','-40']},
+    precip:{title:'Precip / hr',grad:'linear-gradient(180deg,#db2777,#7c3aed 30%,#2563eb 55%,#38bdf8 80%,rgba(125,211,252,0))',scale:['0.2"','0.08"','0.03"','0.01"','0']},
+    clouds:{title:'Cloud cover',grad:'linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,.55) 50%,rgba(255,255,255,0))',scale:['100%','75','50','25','0']},
+    wind:{title:'Wind mph',grad:'linear-gradient(180deg,#dc2626,#f97316 30%,#facc15 55%,#2dd4bf 80%,#0d9488)',scale:['50+','30','20','10','0']}
+  };
+  var legendEl=document.getElementById('dnGlobeLegend');
+  function setLegend(mode,loading){
+    if(mode==='earth'||!LEGENDS[mode]){legendEl.hidden=true;return;}
+    var L=LEGENDS[mode];legendEl.hidden=false;
+    document.getElementById('dnGlobeLegendTitle').textContent=loading?L.title+' …':L.title;
+    document.getElementById('dnGlobeLegendBar').style.background=L.grad;
+    document.getElementById('dnGlobeLegendScale').innerHTML=L.scale.map(function(s){return '<span>'+s+'</span>';}).join('');
+  }
+  function ramp(stops,v){
+    if(v<=stops[0][0])return stops[0].slice(1);
+    for(var i=1;i<stops.length;i++){if(v<=stops[i][0]){
+      var a=stops[i-1],b=stops[i],t=(v-a[0])/((b[0]-a[0])||1),o=[];
+      for(var k=1;k<5;k++)o.push(Math.round(a[k]+(b[k]-a[k])*t));return o;}}
+    return stops[stops.length-1].slice(1);
+  }
+  function layerColor(mode,v){
+    if(mode==='temp')return ramp([[-40,88,28,135,220],[0,37,99,235,220],[30,34,211,238,215],[60,45,212,191,210],[90,250,204,21,220],[110,249,115,22,225],[130,220,38,38,230]],v);
+    if(mode==='precip')return ramp([[0,125,211,252,0],[0.05,125,211,252,80],[0.25,56,189,248,150],[0.75,37,99,235,195],[2,124,58,237,220],[5,219,39,119,235]],v);
+    if(mode==='clouds')return[255,255,255,v<4?0:Math.min(230,Math.round(v*2.3))];
+    return ramp([[0,13,148,136,80],[10,45,212,191,130],[20,250,204,21,175],[30,249,115,22,205],[50,220,38,38,230]],v);
+  }
+  var GRID_KEY={temp:'temperature_2m',precip:'precipitation',clouds:'cloud_cover',wind:'wind_speed_10m'};
+  function buildLayerTexture(mode){
+    if(!grid||!gl||!ltex)return;
+    var W=512,H=256,cv=document.createElement('canvas');cv.width=W;cv.height=H;
+    var cx=cv.getContext('2d'),img=cx.createImageData(W,H),key=GRID_KEY[mode];
+    for(var y=0;y<H;y++){
+      var lat=90-(y+0.5)/H*180,cl=Math.max(-60,Math.min(72,lat)),fy=(cl+60)/12;
+      var y0=Math.min(10,Math.floor(fy)),ty=fy-y0;
+      for(var x=0;x<W;x++){
+        var lon=-180+(x+0.5)/W*360,fx=((lon+180)/12)%30,x0=Math.floor(fx),tx=fx-x0,x1=(x0+1)%30;
+        var v00=grid[y0][x0][key]||0,v01=grid[y0][x1][key]||0,v10=grid[y0+1][x0][key]||0,v11=grid[y0+1][x1][key]||0;
+        var v=(v00*(1-tx)+v01*tx)*(1-ty)+(v10*(1-tx)+v11*tx)*ty;
+        var c=layerColor(mode,v),o=(y*W+x)*4;
+        img.data[o]=c[0];img.data[o+1]=c[1];img.data[o+2]=c[2];img.data[o+3]=c[3];
+      }
+    }
+    cx.putImageData(img,0,0);
+    gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,ltex);
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,cv);
+    gl.activeTexture(gl.TEXTURE0);
+  }
+  function loadGrid(){
+    if(grid||gridLoading)return;gridLoading=true;
+    var lats=[],lons=[],la,lo;
+    for(la=-60;la<=72;la+=12)for(lo=-180;lo<180;lo+=12){lats.push(la);lons.push(lo);}
+    fetch('https://api.open-meteo.com/v1/forecast?latitude='+lats.join(',')+'&longitude='+lons.join(',')+'&current=temperature_2m,precipitation,cloud_cover,wind_speed_10m&temperature_unit=fahrenheit&wind_speed_unit=mph')
+      .then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
+      .then(function(d){
+        grid=[];for(var r2=0;r2<12;r2++){grid.push([]);for(var c2=0;c2<30;c2++)grid[r2].push((d[r2*30+c2]&&d[r2*30+c2].current)||{});}
+        gridLoading=false;
+        if(layer!=='earth'){buildLayerTexture(layer);setLegend(layer,false);draw();}
+      }).catch(function(){gridLoading=false;setLegend(layer,false);});
+  }
+  var LAYER_NUM={earth:0,temp:1,precip:2,clouds:3,wind:4};
+  document.querySelectorAll('#dnGlobeLayers .dn-globe-layer').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      layer=btn.getAttribute('data-layer');layerNum=LAYER_NUM[layer]||0;
+      document.querySelectorAll('#dnGlobeLayers .dn-globe-layer').forEach(function(b){
+        var on=b===btn;b.classList.toggle('is-on',on);b.setAttribute('aria-selected',on?'true':'false');});
+      if(layer==='earth'){setLegend('earth');draw();return;}
+      start();
+      if(grid){buildLayerTexture(layer);setLegend(layer,false);draw();}
+      else{setLegend(layer,true);loadGrid();}
+    });
+  });
   function loadCities(){
     var lats=CITIES.map(function(c){return c.lat;}).join(','),lons=CITIES.map(function(c){return c.lon;}).join(',');
     fetch('https://api.open-meteo.com/v1/forecast?latitude='+lats+'&longitude='+lons+'&current=temperature_2m,weather_code,is_day&temperature_unit=fahrenheit')
@@ -11238,7 +11365,8 @@ window.__dnTeams=(function(){
         CITIES.forEach(function(c,i){
           var cur=(arr[i]&&arr[i].current)||{},tmp=Math.round(cur.temperature_2m);
           var cc=cond(cur.weather_code,cur.is_day);
-          pinBtns[i].innerHTML=c.name+' <b>'+tmp+'°</b>';
+          pinBtns[i].innerHTML=c.short+' '+cc[0]+' <b>'+tmp+'°</b>';
+          pinW[i]=c.short.length*4.8+42;
           var b=document.createElement('button');b.type='button';b.className='dn-globe-city';
           b.innerHTML='<div class="n">'+c.name+'</div><div class="tmp">'+cc[0]+' '+tmp+'°</div><div class="cond">'+cc[1]+'</div>';
           b.setAttribute('aria-label',c.label+': '+tmp+' degrees, '+cc[1]+'. Tap to see its weather.');
