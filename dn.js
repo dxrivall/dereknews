@@ -9991,17 +9991,23 @@ window.__dnTeams=(function(){
       return fetchJSON('https://site.api.espn.com/apis/site/v2/sports/'+LEAGUES[k].path+'/news?limit=25')
         .then(function(d){(d.articles||[]).forEach(function(a,idx){
           if(!a.headline)return;
-          var teams=[],athletes=[],stars=0;
+          var teams=[],athletes=[],athleteIds=[],stars=0;
           (a.categories||[]).forEach(function(c){
             if(!c)return;
             if(k!=='ufc'&&c.type==='team'&&c.team&&c.team.id!=null)
               teams.push({id:String(c.team.id),name:c.team.displayName||c.description||'',abbr:c.team.abbreviation||''});
-            else if(c.type==='athlete'&&c.description)athletes.push(c.description);
+            else if(c.type==='athlete'&&c.description){athletes.push(c.description);if(c.athleteId&&athleteIds.indexOf(String(c.athleteId))<0)athleteIds.push(String(c.athleteId));}
             else if(c.type==='editorialindicator'){var m=/([1-5]) Star/.exec(c.description||'');if(m)stars=parseInt(m[1],10);}
           });
-          var img=(a.images||[]).filter(function(i){return i&&i.url;})[0];
+          /* Less generic photos (Derek, Dec 30 2026): ESPN 'stitcher'
+             images are auto-generated matchup/logo graphics — never
+             use them. Prefer real header photos (largest), then Media
+             stills; athlete headshot/team logo fallbacks in the chain. */
+          var img=(a.images||[]).filter(function(i){return i&&i.url&&i.type!=='stitcher'&&!/stitcher/i.test(i.url);})
+            .sort(function(x,y){var r=function(i){return i.type==='header'?0:i.type==='Media'?1:2;};
+              return (r(x)-r(y))||((y.width||0)-(x.width||0));})[0];
           NEWS.push({league:k,headline:a.headline,description:a.description||'',
-            published:a.published,teams:teams,athletes:athletes,stars:stars,
+            published:a.published,teams:teams,athletes:athletes,athleteIds:athleteIds,stars:stars,
             type:a.type||'',espnIdx:idx,image:img?img.url:'',
             link:(a.links&&a.links.web&&a.links.web.href)||''});});})
         .catch(function(){});
@@ -10024,9 +10030,44 @@ window.__dnTeams=(function(){
   }
   /* DN preview first (Derek, Dec 30 2026): tapping a story opens an
      in-site preview sheet; ESPN opens only from the button inside. */
+  /* Picture on every story (Derek, Dec 30 2026): ESPN photo first,
+     then tagged team's logo, then league logo, then gradient + sport
+     icon behind the img — a broken/empty picture is impossible.
+     Thumbnails use ESPN's combiner resize when the photo is on
+     a.espncdn.com so list rows stay light. */
+  function newsPicChain(n,thumb){
+    var chain=[];
+    if(n.image){
+      var src=n.image;
+      if(thumb&&src.indexOf('https://a.espncdn.com/')===0)
+        src='https://a.espncdn.com/combiner/i?img='+encodeURIComponent(src.slice(21))+'&w=252&h=189&scale=crop';
+      chain.push({k:'photo',u:src});
+    }
+    var aid=(n.athleteIds||[])[0];
+    if(aid&&n.league!=='ufc')chain.push({k:'photo',u:'https://a.espncdn.com/i/headshots/'+n.league+'/players/full/'+aid+'.png'});
+    var t=(n.teams||[]).filter(function(x){return x.abbr;})[0];
+    if(t)chain.push({k:'logo',u:'https://a.espncdn.com/i/teamlogos/'+n.league+'/500/'+t.abbr.toLowerCase()+'.png'});
+    chain.push({k:'logo',u:'https://a.espncdn.com/i/teamlogos/leagues/500/'+n.league+'.png'});
+    return chain;
+  }
+  window.__dnNewsImgErr=function(el){
+    var chain=[];
+    try{chain=JSON.parse(el.getAttribute('data-chain')||'[]');}catch(e){}
+    if(chain.length){
+      var next=chain.shift();
+      el.setAttribute('data-chain',JSON.stringify(chain));
+      el.className=el.className.replace(/\s*\blogo\b/g,'')+(next.k==='logo'?' logo':'');
+      el.src=next.u;
+    }else el.remove(); /* gradient + icon underneath shows through */
+  };
+  function newsPicHTML(n,cls,thumb){
+    var chain=newsPicChain(n,thumb),first=chain.shift();
+    return '<span class="'+cls+' lg-'+n.league+'"><span class="sp2-picicon">'+LEAGUES[n.league].icon+'</span>'
+      +'<img class="'+(first.k==='logo'?'logo':'')+'" src="'+esc(first.u)+'" data-chain="'+esc(JSON.stringify(chain))+'" alt="" loading="lazy" decoding="async" onerror="window.__dnNewsImgErr&&window.__dnNewsImgErr(this)"></span>';
+  }
   function newsItemHTML(n){
-    return '<button type="button" class="sp2-newsitem" data-sp2-story="'+n.idx+'"><span class="sp2-ticon">'+LEAGUES[n.league].icon+'</span>'
-      +'<span><span class="sp2-meta">'+LEAGUES[n.league].name+' · '+fmtDay(n.published)+'</span><div class="sp2-hl">'+esc(n.headline)+'</div></span>'
+    return '<button type="button" class="sp2-newsitem" data-sp2-story="'+n.idx+'">'+newsPicHTML(n,'sp2-newsthumb',true)
+      +'<span class="sp2-newstext"><span class="sp2-meta">'+LEAGUES[n.league].name+' · '+fmtDay(n.published)+'</span><div class="sp2-hl">'+esc(n.headline)+'</div></span>'
       +'<span class="sp2-newschev">›</span></button>';
   }
   function openStory(idx){
@@ -10039,7 +10080,7 @@ window.__dnTeams=(function(){
     var desc=(n.description&&n.description!==n.headline)?n.description:'';
     sheet.innerHTML='<div class="sp2-grab"></div>'
       +'<div style="display:flex;justify-content:space-between;align-items:center"><small style="color:#9db3a4;font-weight:800">📰 DEREK NEWS PREVIEW</small><button type="button" class="sp2-x" data-sp2-close>✕</button></div>'
-      +(n.image?'<img class="sp2-storyimg" src="'+esc(n.image)+'" alt="" onerror="this.remove()">':'')
+      +newsPicHTML(n,'sp2-storyhero',false)
       +'<div class="sp2-storymeta">'+LEAGUES[n.league].name+' · ESPN · '+fmtDay(n.published)+' · '+fmtTime(n.published)+' ET</div>'
       +'<h2 class="sp2-storyhl">'+esc(n.headline)+'</h2>'
       +(desc?'<p class="sp2-storydesc">'+esc(desc)+'</p>':'')

@@ -2573,7 +2573,22 @@ body.dn-allpage .dn-sec-collapsed .dn-sec-extra{display:block!important}
 .sp2-newsitem .sp2-hl{font-size:15.5px;line-height:1.4;margin-top:3px}
 button.sp2-newsitem{font:inherit;cursor:pointer}
 .sp2-newschev{margin-left:auto;color:#7d968a;font-size:20px;font-weight:800}
-.sp2-storyimg{width:100%;border-radius:18px;margin-top:12px;aspect-ratio:16/9;object-fit:cover;display:block}
+/* Story pictures (Dec 30 2026): fixed-size thumb/hero = no layout
+   shift; gradient + sport icon sits under the img as last fallback. */
+.sp2-newsthumb,.sp2-storyhero{position:relative;overflow:hidden;display:block;background:linear-gradient(135deg,#2a2f2c,#141817)}
+.sp2-newsthumb{width:84px;height:63px;flex:none;border-radius:13px}
+.sp2-storyhero{width:100%;border-radius:18px;margin-top:12px;aspect-ratio:16/9}
+.sp2-newsthumb.lg-nfl,.sp2-storyhero.lg-nfl{background:linear-gradient(135deg,#17457e,#0b1e38)}
+.sp2-newsthumb.lg-nba,.sp2-storyhero.lg-nba{background:linear-gradient(135deg,#8a3b12,#2a1408)}
+.sp2-newsthumb.lg-nhl,.sp2-storyhero.lg-nhl{background:linear-gradient(135deg,#2c5f7c,#0e2431)}
+.sp2-newsthumb.lg-mlb,.sp2-storyhero.lg-mlb{background:linear-gradient(135deg,#5e1f2a,#160b10)}
+.sp2-newsthumb.lg-ufc,.sp2-storyhero.lg-ufc{background:linear-gradient(135deg,#6e1420,#14060a)}
+.sp2-picicon{position:absolute;inset:0;display:grid;place-items:center;font-size:28px}
+.sp2-storyhero .sp2-picicon{font-size:56px}
+.sp2-newsthumb img,.sp2-storyhero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.sp2-newsthumb img.logo{object-fit:contain;padding:9px;box-sizing:border-box}
+.sp2-storyhero img.logo{object-fit:contain;padding:38px;box-sizing:border-box}
+.sp2-newstext{flex:1;min-width:0}
 .sp2-storymeta{margin-top:14px;font-size:11px;font-weight:900;letter-spacing:1px;color:#c9a84c;text-transform:uppercase}
 .sp2-storyhl{font-size:26px;line-height:1.22;margin:8px 0 0}
 .sp2-storydesc{font-size:16px;line-height:1.55;color:#d5e2da;margin:12px 0 0}
@@ -3433,3 +3448,26 @@ body.dn-allpage main#view-weather.wrap[data-wxmode="clear-night"],body.dn-allpag
 /* White line icons readable on light frosted cards: dark outline shadow */
 #view-weather .wx-ic-svg,#view-weather .wx-drop,.hw-day .wx-ic-svg{filter:drop-shadow(0 1px 1px rgba(8,32,64,.85)) drop-shadow(0 2px 5px rgba(8,32,64,.55))}
 #view-weather .days .day .ic,#view-weather .wx-hero-hourly .hour .ic{background:radial-gradient(circle,rgba(10,42,82,.28),rgba(10,42,82,0) 72%);border-radius:50%}
+
+/* Darker blue, no shadows (Derek, Dec 30 2026): sky darkened a bit
+   in every day mode so white text/icons read WITHOUT text/icon/card
+   shadows. Home blend tops match Weather tops, still seamless. */
+body.dn-allpage:has(#view-weather[data-wxmode="clear-day"]) #view-home{background:linear-gradient(180deg,#16202e 0%,#1b3f6e 62%,#144a86 100%)!important}
+body.dn-allpage main#view-weather.wrap[data-wxmode="clear-day"]{background:linear-gradient(180deg,#144a86 0,#1f5fa3 240px,#3d7fb8 46%,#5f97c4 68%,#3a5f80 90%,#0b1220 100%)!important}
+body.dn-allpage:has(#view-weather[data-wxmode="partly-day"]) #view-home{background:linear-gradient(180deg,#16202e 0%,#1d4068 62%,#1c558c 100%)!important}
+body.dn-allpage main#view-weather.wrap[data-wxmode="partly-day"]{background:linear-gradient(180deg,#1c558c 0,#336fa8 240px,#5b8db8 52%,#476a88 88%,#0b1220 100%)!important}
+body.dn-allpage:has(#view-weather[data-wxmode="cloudy"]) #view-home{background:linear-gradient(180deg,#1e252d 0%,#323e49 62%,#3d4a57 100%)!important}
+body.dn-allpage main#view-weather.wrap[data-wxmode="cloudy"]{background:linear-gradient(180deg,#3d4a57 0,#526270 240px,#768696 60%,#4c5a66 88%,#0b1220 100%)!important}
+body.dn-allpage:has(#view-weather[data-wxmode="fog"]) #view-home{background:linear-gradient(180deg,#252d35 0%,#414d58 62%,#57646f 100%)!important}
+body.dn-allpage main#view-weather.wrap[data-wxmode="fog"]{background:linear-gradient(180deg,#57646f 0,#6e7c88 240px,#93a1ab 62%,#626f7a 88%,#0b1220 100%)!important}
+body.dn-allpage:has(#view-weather[data-wxmode="rain"]) #view-home,body.dn-allpage:has(#view-weather[data-wxmode="drizzle"]) #view-home{background:linear-gradient(180deg,#141e29 0%,#1c2f42 62%,#23384c 100%)!important}
+body.dn-allpage main#view-weather.wrap[data-wxmode="drizzle"],body.dn-allpage main#view-weather.wrap[data-wxmode="rain"]{background:linear-gradient(180deg,#23384c 0,#324e66 240px,#526f88 62%,#32485e 88%,#0b1220 100%)!important}
+body.dn-allpage:has(#view-weather[data-wxmode="snow"]) #view-home{background:linear-gradient(180deg,#1e3044 0%,#375672 62%,#4a6f92 100%)!important}
+body.dn-allpage main#view-weather.wrap[data-wxmode="snow"]{background:linear-gradient(180deg,#4a6f92 0,#6489ac 240px,#8fb0cb 62%,#5f7f9c 88%,#0b1220 100%)!important}
+body.dn-allpage:has(#view-weather[data-wxmode="storm"]) #view-home{background:linear-gradient(180deg,#121024 0%,#1a1732 62%,#1e1b38 100%)!important}
+body.dn-allpage main#view-weather.wrap[data-wxmode="storm"]{background:linear-gradient(180deg,#1e1b38 0,#2c2850 240px,#484274 62%,#2a2746 88%,#070714 100%)!important}
+/* No shadows anywhere in Weather; frosted cards a touch deeper */
+#view-weather,#view-weather *{text-shadow:none!important}
+#view-weather .wx-ic-svg,#view-weather .wx-drop{filter:none!important}
+#view-weather .days .day .ic,#view-weather .wx-hero-hourly .hour .ic{background:none!important}
+#view-weather .wx-outlook,#view-weather .wxtrend,#view-weather .outage,#view-weather .wxday-detail,#view-weather .snowday,#view-weather .wx-precip60,#view-weather .wx-band,#view-weather .leo-card,#view-weather .wx-hero-hourly .hour,#view-weather .days .day{box-shadow:none!important;background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.09))!important}
