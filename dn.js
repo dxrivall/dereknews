@@ -9946,9 +9946,12 @@ window.__dnTeams=(function(){
       });
   }
   /* Sports News filter (Derek, Dec 30 2026): Sports tab news ONLY.
-     25 stories per league (was 6) with ESPN team tags kept, so the
-     News page can break down by sport and by team instead of the
-     newest 12 burying everything else. UFC team tags are junk
+     50 stories per league (ESPN's cap; was 25) with ESPN team tags
+     kept, so the News page can break down by sport and by team
+     instead of the newest 12 burying everything else. 25 was too
+     shallow in-season: on Dec 30 the NBA top-25 only reached back
+     ~9 hours, so the Dec 29 Anthony Davis/Draymond blockbuster
+     (feed #44-49) never even loaded. UFC team tags are junk
      cross-sport categories, so UFC stories carry no teams. */
   var NEWSF={sport:'all',team:null,shown:15};
   /* Relevance sort (Derek, Dec 30 2026): big stories first, not just
@@ -9956,39 +9959,64 @@ window.__dnTeams=(function(){
      under fresh filler. Score = recency + ESPN prominence (feed
      order + editorial star rating) + star names + big-event keywords
      (trades/signings and star performances weighted highest) +
-     favorite-team boost, minus opinion/rankings/fantasy filler. */
-  var NEWS_STARS=['lebron','curry','durant','giannis','jokic','doncic','tatum','embiid','wembanyama','shai gilgeous','anthony edwards','mahomes','josh allen','lamar jackson','jalen hurts','saquon','burrow','aaron rodgers','travis kelce','justin jefferson','ja\'marr chase','ohtani','aaron judge','soto','mookie betts','mcdavid','matthews','ovechkin','crosby','mackinnon','draisaitl','jon jones','islam makhachev','alex pereira'];
+     favorite-team boost, minus opinion/rankings/fantasy filler.
+     Headline matches count full, description-only matches count
+     ~1/3, so a Power Rankings blurb mentioning a trade can't ride
+     it to the top. Trade/signing weight fades smoothly and slowly
+     (full to 48h, ~72% at 72h) so a blockbuster stays visible for
+     2-3 days; other keywords fade faster. No cliff edges. */
+  var NEWS_STARS=['lebron','curry','durant','giannis','jokic','doncic','tatum','embiid','wembanyama','shai gilgeous','anthony edwards','anthony davis','draymond','porzingis','mahomes','josh allen','lamar jackson','jalen hurts','saquon','burrow','aaron rodgers','travis kelce','justin jefferson','ja\'marr chase','ohtani','aaron judge','soto','mookie betts','mcdavid','matthews','ovechkin','crosby','mackinnon','draisaitl','jon jones','islam makhachev','alex pereira'];
   function newsScore(n,now){
-    var txt=(n.headline+' '+(n.description||'')).toLowerCase();
+    var hl=(n.headline||'').toLowerCase();
+    var txt=hl+' '+(n.description||'').toLowerCase();
     var ageH=Math.max(0,(now-new Date(n.published).getTime())/36e5);
     var score=34*Math.exp(-ageH/20); /* recency, ~half gone in 14h */
-    score+=(25-(n.espnIdx||25))/25*14; /* ESPN feed prominence */
+    score+=Math.max(0,(50-(n.espnIdx==null?50:n.espnIdx))/50)*14; /* ESPN feed prominence */
     score+=(n.stars||0)*7; /* ESPN editorial star rating */
-    var fresh=ageH>72?0.35:ageH>36?0.65:1; /* old news can't ride keywords forever */
-    var kw=0;
-    if(/\b(trade|traded|trades|acquire|acquires|acquired|blockbuster)\b/.test(txt))kw+=58;
-    if(/\b(signs|signed|signing|agree[sd]? to|deal with|contract extension|extends|re-sign|free agent)\b/.test(txt))kw+=52;
-    if(/triple-double|triple double/.test(txt))kw+=56;
-    if(/\b(record|all-time|career-high|career high|franchise record)\b/.test(txt))kw+=44;
-    if(/\b(50-point|60-point|40-point|four-touchdown|five-touchdown|hat trick|no-hitter|perfect game|cycle)\b/.test(txt))kw+=42;
-    if(/\b(waived|released|cut by|fired|hired|retires|retirement|suspended)\b/.test(txt))kw+=40;
-    if(/\b(out for the season|season-ending|surgery|torn acl|achilles|concussion protocol)\b/.test(txt))kw+=38;
-    if(/\b(super bowl|championship|playoff|finals|world series|stanley cup|title game)\b/.test(txt))kw+=30;
-    if(/\b(buzzer|game-winner|game-winning|walk-off|upset|stunner|comeback)\b/.test(txt))kw+=28;
-    if(/\b(injur|questionable|doubtful|ruled out)\b/.test(txt))kw+=16;
-    score+=kw*fresh;
-    for(var i=0;i<NEWS_STARS.length;i++)if(txt.indexOf(NEWS_STARS[i])>=0){score+=34*fresh;break;}
+    var fresh=ageH<=24?1:Math.exp(-(ageH-24)/48); /* general keyword fade */
+    var bigFresh=ageH<=48?1:Math.exp(-(ageH-48)/72); /* trade/signing fade: ~72% at 72h */
+    var kw=0,big=0;
+    if(/\b(trade|traded|acquire|acquires|acquired|blockbuster)\b/.test(hl))big+=58;
+    else if(/\b(trade|traded|acquire|acquires|acquired|blockbuster)\b/.test(txt))big+=18;
+    if(hl.indexOf('blockbuster')>=0)big+=18;
+    if(txt.indexOf('practice squad')<0){
+      if(/\b(signs|signed|signing|agree[sd]? to|deal with|contract extension|extends|re-sign|free agent)\b/.test(hl))big+=52;
+      else if(/\b(signs|signed|signing|agree[sd]? to|deal with|contract extension|extends|re-sign|free agent)\b/.test(txt))big+=16;
+    }
+    var kwRules=[[/triple-double|triple double/,56],
+      [/\b(record|all-time|career-high|career high|franchise record)\b/,44],
+      [/\b(50-point|60-point|40-point|four-touchdown|five-touchdown|hat trick|no-hitter|perfect game|cycle)\b/,42],
+      [/\b(waived|released|cut by|fired|hired|retires|retirement|suspended)\b/,40],
+      [/\b(out for the season|season-ending|surgery|torn acl|achilles|concussion protocol)\b/,38],
+      [/\b(super bowl|championship|playoff|finals|world series|stanley cup|title game)\b/,30],
+      [/\b(buzzer|game-winner|game-winning|walk-off|upset|stunner|comeback)\b/,28],
+      [/\b(injur|questionable|doubtful|ruled out)\b/,16]];
+    for(var r=0;r<kwRules.length;r++){
+      if(kwRules[r][0].test(hl))kw+=kwRules[r][1];
+      else if(kwRules[r][0].test(txt))kw+=kwRules[r][1]*0.35;
+    }
+    score+=kw*fresh+big*bigFresh;
+    n.bigKw=big;
+    var headStars=NEWS_STARS.filter(function(s){return hl.indexOf(s)>=0;});
+    n.headStars=headStars;
+    if(headStars.length)
+      score+=(34+8*Math.min(headStars.length-1,2))*(big>=50?bigFresh:fresh);
+    else if(NEWS_STARS.some(function(s){return txt.indexOf(s)>=0;}))
+      score+=12*fresh;
     if((n.teams||[]).some(function(t){return isFav(n.league,t.id);}))score+=30;
-    if(/\b(power rankings|mock draft|fantasy|betting|odds|predictions?|rankings|grades?)\b/.test(txt))score-=30;
-    if(/^(which|who|what|how many)\b.*\ball[- ]time\b/.test(txt))score-=38; /* evergreen listicle, not news */
-    if(/practice squad/.test(txt))score-=26; /* minor signing, not a headline deal */
+    if(/\b(power rankings|mock draft|fantasy|betting|odds|predictions?|rankings)\b/.test(hl))score-=30;
+    else if(/\bgrades?\b/.test(hl))score-=(big>=50?12:30); /* trade grades = real trade breakdown */
+    if(/\b(buzz|rumors?|rumblings|latest on|intel)\b/.test(hl))score-=22; /* rolling rumor mill, not the deal itself */
+    if(/^(which|who|what|how many)\b.*\b(all[- ]time|most\b.*\bhistory|history)\b/.test(hl))score-=55; /* evergreen listicle, not news */
+    if(/\b(highlights|recap)\b/.test(hl))score-=18;
+    if(txt.indexOf('practice squad')>=0)score-=26; /* minor signing, not a headline deal */
     if(n.type&&/media|video/i.test(n.type))score-=8;
     return score;
   }
   function loadNews(){
     NEWS=[];
     return Promise.all(['nfl','nba','nhl','mlb','ufc'].map(function(k){
-      return fetchJSON('https://site.api.espn.com/apis/site/v2/sports/'+LEAGUES[k].path+'/news?limit=25')
+      return fetchJSON('https://site.api.espn.com/apis/site/v2/sports/'+LEAGUES[k].path+'/news?limit=50')
         .then(function(d){(d.articles||[]).forEach(function(a,idx){
           if(!a.headline)return;
           var teams=[],athletes=[],athleteIds=[],stars=0;
@@ -10016,7 +10044,30 @@ window.__dnTeams=(function(){
       NEWS=NEWS.filter(function(n){var key=n.link||n.headline;if(seen[key])return false;seen[key]=1;return true;});
       var now=Date.now();
       NEWS.forEach(function(n){n.score=newsScore(n,now);});
-      NEWS.sort(function(a,b){return (b.score-a.score)||(new Date(b.published)-new Date(a.published));});
+      /* Cluster demotion: one blockbuster spawns 5+ ESPN variants
+         (grades, reactions, fantasy impact). Keep the best one on
+         top, push near-duplicates (same league, shared headline
+         star, both trade/signing stories) down 20 each, capped at
+         40, so they stay findable in the sport filter without
+         flooding All. Greedy pick by adjusted score. */
+      var pool=NEWS.slice(),pickedBig=[],sorted=[];
+      while(pool.length){
+        var best=null,bestAdj=-Infinity;
+        pool.forEach(function(n){
+          var adj=n.score;
+          if(n.bigKw>=50&&n.headStars&&n.headStars.length){
+            var sim=pickedBig.filter(function(p){
+              return p.league===n.league&&p.headStars.some(function(s){return n.headStars.indexOf(s)>=0;});
+            }).length;
+            adj-=Math.min(40,20*sim);
+          }
+          if(adj>bestAdj||(adj===bestAdj&&best&&new Date(n.published)>new Date(best.published))){bestAdj=adj;best=n;}
+        });
+        sorted.push(best);
+        pool.splice(pool.indexOf(best),1);
+        if(best.bigKw>=50&&best.headStars&&best.headStars.length)pickedBig.push(best);
+      }
+      NEWS=sorted;
       NEWS.forEach(function(n,i){n.idx=i;});
     });
   }
