@@ -10763,14 +10763,18 @@ function loc(){try{var l=window.__dnLoc&&window.__dnLoc.get();if(l&&isFinite(l.l
 function row(l,r){return '<p class="dn-daily-row"><span>'+l+'</span>'+(r?'<b>'+r+'</b>':'')+'</p>';}
 
 /* ---- Daily Poll: rotating question, local vote + streak ---- */
+/* Poll rule (Derek, Dec 30 2026): genuinely debatable only — no
+   obvious answers. Checked Dec 30: Bills 13-2 (SB still a real
+   debate), Syracuse 11-3 projected 10-12 seed (bubble), Syracuse
+   avg ~128in snow (130+ is a coin flip, 100+ was too easy). */
 var POLLS=[
- {q:'Will we get 6+ inches of snow this week?',o:['Yes','No']},
- {q:'Better CNY winter: lake effect or clear and cold?',o:['Lake effect','Clear and cold']},
- {q:'Syracuse makes the tournament this year?',o:['Yes','No']},
+ {q:'Syracuse makes the NCAA tournament this year?',o:['Yes','No']},
+ {q:'Cicero tops 130 inches of snow this winter?',o:['Yes','No']},
+ {q:'Best CNY pizza: NY thin slice or thick Sicilian?',o:['NY thin','Sicilian']},
+ {q:'Worst CNY drive in snow: I-81 or Route 31?',o:['I-81','Route 31']},
+ {q:'State Fair best bite: sausage sandwich or fried dough?',o:['Sausage sandwich','Fried dough']},
  {q:'Coffee or energy drink to start the day?',o:['Coffee','Energy drink']},
- {q:'Worst CNY drive: I-81 or Route 31?',o:['I-81','Route 31']},
- {q:'Snow day or delay — which do you hope for?',o:['Snow day','Delay']},
- {q:'Bills or Eagles — who goes further?',o:['Bills','Eagles']}
+ {q:'Do the Bills win the Super Bowl this season?',o:['Yes','No']}
 ];
 function dayKey(d){return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
 function renderPoll(){
