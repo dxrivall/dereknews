@@ -10234,6 +10234,51 @@ window.__dnTeams=(function(){
       +'<div class="sp2-stand sp2-sb">'+matchup+list
       +'<p class="sp2-sb-note">Projected matchup and title chances from ESPN’s FPI model.</p></div>';
   }
+  /* Standings filter (Derek, Dec 30 2026): By Division (default),
+     By Conference (the 2 conferences/leagues), or All Teams. */
+  var STANDMODE={},STANDCACHE={};
+  function standSort(k,entries){
+    function sv(e,n){var v=0;(e.stats||[]).forEach(function(x){if(x.name===n)v=parseFloat(x.value!=null?x.value:x.displayValue)||0;});return v;}
+    return entries.slice().sort(function(a,b){
+      if(k==='nhl')return (sv(b,'points')-sv(a,'points'))||(sv(b,'wins')-sv(a,'wins'))||(sv(a,'losses')-sv(b,'losses'));
+      return (sv(b,'winPercent')-sv(a,'winPercent'))||(sv(b,'wins')-sv(a,'wins'))||(sv(a,'losses')-sv(b,'losses'));
+    });
+  }
+  function standCardHTML(k,title,entries,proj){
+    var hasProj=!!proj;
+    var rows=standSort(k,entries).map(function(e,i){
+      var st={};(e.stats||[]).forEach(function(x){st[x.name]=x.displayValue;});
+      var tid=e.team&&e.team.id;
+      var pr=proj?proj[String(tid||'')]:null;
+      return '<button type="button" class="sp2-srow'+(hasProj?' sp2-srow-proj':'')+(isFav(k,tid)?' sp2-favrow':'')+'" data-sp2-team="'+k+':'+tid+'"><span>'+(i+1)+'</span>'
+        +'<span><img src="'+esc((e.team&&e.team.logos&&e.team.logos[0]&&e.team.logos[0].href)||'')+'" alt="" onerror="this.style.visibility=\'hidden\'"><b>'
+        +esc((e.team&&(e.team.shortDisplayName||e.team.displayName))||'')+(isFav(k,tid)?' <span class="sp2-star">★</span>':'')+'</b></span>'
+        +'<span class="sp2-num">'+esc(st.wins==null?'':st.wins)+'</span><span class="sp2-num">'+esc(st.losses==null?'':st.losses)+'</span>'
+        +'<span class="sp2-num">'+esc(k==='nhl'?(st.points==null?'':st.points):(st.winPercent==null?'':st.winPercent))+'</span>'
+        +(hasProj?'<span class="sp2-num sp2-ply">'+fmtPct1(pr?pr.playoff:null)+'</span>':'')
+        +'</button>';
+    }).join('');
+    var head='<div class="sp2-shead'+(hasProj?' sp2-srow-proj':'')+'"><span></span><span>TEAM</span><span>W</span><span>L</span><span>'+(k==='nhl'?'PTS':'PCT')+'</span>'+(hasProj?'<span>PLAYOFF %</span>':'')+'</div>';
+    return '<div class="sp2-stand"><h3>'+esc(title)+'</h3>'+head+rows+'</div>';
+  }
+  function standGroupsHTML(k,mode){
+    var c=STANDCACHE[k];if(!c)return '';
+    if(mode==='conf'){
+      var confs=[];
+      c.groups.forEach(function(g){
+        var name=g.confName||g.name||'Standings';
+        var found=null;confs.forEach(function(x){if(x.name===name)found=x;});
+        if(!found){found={name:name,entries:[]};confs.push(found);}
+        found.entries=found.entries.concat(g.entries);
+      });
+      return confs.map(function(x){return standCardHTML(k,x.name,x.entries,c.proj);}).join('');
+    }
+    if(mode==='all'){
+      var all=[];c.groups.forEach(function(g){all=all.concat(g.entries);});
+      return standCardHTML(k,'All Teams',all,c.proj);
+    }
+    return c.groups.map(function(g){return standCardHTML(k,g.name||'Standings',g.entries,c.proj);}).join('');
+  }
   function standingsHTML(k){
     if(['nfl','nba','nhl','mlb'].indexOf(k)<0)return Promise.resolve('');
     return Promise.all([
@@ -10242,12 +10287,18 @@ window.__dnTeams=(function(){
     ]).then(function(res){
       var d=res[0],proj=res[1];
       var groups=[];
-      (d.children||[]).forEach(function(c){(c.children||[c]).forEach(function(g){if(g.standings&&g.standings.entries)groups.push(g);});});
-      if(!groups.length&&d.standings&&d.standings.entries)groups=[d];
+      (d.children||[]).forEach(function(c){
+        if(c.children&&c.children.length){
+          c.children.forEach(function(g){if(g.standings&&g.standings.entries)groups.push({name:g.name,confName:c.name,entries:g.standings.entries});});
+        }else if(c.standings&&c.standings.entries){
+          groups.push({name:c.name,confName:c.name,entries:c.standings.entries});
+        }
+      });
+      if(!groups.length&&d.standings&&d.standings.entries)groups=[{name:d.name,confName:d.name,entries:d.standings.entries}];
       var confOf={},logoById={};
       groups.forEach(function(g){
         var conf=/AFC|American Football/.test(g.name||'')?'AFC':/NFC|National Football/.test(g.name||'')?'NFC':'';
-        (g.standings.entries||[]).forEach(function(e){
+        g.entries.forEach(function(e){
           var tid=String((e.team&&e.team.id)||'');
           if(conf)confOf[tid]=conf;
           logoById[tid]=(e.team&&e.team.logos&&e.team.logos[0]&&e.team.logos[0].href)||'';
@@ -10257,33 +10308,17 @@ window.__dnTeams=(function(){
         var src=logoById[r.id]||'';
         return src?'<img src="'+esc(src)+'" alt="" onerror="this.style.visibility=\'hidden\'">':'';
       }
+      STANDCACHE[k]={groups:groups,proj:proj};
+      var mode=STANDMODE[k]||'div';
       var hasProj=!!proj;
       var sb=(k==='nfl')?sbProjectionHTML(proj,confOf,logoOf):'';
+      var pills=[['div','By Division'],['conf','By Conference'],['all','All Teams']].map(function(p){
+        return '<button type="button" class="sp2-chip sp2-standpill'+(mode===p[0]?' sel':'')+'" data-sp2-standmode="'+k+':'+p[0]+'" aria-pressed="'+(mode===p[0])+'">'+p[1]+'</button>';
+      }).join('');
       return sb
         +'<div class="sp2-label"><b>Standings</b><span>'+LEAGUES[k].name+(hasProj?' · playoff %: ESPN '+(k==='nfl'?'FPI':'BPI'):'')+' · tap a team</span></div>'
-        +groups.map(function(g){
-          /* ESPN level=3 entries arrive worst-first; sort best-first:
-             NHL by points, others by win pct (then wins, fewer losses). */
-          var sortedEntries=(g.standings.entries||[]).slice().sort(function(a,b){
-            function sv(e,n){var v=0;(e.stats||[]).forEach(function(x){if(x.name===n)v=parseFloat(x.value!=null?x.value:x.displayValue)||0;});return v;}
-            if(k==='nhl')return (sv(b,'points')-sv(a,'points'))||(sv(b,'wins')-sv(a,'wins'))||(sv(a,'losses')-sv(b,'losses'));
-            return (sv(b,'winPercent')-sv(a,'winPercent'))||(sv(b,'wins')-sv(a,'wins'))||(sv(a,'losses')-sv(b,'losses'));
-          });
-          var rows=sortedEntries.map(function(e,i){
-            var st={};(e.stats||[]).forEach(function(s){st[s.name]=s.displayValue;});
-            var tid=e.team&&e.team.id;
-            var pr=proj?proj[String(tid||'')]:null;
-            return '<button type="button" class="sp2-srow'+(hasProj?' sp2-srow-proj':'')+(isFav(k,tid)?' sp2-favrow':'')+'" data-sp2-team="'+k+':'+tid+'"><span>'+(i+1)+'</span>'
-              +'<span><img src="'+esc((e.team&&e.team.logos&&e.team.logos[0]&&e.team.logos[0].href)||'')+'" alt="" onerror="this.style.visibility=\'hidden\'"><b>'
-              +esc((e.team&&(e.team.shortDisplayName||e.team.displayName))||'')+(isFav(k,tid)?' <span class="sp2-star">★</span>':'')+'</b></span>'
-              +'<span class="sp2-num">'+esc(st.wins==null?'':st.wins)+'</span><span class="sp2-num">'+esc(st.losses==null?'':st.losses)+'</span>'
-              +'<span class="sp2-num">'+esc(k==='nhl'?(st.points==null?'':st.points):(st.winPercent==null?'':st.winPercent))+'</span>'
-              +(hasProj?'<span class="sp2-num sp2-ply">'+fmtPct1(pr?pr.playoff:null)+'</span>':'')
-              +'</button>';
-          }).join('');
-          var head='<div class="sp2-shead'+(hasProj?' sp2-srow-proj':'')+'"><span></span><span>TEAM</span><span>W</span><span>L</span><span>'+(k==='nhl'?'PTS':'PCT')+'</span>'+(hasProj?'<span>PLAYOFF %</span>':'')+'</div>';
-          return '<div class="sp2-stand"><h3>'+esc(g.name||'Standings')+'</h3>'+head+rows+'</div>';
-        }).join('');
+        +'<div class="sp2-standpills">'+pills+'</div>'
+        +'<div id="sp2StandGroups">'+standGroupsHTML(k,mode)+'</div>';
     }).catch(function(){return '<div class="sp2-empty">Standings unavailable right now.</div>';});
   }
   function renderSwitch(){
@@ -10371,6 +10406,16 @@ window.__dnTeams=(function(){
     if(open){openPage(open.getAttribute('data-sp2-open'));return;}
     var game=t.closest&&t.closest('[data-sp2-game]');
     if(game){var p=game.getAttribute('data-sp2-game').split(':');openSheet(p[0],p[1]);return;}
+    var sm=t.closest&&t.closest('[data-sp2-standmode]');
+    if(sm){
+      var sp=sm.getAttribute('data-sp2-standmode').split(':');
+      STANDMODE[sp[0]]=sp[1];
+      var box=$('#sp2StandGroups');if(box)box.innerHTML=standGroupsHTML(sp[0],sp[1]);
+      document.querySelectorAll('[data-sp2-standmode]').forEach(function(b){
+        var on=b===sm;b.classList.toggle('sel',on);b.setAttribute('aria-pressed',String(on));
+      });
+      return;
+    }
     var team=t.closest&&t.closest('[data-sp2-team]');
     if(team){var q=team.getAttribute('data-sp2-team').split(':');openTeam(q[0],q[1]);}
   });

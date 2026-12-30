@@ -3331,3 +3331,8 @@ body.dn-allpage #view-home{overflow:hidden!important}
 .wdet-ic .wx-ic-svg{width:30px;height:30px}
 
 #view-weather .wx-precip-in[hidden]{display:none!important}
+
+/* Standings filter pills (Dec 30 2026) */
+.sp2-standpills{display:flex;gap:6px;margin:0 0 12px}
+.sp2-standpill{flex:1 1 0;background:#111;border:1px solid rgba(212,175,55,.45);color:#e8c87a}
+.sp2-standpill.sel{background:#d4af37;border-color:#d4af37;color:#000}
