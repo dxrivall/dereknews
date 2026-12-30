@@ -3506,3 +3506,57 @@ html[data-dn-wxmode="clear-night"] body.dn-allpage main#view-weather.wrap,html[d
 #wxGlanceIcon svg{width:22px;height:22px;display:block}
 #wxGlanceTemp{font-variant-numeric:tabular-nums;min-width:34px;text-align:left}
 #dnHeroSwipe{transition:none!important}
+
+/* Seam-perfect Weather blend, ALL conditions (Derek, Dec 30, 2026).
+   Orlando overcast screenshot showed a hard line at the location pill
+   plus cloud-layer box edges mid-section. Root causes: (1) gradient
+   SLOPE changed abruptly at the seam even though colors matched;
+   (2) the cloudy ::before was never redefined in the blend pass, so
+   its old ellipses + background-position animation shifted the layer
+   box and exposed its right/bottom edges; (3) the layer mask was
+   still fading exactly at the seam.
+   Fix: Home's last 300px mirrors Weather's first 300px around the
+   seam color (same color AND same slope crossing it), the effects
+   layer is wider than the screen, mask reaches full opacity 70px
+   ABOVE the seam and fades out at the bottom, and cloud/sun/moon
+   drift is a transform (never background-position, so no box edge
+   can ever show). Rain/snow/fog tiles repeat and cross the seam. */
+body.dn-allpage:has(#view-weather[data-wxmode="clear-day"]) #view-home,html[data-dn-wxmode="clear-day"] body.dn-allpage #view-home{background:linear-gradient(180deg,#16202e 0%,#093569 calc(100% - 300px),#0f4078 calc(100% - 140px),#144a86 100%)!important}
+body.dn-allpage main#view-weather.wrap[data-wxmode="clear-day"],html[data-dn-wxmode="clear-day"] body.dn-allpage main#view-weather.wrap{background:linear-gradient(180deg,#144a86 0,#195494 140px,#1f5fa3 300px,#3d7fb8 46%,#5f97c4 68%,#3a5f80 90%,#0b1220 100%)!important}
+body.dn-allpage:has(#view-weather[data-wxmode="partly-day"]) #view-home,html[data-dn-wxmode="partly-day"] body.dn-allpage #view-home{background:linear-gradient(180deg,#16202e 0%,#053b70 calc(100% - 300px),#11497f calc(100% - 140px),#1c558c 100%)!important}
+body.dn-allpage main#view-weather.wrap[data-wxmode="partly-day"],html[data-dn-wxmode="partly-day"] body.dn-allpage main#view-weather.wrap{background:linear-gradient(180deg,#1c558c 0,#276199 140px,#336fa8 300px,#5b8db8 52%,#476a88 88%,#0b1220 100%)!important}
+body.dn-allpage:has(#view-weather[data-wxmode="cloudy"]) #view-home,html[data-dn-wxmode="cloudy"] body.dn-allpage #view-home{background:linear-gradient(180deg,#1e252d 0%,#28323e calc(100% - 300px),#333f4b calc(100% - 140px),#3d4a57 100%)!important}
+body.dn-allpage main#view-weather.wrap[data-wxmode="cloudy"],html[data-dn-wxmode="cloudy"] body.dn-allpage main#view-weather.wrap{background:linear-gradient(180deg,#3d4a57 0,#475563 140px,#526270 300px,#768696 60%,#4c5a66 88%,#0b1220 100%)!important}
+body.dn-allpage:has(#view-weather[data-wxmode="fog"]) #view-home,html[data-dn-wxmode="fog"] body.dn-allpage #view-home{background:linear-gradient(180deg,#252d35 0%,#404c56 calc(100% - 300px),#4c5963 calc(100% - 140px),#57646f 100%)!important}
+body.dn-allpage main#view-weather.wrap[data-wxmode="fog"],html[data-dn-wxmode="fog"] body.dn-allpage main#view-weather.wrap{background:linear-gradient(180deg,#57646f 0,#626f7b 140px,#6e7c88 300px,#93a1ab 62%,#626f7a 88%,#0b1220 100%)!important}
+body.dn-allpage:has(#view-weather[data-wxmode="rain"]) #view-home,html[data-dn-wxmode="rain"] body.dn-allpage #view-home,body.dn-allpage:has(#view-weather[data-wxmode="drizzle"]) #view-home,html[data-dn-wxmode="drizzle"] body.dn-allpage #view-home{background:linear-gradient(180deg,#141e29 0%,#142232 calc(100% - 300px),#1c2e40 calc(100% - 140px),#23384c 100%)!important}
+body.dn-allpage main#view-weather.wrap[data-wxmode="rain"],html[data-dn-wxmode="rain"] body.dn-allpage main#view-weather.wrap,body.dn-allpage main#view-weather.wrap[data-wxmode="drizzle"],html[data-dn-wxmode="drizzle"] body.dn-allpage main#view-weather.wrap{background:linear-gradient(180deg,#23384c 0,#2a4258 140px,#324e66 300px,#526f88 62%,#32485e 88%,#0b1220 100%)!important}
+body.dn-allpage:has(#view-weather[data-wxmode="snow"]) #view-home,html[data-dn-wxmode="snow"] body.dn-allpage #view-home{background:linear-gradient(180deg,#1e3044 0%,#305578 calc(100% - 300px),#3e6386 calc(100% - 140px),#4a6f92 100%)!important}
+body.dn-allpage main#view-weather.wrap[data-wxmode="snow"],html[data-dn-wxmode="snow"] body.dn-allpage main#view-weather.wrap{background:linear-gradient(180deg,#4a6f92 0,#567b9e 140px,#6489ac 300px,#8fb0cb 62%,#5f7f9c 88%,#0b1220 100%)!important}
+body.dn-allpage:has(#view-weather[data-wxmode="storm"]) #view-home,html[data-dn-wxmode="storm"] body.dn-allpage #view-home{background:linear-gradient(180deg,#121024 0%,#100e20 calc(100% - 300px),#17152d calc(100% - 140px),#1e1b38 100%)!important}
+body.dn-allpage main#view-weather.wrap[data-wxmode="storm"],html[data-dn-wxmode="storm"] body.dn-allpage main#view-weather.wrap{background:linear-gradient(180deg,#1e1b38 0,#252143 140px,#2c2850 300px,#484274 62%,#2a2746 88%,#070714 100%)!important}
+body.dn-allpage:has(#view-weather[data-wxmode="clear-night"]) #view-home,html[data-dn-wxmode="clear-night"] body.dn-allpage #view-home{background:linear-gradient(180deg,#0a1122 0%,#000000 calc(100% - 300px),#020210 calc(100% - 140px),#050b20 100%)!important}
+body.dn-allpage main#view-weather.wrap[data-wxmode="clear-night"],html[data-dn-wxmode="clear-night"] body.dn-allpage main#view-weather.wrap{background:linear-gradient(180deg,#050b20 0,#081430 140px,#0c1e42 300px,#24406e 62%,#16283f 88%,#04060f 100%)!important}
+body.dn-allpage:has(#view-weather[data-wxmode="partly-night"]) #view-home,html[data-dn-wxmode="partly-night"] body.dn-allpage #view-home{background:linear-gradient(180deg,#0a1122 0%,#000000 calc(100% - 300px),#020210 calc(100% - 140px),#050b20 100%)!important}
+body.dn-allpage main#view-weather.wrap[data-wxmode="partly-night"],html[data-dn-wxmode="partly-night"] body.dn-allpage main#view-weather.wrap{background:linear-gradient(180deg,#050b20 0,#081430 140px,#0c1e42 300px,#24406e 62%,#16283f 88%,#04060f 100%)!important}
+/* Default (no mode yet): same seam treatment, no black-to-blue jump */
+body.dn-allpage #view-home{background:linear-gradient(180deg,#16202e 0%,#1a3049 calc(100% - 300px),#223d59 calc(100% - 140px),#2a4a68 100%)!important}
+body.dn-allpage main#view-weather.wrap{background:linear-gradient(180deg,#2a4a68 0,#325777 140px,#3d6ea8 300px,#6ea3d4 46%,#8fb8dd 68%,#3c5a78 90%,#0b1220 100%)!important}
+/* Effects layer: wider than screen, crosses seam, mask full 70px above
+   seam, fades out at bottom. No edge can land on screen. */
+#view-weather{overflow:visible!important}
+#view-weather::before{top:-260px!important;left:-56px!important;right:-56px!important;height:940px!important;background-repeat:no-repeat!important;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 190px,#000 calc(100% - 240px),transparent 100%)!important;mask-image:linear-gradient(180deg,transparent 0,#000 190px,#000 calc(100% - 240px),transparent 100%)!important;pointer-events:none}
+@keyframes dn-sky-drift{from{transform:translateX(-14px)}to{transform:translateX(14px)}}
+/* Clear/partly: sun glare + cirrus/puffy clouds, transform drift only */
+#view-weather[data-wxmode="clear-day"]::before{opacity:1;background-image:radial-gradient(ellipse 360px 320px at 84% 38%,rgba(255,255,255,.98) 0,rgba(255,248,214,.88) 9%,rgba(255,238,180,.42) 26%,rgba(255,238,180,0) 62%),radial-gradient(circle at 70% 47%,rgba(190,220,255,.16) 0 26px,transparent 46px),radial-gradient(ellipse 300px 26px at 22% 36%,rgba(255,255,255,.44),transparent 72%),radial-gradient(ellipse 360px 20px at 56% 46%,rgba(255,255,255,.34),transparent 72%),radial-gradient(ellipse 260px 16px at 32% 57%,rgba(255,255,255,.27),transparent 72%),radial-gradient(ellipse 320px 18px at 74% 66%,rgba(255,255,255,.20),transparent 72%);animation:dn-sky-drift 34s ease-in-out infinite alternate}
+#view-weather[data-wxmode="partly-day"]::before{opacity:1;background-image:radial-gradient(ellipse 340px 300px at 83% 38%,rgba(255,255,255,.95) 0,rgba(255,246,205,.80) 10%,rgba(255,238,180,.34) 28%,rgba(255,238,180,0) 62%),radial-gradient(ellipse 240px 58px at 20% 40%,rgba(255,255,255,.58),transparent 72%),radial-gradient(ellipse 200px 48px at 36% 48%,rgba(255,255,255,.46),transparent 72%),radial-gradient(ellipse 280px 62px at 64% 56%,rgba(255,255,255,.40),transparent 72%),radial-gradient(ellipse 220px 46px at 44% 68%,rgba(255,255,255,.30),transparent 72%);animation:dn-sky-drift 28s ease-in-out infinite alternate}
+/* Overcast: layered clouds redefined (was the Orlando box-edge layer),
+   softer alpha so the seam area never brightens in a step */
+#view-weather[data-wxmode="cloudy"]::before{opacity:1;background-image:radial-gradient(ellipse 340px 76px at 18% 34%,rgba(255,255,255,.34),transparent 72%),radial-gradient(ellipse 380px 86px at 74% 42%,rgba(240,245,250,.30),transparent 72%),radial-gradient(ellipse 320px 70px at 42% 52%,rgba(220,230,240,.26),transparent 72%),radial-gradient(ellipse 360px 78px at 84% 62%,rgba(205,216,228,.21),transparent 72%),radial-gradient(ellipse 300px 64px at 16% 72%,rgba(195,208,222,.17),transparent 72%);animation:dn-sky-drift 30s ease-in-out infinite alternate}
+/* Night: moon + stars + faint clouds */
+#view-weather[data-wxmode="clear-night"]::before,#view-weather[data-wxmode="partly-night"]::before{opacity:1;background-image:radial-gradient(ellipse 260px 230px at 84% 38%,rgba(245,248,255,.96) 0,rgba(210,224,248,.46) 14%,rgba(210,224,248,0) 55%),radial-gradient(circle,rgba(255,255,255,.9) 1.2px,transparent 1.8px),radial-gradient(circle,rgba(255,255,255,.65) .9px,transparent 1.5px),radial-gradient(ellipse 280px 52px at 26% 54%,rgba(180,198,228,.20),transparent 72%),radial-gradient(ellipse 320px 58px at 68% 66%,rgba(180,198,228,.15),transparent 72%);background-size:auto,130px 130px,190px 190px,auto,auto;background-repeat:no-repeat,repeat,repeat,no-repeat,no-repeat!important;animation:dn-sky-drift 36s ease-in-out infinite alternate}
+/* Precip/fog: repeating tiles cross the seam, mask fades top/bottom */
+#view-weather[data-wxmode="rain"]::before,#view-weather[data-wxmode="storm"]::before,#view-weather[data-wxmode="drizzle"]::before,#view-weather[data-wxmode="snow"]::before,#view-weather[data-wxmode="fog"]::before{background-repeat:repeat!important;animation-name:dn-rain-fall}
+#view-weather[data-wxmode="snow"]::before{animation-name:dn-snow-fall}
+#view-weather[data-wxmode="fog"]::before{opacity:.75;background-image:repeating-linear-gradient(180deg,transparent 0 54px,rgba(225,233,242,.20) 54px 86px,transparent 86px 140px);background-size:100% 140px;animation:dn-fog-drift 7s ease-in-out infinite alternate}
+@media(prefers-reduced-motion:reduce){#view-weather::before{animation:none!important}}
