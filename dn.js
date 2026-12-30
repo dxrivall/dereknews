@@ -9945,14 +9945,82 @@ window.__dnTeams=(function(){
         }));
       });
   }
+  /* Sports News filter (Derek, Dec 30 2026): Sports tab news ONLY.
+     25 stories per league (was 6) with ESPN team tags kept, so the
+     News page can break down by sport and by team instead of the
+     newest 12 burying everything else. UFC team tags are junk
+     cross-sport categories, so UFC stories carry no teams. */
+  var NEWSF={sport:'all',team:null,shown:15};
   function loadNews(){
     NEWS=[];
     return Promise.all(['nfl','nba','nhl','mlb','ufc'].map(function(k){
-      return fetchJSON('https://site.api.espn.com/apis/site/v2/sports/'+LEAGUES[k].path+'/news?limit=6')
+      return fetchJSON('https://site.api.espn.com/apis/site/v2/sports/'+LEAGUES[k].path+'/news?limit=25')
         .then(function(d){(d.articles||[]).forEach(function(a){
-          NEWS.push({league:k,headline:a.headline,published:a.published,link:(a.links&&a.links.web&&a.links.web.href)||''});});})
+          if(!a.headline)return;
+          var teams=[];
+          if(k!=='ufc')(a.categories||[]).forEach(function(c){
+            if(c&&c.type==='team'&&c.team&&c.team.id!=null)
+              teams.push({id:String(c.team.id),name:c.team.displayName||c.description||'',abbr:c.team.abbreviation||''});
+          });
+          NEWS.push({league:k,headline:a.headline,published:a.published,teams:teams,
+            link:(a.links&&a.links.web&&a.links.web.href)||''});});})
         .catch(function(){});
-    })).then(function(){NEWS.sort(function(a,b){return new Date(b.published)-new Date(a.published);});});
+    })).then(function(){
+      var seen={};
+      NEWS=NEWS.filter(function(n){var key=n.link||n.headline;if(seen[key])return false;seen[key]=1;return true;});
+      NEWS.sort(function(a,b){return new Date(b.published)-new Date(a.published);});
+    });
+  }
+  function newsFiltered(){
+    return NEWS.filter(function(n){
+      if(NEWSF.sport==='mine')return (n.teams||[]).some(function(t){return isFav(n.league,t.id);});
+      if(NEWSF.sport!=='all'&&n.league!==NEWSF.sport)return false;
+      if(NEWSF.team)return (n.teams||[]).some(function(t){return t.id===NEWSF.team;});
+      return true;
+    });
+  }
+  function newsItemHTML(n){
+    return '<a class="sp2-newsitem" href="'+esc(n.link)+'" target="_blank" rel="noopener"><span class="sp2-ticon">'+LEAGUES[n.league].icon+'</span>'
+      +'<span><span class="sp2-meta">'+LEAGUES[n.league].name+' · '+fmtDay(n.published)+'</span><div class="sp2-hl">'+esc(n.headline)+'</div></span></a>';
+  }
+  function newsPageHTML(){
+    var sports=['all','nfl','nba','nhl','mlb','ufc'];
+    var count=function(k){return k==='all'?NEWS.length
+      :k==='mine'?NEWS.filter(function(n){return (n.teams||[]).some(function(t){return isFav(n.league,t.id);});}).length
+      :NEWS.filter(function(n){return n.league===k;}).length;};
+    var chip=function(val,label){
+      return '<button type="button" class="sp2-chip sp2-newschip'+(NEWSF.sport===val?' sel':'')+'" data-sp2-newsport="'+val+'" aria-pressed="'+(NEWSF.sport===val)+'">'+label+' <small>'+count(val)+'</small></button>';
+    };
+    var h='<div class="sp2-label"><b>📰 Sports News</b><span>'+newsFiltered().length+' stories</span></div>'
+      +'<div class="sp2-newschips">'+chip('all','All')+chip('mine','⭐ My teams')
+      +sports.slice(1).map(function(k){return chip(k,LEAGUES[k].icon+' '+LEAGUES[k].name);}).join('')+'</div>';
+    if(NEWSF.sport!=='all'&&NEWSF.sport!=='mine'&&NEWSF.sport!=='ufc'){
+      var byTeam={};
+      NEWS.filter(function(n){return n.league===NEWSF.sport;}).forEach(function(n){
+        (n.teams||[]).forEach(function(t){
+          if(!byTeam[t.id])byTeam[t.id]={id:t.id,name:t.name,abbr:t.abbr,n:0};
+          byTeam[t.id].n++;
+        });
+      });
+      var teams=Object.keys(byTeam).map(function(id){return byTeam[id];})
+        .sort(function(a,b){return (b.n-a.n)||a.name.localeCompare(b.name);});
+      if(teams.length){
+        h+='<div class="sp2-newschips sp2-teamchips">'
+          +'<button type="button" class="sp2-chip sp2-newschip'+(!NEWSF.team?' sel':'')+'" data-sp2-newsteam="" aria-pressed="'+(!NEWSF.team)+'">All teams</button>'
+          +teams.map(function(t){
+            var fav=isFav(NEWSF.sport,t.id);
+            return '<button type="button" class="sp2-chip sp2-newschip'+(NEWSF.team===t.id?' sel':'')+'" data-sp2-newsteam="'+esc(t.id)+'" aria-pressed="'+(NEWSF.team===t.id)+'">'
+              +(fav?'⭐ ':'')+esc(t.abbr||t.name)+' <small>'+t.n+'</small></button>';
+          }).join('')+'</div>';
+      }
+    }
+    var items=newsFiltered();
+    if(!items.length)return h+'<div class="sp2-empty">'+(NEWSF.sport==='mine'
+      ?'No stories tagged with your teams right now.':'No headlines right now.')+'</div>';
+    h+=items.slice(0,NEWSF.shown).map(newsItemHTML).join('');
+    if(items.length>NEWSF.shown)
+      h+='<button type="button" class="sp2-chip sp2-newsmore" data-sp2-newsmore="1">Load more · '+(items.length-NEWSF.shown)+' more</button>';
+    return h;
   }
   function allGames(){var o=[];ORDER.forEach(function(k){o=o.concat(GAMES[k]||[]);});return o;}
   function liveGames(lg){return (lg?(GAMES[lg]||[]):allGames()).filter(function(g){return g.state==='in';});}
@@ -10164,13 +10232,10 @@ window.__dnTeams=(function(){
     }
     return '<button type="button" class="sp2-row" style="'+grad(g)+'" data-sp2-game="'+g.league+':'+g.id+'">'+when+'<div>'+line(g.away)+line(g.home)+'</div><span>›</span></button>';
   }
-  function newsList(lg){
-    var items=NEWS.filter(function(n){return !lg||n.league===lg;}).slice(0,12);
+  function newsList(lg,cap){
+    var items=NEWS.filter(function(n){return !lg||n.league===lg;}).slice(0,cap||12);
     if(!items.length)return '<div class="sp2-empty">No headlines right now.</div>';
-    return items.map(function(n){
-      return '<a class="sp2-newsitem" href="'+esc(n.link)+'" target="_blank" rel="noopener"><span class="sp2-ticon">'+LEAGUES[n.league].icon+'</span>'
-        +'<span><span class="sp2-meta">'+LEAGUES[n.league].name+' · '+fmtDay(n.published)+'</span><div class="sp2-hl">'+esc(n.headline)+'</div></span></a>';
-    }).join('');
+    return items.map(newsItemHTML).join('');
   }
   /* Playoff % + Super Bowl projection (Derek, Dec 20 2026): real ESPN
      FPI (NFL) / BPI (NBA) model chances, fetched live; same-origin
@@ -10361,7 +10426,7 @@ window.__dnTeams=(function(){
         +'<span class="sp2-clk">'+(pillGame.state==='in'?esc(pillGame.detail):fmtDay(pillGame.date)+' '+fmtTime(pillGame.date))+'</span></button>'
       :'';
     if(filter==='news'){
-      h+='<div class="sp2-label"><b>📰 Sports News</b><span>Every sport</span></div>'+newsList(null);
+      h+='<div id="sp2NewsBox">'+newsPageHTML()+'</div>';
     }else if(filter==='yours'){
       var gs=favTeamGames();
       h+='<div class="sp2-label"><b>⭐ Your teams</b><span>Tap a game for the full sheet</span></div>';
@@ -10398,7 +10463,7 @@ window.__dnTeams=(function(){
       }else if(!fg){
         h+='<div class="sp2-empty">No games today.</div>';
       }
-      h+='<div class="sp2-label"><b>📰 '+LEAGUES[filter].name+' news</b><span>Headlines</span></div>'+newsList(filter==='syracuse'?null:filter);
+      h+='<div class="sp2-label"><b>📰 '+LEAGUES[filter].name+' news</b><span>Headlines</span></div>'+newsList(filter==='syracuse'?null:filter,20);
       h+='<div id="sp2StandBox"></div>';
     }
     $('#sp2PageBody').innerHTML=h;
@@ -10423,6 +10488,14 @@ window.__dnTeams=(function(){
     if(open){openPage(open.getAttribute('data-sp2-open'));return;}
     var game=t.closest&&t.closest('[data-sp2-game]');
     if(game){var p=game.getAttribute('data-sp2-game').split(':');openSheet(p[0],p[1]);return;}
+    var nsp=t.closest&&t.closest('[data-sp2-newsport]');
+    if(nsp){NEWSF.sport=nsp.getAttribute('data-sp2-newsport');NEWSF.team=null;NEWSF.shown=15;
+      var nb=$('#sp2NewsBox');if(nb)nb.innerHTML=newsPageHTML();return;}
+    var ntm=t.closest&&t.closest('[data-sp2-newsteam]');
+    if(ntm){NEWSF.team=ntm.getAttribute('data-sp2-newsteam')||null;NEWSF.shown=15;
+      var nb2=$('#sp2NewsBox');if(nb2)nb2.innerHTML=newsPageHTML();return;}
+    var nmr=t.closest&&t.closest('[data-sp2-newsmore]');
+    if(nmr){NEWSF.shown+=15;var nb3=$('#sp2NewsBox');if(nb3)nb3.innerHTML=newsPageHTML();return;}
     var sm=t.closest&&t.closest('[data-sp2-standmode]');
     if(sm){
       var sp=sm.getAttribute('data-sp2-standmode').split(':');
