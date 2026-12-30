@@ -10751,3 +10751,146 @@ window.__dnTeams=(function(){
     o.addEventListener('click',function(e){if(e.target===o||e.target.id==='dnIconPopOk')close();});
   },1400);
 })();
+
+/* Daily-use cards Dec 30 2026: Morning Brief, Closings/Snow Day,
+   Section III scoreboard link card, Daily Poll, Road Conditions.
+   Real data only; estimates labeled; no invented scores/prices. */
+(function(){
+"use strict";
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function loc(){try{var l=window.__dnLoc&&window.__dnLoc.get();if(l&&isFinite(l.lat))return l;}catch(e){}return{lat:43.1713,lon:-76.1250,label:'Cicero, NY'};}
+function row(l,r){return '<p class="dn-daily-row"><span>'+l+'</span>'+(r?'<b>'+r+'</b>':'')+'</p>';}
+
+/* ---- Daily Poll: rotating question, local vote + streak ---- */
+var POLLS=[
+ {q:'Will we get 6+ inches of snow this week?',o:['Yes','No']},
+ {q:'Better CNY winter: lake effect or clear and cold?',o:['Lake effect','Clear and cold']},
+ {q:'Syracuse makes the tournament this year?',o:['Yes','No']},
+ {q:'Coffee or energy drink to start the day?',o:['Coffee','Energy drink']},
+ {q:'Worst CNY drive: I-81 or Route 31?',o:['I-81','Route 31']},
+ {q:'Snow day or delay — which do you hope for?',o:['Snow day','Delay']},
+ {q:'Bills or Eagles — who goes further?',o:['Bills','Eagles']}
+];
+function dayKey(d){return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
+function renderPoll(){
+ var qEl=$('dnPollQ');if(!qEl)return;
+ var now=new Date(),key=dayKey(now);
+ var idx=Math.floor(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/86400000)%POLLS.length;
+ var poll=POLLS[idx];qEl.textContent=poll.q;
+ var store={};try{store=JSON.parse(localStorage.getItem('dn-poll')||'{}');}catch(e){}
+ var mine=store.votes&&store.votes[key];
+ var opts=$('dnPollOpts');opts.innerHTML='';
+ poll.o.forEach(function(o,i){
+  var b=document.createElement('button');b.type='button';b.className='dn-poll-btn'+(mine===i?' picked':'');
+  b.textContent=o+(mine===i?'  ✓ your pick':'');
+  b.addEventListener('click',function(){
+   store.votes=store.votes||{};
+   var first=!store.votes.hasOwnProperty(key);
+   store.votes[key]=i;
+   if(first){
+    var y=new Date(now);y.setDate(y.getDate()-1);
+    store.streak=(store.lastDay===dayKey(y))?(store.streak||0)+1:1;
+    store.lastDay=key;
+   }
+   try{localStorage.setItem('dn-poll',JSON.stringify(store));}catch(e){}
+   renderPoll();
+  });
+  opts.appendChild(b);
+ });
+ var note=$('dnPollNote');
+ if(note)note.textContent=(mine!=null?'Vote saved on this phone. ':'')+((store.streak||0)>0?'🔥 '+store.streak+'-day streak · vote daily to keep it':'Vote daily to start a streak');
+}
+
+/* ---- Closings + Morning Brief shared fetch ---- */
+function fetchClosings(){
+ return fetch('closings.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){
+  var age=Date.now()-new Date(d.updated_at).getTime();
+  if(!(age>-300000&&age<=43200000)||!Array.isArray(d.closings))return null;
+  return d;
+ }).catch(function(){return null;});
+}
+function renderClosings(d){
+ var head=$('dnCloseHead'),rows=$('dnCloseRows');if(!head)return;
+ var pctEl=$('homeSnowDayPct'),pct=pctEl?pctEl.textContent.trim():'';
+ var delayEl=$('homeSnowDayDelay'),delay=delayEl?delayEl.textContent.trim():'';
+ var html='';
+ if(pct&&pct!=='—')html+=row('❄️ Snow day chance (estimate)','<span class="dn-pill">'+esc(pct)+'</span>');
+ if(delay)html+=row(esc(delay),'');
+ if(d&&d.closings.length){
+  head.textContent='Closings reported';
+  d.closings.slice(0,6).forEach(function(c){html+=row('🏫 '+esc(c.name),esc(c.status||''));});
+ }else{
+  head.textContent='No closings reported right now';
+  html+=row('🏫 Schools','Check link below');
+ }
+ rows.innerHTML=html;
+}
+
+/* ---- Road Conditions: NWS alerts + freezing/precip caution ---- */
+function renderRoads(){
+ var head=$('dnRoadsHead'),rows=$('dnRoadsRows');if(!head)return;
+ var l=loc();
+ var alertsP=fetch('https://api.weather.gov/alerts/active?point='+l.lat+','+l.lon,{headers:{'Accept':'application/geo+json'}})
+  .then(function(r){return r.ok?r.json():null;}).catch(function(){return null;});
+ var wxP=fetch('https://api.open-meteo.com/v1/forecast?latitude='+l.lat+'&longitude='+l.lon+'&current=temperature_2m,precipitation,weather_code&temperature_unit=fahrenheit')
+  .then(function(r){return r.ok?r.json():null;}).catch(function(){return null;});
+ Promise.all([alertsP,wxP]).then(function(res){
+  var alerts=(res[0]&&res[0].features)||[],cur=res[1]&&res[1].current;
+  var html='',caution=false;
+  alerts.slice(0,4).forEach(function(f){
+   var p=f.properties||{};caution=true;
+   html+=row('⚠️ '+esc(p.event||'Weather alert'),'<span class="dn-pill">CAUTION</span>');
+  });
+  if(cur&&isFinite(cur.temperature_2m)){
+   var t=Math.round(cur.temperature_2m);
+   if(t<=34&&(cur.precipitation>0||[51,53,55,56,57,61,63,65,66,67,71,73,75,77,80,81,82,85,86].indexOf(cur.weather_code)>-1)){
+    caution=true;html+=row('🧊 '+t+'° with precipitation — icy spots possible','<span class="dn-pill">CAUTION</span>');
+   }else html+=row('🌡️ Currently '+t+'° near '+esc(l.label||'you'),'');
+  }
+  if(!html)html=row('No active weather alerts for your area','');
+  head.textContent=caution?'Use caution driving':'No road weather alerts';
+  rows.innerHTML=html;
+ });
+}
+
+/* ---- Morning Brief from data already on the page + Syracuse ESPN ---- */
+function renderBrief(closings){
+ var head=$('dnBriefHead'),rows=$('dnBriefRows');if(!head)return;
+ var h=new Date().getHours(),l=loc();
+ var city=(l.label||'Cicero, NY').split(',')[0];
+ head.textContent=(h<12?'Good morning, ':h<18?'Good afternoon, ':'Good evening, ')+city;
+ var temp=$('stripTemp'),cond=$('stripCond'),hl=$('homeWxHL');
+ var html='';
+ if(temp&&cond&&!/Loading/.test(cond.textContent))
+  html+=row('🌡️ '+esc(temp.textContent.trim())+' '+esc(cond.textContent.trim()),hl?esc(hl.textContent.trim()):'');
+ if(closings&&closings.closings.length)html+=row('🏫 '+closings.closings.length+' closing/delay reported','›');
+ else html+=row('🏫 No closings reported','');
+ var verse=$('heroVotdText')||$('votdText');
+ if(verse&&verse.textContent.trim()&&!/Loading/.test(verse.textContent))
+  html+=row('🙏 '+esc(verse.textContent.trim().slice(0,90))+(verse.textContent.trim().length>90?'…':''),'');
+ var syr=rows.querySelector('[data-syr]');rows.innerHTML=(html||row('Loading your brief…',''))+(syr?syr.outerHTML:'');
+ /* Syracuse next game (ESPN public schedule) */
+ fetch('https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/183/schedule')
+ .then(function(r){return r.ok?r.json():null;}).then(function(d){
+  var evs=(d&&d.events)||[],now=Date.now(),next=null;
+  for(var i=0;i<evs.length;i++){if(new Date(evs[i].date).getTime()>now-3*3600000){next=evs[i];break;}}
+  if(!next)return;
+  var comp=next.competitions&&next.competitions[0],opp='';
+  if(comp)comp.competitors.forEach(function(c){if(String(c.team.id)!=='183')opp=c.team.shortDisplayName||c.team.displayName;});
+  var when=new Date(next.date).toLocaleString('en-US',{weekday:'short',hour:'numeric',minute:'2-digit'});
+  if(rows.querySelector('[data-syr]'))return;rows.innerHTML+='<p class="dn-daily-row" data-syr="1"><span>🏀 Syracuse'+(opp?' vs '+esc(opp):''),'</span><b>'+esc(when)+'</b></p>';
+ }).catch(function(){});
+}
+
+function init(){
+ renderPoll();renderRoads();
+ var cached=null;
+ fetchClosings().then(function(d){cached=d;renderClosings(d);renderBrief(d);});
+ /* weather/verse/snowday render async elsewhere — refresh a few times */
+ var n=0,t=setInterval(function(){n++;renderBrief(cached);renderClosings(cached);
+  if(n>=4)clearInterval(t);},4000);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(init,600);});
+else setTimeout(init,600);
+})();
