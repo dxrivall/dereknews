@@ -138,8 +138,8 @@ window.OneSignalDeferred=window.OneSignalDeferred||[];
 <style>
 @keyframes dnSantaFly{0%{transform:translate(-92vw,22px) rotate(-2deg)}48%{transform:translate(8vw,-10px) rotate(1deg)}100%{transform:translate(112vw,8px) rotate(-1deg)}}
 </style>
-<link rel="stylesheet" href="dn.css?v=192">
-<script>if(location.hash&&["#dnarchives","#dnusage"].indexOf(location.hash)<0)history.replaceState(null,"",location.pathname+location.search);if("scrollRestoration"in history)history.scrollRestoration="manual";</script><script defer src="dn.js?v=166"></script>
+<link rel="stylesheet" href="dn.css?v=193">
+<script>if(location.hash&&["#dnarchives","#dnusage"].indexOf(location.hash)<0)history.replaceState(null,"",location.pathname+location.search);if("scrollRestoration"in history)history.scrollRestoration="manual";</script><script defer src="dn.js?v=167"></script>
 <script>if('serviceWorker' in navigator){var dnHadController=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',function(){if(dnHadController&&!sessionStorage.getItem('dn-sw-reloaded')){sessionStorage.setItem('dn-sw-reloaded','1');sessionStorage.setItem('dn-launch-at',String(Date.now()));location.reload();}});navigator.serviceWorker.register('OneSignalSDKWorker.js',{scope:'/dereknews/',updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});}</script>
 <link rel="apple-touch-startup-image" media="(device-width:375px) and (device-height:667px) and (-webkit-device-pixel-ratio:2)" href="images/splash-750x1334.jpg">
 <link rel="apple-touch-startup-image" media="(device-width:414px) and (device-height:896px) and (-webkit-device-pixel-ratio:2)" href="images/splash-828x1792.jpg">
@@ -745,7 +745,7 @@ try{var io=new IntersectionObserver(function(es){for(var i=0;i<es.length;i++){if
   <section class="wx-band" id="wxBand" hidden aria-label="Lake-effect snow band watch">
     <div class="wx-band-head"><span>❄️ Lake-effect watch</span><span class="wx-band-badge" id="wxBandBadge">—</span></div>
     <div class="wx-band-body">
-      <svg class="wx-band-compass" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="27" fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.3)"/><text x="27" y="13" fill="#fff" font-size="9">N</text><g id="wxBandArrow"><path d="M30 46 L30 18 M30 18 l-5 7 M30 18 l5 7" stroke="#4ade80" stroke-width="3" fill="none" stroke-linecap="round"/></g></svg>
+      <svg class="wx-band-compass" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="27" fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.3)"/><text x="27" y="13" fill="#fff" font-size="9">N</text><g id="wxBandArrow"><path d="M30 46 L30 18 M30 18 l-5 7 M30 18 l5 7" stroke="#ffd166" stroke-width="3" fill="none" stroke-linecap="round"/></g></svg>
       <p class="wx-band-text" id="wxBandText"></p>
     </div>
     <div class="wx-band-meter"><span id="wxBandFill"></span></div>
@@ -790,7 +790,7 @@ try{var io=new IntersectionObserver(function(es){for(var i=0;i<es.length;i++){if
     <p class="wxtrend-summary" id="wxTrendSummary">Loading trend from the live forecast&hellip;</p>
     <p class="wxtrend-sub" id="wxTrendSub"></p>
     <div id="wxTrendChart"></div>
-    <div class="wxtrend-legend" aria-hidden="true"><span><span class="wxtrend-dot" style="background:#ff7a70"></span>High</span><span><span class="wxtrend-dot" style="background:#3ce882"></span>Low</span><span><span class="wxtrend-barswatch"></span>Precip chance</span></div>
+    <div class="wxtrend-legend" aria-hidden="true"><span><span class="wxtrend-dot" style="background:#ffd9a0"></span>High</span><span><span class="wxtrend-dot" style="background:#bfe3ff"></span>Low</span><span><span class="wxtrend-barswatch"></span>Precip chance</span></div>
     <div class="wxtrend-stats" id="wxTrendStats"></div>
   </section>
   <h3 class="wxsec">📋 Today&rsquo;s Details</h3>
