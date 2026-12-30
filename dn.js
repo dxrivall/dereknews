@@ -2049,8 +2049,8 @@ window.__dnTeams=(function(){
   setInterval(function(){updateTGCountdown();updateTreeCountdown();updateSchoolDays();},30000);
   if(location.hash && tabOrder.indexOf(location.hash.slice(1))>=0) show(location.hash.slice(1));
   // Live weather — Open-Meteo, no API key, Cicero NY (43.1713, -76.1250)
-  var codes={0:['☀️','Clear sky'],1:['🌤️','Mainly clear'],2:['⛅','Partly cloudy'],3:['☁️','Overcast'],45:[wxFogSvg(),'Fog'],48:[wxFogSvg(),'Fog'],51:['🌦️','Light drizzle'],53:['🌦️','Drizzle'],55:['🌦️','Drizzle'],56:['🌦️','Freezing drizzle'],57:['🌦️','Freezing drizzle'],61:['🌧️','Light rain'],63:['🌧️','Rain'],65:['🌧️','Heavy rain'],66:['🌧️','Freezing rain'],67:['🌧️','Freezing rain'],71:['🌨️','Light snow'],73:['🌨️','Snow'],75:['❄️','Heavy snow'],77:['🌨️','Snow grains'],80:['🌦️','Light showers'],81:['🌧️','Showers'],82:['🌧️','Heavy showers'],85:['🌨️','Snow showers'],86:['🌨️','Snow showers'],95:['⛈️','Thunderstorm'],96:['⛈️','Thunderstorm with hail'],99:['⛈️','Thunderstorm with hail']};
-  function info(c){return codes[c]||['🌡️','—'];}
+  var codes={0:'Clear sky',1:'Mainly clear',2:'Partly cloudy',3:'Overcast',51:'Light drizzle',53:'Drizzle',55:'Drizzle',56:'Freezing drizzle',57:'Freezing drizzle',61:'Light rain',63:'Rain',65:'Heavy rain',66:'Freezing rain',67:'Freezing rain',71:'Light snow',73:'Snow',75:'Heavy snow',77:'Snow grains',80:'Light showers',81:'Showers',82:'Heavy showers',85:'Snow showers',86:'Snow showers',95:'Thunderstorm',96:'Thunderstorm with hail',99:'Thunderstorm with hail'};
+  function info(c){return [wxAppleIcon(c,1),codes[c]||'—'];}
   /* Day / night icons — Open-Meteo sends is_day with the current
      conditions and with every hour. After sunset (is_day 0) a clear
      or partly-cloudy hour must show the moon, never the sun: Derek —
@@ -2073,21 +2073,21 @@ window.__dnTeams=(function(){
      markup; the label still comes from infoAt, so wording and the
      after-sunset moon rule are unchanged. The Weather tab keeps
      its emoji icons. */
-  function wxSvgWrap(inner){return '<svg viewBox="0 0 48 48" fill="none" aria-hidden="true" focusable="false">'+inner+'</svg>';}
+  function wxSvgWrap(inner){return '<svg class="wx-ic-svg" viewBox="0 0 48 48" fill="none" aria-hidden="true" focusable="false">'+inner+'</svg>';}
   function wxSunAt(x,y,r){
-    var s='<g stroke="#FFFFFF" stroke-width="3" stroke-linecap="round">';
+    var s='<g stroke="#FFD166" stroke-width="3" stroke-linecap="round">';
     var pts=[[0,-1],[1,-1],[1,0],[1,1],[0,1],[-1,1],[-1,0],[-1,-1]];
     for(var i=0;i<pts.length;i++){
       var ux=pts[i][0],uy=pts[i][1];
       if(ux!==0&&uy!==0){ux*=0.7071;uy*=0.7071;}
       s+='<line x1="'+(x+ux*(r+2.6)).toFixed(1)+'" y1="'+(y+uy*(r+2.6)).toFixed(1)+'" x2="'+(x+ux*(r+6.2)).toFixed(1)+'" y2="'+(y+uy*(r+6.2)).toFixed(1)+'"/>';
     }
-    return s+'</g><circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#FFFFFF"/>';
+    return s+'</g><circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#FFC53D"/>';
   }
   function wxMoonAt(x,y,r){
     var dx=(r*0.574).toFixed(1),dy=(r*0.819).toFixed(1),ri=(r*0.82).toFixed(1);
     var top=(x+ +dx)+','+(y- +dy),bot=(x+ +dx)+','+(y+ +dy);
-    return '<path d="M '+top+' A '+r+' '+r+' 0 1 0 '+bot+' A '+ri+' '+ri+' 0 1 1 '+top+' Z" fill="#FFFFFF"/>';
+    return '<path d="M '+top+' A '+r+' '+r+' 0 1 0 '+bot+' A '+ri+' '+ri+' 0 1 1 '+top+' Z" fill="#F7E7B4"/>';
   }
   function wxSparkle(x,y,s){
     return '<path d="M '+x+' '+(y-s)+' C '+(x+s*0.16)+' '+(y-s*0.16)+' '+(x+s*0.16)+' '+(y-s*0.16)+' '+(x+s)+' '+y+' C '+(x+s*0.16)+' '+(y+s*0.16)+' '+(x+s*0.16)+' '+(y+s*0.16)+' '+x+' '+(y+s)+' C '+(x-s*0.16)+' '+(y+s*0.16)+' '+(x-s*0.16)+' '+(y+s*0.16)+' '+(x-s)+' '+y+' C '+(x-s*0.16)+' '+(y-s*0.16)+' '+(x-s*0.16)+' '+(y-s*0.16)+' '+x+' '+(y-s)+' Z" fill="#FFFFFF"/>';
@@ -2104,10 +2104,10 @@ window.__dnTeams=(function(){
   }
   function wxDrops(cx,cy,n,heavy){
     var s='';var len=heavy?9:7.5;
-    n=Math.round(n*Math.min(4,Math.max(1,H/900)));
+    
     for(var i=0;i<n;i++){
       var dx=cx+(i-(n-1)/2)*8.5;
-      s+='<line x1="'+dx+'" y1="'+cy+'" x2="'+(dx-2.6)+'" y2="'+(cy+len)+'" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"/>';
+      s+='<line x1="'+dx+'" y1="'+cy+'" x2="'+(dx-2.6)+'" y2="'+(cy+len)+'" stroke="#7DD3FC" stroke-width="3.2" stroke-linecap="round"/>';
     }
     return s;
   }
@@ -2140,7 +2140,7 @@ window.__dnTeams=(function(){
     if(c===75||c===77){return wxSvgWrap(wxCloud(-1.5,-5,1)+wxFlakes(24,36.5,3)+wxFlakeAt(19.5,43.5)+wxFlakeAt(28.5,43.5));}
     if(c===95||c===96||c===99){
       var hail=(c===96||c===99)?'<circle cx="12.5" cy="41" r="2.3" fill="#FFFFFF"/><circle cx="36" cy="41" r="2.3" fill="#FFFFFF"/>':'';
-      return wxSvgWrap(wxCloud(-1.5,-5,1)+'<path d="M 26.5 27 L 18.5 39.5 h 5.2 L 20.8 47 L 31.5 34.5 h -5.8 L 29.5 27 Z" fill="#FFFFFF"/>'+hail);
+      return wxSvgWrap(wxCloud(-1.5,-5,1)+'<path d="M 26.5 27 L 18.5 39.5 h 5.2 L 20.8 47 L 31.5 34.5 h -5.8 L 29.5 27 Z" fill="#FFD166"/>'+hail);
     }
     if(c===66||c===67){return wxSvgWrap(wxCloud(-1.5,-4,1)+wxDrops(20,35,2,false)+wxFlakeAt(29,39));}
     if((c>=61&&c<=65)||(c>=80&&c<=82)){
@@ -2176,6 +2176,64 @@ window.__dnTeams=(function(){
     pool.forEach(function(c){counts[c]=(counts[c]||0)+1;if(counts[c]>bn||(counts[c]===bn&&c>best)){bn=counts[c];best=c;}});
     return best;
   }
+
+  /* Daily detail summary (Derek, Dec 30, 2026): plain-words pattern
+     for the day from its hourly codes / precip chance / amounts,
+     e.g. "Snow possible early with heavy snow likely by night.
+     Watching for a possible snow storm. High 40° Low 28°". */
+  function wxDaySummary(d,idx){
+    var hi=Math.round(d.daily.temperature_2m_max[idx]),lo=Math.round(d.daily.temperature_2m_min[idx]);
+    var tail=' High '+hi+'\u00B0 Low '+lo+'\u00B0.';
+    if(!d.hourly||!d.hourly.time)return (info(d.daily.weather_code[idx])[1]||'')+'.'+tail;
+    var dateStr=d.daily.time[idx];
+    var periods=[{name:'early',from:0,to:7},{name:'during the day',from:7,to:17},{name:'by evening',from:17,to:21},{name:'by night',from:21,to:24}];
+    var snowTot=0,rainTot=0,heavySnowHrs=0,thunderHrs=0,dayCodes=[];
+    periods.forEach(function(p){p.types={};p.maxPp=0;p.heavy={};p.codes=[];});
+    for(var h=0;h<d.hourly.time.length;h++){
+      if(d.hourly.time[h].slice(0,10)!==dateStr)continue;
+      var hr=parseInt(d.hourly.time[h].slice(11,13),10),c=d.hourly.weather_code?d.hourly.weather_code[h]:3;
+      dayCodes.push(c);
+      var pp=(d.hourly.precipitation_probability&&d.hourly.precipitation_probability[h]!=null)?d.hourly.precipitation_probability[h]:0;
+      if(d.hourly.snowfall)snowTot+=(d.hourly.snowfall[h]||0)/2.54;
+      if(d.hourly.rain)rainTot+=(d.hourly.rain[h]||0)/25.4;
+      if(c===75)heavySnowHrs++;
+      if(c===95||c===96||c===99)thunderHrs++;
+      var t=wxPrecipType(c);if(!t)continue;
+      periods.forEach(function(p){
+        if(hr>=p.from&&hr<p.to){p.types[t]=(p.types[t]||0)+1;if(pp>p.maxPp)p.maxPp=pp;
+          if(c===75||c===65||c===82||c===95||c===96||c===99)p.heavy[t]=1;}
+      });
+    }
+    function bucketPhrase(p){
+      var best=null,bn=0;['thunder','ice','snow','rain'].forEach(function(t){if((p.types[t]||0)>bn){bn=p.types[t];best=t;}});
+      if(!best)return null;
+      var word=best==='thunder'?'Thunderstorms':best==='ice'?'Freezing rain':best==='snow'?'Snow':'Rain';
+      if(p.heavy[best])word='Heavy '+(best==='thunder'?'thunderstorms':best==='ice'?'freezing rain':best);
+      var likely=p.maxPp>=60||(bn>=4&&p.maxPp>=50);
+      return {type:best,heavy:!!p.heavy[best],text:word+' '+(likely?'likely':'possible')+' '+p.name};
+    }
+    var phrases=periods.map(bucketPhrase).filter(Boolean);
+    var main;
+    if(!phrases.length){
+      var mc=wxMainCode(dayCodes.filter(function(c){return !wxPrecipType(c);}));
+      var lbl=mc==null?'Dry':(codes[mc]||'Dry');
+      main=lbl.replace(/ sky$/,'')+' and dry.';
+    }else if(phrases.length===1){
+      main=phrases[0].text+'.';
+    }else{
+      var first=phrases[0],last=phrases[phrases.length-1];
+      if(first.type===last.type&&first.heavy===last.heavy&&phrases.length>=3){
+        main=first.text.split(' possible')[0].split(' likely')[0]+' through the day, '+(last.heavy?'heaviest':'continuing')+' '+periods[periods.length-1].name+'.';
+        if(!last.heavy)main=first.text.split(' possible')[0].split(' likely')[0]+' on and off through the day.';
+      }else{
+        main=first.text+' with '+last.text.charAt(0).toLowerCase()+last.text.slice(1)+'.';
+      }
+    }
+    var watch='';
+    if(snowTot>=4||heavySnowHrs>=3)watch=' Watching for a possible snow storm.';
+    else if(rainTot>=1||thunderHrs>=3)watch=' Watching for possible heavy rain.';
+    return main+watch+tail;
+  }
   function wxDayIcon(d,idx){
     var fallback=info(d.daily.weather_code[idx]);
     if(!d.hourly||!d.hourly.time||!d.hourly.weather_code)return{icon:fallback[0],label:fallback[1]};
@@ -2200,7 +2258,7 @@ window.__dnTeams=(function(){
     }
     return{icon:di[0],label:di[1]};
   }
-  function infoAt(c,isDay){if(!isDay){if(c===0)return ['🌙','Clear sky'];if(c===1)return ['🌙','Mainly clear'];if(c===2)return ['🌙☁️','Partly cloudy'];}return info(c);}
+  function infoAt(c,isDay){if(!isDay&&(c===0||c===1||c===2))return [wxAppleIcon(c,0),codes[c]||'—'];return info(c);}
   /* Home widget icon — the Weather tab's exact glyph (infoAt) for
      every code, EXCEPT night partly cloudy (code 2 after sunset):
      there the moon goes BEHIND the cloud (layered .wx-behind spans,
@@ -2208,11 +2266,7 @@ window.__dnTeams=(function(){
      to it. Day partly cloudy keeps its single glyph — its sun is
      already behind the cloud. Home widget only; the Weather tab
      keeps infoAt exactly as-is. */
-  function wxHomeIcon(c,isDay){
-    var night=(isDay===0||isDay===false);
-    if(c===2&&night)return '<span class="wx-behind" aria-hidden="true"><span class="wx-bm">🌙</span><span class="wx-bc">☁️</span></span>';
-    return infoAt(c,isDay)[0];
-  }
+  function wxHomeIcon(c,isDay){return infoAt(c,isDay)[0];}
   /* is_day for hourly index idx; if the feed ever omits it, fall
      back to comparing the hour against that date's live sunrise /
      sunset from the same forecast — still never a guessed icon. */
@@ -2705,7 +2759,7 @@ window.__dnTeams=(function(){
     function tile2(l,v,u){return '<div class="wdd-tile"><div class="l">'+l+'</div><div class="v">'+v+'</div>'+(u?'<div class="u">'+u+'</div>':'')+'</div>';}
     var fullDay=dt.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
     var html='<div class="wdd-head"><div class="wdd-ic" aria-hidden="true">'+di[0]+'</div><div><p class="wdd-title">'+fullDay+'</p><p class="wdd-sub">'+di[1]+' \u00B7 H:'+hiV+'\u00B0  L:'+loV+'\u00B0</p></div><button type="button" class="wdd-x" id="wxDayDetailClose" aria-label="Close day detail">\u00D7</button></div>';
-    html+='<div class="wdd-grid">';
+    html+='<p class="wdd-summary">'+wxDaySummary(d,idx)+'</p>';html+='<div class="wdd-grid">';
     html+=tile2('High / Low',hiV+'\u00B0 / '+loV+'\u00B0','');
     html+=tile2('Precip chance',ppmax==null?'\u2014':ppmax+'%','');
     html+=tile2('Rain expected',fmtAmtIn(rainIn),precipIn!=null?'Total precip '+fmtAmtIn(precipIn):'');
@@ -2761,7 +2815,7 @@ window.__dnTeams=(function(){
     var names=['New Moon','Waxing Crescent','First Quarter','Waxing Gibbous','Full Moon','Waning Gibbous','Last Quarter','Waning Crescent'];
     var icons=['\uD83C\uDF11','\uD83C\uDF12','\uD83C\uDF13','\uD83C\uDF14','\uD83C\uDF15','\uD83C\uDF16','\uD83C\uDF17','\uD83C\uDF18'];
     var pi=Math.floor((age/synodic)*8+0.5)%8;
-    wxMoon={icon:icons[pi],name:names[pi],illum:illum,age:Math.floor(age)};
+    wxMoon={icon:wxSvgWrap(wxMoonAt(24,24,14)+wxSparkle(38,10,4)),name:names[pi],illum:illum,age:Math.floor(age)};
   })();
   function wxMoonTileHtml(){
     if(!wxMoon)return '';
@@ -2946,7 +3000,7 @@ window.__dnTeams=(function(){
         var pp=d.hourly.precipitation_probability?d.hourly.precipitation_probability[j]:null;
         var strip='<div class="wxd-h"><div class="t">'+lbl+'</div><div class="i">'+wxHomeIcon(d.hourly.weather_code[j],isDayAt(d,j))+'</div><div class="tp">'+Math.round(d.hourly.temperature_2m[j])+'°</div></div>';
         if(j<hi+6)hs+=strip; /* Home widget: 6 hours only (simple Apple-style, Nov 16) */
-        heroCards.push({t:new Date(d.hourly.time[j]).getTime(),temp:Math.round(d.hourly.temperature_2m[j]),pp:(pp==null?null:Math.round(pp)),sun:false,html:'<div class="hour'+(j===hi?' now':'')+'"><div class="hh">'+lbl+'</div><div class="ic">'+hii[0]+'</div><div class="ht">'+Math.round(d.hourly.temperature_2m[j])+'°F</div><div class="hp">💧 '+(pp==null?'—':Math.round(pp)+'%')+'</div></div>'});
+        heroCards.push({t:new Date(d.hourly.time[j]).getTime(),temp:Math.round(d.hourly.temperature_2m[j]),pp:(pp==null?null:Math.round(pp)),sun:false,html:'<div class="hour'+(j===hi?' now':'')+'"><div class="hh">'+lbl+'</div><div class="ic">'+hii[0]+'</div><div class="ht">'+Math.round(d.hourly.temperature_2m[j])+'°F</div><div class="hp"><svg class="wx-drop" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3c3.5 4.2 6 7.6 6 10.6A6 6 0 0 1 6 13.6C6 10.6 8.5 7.2 12 3z" fill="#7DD3FC"/></svg> '+(pp==null?'—':Math.round(pp)+'%')+'</div></div>'});
       }
       var hHour=document.getElementById('homeHourly');if(hHour)hHour.innerHTML=hs;
       var wHour=document.getElementById('wxHeroHourly');
@@ -3009,12 +3063,12 @@ window.__dnTeams=(function(){
       var dt=new Date(t+'T12:00:00'), dIcon=wxDayIcon(d,i), di=[dIcon.icon,dIcon.label];
       var ppmax=(d.daily.precipitation_probability_max&&d.daily.precipitation_probability_max[i]!=null)?Math.round(d.daily.precipitation_probability_max[i]):null;
       var dLo=Math.round(d.daily.temperature_2m_min[i]),dHi=Math.round(d.daily.temperature_2m_max[i]);
-      html+='<button type="button" class="day'+(i===0?' today':'')+'" data-wxday="'+i+'" aria-expanded="false" aria-controls="wxDayDetail" aria-label="'+(i===0?'Today':dt.toLocaleDateString('en-US',{weekday:'long'}))+': '+di[1]+'" title="'+di[1]+'"><div class="d">'+(i===0?'Today':dt.toLocaleDateString('en-US',{weekday:'short'}))+'</div><div class="ic">'+di[0]+'</div><div class="hi">'+dHi+'°</div><div class="lo">'+dLo+'°</div>'+(ppmax!=null&&ppmax>0?'<div class="pp">💧 '+ppmax+'%</div>':'<div class="pp">&nbsp;</div>')+'</button>';
+      var dSum=wxDaySummary(d,i);html+='<button type="button" class="day'+(i===0?' today':'')+'" data-wxday="'+i+'" aria-expanded="false" aria-controls="wxDayDetail" aria-label="'+(i===0?'Today':dt.toLocaleDateString('en-US',{weekday:'long'}))+': '+di[1]+'. '+dSum+'" title="'+di[1]+'"><div class="d">'+(i===0?'Today':dt.toLocaleDateString('en-US',{weekday:'short'}))+'</div><div class="ic">'+di[0]+'</div><div class="hi">'+dHi+'°</div><div class="lo">'+dLo+'°</div>'+(ppmax!=null&&ppmax>0?'<div class="pp"><svg class="wx-drop" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3c3.5 4.2 6 7.6 6 10.6A6 6 0 0 1 6 13.6C6 10.6 8.5 7.2 12 3z" fill="#7DD3FC"/></svg> '+ppmax+'%</div>':'<div class="pp">&nbsp;</div>')+'<div class="day-detail">'+dSum+'</div></button>';
     });
     document.getElementById('wxDays').innerHTML=html;
     renderWxTrend(d);renderWxPrecipInches(d);
     var hmd=document.getElementById('homeMiniDays');
-    if(hmd){var mh='';var mCount=Math.min(3,d.daily.time.length);for(var mi=0;mi<mCount;mi++){var mdt=new Date(d.daily.time[mi]+'T12:00:00'),mIcon=wxDayIcon(d,mi),mdi=[mIcon.icon,mIcon.label];var mpp=(d.daily.precipitation_probability_max&&d.daily.precipitation_probability_max[mi]!=null)?Math.round(d.daily.precipitation_probability_max[mi]):null;var mdLo=Math.round(d.daily.temperature_2m_min[mi]),mdHi=Math.round(d.daily.temperature_2m_max[mi]);var mbL=Math.max(0,Math.min(100,(mdLo-gLo)/gRg*100)),mbW=Math.max(6,Math.min(100-mbL,(mdHi-mdLo)/gRg*100));var mName=(mi===0?'Today':mdt.toLocaleDateString('en-US',{weekday:'short'}));mh+='<div class="wxd-day"><span class="wxd-dname">'+mName+'</span><span class="wxd-dic">'+mdi[0]+'<span class="wxd-pp">💧 '+(mpp==null?'—':mpp+'%')+'</span></span><span class="wxd-dlo">'+mdLo+'°</span><span class="wxd-bar"><span class="wxd-barfill" style="left:'+mbL.toFixed(1)+'%;width:'+mbW.toFixed(1)+'%;background:linear-gradient(90deg,'+wxTempColor(mdLo)+','+wxTempColor(mdHi)+')"></span></span><span class="wxd-dhi">'+mdHi+'°</span></div>';}hmd.innerHTML=mh;}
+    if(hmd){var mh='';var mCount=Math.min(3,d.daily.time.length);for(var mi=0;mi<mCount;mi++){var mdt=new Date(d.daily.time[mi]+'T12:00:00'),mIcon=wxDayIcon(d,mi),mdi=[mIcon.icon,mIcon.label];var mpp=(d.daily.precipitation_probability_max&&d.daily.precipitation_probability_max[mi]!=null)?Math.round(d.daily.precipitation_probability_max[mi]):null;var mdLo=Math.round(d.daily.temperature_2m_min[mi]),mdHi=Math.round(d.daily.temperature_2m_max[mi]);var mbL=Math.max(0,Math.min(100,(mdLo-gLo)/gRg*100)),mbW=Math.max(6,Math.min(100-mbL,(mdHi-mdLo)/gRg*100));var mName=(mi===0?'Today':mdt.toLocaleDateString('en-US',{weekday:'short'}));mh+='<div class="wxd-day"><span class="wxd-dname">'+mName+'</span><span class="wxd-dic">'+mdi[0]+'<span class="wxd-pp"><svg class="wx-drop" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3c3.5 4.2 6 7.6 6 10.6A6 6 0 0 1 6 13.6C6 10.6 8.5 7.2 12 3z" fill="#7DD3FC"/></svg> '+(mpp==null?'—':mpp+'%')+'</span></span><span class="wxd-dlo">'+mdLo+'°</span><span class="wxd-bar"><span class="wxd-barfill" style="left:'+mbL.toFixed(1)+'%;width:'+mbW.toFixed(1)+'%;background:linear-gradient(90deg,'+wxTempColor(mdLo)+','+wxTempColor(mdHi)+')"></span></span><span class="wxd-dhi">'+mdHi+'°</span></div>';}hmd.innerHTML=mh;}
     var hwm=document.getElementById('homeWxMeta');if(hwm)hwm.textContent='Feels like '+Math.round(cur.apparent_temperature)+'° · Wind '+Math.round(cur.wind_speed_10m)+' mph '+compass(cur.wind_direction_10m);
     document.getElementById('wxStamp').textContent='Live data: Open-Meteo · Alerts: NWS · '+__wxLoc.label+' · Loaded '+new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
   }
@@ -8751,10 +8805,31 @@ window.__dnTeams=(function(){
         try{sessionStorage.setItem('dn-manual-loc','1');}catch(e){}
         window.__dnLoc.save({lat:f.lat,lon:f.lon,label:f.label});location.reload();
       }
+      /* Never steal a swipe that starts inside a horizontal scroller
+         (hourly strip, day cards, day-detail hours) or a control:
+         scrolling the hourly forecast must not switch locations
+         (Derek, Dec 30, 2026). */
+      function inHScroller(node){
+        while(node&&node!==document.body){
+          if(node.classList&&(node.classList.contains('wx-hero-hourly')||node.classList.contains('wdd-hours')||node.classList.contains('days')||node.classList.contains('wxd-hourly')||node.classList.contains('hourly')))return true;
+          if(node.tagName==='INPUT'||node.tagName==='TEXTAREA'||node.tagName==='SELECT'||node.tagName==='IFRAME')return true;
+          if(node.scrollWidth&&node.clientWidth&&node.scrollWidth>node.clientWidth+8){
+            var ox='';try{ox=getComputedStyle(node).overflowX;}catch(_){}
+            if(ox==='auto'||ox==='scroll')return true;
+          }
+          node=node.parentElement;
+        }
+        return false;
+      }
       ['homeWxWidget','view-weather'].forEach(function(id){
         var el=document.getElementById(id);if(!el)return;
         var x0=null,y0=null;
-        el.addEventListener('touchstart',function(e){var t=e.changedTouches[0];x0=t.clientX;y0=t.clientY;},{passive:true});
+        el.addEventListener('touchstart',function(e){
+          if(e.touches&&e.touches.length>1){x0=null;return;}
+          if(inHScroller(e.target)){x0=null;return;}
+          var t=e.changedTouches[0];x0=t.clientX;y0=t.clientY;
+        },{passive:true});
+        el.addEventListener('touchcancel',function(){x0=null;},{passive:true});
         el.addEventListener('touchend',function(e){
           if(x0===null)return;var t=e.changedTouches[0];var dx=t.clientX-x0,dy=t.clientY-y0;x0=null;
           if(Math.abs(dx)>64&&Math.abs(dx)>Math.abs(dy)*1.6)go(dx<0?1:-1);

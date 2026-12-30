@@ -3323,3 +3323,14 @@ body.dn-allpage #view-home{overflow:hidden!important}
 /* Rain as short dashes, wind bands removed Dec 28 */
 #view-weather[data-wxmode="rain"]::before,#view-weather[data-wxmode="storm"]::before,#view-weather[data-wxmode="drizzle"]::before{background-image:linear-gradient(100deg,transparent 0 44%,rgba(215,235,255,.85) 44% 56%,transparent 56% 100%),linear-gradient(100deg,transparent 0 46%,rgba(190,220,250,.55) 46% 54%,transparent 54% 100%);background-size:84px 84px,126px 126px;animation:dn-rain-fall .45s linear infinite}
 #view-weather[data-wxwind="high"]::after{display:none!important}
+
+/* Weather SVG icons + daily details (Dec 30, 2026) */
+.wx-ic-svg{width:1.18em;height:1.18em;display:inline-block;vertical-align:-0.2em;flex:none}
+#view-weather .wxhero-icon .wx-ic-svg{width:1em;height:1em}
+.wx-drop{width:.72em;height:.72em;display:inline-block;vertical-align:-0.08em}
+#view-weather .wx-hero-hourly,#view-weather .wdd-hours{overscroll-behavior-x:contain}
+#view-weather .days .day{flex:0 0 152px;width:152px;max-width:152px}
+#view-weather .day .day-detail{font-size:11.5px;line-height:1.4;text-align:left;opacity:.94;margin-top:8px;white-space:normal}
+.wdd-summary{font-size:14.5px;line-height:1.45;margin:12px 0 0;opacity:.96}
+.wdd-ic .wx-ic-svg{width:1em;height:1em}
+.wdet-ic .wx-ic-svg{width:30px;height:30px}
