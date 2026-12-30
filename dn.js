@@ -2604,7 +2604,17 @@ window.__dnTeams=(function(){
     }
     return false;
   }
-  function renderSnowDay(prefix,r,sdl){
+  /* Snow Day Christmas break (Derek, Dec 30, 2026): calculator is
+     inactive until Jan 3, 2027 — school is on Christmas break until
+     Jan 4, and on Jan 3 they can check a day ahead. Before Jan 3
+     (local date) the Weather tile shows the inactive note instead of
+     odds, whatever the forecast says. From Jan 3 on it is active
+     again showing ONLY the snow day percent and the delay odds —
+     no inches line, no why/alerts text, no outside link. */
+  function snowDayInactive(now){
+    return (now||new Date())<new Date(2027,0,3);
+  }
+  function renderSnowDay(prefix,r){
     /* Weather copy IDs are snowDay* (lowercase s), Home copy homeSnowDay* —
        prefix '' must map to 'snowDay', not 'SnowDay' (case bug hid Weather). */
     var base=prefix?prefix+'SnowDay':'snowDay';
@@ -2612,12 +2622,20 @@ window.__dnTeams=(function(){
     var ring=document.getElementById(base+'DialRing'),delayEl=document.getElementById(base+'Delay');
     var w=document.getElementById(base+'Widget');
     if(!pctEl||!w)return;
+    if(snowDayInactive()){
+      pctEl.textContent='\u2014';
+      if(labEl)labEl.textContent='\u2744\uFE0F Snow Day';
+      if(lineEl)lineEl.textContent='';
+      if(ring)ring.style.strokeDashoffset='552.9';
+      if(delayEl)delayEl.textContent='Inactive until Jan 3 \u2014 Christmas break';
+      w.hidden=prefix==='home';w.style.display='';return;
+    }
     if(!r){pctEl.textContent='\u2014';if(labEl)labEl.textContent='Snow Day Chance';if(lineEl)lineEl.textContent=snowWxFailed?'Live forecast unavailable':'Checking the live forecast\u2026';if(ring)ring.style.strokeDashoffset='552.9';if(delayEl)delayEl.textContent='';w.hidden=true;return;}
     if(labEl)labEl.textContent='\u2744\uFE0F Snow Day? \u2022 '+({Thursday:'Thurs',Friday:'Fri',Monday:'Mon',Tuesday:'Tues',Wednesday:'Wed',Saturday:'Sat',Sunday:'Sun'}[r.dayName]||r.dayName);
     pctEl.textContent=r.pct+'%';
-    if(lineEl)lineEl.textContent=r.line;
+    if(lineEl)lineEl.textContent='';
     if(ring)ring.style.strokeDashoffset=String((552.9*(1-r.pct/100)).toFixed(1));
-    if(delayEl&&sdl){delayEl.innerHTML='Delay: '+(r.delayPct!=null?r.delayPct+'%':'\u2014')+(r.why?'<br><span style="opacity:.85">'+r.why+'</span>':'')+'<br><a class="snowday-risk-link" data-loc-key="'+sdl.key+'" href="'+sdl.href+'" target="_blank" rel="noopener" style="color:inherit;opacity:.75;font-size:10px;text-decoration:underline;text-underline-offset:2px">'+sdl.text.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</a>';}
+    if(delayEl)delayEl.textContent='Delay: '+(r.delayPct!=null?r.delayPct+'%':'\u2014');
     /* Gate (above): snow in next 10 days or extreme cold only.
        Placement (Derek, Dec 21, 2026): Weather Today's Details is the
        calculator's main home. The Home/top copy only pops up when
@@ -2630,12 +2648,11 @@ window.__dnTeams=(function(){
   }
   function updateSnowDay(){
     var r=calcSnowDay();
-    var sdl=r?snowDayLink():null;
     /* Weather Today's Details widget (main home) + Home widget
-       (high-chance pop-up only, gate in renderSnowDay), both from
-       the visitor's weather location. */
-    renderSnowDay('',r,sdl);
-    renderSnowDay('home',r,sdl);
+       (kept hidden, gate in renderSnowDay), both from the
+       visitor's weather location. */
+    renderSnowDay('',r);
+    renderSnowDay('home',r);
   }
   // ---- Tappable 7-day detail (Weather tab only) ----
   var wxData=null, wxOpenDay=-1, wxDragDist=0, wxDragX=null, wxDragY=null;
