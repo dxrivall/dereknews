@@ -2684,8 +2684,9 @@ window.__dnTeams=(function(){
     html+='<div class="wdd-grid">';
     html+=tile2('High / Low',hiV+'\u00B0 / '+loV+'\u00B0','');
     html+=tile2('Precip chance',ppmax==null?'\u2014':ppmax+'%','');
-    html+=tile2('Rain expected',fmtAmtIn(rainIn),precipIn!=null?'Total precip '+fmtAmtIn(precipIn):'');
-    html+=tile2('Snow expected',fmtAmtIn(snowIn),'');
+    /* Derek Dec 30: hide precip inches when none expected. */
+    if((rainIn!=null&&rainIn>=0.005)||(precipIn!=null&&precipIn>=0.005&&(snowIn==null||snowIn<0.005)))html+=tile2('Rain expected',fmtAmtIn(rainIn),precipIn!=null&&precipIn>=0.005?'Total precip '+fmtAmtIn(precipIn):'');
+    if(snowIn!=null&&snowIn>=0.005)html+=tile2('Snow expected',fmtAmtIn(snowIn),'');
     html+=tile2('Wind',wMax==null?'\u2014':wMax+' mph'+(wDir?' '+wDir:''),gMax2!=null?'Gusts to '+gMax2+' mph':'');
     html+=tile2('Feels like',(fHi!=null&&fLo!=null)?fHi+'\u00B0 / '+fLo+'\u00B0':'\u2014','High / low');
     html+=tile2('Humidity',humAvg==null?'\u2014':humAvg+'%','Average for the day');
@@ -2823,7 +2824,13 @@ window.__dnTeams=(function(){
         if(j<hi+24){n24.rain+=hr;n24.snow+=hs;}
       }
     }
-    function cell(label,v){var main=v.snow>=0.1&&v.snow>=v.rain?fmt(v.snow):fmt(v.rain);var sub='🌧️ '+fmt(v.rain)+' rain<br>❄️ '+fmt(v.snow)+' snow';return '<div class="wx-pi-cell"><div class="wx-pi-l">'+label+'</div><div class="wx-pi-v">'+main+'</div><div class="wx-pi-s">'+sub+'</div></div>';}
+    /* Derek Dec 30: hide the whole inches widget when no precip is
+       expected in the next 48h, and hide zero rain/snow lines. */
+    var section=document.getElementById('wxPrecipInches');
+    var anyPrecip=n48.rain>=0.01||n48.snow>=0.05||today.rain>=0.01||today.snow>=0.05;
+    if(section)section.hidden=!anyPrecip;
+    if(!anyPrecip){grid.innerHTML='';if(note)note.textContent='';if(badge)badge.textContent='Dry';return;}
+    function cell(label,v){var main=v.snow>=0.05&&v.snow>=v.rain?fmt(v.snow):(v.rain>=0.01?fmt(v.rain):'Dry');var parts=[];if(v.rain>=0.01)parts.push('🌧️ '+fmt(v.rain)+' rain');if(v.snow>=0.05)parts.push('❄️ '+fmt(v.snow)+' snow');return '<div class="wx-pi-cell"><div class="wx-pi-l">'+label+'</div><div class="wx-pi-v">'+main+'</div>'+(parts.length?'<div class="wx-pi-s">'+parts.join('<br>')+'</div>':'')+'</div>';}
     grid.innerHTML=cell('Today',today)+cell('Next 24h',n24)+cell('Next 48h',n48);
     var wet=today.rain>=0.05||today.snow>=0.1||n24.rain>=0.05||n24.snow>=0.1;
     if(badge)badge.textContent=wet?'Wet':'Dry';
@@ -2961,8 +2968,23 @@ window.__dnTeams=(function(){
         if(wd>=230&&wd<=340&&ws>=9&&tt<=36){fav++;if(firstFav<0)firstFav=j2;}
       }
       if(maxT>42){el.hidden=true;return;}
+      /* Derek Dec 30 root-cause fix: score was ONLY cold wind off the
+         lake (230-340deg, 9+ mph, <=36F over 12h) — it never checked
+         whether snow is actually forecast, so a cold NW wind read HIGH
+         on a dry day. Gate the level on forecast snowfall (next 12h):
+         <0.1in snow (or no snow codes) caps at LOW, <0.5in caps at
+         MODERATE, HIGH needs real snow in the forecast. */
+      var snow12=0,snowCodeHrs=0,ppMax12=0;
+      for(var j3=hi2;j3<Math.min(hi2+12,d.hourly.time.length);j3++){
+        if(d.hourly.snowfall&&d.hourly.snowfall[j3]!=null)snow12+=d.hourly.snowfall[j3]/2.54;
+        var wc3=d.hourly.weather_code?d.hourly.weather_code[j3]:0;
+        if(wc3===71||wc3===73||wc3===75||wc3===77||wc3===85||wc3===86)snowCodeHrs++;
+        if(d.hourly.precipitation_probability&&d.hourly.precipitation_probability[j3]!=null&&d.hourly.precipitation_probability[j3]>ppMax12)ppMax12=d.hourly.precipitation_probability[j3];
+      }
       var score=fav/12;
       var lvl=score>=0.55?'HIGH':(score>=0.25?'MODERATE':'LOW');
+      if(snow12<0.1||snowCodeHrs===0||ppMax12<20){lvl='LOW';score=Math.min(score,0.1);}
+      else if(snow12<0.5&&lvl==='HIGH'){lvl='MODERATE';score=Math.min(score,0.45);}
       var badge=document.getElementById('wxBandBadge'),txt=document.getElementById('wxBandText'),fill=document.getElementById('wxBandFill'),arr=document.getElementById('wxBandArrow');
       if(badge){badge.textContent=lvl;badge.className='wx-band-badge '+(lvl==='HIGH'?'hi':(lvl==='MODERATE'?'mod':'low'));}
       if(fill)fill.style.width=Math.round(Math.max(6,score*100))+'%';
@@ -2971,9 +2993,12 @@ window.__dnTeams=(function(){
       var msg;
       if(lvl==='HIGH')msg='Wind <b>'+dirTxt+'</b> off the lake with cold air — prime band setup. A snow band could lock in over the next 12 hours; sharp cutoffs mean one town gets buried while the next stays dry.';
       else if(lvl==='MODERATE')msg='Wind <b>'+dirTxt+'</b> off the lake. Band ingredients are coming together'+(firstFav>=0?' around <b>'+new Date(d.hourly.time[firstFav]).toLocaleTimeString('en-US',{hour:'numeric'})+'</b>':'')+' — watch for bursts of snow with quick accumulations.';
+      else if(snow12<0.1||snowCodeHrs===0)msg='Wind <b>'+dirTxt+'</b> is off the lake, but no snow is in the forecast for the next 12 hours — a lake-effect band is unlikely right now.';
       else msg='Wind <b>'+dirTxt+'</b>. Lake-effect ingredients are weak right now — no organized band expected in the next 12 hours.';
       if(txt)txt.innerHTML=msg;
-      el.hidden=false;
+      /* Derek Dec 30: hide the whole lake-effect watch unless the
+         level is MODERATE or higher — LOW doesn't earn screen space. */
+      el.hidden=(lvl==='LOW');
     })();
     applyWxBg(cur.weather_code,dayNow,ci[1],cur.time,cur.wind_speed_10m,cur.wind_gusts_10m);
     document.getElementById('stripIcon').innerHTML=wxHomeIcon(cur.weather_code,dayNow);

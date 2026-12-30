@@ -1129,6 +1129,7 @@ button.wxalerts-head{width:100%;border:0;cursor:pointer;text-align:left;font:inh
 .wxhero .current .hl{font-size:15px;font-weight:600;margin-top:8px;opacity:.95;text-shadow:0 1px 4px rgba(0,0,0,.6)}
 .wxhero .current .hl:empty{display:none}
 .wx-herolabel{font-size:19px;text-align:left;margin:38px 0 16px;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.6);font-weight:400}
+.wx-band[hidden]{display:none!important}
 .wx-band{background:rgba(6,18,26,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.22);border-radius:18px;padding:14px 16px;margin:16px 0 4px;color:#fff}
 .wx-band-head{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:15px}
 .wx-band-badge{font-size:10.5px;font-weight:800;letter-spacing:.06em;padding:4px 10px;border-radius:99px;border:1px solid rgba(255,255,255,.4)}
@@ -3331,3 +3332,5 @@ body.dn-allpage #view-home{overflow:hidden!important}
 #view-weather .wx-hero-hourly,#view-weather .wdd-hours{overscroll-behavior-x:contain}
 .wdd-ic .wx-ic-svg{width:1em;height:1em}
 .wdet-ic .wx-ic-svg{width:30px;height:30px}
+
+#view-weather .wx-precip-in[hidden]{display:none!important}
