@@ -3720,3 +3720,10 @@ body.dn-allpage:has(#wxBg) main#view-weather.wrap{background:linear-gradient(180
 #view-weather .wx-range-fill{height:6px}
 #view-weather .wx-range-dot{width:10px;height:10px;border:2px solid rgba(20,50,90,.55);box-sizing:border-box}
 @media(max-width:380px){#view-weather .wx-day-row{grid-template-columns:56px 42px 34px 1fr 34px;gap:5px;padding:9px 2px}#view-weather .wx-day-row .d{font-size:15px}}
+
+/* Dec 30 Derek: spacing + borders between daily forecast days. */
+#view-weather .wx-daily-card .days{display:flex;flex-direction:column;gap:8px;overflow:visible;border-radius:0}
+#view-weather .wx-day-row{border:1px solid rgba(255,255,255,.20)!important;border-radius:18px!important;background:rgba(255,255,255,.08)!important;padding:11px 10px}
+#view-weather .wx-day-row.today{border-color:rgba(255,215,106,.55)!important;background:rgba(255,215,106,.15)!important}
+#view-weather .wx-day-row.selected{border-color:rgba(255,215,106,.75)!important;background:rgba(255,255,255,.16)!important}
+@media(max-width:380px){#view-weather .wx-day-row{padding:10px 6px}}
