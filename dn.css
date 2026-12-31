@@ -3827,3 +3827,8 @@ body #view-weather .wx-daily-card .wx-range-fill{position:absolute!important;top
 body #view-weather .wx-daily-card .wx-range-dot{width:10px!important;height:10px!important;background:#fff!important;border:2px solid rgba(30,70,120,.5)!important}
 @media(max-width:380px){body #view-weather .wx-daily-card .days button.day.wx-day-row{grid-template-columns:54px 40px 34px 1fr 34px!important;gap:5px!important}body #view-weather .wx-daily-card .days button.day.wx-day-row .d,body #view-weather .wx-daily-card .days button.day.wx-day-row .lo,body #view-weather .wx-daily-card .days button.day.wx-day-row .hi{font-size:16px!important}}
 body #view-weather .wx-daily-card .days button.day.wx-day-row .ic .wx-split-ic img,body #view-weather .wx-daily-card .days button.day.wx-day-row .ic .wx-split-ic svg{width:18px!important;height:18px!important}
+
+/* Dec 31 Derek: 10-day "a lot better now blend it" — match hourly
+   Conditions frosted card exactly (sky shows through, no solid blue
+   block). Rows/icons/bars/text untouched, hourly untouched. */
+body #view-weather .wx-daily-card{background:rgba(255,255,255,.16)!important;border:1px solid rgba(255,255,255,.16)!important;border-radius:22px!important;box-shadow:none!important;-webkit-backdrop-filter:blur(22px) saturate(1.5)!important;backdrop-filter:blur(22px) saturate(1.5)!important}
