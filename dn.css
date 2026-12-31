@@ -3727,3 +3727,10 @@ body.dn-allpage:has(#wxBg) main#view-weather.wrap{background:linear-gradient(180
 #view-weather .wx-day-row.today{border-color:rgba(255,215,106,.55)!important;background:rgba(255,215,106,.15)!important}
 #view-weather .wx-day-row.selected{border-color:rgba(255,215,106,.75)!important;background:rgba(255,255,255,.16)!important}
 @media(max-width:380px){#view-weather .wx-day-row{padding:10px 6px}}
+
+/* Dec 30 Derek: daily icons bigger/bolder at a glance; temp bar color
+   is absolute scale in JS (40s = blue/teal, red only when hot). */
+#view-weather .wx-day-row{grid-template-columns:62px 56px 38px 1fr 38px}
+#view-weather .wx-day-row .ic img,#view-weather .wx-day-row .ic svg{width:38px;height:38px;filter:saturate(1.35) contrast(1.18)}
+#view-weather .wx-day-row .ic .pp{font-size:12px;font-weight:800}
+@media(max-width:380px){#view-weather .wx-day-row{grid-template-columns:54px 48px 34px 1fr 34px}#view-weather .wx-day-row .ic img,#view-weather .wx-day-row .ic svg{width:34px;height:34px}}
