@@ -1,7 +1,14 @@
 {
-  "updated_at": "2027-01-01T12:28:24.187359Z",
+  "updated_at": "2027-01-01T12:33:26.697902Z",
   "sections": {
     "topnews": [
+      {
+        "title": "Iran denies sending weapons to Cuba: \"Absolutely a lie\"",
+        "source": "CBS News",
+        "link": "https://www.cbsnews.com/news/iran-denies-sending-weapons-cuba/",
+        "published": "2027-01-01T12:30:23Z",
+        "thumb": ""
+      },
       {
         "title": "US school group that educates children using AI prepares to open London branch",
         "source": "The Guardian",
@@ -99,13 +106,6 @@
         "link": "https://www.bbc.co.uk/news/articles/cmzxx0gyj8k0o?at_medium=RSS&at_campaign=rss",
         "published": "2027-01-01T11:03:29Z",
         "thumb": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/509c/live/02a7fec0-05cf-11f2-8bbd-7fc3ccdec2af.jpg"
-      },
-      {
-        "title": "Cheltenham's New Year's Day meet abandoned after rain and snow",
-        "source": "BBC News",
-        "link": "https://www.bbc.co.uk/sport/horse-racing/articles/c6e3391nzdp2o?at_medium=RSS&at_campaign=rss",
-        "published": "2027-01-01T11:01:11Z",
-        "thumb": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/e498/live/0cabaa60-05d0-11f2-8bbd-7fc3ccdec2af.jpg"
       }
     ],
     "local": [
@@ -196,6 +196,13 @@
     ],
     "politics": [
       {
+        "title": "Iran denies sending weapons to Cuba: \"Absolutely a lie\"",
+        "source": "CBS News",
+        "link": "https://www.cbsnews.com/news/iran-denies-sending-weapons-cuba/",
+        "published": "2027-01-01T12:30:23Z",
+        "thumb": ""
+      },
+      {
         "title": "Pimlico Plumbers used workaround to avoid classing engineers as workers, supreme court rules",
         "source": "The Guardian",
         "link": "https://www.theguardian.com/law/2027/jan/01/pimlico-plumbers-mischief-avoid-classing-engineers-as-workers-supreme-court-rules",
@@ -271,13 +278,6 @@
         "link": "https://www.pbs.org/newshour/politics/trump-invokes-1950s-anti-communist-law-after-u-s-strikes-on-cuba-draw-criticism",
         "published": "2027-01-01T01:48:42Z",
         "thumb": "https://d3i6fh83elv35t.cloudfront.net/static/2026/12/2026-12-31T230209Z_855652223_RC20IPAOUADS_RTRMADP_3_USA-TRUMP-CUBA-PROBE-1024x693.jpg"
-      },
-      {
-        "title": "Macron says 'history will judge' his 10 years as president in last New Year's Eve address",
-        "source": "PBS NewsHour",
-        "link": "https://www.pbs.org/newshour/world/macron-says-history-will-judge-his-10-years-as-president-in-last-new-years-eve-address",
-        "published": "2027-01-01T01:37:12Z",
-        "thumb": "https://d3i6fh83elv35t.cloudfront.net/static/2026/12/2026-12-02T205352Z_10182898_RC2NZOAFFZJS_RTRMADP_3_FRANCE-NETHERLANDS-1024x683.jpg"
       }
     ],
     "entertainment": [
@@ -403,20 +403,6 @@
         "thumb": ""
       },
       {
-        "title": "Flood Warning: Virginia, New Jersey, Massachusetts and Three Other States, Some Until Sunday",
-        "source": "Around Prague",
-        "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQWHY0eGR3c0JXQ1YweHFacXlZQm4xQ3BqeHI0UWNXSUlCMkFiSm9XNUNNTFpGbVVIMFFrOGlOdFBwUEJ3TWVrOTdKem5PYU53OUgwV05KYkZuWDdVZFBRbVVpQ2FEUV9BeElqYl9oTlRWa0tBdkVQemhOd3drSE90cDNPTk1HVHRvS1I1NHhGSHNYRFdRMWVRZEsyb3hoaTZyN1U5aG1JQ04xNFF0c2RB?oc=5",
-        "published": "2027-01-01T06:28:08Z",
-        "thumb": ""
-      },
-      {
-        "title": "New year brings new rain and snow chances for Long Island",
-        "source": "News12 | Long Island",
-        "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPdUk0N1hvYUM2emlBazBudnFRZnVsXy1TYXY3NjRxT3ZLYkpUeVdqTVRmR3BDR2NkbjJtQXdrLWRTa0QzeFVRV0hKX0dwc3NMMWVBTmRNVkJUaXBKWm5zM3FiV1Yxa2E5LUU2dWVvWUVtdWpxcDF2bkpUWnBEVUtGTk91Vlo2WjZJbDZpSlY4Z3J4amVYUjgtWTFXOTZFbXFsNnotVg?oc=5",
-        "published": "2027-01-01T05:48:06Z",
-        "thumb": ""
-      },
-      {
         "title": "Winter Storm Warning: Up to 40 Inches of Snow Forecast for Nevada as Storm Heads Into Arizona",
         "source": "Around Prague",
         "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxORTlBNjhYZmFDTWFHYmYzRWM1bmpYUUhtTEhWSkV6V1BQTnN4M0Z6OTlxRGRiMTV0bFlLa24xdHhUTFpQRnpzZGJMcDUzUWtta3JiZ0xMdldkeUlUeERodWZ1aFlQcnNETVZyT1NDelEtdHNESDFUVUJyTGpUYkdocGlFRmlRdXBiU3B5elZvVlgzeHJKakJrN3UwZzFjMUtTcWhpUE9lQzJwYklCdHcyVmEtX2o?oc=5",
@@ -449,6 +435,20 @@
         "source": "BBC",
         "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBtN0xzelhSSzZlSTMxeFIwVGdHMmE0MGI4NkdBUUhWZGR5Zy1hXzQ1MFlMaXphbUQ0bExVdW9zdzhYTU5YS3NHU0l2WE9XUXNDWlRKWjJZZkJkQVU?oc=5",
         "published": "2027-01-01T02:43:08Z",
+        "thumb": ""
+      },
+      {
+        "title": "December weather in Syracuse: Where's winter??",
+        "source": "LocalSYR",
+        "link": "https://www.localsyr.com/news/local-news/december-weather-in-syracuse-wheres-winter/",
+        "published": "2027-01-01T00:36:48Z",
+        "thumb": "https://www.localsyr.com/wp-content/uploads/sites/63/2019/12/golf-in-december.jpg?w=900"
+      },
+      {
+        "title": "Massive winter storm drenches Southern California, and blizzard conditions hit the mountains",
+        "source": "Idaho State Journal",
+        "link": "https://news.google.com/rss/articles/CBMimAJBVV95cUxOWE11UGl3Wk5ZWXduVWRBVjVET3NyM3Fnc0xyWV9TeWRNVUdEVGdJVGJDRmNKYVNyZTdULWZ4N3pkblBRVVd2cV9wWlk4RGlsLV9UdTUtWDY2aFd1bmFxWTN1TGRLbG9iNE9zTGZJU0RrVjFIT0duTUV2bXQ5dkpkRmg0RmJQczQ5Rm9yUU5xLVdxVXk3UHQwTmRxc1E3U3NfbW01NUF4eUREQTlKZ3htTmpJdEtMM0lzVVV5ZzBBcGJHR3ZrTzJZaFk1MHBNRWtBMHhIZWZub3l1c2lLUmFFTS1uVU5oOTcyeDFRbkVOZFFjaDdQV0FWNXJrTlAyWUN4azlpTFQ4V3JpQWJVeEZhRFRoZkUyUndR?oc=5",
+        "published": "2027-01-01T00:18:03Z",
         "thumb": ""
       }
     ]
