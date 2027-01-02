@@ -11209,8 +11209,6 @@ window.__dnTeams=(function(){
   flip();villageEnd();setInterval(function(){flip();villageEnd();},30000);
 })();
 
-/* New Year countdown (Dec 26, 2026) */
-(function(){var el=document.getElementById('nyCountdown');if(!el)return;function tick(){var now=new Date();var target=new Date(now.getFullYear()+1,0,1,0,0,0);var ms=target-now;if(ms<=0){el.textContent='🎉 Happy '+target.getFullYear()+'!';return;}var s=Math.floor(ms/1000);var d=Math.floor(s/86400);var hh=Math.floor(s%86400/3600);var mm=Math.floor(s%3600/60);var ss=s%60;el.textContent='🎉 '+target.getFullYear()+' in '+(d>0?d+'d ':'')+hh+'h '+String(mm).padStart(2,'0')+'m '+String(ss).padStart(2,'0')+'s';}tick();setInterval(tick,1000);})();
 
 /* Speed Dec28: lazy/async images below the hero, incl. later news cards */
 (function(){function fix(img){if(img.closest&&img.closest('#view-home .hero'))return;if(!img.loading)img.loading='lazy';img.decoding='async';}function scan(r){(r.querySelectorAll?r.querySelectorAll('img'):[]).forEach(fix);}scan(document);if(window.MutationObserver){var mo=new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1){if(n.tagName==='IMG')fix(n);scan(n);}});});});mo.observe(document.body,{childList:true,subtree:true});}})();
