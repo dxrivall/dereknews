@@ -1,6 +1,6 @@
 {
-  "updated_at": "2027-01-02T01:33:56Z",
-  "fetched_at": "2027-01-02T01:33:56.556Z",
+  "updated_at": "2027-01-02T08:27:55Z",
+  "fetched_at": "2027-01-02T08:27:55.225Z",
   "source": "clashboard.gg/clan/2JQVGQRC9",
   "clan": {
     "name": "WAR II",
@@ -48,7 +48,7 @@
         "role": "coLeader",
         "th": 19,
         "expLevel": 248,
-        "trophies": 380,
+        "trophies": 526,
         "league": "Legend League",
         "leagueTier": "Electro League 31",
         "donations": 0,
@@ -3270,20 +3270,31 @@
     "startTime": "20270101T070000.000Z",
     "endTime": "20270104T070000.000Z",
     "state": "ongoing",
-    "capitalTotalLoot": 0,
-    "raidsCompleted": 0,
-    "totalAttacks": 0,
-    "enemyDistrictsDestroyed": 0,
+    "capitalTotalLoot": 11053,
+    "raidsCompleted": 1,
+    "totalAttacks": 12,
+    "enemyDistrictsDestroyed": 3,
     "offensiveReward": 0,
     "defensiveReward": 0,
-    "members": [],
-    "skipped": [
+    "members": [
+      {
+        "tag": "#GUVC2U9Q",
+        "name": "Nastypu",
+        "attacks": 6,
+        "attackLimit": 5,
+        "bonusAttackLimit": 1,
+        "capitalResourcesLooted": 6269
+      },
       {
         "tag": "#Q828YPY8J",
         "name": "Albert",
-        "role": "coLeader",
-        "townHallLevel": 14
-      },
+        "attacks": 6,
+        "attackLimit": 5,
+        "bonusAttackLimit": 1,
+        "capitalResourcesLooted": 4784
+      }
+    ],
+    "skipped": [
       {
         "tag": "#QUYPQCCJC",
         "name": "Andrew the best",
@@ -3345,12 +3356,6 @@
         "townHallLevel": 13
       },
       {
-        "tag": "#GUVC2U9Q",
-        "name": "Nastypu",
-        "role": "coLeader",
-        "townHallLevel": 19
-      },
-      {
         "tag": "#R80PGRL0C",
         "name": "NightHawk",
         "role": "admin",
@@ -3389,7 +3394,7 @@
     ],
     "partial": [],
     "rosterSize": 18,
-    "rosterAttacked": 0,
+    "rosterAttacked": 2,
     "rosterCaveat": true
   }
 }
